@@ -1,0 +1,19 @@
+{/*
+                onPress={()=>{
+                        const q = query(collection(db, "users"), where("email", "==", email.toLowerCase()))
+                        getDocs(q).then(doc=>{
+                            if (doc.size > 1) {
+                                setError(errors.server)
+                            } else if (doc.size == 0) {
+                                setError(errors.credentials)
+                            } else if (doc.docs[0].data().password == password) {
+                                setState({
+                                    ...state,
+                                    userId: doc.docs[0].id
+                                    })
+                            } else {
+                                setError(errors.credentials)
+                            }
+                        })
+                    }}
+                }*/}
