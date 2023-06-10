@@ -1,11 +1,11 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import Button from '../../components/Button';
-import { SetStateContext, StateContext } from '../../StateContext';
+import Button from '../../../components/Button';
+import { SetStateContext, StateContext } from '../../../StateContext';
 import { useContext, useState } from 'react';
 import { SharedStyles } from '../SharedStyles';
-import { db, auth } from '../../firebase';
+import { db, auth } from '../../../firebase';
 // import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth/react-native";
 import { setUserProperties } from 'firebase/analytics';
 
 export default function LoginScreen() {
@@ -47,10 +47,13 @@ export default function LoginScreen() {
                 onPress={()=>{
                     signInWithEmailAndPassword(auth, email, password)
                     .then(userCredential => {
+                        // Ideally, our databases will be in sync with this
                         setState({
                             ...state,
                             user: userCredential.user
                         })
+                    }).catch(e=>{
+                        setError(e.message)
                     })
                 }}
                 title="Log in"

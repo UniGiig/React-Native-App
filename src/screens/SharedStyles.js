@@ -12,7 +12,7 @@ export const SharedStyles = StyleSheet.create({
     },
     signin_header: {
         fontWeight: "600",
-        fontSize: 30,
+        fontSize: 25,
         paddingBottom: 20,
         margin: "auto",
         textAlign: "center"

@@ -16,16 +16,29 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.unigiig.main"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.unigiig.main"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "46c363c9-16c4-4905-8b7b-626968c087b3"
+      }
+    },
+    "plugins": [
+      "expo-image-picker",
+      {
+        "photosPermission": "Upload your profile picture, and add pictures of your gigs."
+      }
+    ]
   }
 }

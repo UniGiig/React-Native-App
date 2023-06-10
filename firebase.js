@@ -3,7 +3,8 @@ import { getAnalytics } from "firebase/analytics";
 import { getFirestore, collection, getDocs } from "firebase/firestore";
 
 // Optionally import the services that you want to use
-import { getAuth } from "firebase/auth";
+// import { initializeAuth } from "firebase/auth/react-native";
+import { initializeAuth } from "firebase/auth";
 // import {...} from "firebase/database";
 // import {...} from "firebase/functions";
 // import {...} from "firebase/storage";
@@ -21,7 +22,7 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const analytics = getAnalytics(app);
 export const db = getFirestore(app);
-export const auth = getAuth(app)
+export const auth = initializeAuth(app)
 
 // For more information on how to access Firebase in your project,
 // see the Firebase documentation: https://firebase.google.com/docs/web/setup#access-firebase

@@ -1,35 +1,47 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image } from 'react-native';
-import Button from '../../components/Button'
-// import * as Google from 'expo-auth-session/providers/google'
+import Button from '../../../components/Button'
+import { GoogleAuthProvider, getAuth, signInWithPopup } from 'firebase/auth/react-native';
+import { auth } from '../../../firebase';
+import * as WebBrowser from 'expo-web-browser';
+import * as Google from 'expo-auth-session/providers/google';
+
+WebBrowser.maybeCompleteAuthSession();
+
 
 export default function AuthScreen({navigation}) {
-    /*
+    
     const [request, response, promptAsync] = Google.useAuthRequest({
-        androidClientId: 'GOOGLE_GUID.apps.googleusercontent.com',
-        iosClientId: 'GOOGLE_GUID.apps.googleusercontent.com',
-      });*/
+        androidClientId: '901463129344-jn6souv01n1mvpf97sajl8sjvrr5sr6v.apps.googleusercontent.com',
+        iosClientId: '901463129344-lj2ni6dn8ijmcv9vdtvpvcdul6btr1sb.apps.googleusercontent.com',
+        webClientId: '901463129344-o54q4s77n5gutsc9jfj2gcfpt1ofl045.apps.googleusercontent.com',
+        expoClientId: '901463129344-k7h3dgi53vcmd7ik58a3cu1mvksrhgku.apps.googleusercontent.com'
+      });
 
   return (
     <View style={styles.view}>
         <StatusBar style="auto" />
-        <Image source={require("../../assets/app_logo.png")} style={styles.image} />
+        <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
         <View>
             <Button title="Register" onPress={()=>{navigation.navigate("Register")}} style={styles.register_button}/>
             <Button 
                 title={<> 
-                        <Image source={require("../../assets/google2.png")} style={styles.google_image} /> 
+                        <Image source={require("../../../assets/google2.png")} style={styles.google_image} /> 
                         Continue with Google
                     </>}
-                onPress={()=>{}} 
+                onPress={()=>{
+                    /*const provider = new GoogleAuthProvider();
+                    console.log(provider)
+                    signInWithPopup(auth, provider)
+                        .then(result => {
+                            const credential = GoogleAuthProvider.credentialFromResult();
+                            const token = credential.accessToken;
+                            const user = result.user;
+                        })*/
+                    promptAsync()
+                }} 
                 style={styles.google_button} />
             <Button title="Log in" onPress={()=>{navigation.navigate("Login")}} style={styles.signin_button}/>
-            {/*<Button 
-                title="Google"
-                onPress={()=>{
-                    promptAsync()
-                }}
-            />*/}
         </View>
     </View>
   );
@@ -58,7 +70,7 @@ const styles = StyleSheet.create({
             justifyContent: 'center',
             paddingVertical: 12,
             paddingHorizontal: 32,
-            borderRadius: 4,
+            borderRadius: 40,
             elevation: 3,
             backgroundColor: '#3383ff',
             marginVertical: 8
@@ -77,7 +89,7 @@ const styles = StyleSheet.create({
             justifyContent: 'center',
             paddingVertical: 12,
             paddingHorizontal: 32,
-            borderRadius: 4,
+            borderRadius: 40,
             marginBottom: 8,
             // Limit login button area, worse UX, if it spans extra space
             width: "40%",
@@ -97,7 +109,7 @@ const styles = StyleSheet.create({
             justifyContent: 'center',
             paddingVertical: 12,
             paddingHorizontal: 32,
-            borderRadius: 4,
+            borderRadius: 40,
             marginVertical: 8,
             borderWidth: 1
         },
