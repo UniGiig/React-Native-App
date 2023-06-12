@@ -4,18 +4,22 @@ import { StyleSheet, Text, TextInput, View, Image } from 'react-native';
 export default function HomeScreen() {
     data = [
         {
+            id: 1,
             name: "Bob",
             image: require('../../assets/google.png')
         },
         {
+            id: 2,
             name: "Alice",
             image: require('../../assets/google2.png')
         },
         {
+            id: 3,
             name: "Max",
             image: require('../../assets/adaptive-icon.png')
         },
         {
+            id: 4,
             name: "Sam",
             image: require('../../assets/icon.png')
         }
@@ -34,7 +38,7 @@ export default function HomeScreen() {
             <View style={styles.items}>
                 {data.map(item => {
                     return (
-                    <View>
+                    <View key={item.id}>
                         <Image source={item.image} style={styles.image} />
                         <Text style={styles.text}>{item.name}</Text>
                     </View>)

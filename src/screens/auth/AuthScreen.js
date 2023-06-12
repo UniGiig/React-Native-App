@@ -2,26 +2,79 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image } from 'react-native';
 import Button from '../../../components/Button'
 import { GoogleAuthProvider, getAuth, signInWithPopup } from 'firebase/auth/react-native';
-import { auth } from '../../../firebase';
+import { auth, db } from '../../../firebase';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
+import { useContext, useEffect, useState } from 'react';
+import { signInWithCredential } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
+import { SetStateContext, StateContext } from '../../../StateContext';
+import { SharedStyles } from '../SharedStyles';
 
 WebBrowser.maybeCompleteAuthSession();
 
 
 export default function AuthScreen({navigation}) {
+    const state = useContext(StateContext)
+    const setState = useContext(SetStateContext)
+
+    const [error, setError] = useState('')
     
     const [request, response, promptAsync] = Google.useAuthRequest({
         androidClientId: '901463129344-jn6souv01n1mvpf97sajl8sjvrr5sr6v.apps.googleusercontent.com',
         iosClientId: '901463129344-lj2ni6dn8ijmcv9vdtvpvcdul6btr1sb.apps.googleusercontent.com',
         webClientId: '901463129344-o54q4s77n5gutsc9jfj2gcfpt1ofl045.apps.googleusercontent.com',
-        expoClientId: '901463129344-k7h3dgi53vcmd7ik58a3cu1mvksrhgku.apps.googleusercontent.com'
-      });
+        expoClientId: '901463129344-k7h3dgi53vcmd7ik58a3cu1mvksrhgku.apps.googleusercontent.com',
+    });
+
+    useEffect(() => {
+        if (response && response.type == 'success') {
+            getUserInfo(response.authentication.accessToken, response.authentication.idToken)
+        } else if (response) {
+            setError("The OAuth was unable to complete. Please try again.")
+            console.log(response.type)
+        }
+    }, [response])
+
+    const getUserInfo = async (token, idToken) => {
+        try {
+            const response = await fetch(
+                "https://www.googleapis.com/userinfo/v2/me",
+                {
+                    headers: { Authorization: `Bearer ${token}` },
+                }
+            );
+    
+            const user = await response.json();
+            console.log(user)
+            const auth_user = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken))
+            setDoc(doc(db, "users", auth_user.user.uid), {
+                email: user.email,
+                firstName: user.given_name,
+                lastName: user.family_name,
+                photoURL: user.picture,
+                verified: user.verified_email
+            });
+            setState({
+                ...state,
+                user: auth_user.user
+            });
+        } catch (error) {
+            // Add your own error handler here
+            setError("Something went wrong and we are unable to process you right now. Try again in a few minutes")
+            console.log(error)
+        }
+      };
 
   return (
     <View style={styles.view}>
         <StatusBar style="auto" />
         <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
+        <View>
+            <Text error={SharedStyles.error_txt}>
+                { error ? error : ''}
+            </Text>
+        </View>
         <View>
             <Button title="Register" onPress={()=>{navigation.navigate("Register")}} style={styles.register_button}/>
             <Button 
@@ -30,14 +83,6 @@ export default function AuthScreen({navigation}) {
                         Continue with Google
                     </>}
                 onPress={()=>{
-                    /*const provider = new GoogleAuthProvider();
-                    console.log(provider)
-                    signInWithPopup(auth, provider)
-                        .then(result => {
-                            const credential = GoogleAuthProvider.credentialFromResult();
-                            const token = credential.accessToken;
-                            const user = result.user;
-                        })*/
                     promptAsync()
                 }} 
                 style={styles.google_button} />

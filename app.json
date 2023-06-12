@@ -24,7 +24,9 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.unigiig.main"
+      "package": "com.unigiig.main",
+      "permissions": [
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,10 +37,13 @@
       }
     },
     "plugins": [
-      "expo-image-picker",
-      {
-        "photosPermission": "Upload your profile picture, and add pictures of your gigs."
-      }
-    ]
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Upload your profile picture, and add pictures of your gigs."
+        }
+      ]
+    ],
+    "owner": "aaravj"
   }
 }

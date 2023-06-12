@@ -1,11 +1,11 @@
 import { StyleSheet, Text } from 'react-native';
 
-export default function NotificationScreen() {
+export default function GigsScreen() {
     return (
         <>
             <Text>
                 Hello! You have succesfully logged in.
-                NotificationScreen
+                GigsScreen
             </Text>
         </>
     )

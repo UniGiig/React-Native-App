@@ -1,11 +1,11 @@
 import { StyleSheet, Text } from 'react-native';
 
-export default function AvailabilityScreen() {
+export default function InboxScreen() {
     return (
         <>
             <Text>
                 Hello! You have succesfully logged in.
-                AvailabilityScreen
+                NotificationScreen
             </Text>
         </>
     )
