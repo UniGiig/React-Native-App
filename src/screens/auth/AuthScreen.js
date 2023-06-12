@@ -1,12 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image } from 'react-native';
 import Button from '../../../components/Button'
-import { GoogleAuthProvider, getAuth, signInWithPopup } from 'firebase/auth/react-native';
+import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth/react-native';
 import { auth, db } from '../../../firebase';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
 import { useContext, useEffect, useState } from 'react';
-import { signInWithCredential } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { SharedStyles } from '../SharedStyles';
@@ -29,6 +28,7 @@ export default function AuthScreen({navigation}) {
 
     useEffect(() => {
         if (response && response.type == 'success') {
+            console.log(response)
             getUserInfo(response.authentication.accessToken, response.authentication.idToken)
         } else if (response) {
             setError("The OAuth was unable to complete. Please try again.")
@@ -47,7 +47,7 @@ export default function AuthScreen({navigation}) {
     
             const user = await response.json();
             console.log(user)
-            const auth_user = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken))
+            const auth_user = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken, token))
             setDoc(doc(db, "users", auth_user.user.uid), {
                 email: user.email,
                 firstName: user.given_name,
@@ -62,7 +62,7 @@ export default function AuthScreen({navigation}) {
         } catch (error) {
             // Add your own error handler here
             setError("Something went wrong and we are unable to process you right now. Try again in a few minutes")
-            console.log(error)
+            throw error
         }
       };
 

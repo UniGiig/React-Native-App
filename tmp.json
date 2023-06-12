@@ -1,0 +1,26 @@
+{
+    "authentication": {
+        "accessToken": "ya29.a0AWY7Ckmp7FCA0CYQyGt3JJ-971HQs55WimuyLScLfHbhKcsk_j1eOE1-GtXd2xT9gih6B75PrtjWsDyjuBJZqgRZ4lwNuVJYt9HA16YGnnv3L0f6rlzaBAy1r5Kb8frC10YEULKPZ4qK4tFf7pR495tQEUSpiAaCgYKAa4SARMSFQG1tDrpXPFh_18GAoaez5IPEELdfQ0165",
+        "expiresIn": "3598",
+        "idToken": undefined,
+        "issuedAt": 1686600852,
+        "refreshToken": undefined,
+        "scope": "email profile https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email",
+        "state": "txiXGwvqKK",
+        "tokenType": "Bearer"
+    },
+    "error": null,
+    "errorCode": null,
+    "params": {
+        "access_token": "ya29.a0AWY7Ckmp7FCA0CYQyGt3JJ-971HQs55WimuyLScLfHbhKcsk_j1eOE1-GtXd2xT9gih6B75PrtjWsDyjuBJZqgRZ4lwNuVJYt9HA16YGnnv3L0f6rlzaBAy1r5Kb8frC10YEULKPZ4qK4tFf7pR495tQEUSpiAaCgYKAa4SARMSFQG1tDrpXPFh_18GAoaez5IPEELdfQ0165",
+        "authuser": "0",
+        "exp://172.28.143.141:19000/--/expo-auth-session": "",
+        "expires_in": "3598",
+        "prompt": "none",
+        "scope": "email profile https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email",
+        "state": "txiXGwvqKK",
+        "token_type": "Bearer"
+    },
+    "type": "success",
+    "url": "exp://172.28.143.141:19000/--/expo-auth-session#state=txiXGwvqKK&access_token=ya29.a0AWY7Ckmp7FCA0CYQyGt3JJ-971HQs55WimuyLScLfHbhKcsk_j1eOE1-GtXd2xT9gih6B75PrtjWsDyjuBJZqgRZ4lwNuVJYt9HA16YGnnv3L0f6rlzaBAy1r5Kb8frC10YEULKPZ4qK4tFf7pR495tQEUSpiAaCgYKAa4SARMSFQG1tDrpXPFh_18GAoaez5IPEELdfQ0165&token_type=Bearer&expires_in=3598&scope=email%20profile%20https://www.googleapis.com/auth/userinfo.profile%20openid%20https://www.googleapis.com/auth/userinfo.email&authuser=0&prompt=none"
+}

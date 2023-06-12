@@ -26,6 +26,7 @@
       },
       "package": "com.unigiig.main",
       "permissions": [
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -44,6 +45,12 @@
         }
       ]
     ],
-    "owner": "aaravj"
+    "owner": "aaravj",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/46c363c9-16c4-4905-8b7b-626968c087b3"
+    }
   }
 }
