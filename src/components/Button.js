@@ -19,7 +19,9 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     elevation: 3,
     backgroundColor: 'black',
-    marginVertical: 8
+    marginVertical: 8,
+    width: "50%",
+    marginLeft: "25%"
   },
   text: {
     fontSize: 16,

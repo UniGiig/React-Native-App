@@ -5,11 +5,6 @@
             "distribution": "internal",
             "channel": "canary"
         },
-        "nightly": {
-            "developmentClient": true,
-            "distribution": "internal",
-            "channel": "development"
-        },
         "simulator": {
             "developmentClient": true,
             "distribution": "internal",

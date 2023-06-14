@@ -1,9 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { useContext } from 'react';
-import AuthScreen from '../screens/auth/AuthScreen'
-import LoginScreen from '../screens/auth/LoginScreen'
-import RegisterScreen from '../screens/auth/RegisterScreen';
 import { StateContext } from '../../StateContext';
 import HomeScreen from '../screens/HomeScreen'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -11,34 +8,28 @@ import GigsScreen from '../screens/GigsScreen';
 import NewPostScreen from '../screens/NewPostScreen';
 import InboxScreen from '../screens/InboxScreen';
 import SettingsScreen from '../screens/SettingsScreen';
-import { navigationRef } from './rootNavigatorRef';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
+import ClientAuthStack from './ClientAuthStack';
+import StudentAuthStack from './StudentAuthStack';
 
-const Stack = createNativeStackNavigator();
+
 const Tab = createBottomTabNavigator();
+const TopTobs = createMaterialTopTabNavigator();
 
 export default function Routes() {
     const state = useContext(StateContext)
 
     return (
         <NavigationContainer>
-            {!state.user ? (
-                <Stack.Navigator initialRouteName="Auth">
-                    <Stack.Screen
-                        name="Auth"
-                        component={AuthScreen}
-                        options={{
-                            title: "Home"
-                        }}
-                    />
-                    <Stack.Screen name="Login" component={LoginScreen} />
-                    <Stack.Screen name="Register" component={RegisterScreen} />
-                </Stack.Navigator>
+            {state.stage == 0 ? (
+                <TopTobs.Navigator initialRouteName='Student Auth Stack'>
+                    <TopTobs.Screen name="Client Auth Stack" component={ClientAuthStack} />
+                    <TopTobs.Screen name='Student Auth Stack' component={StudentAuthStack} />
+                </TopTobs.Navigator>
             ) : (
                 <Tab.Navigator initialRouteName='Home' screenOptions={({route}) => {
                     return {
                         tabBarIcon: ({ focused, color, size }) => {
-                            console.log('t0')
                             return iconSetup(route, focused, color, size)
                         }
                     }
@@ -55,7 +46,6 @@ export default function Routes() {
 }
 
 function iconSetup(route, focused, color, size) {
-    console.log('t1')
     switch (route.name) {
         case "Home":
             Component = Ionicons
@@ -80,7 +70,5 @@ function iconSetup(route, focused, color, size) {
         default:
             icon = focused ? "" : ""
     }
-    console.log(route.name)
-    console.log(icon)
     return <Component name={icon} size={size} color={color} />
 }

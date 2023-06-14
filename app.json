@@ -29,13 +29,11 @@
         "android.permission.RECORD_AUDIO"
       ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
     "extra": {
       "eas": {
         "projectId": "46c363c9-16c4-4905-8b7b-626968c087b3"
-      }
+      },
+      "apiURL": "http://localhost:3000"
     },
     "plugins": [
       [

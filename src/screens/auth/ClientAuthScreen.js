@@ -1,12 +1,12 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image } from 'react-native';
-import Button from '../../../components/Button'
+import Button from '../../components/Button'
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth/react-native';
 import { auth, db } from '../../../firebase';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
 import { useContext, useEffect, useState } from 'react';
-import { doc, setDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { SharedStyles } from '../SharedStyles';
 
@@ -48,17 +48,33 @@ export default function AuthScreen({navigation}) {
             const user = await response.json();
             console.log(user)
             const auth_user = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken, token))
-            setDoc(doc(db, "users", auth_user.user.uid), {
-                email: user.email,
-                firstName: user.given_name,
-                lastName: user.family_name,
-                photoURL: user.picture,
-                verified: user.verified_email
-            });
+            const currentUser = await getDocs(query(collection(db, "users"), where("email", "==", auth_user.user.email)))
+            // If it's more, panic
             setState({
                 ...state,
                 user: auth_user.user
-            });
+            })
+            if (!(currentUser.empty) && 
+            (currentUser.docs[0].id == auth_user.user.uid) && 
+            (currentUser.docs[0].data().verified)) {
+                setState({
+                    ...state,
+                    stage: 1
+                })
+            } else {
+                console.log(currentUser.empty)
+                console.log(currentUser.docs[0].id == auth_user.user.uid)
+                console.log(currentUser.docs[0].data())
+
+                await setDoc(doc(db, "users", auth_user.user.uid), {
+                    email: user.email,
+                    firstName: user.given_name,
+                    lastName: user.family_name,
+                    photoURL: user.picture,
+                });
+                
+                navigation.navigate("Phone Number")
+            }
         } catch (error) {
             // Add your own error handler here
             setError("Something went wrong and we are unable to process you right now. Try again in a few minutes")

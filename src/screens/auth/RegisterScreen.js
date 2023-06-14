@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { useContext, useState } from 'react';
-import Button from '../../../components/Button';
+import Button from '../../components/Button';
 import { SharedStyles } from '../SharedStyles';
 import { doc, getDocs, setDoc, query, collection, where, addDoc } from 'firebase/firestore';
 import { setUserProperties } from 'firebase/analytics';

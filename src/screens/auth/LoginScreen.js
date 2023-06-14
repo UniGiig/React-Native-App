@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import Button from '../../../components/Button';
+import Button from '../../components/Button';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { useContext, useState } from 'react';
 import { SharedStyles } from '../SharedStyles';
