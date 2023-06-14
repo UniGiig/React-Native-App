@@ -1,72 +1,126 @@
 import * as React from 'react';
-import { View, Text, Alert,Button, } from 'react-native';
-
-import styled from 'styled-components';
-import {StyleSheet} from 'react-native';
-import Position from 'react-native/Libraries/Components/Touchable/Position';
-import {FlatList,
+import { 
+    View, 
+    Text, 
+    Alert,
+    Button, 
+    FlatList,
     Platform,
     ScrollView,
     StatusBar,
     Switch,
-    TouchableWithoutFeedback,}from "react-native";
+    TouchableWithoutFeedback,} from 'react-native';
+
+import styled from 'styled-components';
+import {StyleSheet} from 'react-native';
+import Position from 'react-native/Libraries/Components/Touchable/Position';
 
       
 
 const textAlignments = ['auto', 'left', 'right', 'center', 'justify'];
 
+const data = [
+    {
+        date: "Thursday June 2",
+        time: "3 hours",
+        price: "$200",
+        location: "Pleasanton, California",
+        spent: "$200",
+        description: "This is a long term position"
+    },
+    {
+        date: "Thursday, June 15, 2023<",
+        time: "5 hours",
+        price: "$300",
+        location: "Pleasanton, California",
+        spent: "$300",
+        description: "This is a long term position"
+    },
+    {
+        date: "Thursday, June 17, 2023<",
+        time: "9 hours",
+        price: "$400",
+        location: "Pleasanton, California",
+        spent: "$400",
+        description: "This is a long term position"
+    },
+    {
+        date: "Thursday, June 20, 2023<",
+        time: "7 hours",
+        price: "$500",
+        location: "Pleasanton, California",
+        spent: "$200",
+        description: "This is a long term position"
+    }
+]
+
 export default function HomeScreen({ navigation }) {
     return (
         
-       
-        <View style={{ flex: 1, alignItems: 'right', justifyContent: 'center' }}>
-            <Text style={[{fontSize:20}]}>Future Searchbar - Algolia API</Text>
+        <ScrollView contentContainerStyle={{ flex: 1, alignItems: 'center' }}>
+            <Text style={[{fontSize:20,paddingBottom:30}]}>Future Searchbar - Algolia API</Text>
             <Text
                 onPress={() => alert('This is the "Jobs" screen.')}
-                style={[{ fontSize: 30, fontWeight: 'bold',}]}>Jobs you might like</Text>
+                style={[{ fontSize: 30, fontWeight: 'bold',paddingBottom:20}]}>Jobs you might like</Text>
                 
 
-                <Text
-                    onPress={() => Alert.alert('Youve applied')}
+                
+                <View style={{ flexDirection: 'row', alignItems: 'right', justifyContent: 'center' }}>
+                    <Text
+                        onPress={() => Alert.alert('Youve applied')}
                     style={{fontSize:50,textAlign: textAlignments[2]}}>✅</Text>
+                    <Text
+                        onPress={() => Alert.alert('Youve declined')}
+                        style={{fontSize:50,textAlign: 'left'}}>❌</Text>
+                </View>
                 <Text 
                     onPress={() => Alert.alert('Chat')}
-                    style={{fontSize:30}}>💬</Text>
+                    style={{fontSize:30,paddingTop:20,paddingBottom:20}}>💬</Text>
 
 
-                
+                {/*
                 <Text style={{fontSize:15,paddingTop:30}}>Browse jobs that match your experience to a client's hiring preferences. Ordered by most relevant</Text>
                 <Text style={{fontSize:15,fontWeight:"bold",fontStyle:"italic" ,paddingRight:30,paddingTop:10,paddingLeft:150,}}>Thursday, June 15, 2023</Text> 
                 <Text style={{fontSize:15,fontWeight:"bold",fontStyle:"italic" ,paddingRight:30,paddingTop:60,paddingLeft:150}}>3 hours</Text> 
                 <Text style={{fontSize:15,fontWeight:"bold",fontStyle:"italic" ,paddingTop:0,paddingBottom:2}}>$200</Text>
                 <Text style={{fontSize:15,fontWeight:"bold",fontStyle:"italic" ,paddingTop:30,paddingBottom:10}}>📍</Text>
                 <Text style={{fontSize:15,fontStyle:"italic" ,paddingRight:30,paddingTop:10,paddingLeft:5}}>This is a long term position to write 2 pieces of work a week on celebrity news. 750 words each.</Text> 
-                <Text style={{fontSize:15,fontWeight:"bold",fontStyle:"italic" ,paddingRight:30,paddingTop:30,paddingLeft:5}}>✔️Payment verified: $200 spent</Text> 
+                <Text style={{fontSize:15,fontWeight:"bold",fontStyle:"italic" ,paddingRight:30,paddingTop:30,paddingLeft:5}}>✔️Payment verified: $200 spent</Text> */}
 
-              
-        
-        <View style={{ flex: 1, alignItems: 'right', justifyContent: 'center' }}>
-            <Text
-                onPress={() => Alert.alert('Youve declined')}
-                style={{fontSize:50,textAlign: 'left'}}>❌</Text>
-                </View>
-                
+                    <Text style={StyleSheet.compose(styles.text,styles.paddingbott)} >Browse jobs that match your experience to a client's hiring preferences. Ordered by most relevant</Text>
 
-
-
-            
-
-
-
-                
-
-
-              
-
-               
-               
-               
-        </View>
+                        {data.map((item, index) => {
+                        return (<View style={styles.jobs_container}>
+                            <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.date}</Text> 
+                            <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.time}</Text> 
+                            <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.price}</Text>
+                            <Text style={StyleSheet.compose(styles.text,styles.date)}>📍 {item.location}</Text>
+                            <Text style={StyleSheet.compose(styles.text,styles.date)}>✔️Payment verified: {item.spent} spent</Text>
+                            <Text style={styles.text}>{item.description}</Text> 
+                        </View>)
+                        })}                   
+        </ScrollView>
         
     );
 }
+
+const styles = StyleSheet.create({
+    text: {
+        fontSize: 15
+    },
+    date: {
+        fontWeight: 'bold',
+        fontStyle: 'italic'
+    },
+    paddingbott:{
+        paddingBottom:20
+    },
+    jobs_container: {
+        borderWidth: 1,
+        marginBottom: 18,
+        
+        padding: 5,
+        borderColor: 'grey',
+        borderRadius: 5
+    }
+})
