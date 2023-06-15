@@ -15,7 +15,7 @@ import styled from 'styled-components';
 import {StyleSheet} from 'react-native';
 import Position from 'react-native/Libraries/Components/Touchable/Position';
 
-      
+
 
 const textAlignments = ['auto', 'left', 'right', 'center', 'justify'];
 
