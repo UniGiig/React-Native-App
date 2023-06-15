@@ -25,6 +25,7 @@ export default function AuthScreen({navigation}) {
         <View>
             <Button title="Register" onPress={()=>{navigation.navigate("Register")}} style={styles.register_button}/>
             <Button title="Log in" onPress={()=>{navigation.navigate("Login")}} style={styles.signin_button}/>
+            <Button title="Dev Login" onPress={()=>{setState({...state, stage: 1})}} style={styles.signin_button}/>
         </View>
     </View>
   );

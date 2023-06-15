@@ -13,6 +13,7 @@ import ClientAuthStack from './ClientAuthStack';
 import StudentAuthStack from './StudentAuthStack';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import StudentHomeScreen from '../screens/student/StudentHomeScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -56,7 +57,7 @@ export default function Routes() {
                                 }
                             }
                         }} >
-                        <Tab.Screen name="Home" component={HomeScreen} /> 
+                        <Tab.Screen name="Home" component={StudentHomeScreen} /> 
                         <Tab.Screen name="Gigs" component={GigsScreen} />
                         <Tab.Screen name="Post" component={NewPostScreen} />
                         <Tab.Screen name="Inbox" component={InboxScreen} />
