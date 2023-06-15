@@ -21,33 +21,37 @@ const textAlignments = ['auto', 'left', 'right', 'center', 'justify'];
 
 const data = [
     {
+        title: "Lawn mower",
         date: "Thursday June 2",
         time: "3 hours",
-        price: "$200",
+        price: "$20/hr",
         location: "Pleasanton, California",
         spent: "$200",
         description: "This is a long term position"
     },
     {
-        date: "Thursday, June 15, 2023<",
+        title: "Babysitter",
+        date: "Thursday, June 15, 2023",
         time: "5 hours",
-        price: "$300",
+        price: "$20/hr",
         location: "Pleasanton, California",
         spent: "$300",
         description: "This is a long term position"
     },
     {
-        date: "Thursday, June 17, 2023<",
+        title: "Tennis Coach",
+        date: "Thursday, June 17, 2023",
         time: "9 hours",
-        price: "$400",
+        price: "$20/hr",
         location: "Pleasanton, California",
-        spent: "$400",
+        spent: "$20/hr",
         description: "This is a long term position"
     },
     {
-        date: "Thursday, June 20, 2023<",
+        title: "Golf Instructor",
+        date: "Thursday, June 20, 2023",
         time: "7 hours",
-        price: "$500",
+        price: "$20/hr",
         location: "Pleasanton, California",
         spent: "$200",
         description: "This is a long term position"
@@ -65,14 +69,7 @@ export default function HomeScreen({ navigation }) {
                 
 
                 
-                <View style={{ flexDirection: 'row', alignItems: 'right', justifyContent: 'center' }}>
-                    <Text
-                        onPress={() => Alert.alert('Youve applied')}
-                    style={{fontSize:50,textAlign: textAlignments[2]}}>✅</Text>
-                    <Text
-                        onPress={() => Alert.alert('Youve declined')}
-                        style={{fontSize:50,textAlign: 'left'}}>❌</Text>
-                </View>
+                
                 <Text 
                     onPress={() => Alert.alert('Chat')}
                     style={{fontSize:30,paddingTop:20,paddingBottom:20}}>💬</Text>
@@ -91,12 +88,15 @@ export default function HomeScreen({ navigation }) {
 
                         {data.map((item, index) => {
                         return (<View style={styles.jobs_container}>
-                            <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.date}</Text> 
+                            <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.title}</Text> 
+                            <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.date}</Text>
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.time}</Text> 
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.price}</Text>
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>📍 {item.location}</Text>
-                            <Text style={StyleSheet.compose(styles.text,styles.date)}>✔️Payment verified: {item.spent} spent</Text>
+                            {/* <Text style={StyleSheet.compose(styles.text,styles.date)}>✔️Payment verified: {item.spent} spent</Text> */}
                             <Text style={styles.text}>{item.description}</Text> 
+                            <Text onPress  ={() => Alert.alert('Youve applied')}style={styles.text}>✅</Text>
+                            <Text onPress  ={() => Alert.alert('Youve declined')}style={styles.text}>❌</Text>
                         </View>)
                         })}                   
         </ScrollView>
