@@ -1,81 +1,103 @@
 import { useContext, useState } from "react";
 import { StyleSheet, TextInput, Text, View } from "react-native";
 import { SetStateContext, StateContext } from "../../../StateContext";
-import { doc, getDoc } from "firebase/firestore";
+import Button from "../../components/Button";
+import { SharedStyles, buttonStyles } from "../SharedStyles";
+import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../../firebase";
-import Checkbox from 'expo-checkbox';
-import { SharedStyles } from "../SharedStyles";
+import Constants from 'expo-constants';
 
 export default function SignUp1Screen({ route, navigation }) {
-    const user = route.params.db_user.data()
+    const apiUrl = Constants.expoConfig.extra.apiURL;
+
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
 
-    const [firstName, setFirstName] = useState(user.firstName)
-    const [lastName, setLastName] = useState(user.lastName)
+    const [firstName, setFirstName] = useState()
+    const [lastName, setLastName] = useState()
     const [zipcode, setZipcode] = useState()
-    const [email, setEmail] = useState(user.email)
-    const [inCollege, setInCollege] = useState(true)
+    const [number, setNumber] = useState()
 
     return (
         <View style={styles.content}>
-            <Text style={styles.title}>
-                Welcome to Unigiig
-            </Text>
             <Text style={styles.heading}>
                 Setup your profile
             </Text>
             <Text>
                 This information needs to be accurate.
             </Text>
-            <TextInput 
-                value={firstName}
-                onChangeText={setFirstName}
-                placeholder="John"
-                style={styles.name}
-            />
-            <TextInput 
-                value={lastName}
-                onChangeText={setLastName}
-                placeholder="Doe"
-                style={styles.name}
-            />
-            <TextInput 
-                value={zipcode}
-                onChangeText={setZipcode}
-                placeholder="123456"
-                keyboardType="numeric"
-            />
-            <TextInput 
-                value={number}
-                onChangeText={setNumber}
-                placeholder="1234567890"
-                keyboardType="numeric"
-            />
-            {/*<View style={styles.checkbox_container}>
-                <Checkbox
-                    value={!inCollege}
-                    onValueChange={() => {
-                        setInCollege(false)
-                    }}
-                    style={styles.checkbox}
+            <View style={SharedStyles.flexbox}>
+                <Text>First name: </Text>
+                <TextInput 
+                    value={firstName}
+                    onChangeText={setFirstName}
+                    placeholder="John"
+                    style={styles.name}
+                    autoComplete="given-name"
+                    textContentType="givenName"
                 />
-                <Text style={styles.checkbox_text}>
-                    High School
-                </Text>
-            </View>*/}
-            <View style={styles.checkbox_container}>
-                <Checkbox
-                    value={inCollege}
-                    onValueChange={() => {
-                        setInCollege(true)
-                    }}
-                    style={styles.checkbox}
+            </View>
+            <View style={SharedStyles.flexbox}>
+                <Text>Last name: </Text>
+                <TextInput 
+                    value={lastName}
+                    onChangeText={setLastName}
+                    placeholder="Doe"
+                    style={styles.name}
+                    autoComplete="family-name"
+                    textContentType="familyName"
                 />
-                <Text style={styles.checkbox_text}>
-                    College
-                </Text>
-                </View>
+            </View>
+            <View style={SharedStyles.flexbox}>
+                <Text>Zipcode: </Text>
+                <TextInput 
+                    value={zipcode}
+                    onChangeText={setZipcode}
+                    placeholder="123456"
+                    inputMode="numeric"
+                    textContentType="postalCode"
+                />
+            </View>
+            {/* TODO: Add better phonenumber, with validation */}
+            <View style={SharedStyles.flexbox}>
+                <Text>Phone Number: </Text>
+                <TextInput 
+                    value={number}
+                    onChangeText={setNumber}
+                    placeholder="1234567890"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
+                    textContentType="telephoneNumber"
+                />
+            </View>
+            <Button onPress={async () => {
+                    ref = state.ref
+                    await updateDoc(ref, {
+                        firstName,
+                        lastName,
+                        zipcode,
+                        phoneNumber: number
+                    })
+                    // navigation.navigate("Sign Up 2")
+                    const response = await fetch(`${apiUrl}/otp/create`, {
+                        method: "POST",
+                        headers: {
+                        "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            phoneNumber: '+1' + number
+                        }),
+                    });
+                    navigation.navigate("OTP", {
+                        number: '+1' + number,
+                        destination: 'Sign Up 2'
+                    })
+                }}
+                style={StyleSheet.create({
+                    button: StyleSheet.compose(buttonStyles.button, styles.button),
+                    text: buttonStyles.text
+                })}
+            />
         </View>
     )
 }
@@ -98,10 +120,6 @@ const styles = StyleSheet.create({
     checkbox_text: {
         marginLeft: "2%"
     },
-    title: {
-        fontWeight: "500",
-        fontSize: 40
-    },
     heading: {
         fontWeight: "500",
         fontSize: 30
@@ -109,5 +127,8 @@ const styles = StyleSheet.create({
     name: {
         borderColor: 'red',
         borderWidth: 1
+    },
+    button: {
+        marginLeft: '0%'
     }
 })

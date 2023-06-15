@@ -1,4 +1,4 @@
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { useContext } from 'react';
 import { StateContext } from '../../StateContext';
@@ -11,6 +11,8 @@ import SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
 import ClientAuthStack from './ClientAuthStack';
 import StudentAuthStack from './StudentAuthStack';
+import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 const Tab = createBottomTabNavigator();
@@ -18,28 +20,63 @@ const TopTobs = createMaterialTopTabNavigator();
 
 export default function Routes() {
     const state = useContext(StateContext)
+    const insets = useSafeAreaInsets()
+    // 
 
     return (
         <NavigationContainer>
             {state.stage == 0 ? (
-                <TopTobs.Navigator initialRouteName='Student Auth Stack'>
-                    <TopTobs.Screen name="Client Auth Stack" component={ClientAuthStack} />
-                    <TopTobs.Screen name='Student Auth Stack' component={StudentAuthStack} />
+                <TopTobs.Navigator initialRouteName='Student Auth Stack' style={{marginTop: insets.top}}>
+                    <TopTobs.Screen name="Client Auth Stack" component={ClientAuthStack} 
+                        options={({ route }) => {
+                            tabBarStyle = tabBarStyleSetup(route)
+
+                            return {
+                                tabBarStyle,
+                                title: "Client"
+                            }
+                        }}
+                      />
+                    <TopTobs.Screen name='Student Auth Stack' component={StudentAuthStack} 
+                        options={({ route }) => {
+                            tabBarStyle = tabBarStyleSetup(route)
+
+                            return {
+                                tabBarStyle,
+                                title: "Student"
+                            }
+                        }}
+                    />
                 </TopTobs.Navigator>
-            ) : (
-                <Tab.Navigator initialRouteName='Home' screenOptions={({route}) => {
-                    return {
-                        tabBarIcon: ({ focused, color, size }) => {
-                            return iconSetup(route, focused, color, size)
-                        }
-                    }
-                }} >
-                    <Tab.Screen name="Home" component={HomeScreen} /> 
-                    <Tab.Screen name="Gigs" component={GigsScreen} />
-                    <Tab.Screen name="Post" component={NewPostScreen} />
-                    <Tab.Screen name="Inbox" component={InboxScreen} />
-                    <Tab.Screen name="Settings" component={SettingsScreen} />
-                </Tab.Navigator>
+            ) : (state.stage == 1 ? (
+                    <Tab.Navigator initialRouteName='Home' screenOptions={({route}) => {
+                            return {
+                                tabBarIcon: ({ focused, color, size }) => {
+                                    return iconSetup(route, focused, color, size)
+                                }
+                            }
+                        }} >
+                        <Tab.Screen name="Home" component={HomeScreen} /> 
+                        <Tab.Screen name="Gigs" component={GigsScreen} />
+                        <Tab.Screen name="Post" component={NewPostScreen} />
+                        <Tab.Screen name="Inbox" component={InboxScreen} />
+                        <Tab.Screen name="Settings" component={SettingsScreen} />
+                    </Tab.Navigator>
+                ) : (
+                    <Tab.Navigator initialRouteName='Home' screenOptions={({route}) => {
+                            return {
+                                tabBarIcon: ({ focused, color, size }) => {
+                                    return iconSetup(route, focused, color, size)
+                                }
+                            }
+                        }} >
+                        <Tab.Screen name="Home" component={HomeScreen} /> 
+                        <Tab.Screen name="Gigs" component={GigsScreen} />
+                        <Tab.Screen name="Post" component={NewPostScreen} />
+                        <Tab.Screen name="Inbox" component={InboxScreen} />
+                        <Tab.Screen name="Settings" component={SettingsScreen} />
+                    </Tab.Navigator>
+                )
             )}
         </NavigationContainer>
     );
@@ -71,4 +108,17 @@ function iconSetup(route, focused, color, size) {
             icon = focused ? "" : ""
     }
     return <Component name={icon} size={size} color={color} />
+}
+
+function tabBarStyleSetup(route) {
+    const focusedRouteName = getFocusedRouteNameFromRoute(route);
+
+    // If the focused route name doesn't exist, it means that we are on the original 
+    if (!focusedRouteName || focusedRouteName === 'Auth') {
+        return { display: 'flex' };
+    }
+
+    // console.log(route)
+
+    return { display: 'none' };
 }

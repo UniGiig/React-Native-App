@@ -8,11 +8,11 @@ import { db, auth } from '../../../firebase';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth/react-native";
 import { setUserProperties } from 'firebase/analytics';
 
-export default function LoginScreen() {
+export default function LoginScreen({ routes, navigation }) {
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
 
-    const [email, setEmail] = useState('')
+    const [email, setEmail] = useState((routes && routes.params && routes.params.email) ? routes.params.email : '')
     const [password, setPassword] = useState('')
 
     const [error, setError] = useState(null)
@@ -32,13 +32,13 @@ export default function LoginScreen() {
             </View>
             <TextInput 
                 placeholder="Email"
-                style={styles.username_text}
+                style={SharedStyles.username_text}
                 onChangeText={setEmail}
                 text={email}
             />
             <TextInput 
                 placeholder="Password"
-                style={styles.username_text}
+                style={SharedStyles.username_text}
                 onChangeText={setPassword}
                 text={password}
                 secureTextEntry={true}

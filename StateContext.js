@@ -1,4 +1,5 @@
 import { createContext, useState } from "react";
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 /** 
  * Global state context
@@ -16,9 +17,11 @@ export function StateContextProvider({ children }) {
         stage: 0,
     })
     return (
-    <StateContext.Provider value={state}>
-        <SetStateContext.Provider value={setState}>
-            {children}
-        </SetStateContext.Provider>
-    </StateContext.Provider>)
+    <SafeAreaProvider>
+        <StateContext.Provider value={state}>
+            <SetStateContext.Provider value={setState}>
+                {children}
+            </SetStateContext.Provider>
+        </StateContext.Provider>
+    </SafeAreaProvider>)
 }

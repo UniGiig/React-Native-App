@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
 import Button from '../../components/Button'
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth/react-native';
 import { auth, db } from '../../../firebase';
@@ -18,6 +18,7 @@ export default function AuthScreen({navigation}) {
     const setState = useContext(SetStateContext)
 
     const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false)
     
     const [request, response, promptAsync] = Google.useAuthRequest({
         androidClientId: '901463129344-jn6souv01n1mvpf97sajl8sjvrr5sr6v.apps.googleusercontent.com',
@@ -29,6 +30,7 @@ export default function AuthScreen({navigation}) {
     useEffect(() => {
         if (response && response.type == 'success') {
             console.log(response)
+            setLoading(true)
             getUserInfo(response.authentication.accessToken, response.authentication.idToken)
         } else if (response) {
             setError("The OAuth was unable to complete. Please try again.")
@@ -54,9 +56,11 @@ export default function AuthScreen({navigation}) {
                 ...state,
                 user: auth_user.user
             })
+            console.log('failure')
             if (!(currentUser.empty) && 
             (currentUser.docs[0].id == auth_user.user.uid) && 
-            (currentUser.docs[0].data().verified)) {
+            (currentUser.docs[0].data().phoneVerified)) {
+                setLoading(false)
                 setState({
                     ...state,
                     stage: 1
@@ -72,6 +76,7 @@ export default function AuthScreen({navigation}) {
                     lastName: user.family_name,
                     photoURL: user.picture,
                 });
+                setLoading(false)
                 
                 navigation.navigate("Phone Number")
             }
@@ -91,8 +96,10 @@ export default function AuthScreen({navigation}) {
                 { error ? error : ''}
             </Text>
         </View>
+        <View >
+            {loading && <ActivityIndicator size="large" />}
+        </View>
         <View>
-            <Button title="Register" onPress={()=>{navigation.navigate("Register")}} style={styles.register_button}/>
             <Button 
                 title={<> 
                         <Image source={require("../../../assets/google2.png")} style={styles.google_image} /> 
@@ -102,7 +109,6 @@ export default function AuthScreen({navigation}) {
                     promptAsync()
                 }} 
                 style={styles.google_button} />
-            <Button title="Log in" onPress={()=>{navigation.navigate("Login")}} style={styles.signin_button}/>
         </View>
     </View>
   );
@@ -124,45 +130,6 @@ const styles = StyleSheet.create({
     title: {
         fontWeight: "500",
         fontSize: 50
-    },
-    register_button: {
-        button: {
-            alignItems: 'center',
-            justifyContent: 'center',
-            paddingVertical: 12,
-            paddingHorizontal: 32,
-            borderRadius: 40,
-            elevation: 3,
-            backgroundColor: '#3383ff',
-            marginVertical: 8
-        },
-        text: {
-            fontSize: 16,
-            lineHeight: 21,
-            fontWeight: 'bold',
-            letterSpacing: 0.25,
-            color: 'white',
-        }
-    },
-    signin_button: {
-        button: {
-            alignItems: 'center',
-            justifyContent: 'center',
-            paddingVertical: 12,
-            paddingHorizontal: 32,
-            borderRadius: 40,
-            marginBottom: 8,
-            // Limit login button area, worse UX, if it spans extra space
-            width: "40%",
-            marginLeft: "30%"
-        },
-        text: {
-            fontSize: 16,
-            lineHeight: 21,
-            fontWeight: 'bold',
-            letterSpacing: 0.25,
-            color: 'black',
-        }
     },
     google_button: {
         button: {

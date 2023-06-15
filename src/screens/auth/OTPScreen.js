@@ -9,7 +9,7 @@ import { db } from "../../../firebase";
 
 
 export default function OTPScreen({ route, navigation }) {
-    const { number } = route.params
+    const { number, destination } = route.params
     const apiUrl = Constants.expoConfig.extra.apiURL;
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
@@ -38,13 +38,12 @@ export default function OTPScreen({ route, navigation }) {
                 const result = await response.text()
                 console.log(result)
                 if (result == 'true') {
-                    const docReference = doc(db, "users", state.user.uid)
+                    const docReference = state.ref
                     await updateDoc(docReference, {
-                        verified: true
+                        phoneVerified: true
                     })
                     const db_user = await getDoc(docReference)
-                    navigation.navigate("Sign Up 1", {
-                        db_user,
+                    navigation.navigate(destination || "Sign Up 1", {
                         phoneNumber: number
                     })
                 } else {
