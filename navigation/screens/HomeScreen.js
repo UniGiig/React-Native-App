@@ -70,9 +70,7 @@ export default function HomeScreen({ navigation }) {
 
                 
                 
-                <Text 
-                    onPress={() => Alert.alert('Chat')}
-                    style={{fontSize:30,paddingTop:20,paddingBottom:20}}>💬</Text>
+                
 
 
                 {/*
@@ -97,6 +95,7 @@ export default function HomeScreen({ navigation }) {
                             <Text style={styles.text}>{item.description}</Text> 
                             <Text onPress  ={() => {navigation.navigate('Details')}}style={styles.text}>✅</Text>
                             <Text onPress  ={() => Alert.alert('Youve declined')}style={styles.text}>❌</Text>
+                            <Text onPress = {() => Alert.alert('Chat')}style={styles.text}>💬</Text>
                         </View>)
                         })}                   
         </ScrollView>
