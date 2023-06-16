@@ -94,7 +94,6 @@ export default function HomeScreen({ navigation }) {
                             {/* <Text style={StyleSheet.compose(styles.text,styles.date)}>✔️Payment verified: {item.spent} spent</Text> */}
                             <Text style={styles.text}>{item.description}</Text> 
                             <Text onPress  ={() => {navigation.navigate('Details')}}style={styles.text}>✅</Text>
-                            <Text onPress  ={() => Alert.alert('Youve declined')}style={styles.text}>❌</Text>
                             <Text onPress = {() => Alert.alert('Chat')}style={styles.text}>💬</Text>
                         </View>)
                         })}                   
