@@ -102,23 +102,6 @@ export default function RegisterScreen({ navigation }) {
 
             <Button 
                 onPress={async ()=>{
-                        /*
-                        createUserWithEmailAndPassword(auth, email, password)
-                        .then(async userCredential => {
-                            await setDoc(doc(db, "users", userCredential.user.uid), {
-                                firstName,
-                                lastName,
-                                email
-                            });
-                            setState({
-                                ...state,
-                                user: userCredential.user
-                            });
-                        }).catch(e=>{
-                            setError(e.message)
-                        })
-                        // */
-
                         if (!(isValid && isValid[1])) {
                             setError("Email did not pass requirements")
                             return
@@ -169,4 +152,3 @@ const styles = StyleSheet.create({
       margin: "auto"
     }
   });
-  

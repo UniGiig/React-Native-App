@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app';
+// TODO: Setup Google Analytics
 import { getAnalytics } from "firebase/analytics";
 import { getFirestore, collection, getDocs } from "firebase/firestore";
 

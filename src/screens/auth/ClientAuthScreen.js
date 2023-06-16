@@ -12,7 +12,7 @@ import { SharedStyles } from '../SharedStyles';
 
 WebBrowser.maybeCompleteAuthSession();
 
-
+// TODO: Create a good method for signing in the client and evaluate usefullness of Firebase auth API vs. other options
 export default function AuthScreen({navigation}) {
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)

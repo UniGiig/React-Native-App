@@ -8,8 +8,6 @@ import { SharedStyles } from "../SharedStyles";
 
 export default function SignUp1Screen({ route, navigation }) {
     const user = route.params.db_user.data()
-    const state = useContext(StateContext)
-    const setState = useContext(SetStateContext)
 
     const [firstName, setFirstName] = useState(user.firstName)
     const [lastName, setLastName] = useState(user.lastName)

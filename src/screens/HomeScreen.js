@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import { StyleSheet, Text, TextInput, View, Image } from 'react-native';
 
 export default function HomeScreen() {
@@ -36,6 +36,7 @@ export default function HomeScreen() {
                 <TextInput placeholder='Search' onChangeText={setSearchQuery} value={searchQuery} />
             </View>
             <View style={styles.items}>
+                
                 {data.map(item => {
                     return (
                     <View key={item.id}>

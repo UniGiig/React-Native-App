@@ -38,6 +38,7 @@ export default function EmailOTPScreen({ route, navigation }) {
                 const result = await response.text()
                 console.log(result)
                 if (result == 'true') {
+                    // TODO: Create a schema here to fill in with default values. This ensures that no value gives null - it gives [] or ''
                     const ref = await addDoc(collection(db, "students"), {
                         email,
                         emailVerified: true

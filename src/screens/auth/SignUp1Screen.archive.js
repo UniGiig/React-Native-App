@@ -8,7 +8,7 @@ import { SetStateContext, StateContext } from "../../../StateContext";
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../../firebase";
 
-export default function SignUp2Screen({ navigation }) {
+export default function SignUp1Screen({ navigation }) {
     const [description, setDescription] = useState()
     const [items, setItems] = useState([])
 

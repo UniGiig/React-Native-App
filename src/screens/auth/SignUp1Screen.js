@@ -1,102 +1,64 @@
-import { useContext, useState } from "react";
-import { StyleSheet, TextInput, Text, View } from "react-native";
-import { SetStateContext, StateContext } from "../../../StateContext";
-import Button from "../../components/Button";
+import { useContext, useState } from "react"
+import { StyleSheet, Text, TextInput, View, Image, Pressable } from "react-native"
+import Button from "../../components/Button"
+import Checkbox from 'expo-checkbox';
+import { categories } from "../../../staticData";
 import { SharedStyles, buttonStyles } from "../SharedStyles";
-import { doc, updateDoc } from "firebase/firestore";
-import { db } from "../../../firebase";
-import Constants from 'expo-constants';
+import { SetStateContext, StateContext } from "../../../StateContext";
+import { updateDoc } from "firebase/firestore";
+// import { Image } from 'expo-image';
 
-export default function SignUp1Screen({ route, navigation }) {
-    const apiUrl = Constants.expoConfig.extra.apiURL;
+export default function SignUp1Screen({ navigation }) {
+    const [items, setItems] = useState([])
 
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
 
-    const [firstName, setFirstName] = useState()
-    const [lastName, setLastName] = useState()
-    const [zipcode, setZipcode] = useState()
-    const [number, setNumber] = useState()
-
     return (
         <View style={styles.content}>
             <Text style={styles.heading}>
-                Setup your profile
+                Last Step
             </Text>
             <Text>
-                This information needs to be accurate.
+                We're almost there
             </Text>
-            <View style={SharedStyles.flexbox}>
-                <Text>First name: </Text>
-                <TextInput 
-                    value={firstName}
-                    onChangeText={setFirstName}
-                    placeholder="John"
-                    style={styles.name}
-                    autoComplete="given-name"
-                    textContentType="givenName"
-                />
-            </View>
-            <View style={SharedStyles.flexbox}>
-                <Text>Last name: </Text>
-                <TextInput 
-                    value={lastName}
-                    onChangeText={setLastName}
-                    placeholder="Doe"
-                    style={styles.name}
-                    autoComplete="family-name"
-                    textContentType="familyName"
-                />
-            </View>
-            <View style={SharedStyles.flexbox}>
-                <Text>Zipcode: </Text>
-                <TextInput 
-                    value={zipcode}
-                    onChangeText={setZipcode}
-                    placeholder="123456"
-                    inputMode="numeric"
-                    textContentType="postalCode"
-                />
-            </View>
-            {/* TODO: Add better phonenumber, with validation */}
-            <View style={SharedStyles.flexbox}>
-                <Text>Phone Number: </Text>
-                <TextInput 
-                    value={number}
-                    onChangeText={setNumber}
-                    placeholder="1234567890"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    textContentType="telephoneNumber"
-                />
+            <Text>Please choose your jobs</Text>
+            <View style={styles.job_checkbox_container}>
+                {categories.map((item, index) => {
+                    return (
+                    <Pressable style={items.includes(item.name) ? styles.active_job_checkbox : styles.job_checkbox} key={index} onPress={() => {
+                        value = items.includes(item.name)
+                        item_delete=items.slice()
+                        item_delete.splice(items.indexOf(item.name), 1)
+                        setItems(!value ? [...items, item.name] : item_delete)
+                    }}>
+                        <Text style={styles.job_text}>{item.name}</Text>
+                        <Image source={item.img} />
+                    </Pressable>)
+                })}
             </View>
             <Button onPress={async () => {
-                    ref = state.ref
-                    await updateDoc(ref, {
-                        firstName,
-                        lastName,
-                        zipcode,
-                        phoneNumber: number
-                    })
-                    // navigation.navigate("Sign Up 2")
-                    const response = await fetch(`${apiUrl}/otp/create`, {
-                        method: "POST",
-                        headers: {
-                        "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            phoneNumber: '+1' + number
-                        }),
-                    });
-                    navigation.navigate("OTP", {
-                        number: '+1' + number,
-                        destination: 'Sign Up 2'
-                    })
-                }}
-                style={StyleSheet.create({
-                    button: StyleSheet.compose(buttonStyles.button, styles.button),
-                    text: buttonStyles.text
-                })}
+                // TODO: Setup
+                console.log('b');
+                console.log(items);
+                tmp = {
+                    categories: items
+                }
+                ref = state.ref
+                console.log(ref);
+                console.log('d')
+                await updateDoc(ref, tmp)
+                console.log('c');
+                setState({
+                    ...state,
+                    stage: 1
+                })
+                console.log('a');
+            }} 
+            style={StyleSheet.create({
+                button: StyleSheet.compose(buttonStyles.button, styles.button),
+                text: buttonStyles.text
+            })}
             />
         </View>
     )
@@ -125,8 +87,28 @@ const styles = StyleSheet.create({
         fontSize: 30
     },
     name: {
-        borderColor: 'red',
-        borderWidth: 1
+        borderColor: 'gray',
+        borderWidth: 1,
+        padding: '5%'
+    },
+    job_checkbox: {
+        flexDirection: 'row',
+        width: '50%'
+    },
+    active_job_checkbox: {
+        flexDirection: 'row',
+        width: "50%",
+        backgroundColor: 'orange'
+    },
+    job_checkbox_container: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        width: "70%",
+        justifyContent: 'space-between',
+        marginLeft: "10%"
+    },
+    job_text: {
+        margin: "3%"
     },
     button: {
         marginLeft: '0%'

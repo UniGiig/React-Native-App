@@ -4,31 +4,34 @@ import Button from '../../components/Button'
 import { useContext, useState } from 'react';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { SharedStyles } from '../SharedStyles';
+import { doc } from 'firebase/firestore';
+import { db } from '../../../firebase';
 
 
-export default function AuthScreen({navigation}) {
+export default function AuthScreen({ navigation }) {
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
 
     const [error, setError] = useState('')
-    
 
-  return (
-    <View style={styles.view}>
-        <StatusBar style="auto" />
-        <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
-        <View>
-            <Text error={SharedStyles.error_txt}>
-                { error ? error : ''}
-            </Text>
+
+    return (
+        <View style={styles.view}>
+            <StatusBar style="auto" />
+            <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
+            <View>
+                <Text error={SharedStyles.error_txt}>
+                    {error ? error : ''}
+                </Text>
+            </View>
+            <View>
+                <Button title="Register" onPress={() => { navigation.navigate("Register") }} style={styles.register_button} />
+                <Button title="Log in" onPress={() => { navigation.navigate("Login") }} style={styles.signin_button} />
+                {/* TODO: Remove before depolyment */}
+                <Button title="Dev Login" onPress={() => { setState({ ...state, stage: 1, ref: doc(db, "students/6pBenlP4n91RCCsCflD1") }) }} style={styles.signin_button} />
+            </View>
         </View>
-        <View>
-            <Button title="Register" onPress={()=>{navigation.navigate("Register")}} style={styles.register_button}/>
-            <Button title="Log in" onPress={()=>{navigation.navigate("Login")}} style={styles.signin_button}/>
-            <Button title="Dev Login" onPress={()=>{setState({...state, stage: 1})}} style={styles.signin_button}/>
-        </View>
-    </View>
-  );
+    );
 }
 
 const styles = StyleSheet.create({

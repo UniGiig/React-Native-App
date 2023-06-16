@@ -7,7 +7,9 @@ import { db, auth } from '../../../firebase';
 // import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth/react-native";
 import { setUserProperties } from 'firebase/analytics';
+import { collection, doc, getDocs, query, where } from 'firebase/firestore';
 
+// TODO: Find a good method to sign in students, that enables us to authenticate them
 export default function LoginScreen({ routes, navigation }) {
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
@@ -30,6 +32,7 @@ export default function LoginScreen({ routes, navigation }) {
                     { error ? error : ''}
                 </Text>
             </View>
+            {/* FIXME: Don't let someone random just login */}
             <TextInput 
                 placeholder="Email"
                 style={SharedStyles.username_text}
@@ -44,16 +47,26 @@ export default function LoginScreen({ routes, navigation }) {
                 secureTextEntry={true}
             />
             <Button 
-                onPress={()=>{
-                    signInWithEmailAndPassword(auth, email, password)
-                    .then(userCredential => {
-                        // Ideally, our databases will be in sync with this
-                        setState({
-                            ...state,
-                            user: userCredential.user
-                        })
-                    }).catch(e=>{
-                        setError(e.message)
+                onPress={async ()=>{
+                    // signInWithEmailAndPassword(auth, email, password)
+                    // .then(userCredential => {
+                    //     // Ideally, our databases will be in sync with this
+                    //     setState({
+                    //         ...state,
+                    //         user: userCredential.user
+                    //     })
+                    // }).catch(e=>{
+                    //     setError(e.message)
+                    // })
+                    const q = query(collection(db, "students"), where("email", "==", email.toLowerCase()));
+                    const docs = await getDocs(q)
+                    if (docs.empty) {
+                        return
+                    }
+                    setState({
+                        role: 'student',
+                        ref: docs.docs[0].ref,
+                        stage: 1
                     })
                 }}
                 title="Log in"

@@ -12,7 +12,6 @@ export default function OTPScreen({ route, navigation }) {
     const { number, destination } = route.params
     const apiUrl = Constants.expoConfig.extra.apiURL;
     const state = useContext(StateContext)
-    const setState = useContext(SetStateContext)
 
     const [error, setError] = useState('')
 
@@ -38,11 +37,11 @@ export default function OTPScreen({ route, navigation }) {
                 const result = await response.text()
                 console.log(result)
                 if (result == 'true') {
-                    const docReference = state.ref
-                    await updateDoc(docReference, {
-                        phoneVerified: true
+                    await updateDoc(state.ref, {
+                        phoneVerified: true,
+                        // TODO: Verify that this is accurate, and this is the last step of the setup process
+                        setup: true
                     })
-                    const db_user = await getDoc(docReference)
                     navigation.navigate(destination || "Sign Up 1", {
                         phoneNumber: number
                     })

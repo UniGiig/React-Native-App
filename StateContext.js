@@ -6,7 +6,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
  * Used to store data
  * - user: Current firebase user
  * - stage: Lifecycle stage [Signup, Main]
- * - db_user: Unneccsary and should not be used, but we need it.
 */
 export const StateContext =  createContext();
 export const SetStateContext =  createContext();

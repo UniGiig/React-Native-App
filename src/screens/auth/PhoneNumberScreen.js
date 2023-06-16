@@ -5,8 +5,9 @@ import Button from "../../components/Button";
 import Constants from 'expo-constants';
 import { SharedStyles } from "../SharedStyles";
 
-
-export default function PhoneNumberScreen({ navigation }) {
+// Not exporting because structure needs review
+// TODO: Review this function
+function PhoneNumberScreen({ navigation }) {
     const state = useContext(StateContext)
 
     const [number, setNumber] = useState(state.user.phoneNumber)

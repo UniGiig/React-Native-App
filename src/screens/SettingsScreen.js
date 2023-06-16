@@ -23,7 +23,8 @@ export default function SettingsScreen() {
                             ...state,
                             user: null,
                             stage: 0,
-                            role: null
+                            role: '',
+                            ref: null
                         })
                     })
                 }}

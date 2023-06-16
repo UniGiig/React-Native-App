@@ -13,7 +13,9 @@ import ClientAuthStack from './ClientAuthStack';
 import StudentAuthStack from './StudentAuthStack';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import StudentHomeScreen from '../screens/student/StudentHomeScreen';
+import ChatScreen from '../screens/ChatScreen';
+import StudentHomeStack from '../screens/student/StudentHomeStack';
+import StudentInboxStack from '../screens/student/StudentInboxScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -50,17 +52,22 @@ export default function Routes() {
                     />
                 </TopTobs.Navigator>
             ) : (state.stage == 1 ? (
-                    <Tab.Navigator initialRouteName='Home' screenOptions={({route}) => {
+                    <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
                             return {
                                 tabBarIcon: ({ focused, color, size }) => {
                                     return iconSetup(route, focused, color, size)
                                 }
                             }
                         }} >
-                        <Tab.Screen name="Home" component={StudentHomeScreen} /> 
+                        <Tab.Screen name="Home Stack" component={StudentHomeStack} options={{
+                            title: "Home"
+                        }} /> 
                         <Tab.Screen name="Gigs" component={GigsScreen} />
                         <Tab.Screen name="Post" component={NewPostScreen} />
-                        <Tab.Screen name="Inbox" component={InboxScreen} />
+                        <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
+                            title: "Inbox",
+                            headerShown: false
+                        }}/>
                         <Tab.Screen name="Settings" component={SettingsScreen} />
                     </Tab.Navigator>
                 ) : (
@@ -85,7 +92,7 @@ export default function Routes() {
 
 function iconSetup(route, focused, color, size) {
     switch (route.name) {
-        case "Home":
+        case "Home Stack":
             Component = Ionicons
             icon = "home"
             break;
@@ -97,7 +104,7 @@ function iconSetup(route, focused, color, size) {
             Component = AntDesign
             icon = "pluscircle"
             break;
-        case "Inbox":
+        case "Inbox Stack":
             Component = FontAwesome5
             icon = "inbox"
             break;
@@ -118,8 +125,6 @@ function tabBarStyleSetup(route) {
     if (!focusedRouteName || focusedRouteName === 'Auth') {
         return { display: 'flex' };
     }
-
-    // console.log(route)
 
     return { display: 'none' };
 }
