@@ -21,7 +21,9 @@ const textAlignments = ['auto', 'left', 'right', 'center', 'justify'];
 
 const data = [
     {
+        
         title: "Lawn mower",
+        name: "Aadi Patangi",
         date: "Thursday June 2",
         time: "3 hours",
         price: "$20/hr",
@@ -30,7 +32,9 @@ const data = [
         description: "This is a long term position"
     },
     {
+        
         title: "Babysitter",
+        name:"Saurabh Jorapur",
         date: "Thursday, June 15, 2023",
         time: "5 hours",
         price: "$20/hr",
@@ -40,6 +44,7 @@ const data = [
     },
     {
         title: "Tennis Coach",
+        name:"Aarav Juneha",
         date: "Thursday, June 17, 2023",
         time: "9 hours",
         price: "$20/hr",
@@ -49,6 +54,7 @@ const data = [
     },
     {
         title: "Golf Instructor",
+        name:"Richie",
         date: "Thursday, June 20, 2023",
         time: "7 hours",
         price: "$20/hr",
@@ -86,7 +92,9 @@ export default function HomeScreen({ navigation }) {
 
                         {data.map((item, index) => {
                         return (<View style={styles.jobs_container} key={index}>
+
                             <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.title}</Text> 
+                            <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.name}</Text>
                             <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.date}</Text>
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.time}</Text> 
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.price}</Text>
