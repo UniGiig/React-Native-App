@@ -1,4 +1,4 @@
-import * as React from 'react';
+// import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -7,7 +7,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import HomeScreen from './screens/HomeScreen';
 import DetailsScreen from './screens/DetailsScreen';
 import SettingsScreen from './screens/SettingsScreen';
-import InboxScreen from './screens/InboxScreen';
+import InboxScreen from './screens/AcceptScreen';
 
 //Screen names
 const homeName = "Home";
@@ -21,7 +21,7 @@ function MainContainer() {
   return (
     <NavigationContainer>
       <Tab.Navigator
-        initialRouteName={homeName}
+        initialRouteName="Home Stack"
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
@@ -51,10 +51,10 @@ function MainContainer() {
         }}
         >
 
-        <Tab.Screen name={homeName} component={HomeScreen} />
+        <Tab.Screen name="Home" component={HomeScreen} />
         <Tab.Screen name={detailsName} component={DetailsScreen} />
         <Tab.Screen name={settingsName} component={SettingsScreen} />
-        <Tab.Screen name={InboxName} component={InboxScreen} />
+        <Tab.Screen name='Details' component={InboxScreen} />
 
 
       </Tab.Navigator>

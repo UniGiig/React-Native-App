@@ -1,4 +1,4 @@
-import * as React from 'react';
+// import * as React from 'react';
 import { 
     View, 
     Text, 
@@ -87,7 +87,7 @@ export default function HomeScreen({ navigation }) {
                     <Text style={StyleSheet.compose(styles.text,styles.paddingbott)} >Browse jobs that match your experience to a client's hiring preferences. Ordered by most relevant</Text>
 
                         {data.map((item, index) => {
-                        return (<View style={styles.jobs_container}>
+                        return (<View style={styles.jobs_container} key={index}>
                             <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.title}</Text> 
                             <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.date}</Text>
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.time}</Text> 
@@ -95,7 +95,7 @@ export default function HomeScreen({ navigation }) {
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>📍 {item.location}</Text>
                             {/* <Text style={StyleSheet.compose(styles.text,styles.date)}>✔️Payment verified: {item.spent} spent</Text> */}
                             <Text style={styles.text}>{item.description}</Text> 
-                            <Text onPress  ={() => Alert.alert('Youve applied')}style={styles.text}>✅</Text>
+                            <Text onPress  ={() => {navigation.navigate('Details')}}style={styles.text}>✅</Text>
                             <Text onPress  ={() => Alert.alert('Youve declined')}style={styles.text}>❌</Text>
                         </View>)
                         })}                   
