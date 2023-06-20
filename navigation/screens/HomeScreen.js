@@ -13,9 +13,7 @@ import {
 
 import styled from 'styled-components';
 import {StyleSheet} from 'react-native';
-import Position from 'react-native/Libraries/Components/Touchable/Position';
-import { AntDesign } from '@expo/vector-icons';
-import { FontAwesome } from '@expo/vector-icons';
+import { AntDesign, FontAwesome, Ionicons } from '@expo/vector-icons';
 
 const textAlignments = ['auto', 'left', 'right', 'center', 'justify'];
 
@@ -67,7 +65,7 @@ const data = [
 export default function HomeScreen({ navigation }) {
     return (
         
-        <ScrollView contentContainerStyle={{ flex: 1, alignItems: 'center' }}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}>
             <Text style={[{fontSize:20,paddingBottom:30}]}>Future Searchbar - Algolia API</Text>
             <Text
                 onPress={() => alert('This is the "Jobs" screen.')}
@@ -98,9 +96,9 @@ export default function HomeScreen({ navigation }) {
                             <Text style={StyleSheet.compose(styles.text, styles.date)}>{item.date}</Text>
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.time}</Text> 
                             <Text style={StyleSheet.compose(styles.text,styles.date)}>{item.price}</Text>
-                            <Text style={StyleSheet.compose(styles.text,styles.date)}><AntDesign name="pushpino" size={24} color="red" /> {item.location}</Text>
+                            <Text style={StyleSheet.compose(styles.text,styles.date)}><Ionicons name="location-outline" size={24} color="black" /> {item.location}</Text>
                             {/* <Text style={StyleSheet.compose(styles.text,styles.date)}>✔️Payment verified: {item.spent} spent</Text> */}
-                            <Text style={styles.text}>{item.description}</Text> 
+                            <Text style={styles.text}>{item.description}</Text>
                             <Text onPress  ={() => {navigation.navigate('Details')}}style={styles.text}>✅</Text>
                             <Text onPress = {() => Alert.alert('Chat')}style={styles.text}><FontAwesome name="wechat" size={24} color="black" /></Text>
                         </View>)
