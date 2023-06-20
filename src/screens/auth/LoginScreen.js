@@ -39,13 +39,13 @@ export default function LoginScreen({ routes, navigation }) {
                 onChangeText={setEmail}
                 text={email}
             />
-            <TextInput 
+            {/* <TextInput 
                 placeholder="Password"
                 style={SharedStyles.username_text}
                 onChangeText={setPassword}
                 text={password}
                 secureTextEntry={true}
-            />
+            /> */}
             <Button 
                 onPress={async ()=>{
                     // signInWithEmailAndPassword(auth, email, password)
@@ -58,15 +58,19 @@ export default function LoginScreen({ routes, navigation }) {
                     // }).catch(e=>{
                     //     setError(e.message)
                     // })
-                    const q = query(collection(db, "students"), where("email", "==", email.toLowerCase()));
-                    const docs = await getDocs(q)
-                    if (docs.empty) {
-                        return
-                    }
-                    setState({
-                        role: 'student',
-                        ref: docs.docs[0].ref,
-                        stage: 1
+                    // const q = query(collection(db, "students"), where("email", "==", email.toLowerCase()));
+                    // const docs = await getDocs(q)
+                    // if (docs.empty) {
+                    //     return
+                    // }
+                    // setState({
+                    //     role: 'student',
+                    //     ref: docs.docs[0].ref,
+                    //     stage: 1
+                    // })
+                    navigation.navigate('Email OTP', {
+                        email,
+                        destination: 'Home'
                     })
                 }}
                 title="Log in"

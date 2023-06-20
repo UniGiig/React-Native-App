@@ -1,4 +1,4 @@
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Button from '../components/Button';
 import { SetStateContext, StateContext } from '../../StateContext';
 import { useContext } from 'react';
@@ -35,5 +35,4 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-
 })

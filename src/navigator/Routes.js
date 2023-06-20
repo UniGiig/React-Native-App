@@ -5,17 +5,16 @@ import { StateContext } from '../../StateContext';
 import HomeScreen from '../screens/HomeScreen'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import GigsScreen from '../screens/GigsScreen';
-import NewPostScreen from '../screens/NewPostScreen';
+import NewPostScreen from '../screens/client/NewPostScreen';
 import InboxScreen from '../screens/InboxScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
 import ClientAuthStack from './ClientAuthStack';
 import StudentAuthStack from './StudentAuthStack';
-import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import ChatScreen from '../screens/ChatScreen';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
-import StudentInboxStack from '../screens/student/StudentInboxScreen';
+import StudentInboxStack from '../screens/student/StudentInboxStack';
+import ClientHomeScreen from '../screens/client/ClientHomeScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -60,10 +59,10 @@ export default function Routes() {
                             }
                         }} >
                         <Tab.Screen name="Home Stack" component={StudentHomeStack} options={{
-                            title: "Home"
+                            title: "Home",
+                            headerShown: false
                         }} /> 
-                        <Tab.Screen name="Gigs" component={GigsScreen} />
-                        <Tab.Screen name="Post" component={NewPostScreen} />
+                        <Tab.Screen name="Gigs" component={HomeScreen} />
                         <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
                             title: "Inbox",
                             headerShown: false
@@ -78,7 +77,7 @@ export default function Routes() {
                                 }
                             }
                         }} >
-                        <Tab.Screen name="Home" component={HomeScreen} /> 
+                        <Tab.Screen name="Home" component={ClientHomeScreen} /> 
                         <Tab.Screen name="Gigs" component={GigsScreen} />
                         <Tab.Screen name="Post" component={NewPostScreen} />
                         <Tab.Screen name="Inbox" component={InboxScreen} />
@@ -92,6 +91,7 @@ export default function Routes() {
 
 function iconSetup(route, focused, color, size) {
     switch (route.name) {
+        case "Home":
         case "Home Stack":
             Component = Ionicons
             icon = "home"
@@ -100,10 +100,7 @@ function iconSetup(route, focused, color, size) {
             Component = FontAwesome5
             icon = "tasks"
             break;
-        case "Post":
-            Component = AntDesign
-            icon = "pluscircle"
-            break;
+        case "Inbox":
         case "Inbox Stack":
             Component = FontAwesome5
             icon = "inbox"
@@ -112,8 +109,13 @@ function iconSetup(route, focused, color, size) {
             Component = Ionicons
             icon = "settings"
             break;
+        case "Post":
+            Component = AntDesign
+            icon = "pluscircle"
+            break;
         default:
-            icon = focused ? "" : ""
+            Component = Ionicons
+            icon = "settings"
     }
     return <Component name={icon} size={size} color={color} />
 }

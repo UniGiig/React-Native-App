@@ -9,7 +9,7 @@ import { db } from "../../../firebase";
 
 
 export default function EmailOTPScreen({ route, navigation }) {
-    const { email } = route.params
+    const { email, destination } = route.params
     const apiUrl = Constants.expoConfig.extra.apiURL;
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
@@ -47,7 +47,13 @@ export default function EmailOTPScreen({ route, navigation }) {
                         ...state,
                         ref
                     })
-                    navigation.navigate("Sign Up 1")
+                    if (destination == 'Home') {
+                        setState({
+                            ...state,
+                            stage: 1
+                        })
+                    }
+                    navigation.navigate(destination || "Sign Up 1")
                 } else {
                     setError("Invalid OTP")
                 }

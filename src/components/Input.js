@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, TextInput } from "react-native";
+import { TextInput } from "react-native";
 function Input(props) {
     const { onChangeText, onValidation, children, style, pattern, ...extraProps } = props;
     function handleValidation(value) {

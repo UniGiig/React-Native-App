@@ -18,8 +18,8 @@ import { StateContext } from '../../StateContext';
 
 
 export default function ChatScreen({ navigation, route }) {
-    const { location } = route.params
     const state = useContext(StateContext)
+    const location = state.tmpData
 
     const [messages, setMessages] = useState([]);
     var [currentUser, setCurrentUser] = useState(null);
@@ -42,13 +42,13 @@ export default function ChatScreen({ navigation, route }) {
         return unsubscribe;
     }, []);
     useEffect(() => {
-        tmp = async () => {
+        const tmp = async () => {
             // HACK: Needs full testing
             const doc = await getDoc(state.ref)
             setCurrentUser(doc)
         }
         tmp()
-    })
+    }, [state.ref])
 
     const onSend = useCallback((messages = []) => {
         setMessages(previousMessages =>
@@ -65,11 +65,6 @@ export default function ChatScreen({ navigation, route }) {
     }, []);
 
     return (
-        // <>
-        //   {messages.map(message => (
-        //     <Text key={message._id}>{message.text}</Text>
-        //   ))}
-        // </>
         <GiftedChat
             messages={messages}
             showAvatarForEveryMessage={false}

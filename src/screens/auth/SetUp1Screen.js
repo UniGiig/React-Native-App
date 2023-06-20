@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { StyleSheet, TextInput, Text, View } from "react-native";
-import { SetStateContext, StateContext } from "../../../StateContext";
+import { StateContext } from "../../../StateContext";
 import Button from "../../components/Button";
 import { SharedStyles, buttonStyles } from "../SharedStyles";
 import { doc, updateDoc } from "firebase/firestore";
@@ -8,8 +8,6 @@ import { db } from "../../../firebase";
 import Constants from 'expo-constants';
 
 export default function SetUp1Screen({ route, navigation }) {
-    const { destination } = route.params;
-
     const apiUrl = Constants.expoConfig.extra.apiURL;
 
     const state = useContext(StateContext)
@@ -68,7 +66,7 @@ export default function SetUp1Screen({ route, navigation }) {
                     onChangeText={setNumber}
                     placeholder="1234567890"
                     inputMode="numeric"
-                    autoComplete="postal-code"
+                    autoComplete="tel"
                     textContentType="telephoneNumber"
                 />
             </View>
@@ -101,7 +99,7 @@ export default function SetUp1Screen({ route, navigation }) {
                     });
                     navigation.navigate("OTP", {
                         number: '+1' + number,
-                        destination: destination
+                        table: 'students'
                     })
                 }}
                 style={StyleSheet.create({

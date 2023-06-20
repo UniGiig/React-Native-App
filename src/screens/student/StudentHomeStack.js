@@ -8,11 +8,7 @@ const Stack = createNativeStackNavigator()
 
 export default function StudentHomeStack() {
     return (
-        <Stack.Navigator screenOptions={() => {
-            return {
-                headerShown: false
-            }
-        }}>
+        <Stack.Navigator>
             <Stack.Screen name="Home" component={StudentHomeScreen}/>
             <Stack.Screen name="Set Up 1" component={SetUp1Screen}/>
             <Stack.Screen name="OTP" component={OTPScreen} />

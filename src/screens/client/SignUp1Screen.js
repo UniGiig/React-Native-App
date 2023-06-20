@@ -1,19 +1,19 @@
 import { useContext, useState } from "react";
 import { StyleSheet, TextInput, Text, View } from "react-native";
 import { SetStateContext, StateContext } from "../../../StateContext";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "../../../firebase";
 import Checkbox from 'expo-checkbox';
-import { SharedStyles } from "../SharedStyles";
+import { SharedStyles, buttonStyles } from "../SharedStyles";
+import Button from "../../components/Button";
 
 export default function SignUp1Screen({ route, navigation }) {
-    const user = route.params.db_user.data()
+    const state = useContext(StateContext)
+    const setState = useContext(SetStateContext)
 
-    const [firstName, setFirstName] = useState(user.firstName)
-    const [lastName, setLastName] = useState(user.lastName)
-    const [zipcode, setZipcode] = useState()
-    const [email, setEmail] = useState(user.email)
-    const [inCollege, setInCollege] = useState(true)
+    const [firstName, setFirstName] = useState('')
+    const [lastName, setLastName] = useState('')
+    const [address, setAddress] = useState('')
 
     return (
         <View style={styles.content}>
@@ -39,42 +39,27 @@ export default function SignUp1Screen({ route, navigation }) {
                 style={styles.name}
             />
             <TextInput 
-                value={zipcode}
-                onChangeText={setZipcode}
-                placeholder="123456"
-                keyboardType="numeric"
+                value={address}
+                onChangeText={setAddress}
+                placeholder="123 Main Street, CA 45678"
             />
-            <TextInput 
-                value={number}
-                onChangeText={setNumber}
-                placeholder="1234567890"
-                keyboardType="numeric"
-            />
-            <View style={styles.checkbox_container}>
-                <Checkbox
-                    value={!inCollege}
-                    onValueChange={() => {
-                        setInCollege(false)
-                    }}
-                    style={styles.checkbox}
-                />
-                <Text style={styles.checkbox_text}>
-                    High School
-                </Text>
-            </View>
-            <View style={styles.checkbox_container}>
-                <Checkbox
-                    value={inCollege}
-                    onValueChange={() => {
-                        setInCollege(true)
-                    }}
-                    style={styles.checkbox}
-                />
-                <Text style={styles.checkbox_text}>
-                    College
-                </Text>
-                </View>
-            
+            <Button title="Next" onPress={async () => {
+                await updateDoc(state.ref, {
+                    firstName,
+                    lastName,
+                    address,
+                    setup: true
+                })
+                console.log(state);
+                setState({
+                    ...state,
+                    stage: 2
+                })
+            }}
+            style={{
+                button: StyleSheet.compose(buttonStyles.button, styles.button),
+                text: buttonStyles.text
+            }} />
         </View>
     )
 }
@@ -83,7 +68,7 @@ const styles = StyleSheet.create({
     content: {
         margin: "2%",
         alignItems: "center",
-        justifyContent: "space-between"
+        justifyContent: "space-around"
     },
     checkbox_container: {
         display: "flex",
@@ -108,5 +93,8 @@ const styles = StyleSheet.create({
     name: {
         borderColor: 'red',
         borderWidth: 1
+    },
+    button: {
+        marginLeft: 0
     }
 })
