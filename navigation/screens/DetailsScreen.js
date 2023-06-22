@@ -1,5 +1,5 @@
 // import * as React from 'react';
-import { View, Text, TextInput, StyleSheet } from 'react-native';
+import { View, Text, TextInput, StyleSheet,Alert } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { fonts } from '@rneui/base';
 import { FontAwesome, Ionicons } from '@expo/vector-icons';
@@ -26,7 +26,8 @@ export default function DetailsScreen({ navigation }) {
 
     return (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-start', paddingLeft: 40 }}>
-            <MaterialIcons name="house-siding" size={80} color="black" />
+            <Text onPress = {() => Alert.alert('Post a GiG')}>  <MaterialIcons name="house-siding" size={80} color="black" /></Text>
+          
             <Text style={{ fontSize: 30, alignContent: "center", alignSelf: "center" }}>Post a GIG</Text>
             <View style={{ justifyContent: "flex-start", alignItems: "flex-start", alignSelf: "flex-start", paddingTop: 60 }}>
                 <TextInput placeholder="Gig Title" value={title} onChangeText={setTitle} style={{fontSize: 25, marginBottom: 30}} />
@@ -59,7 +60,7 @@ export default function DetailsScreen({ navigation }) {
                     <Checkbox value={showRecurring} onValueChange={setShowRecurring}/>
                     <Text style={styles.option}> Recurring</Text>
                 </View>
-                <Text style={{ fontSize: 20 }}>Price Range $</Text>
+                <Text style={{ fontSize: 20 }}>Price: $20</Text>
                 <Text style={{fontSize: 15}}><Checkbox value={showNumber} onValueChange={setShowNumber} /> Show my phone number</Text>
                 <Text style={{fontSize: 15}}><Checkbox value={showAddress} onValueChange={setShowAddress} /> Show my adress</Text>
 
@@ -80,6 +81,8 @@ export default function DetailsScreen({ navigation }) {
                         {/* <GooglePlacesAutocomplete apiKey={apiKey} /> */}
                     </View>
                     <Text style={{ fontSize: 15, fontWeight: "bold" }}>Review</Text>
+                    
+                    
                 </View>
             </View>
 

@@ -7,7 +7,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import HomeScreen from './screens/HomeScreen';
 import DetailsScreen from './screens/DetailsScreen';
 import SettingsScreen from './screens/SettingsScreen';
-import InboxScreen from './screens/AcceptScreen';
+import InboxScreen from './screens/InboxScreen';
 
 //Screen names
 const homeName = "Home";
@@ -54,7 +54,9 @@ function MainContainer() {
         <Tab.Screen name="Home" component={HomeScreen} />
         <Tab.Screen name={detailsName} component={DetailsScreen} />
         <Tab.Screen name={settingsName} component={SettingsScreen} />
-        <Tab.Screen name='Details' component={InboxScreen} />
+        <Tab.Screen name='Details' component={InboxScreen} options={{
+          headerShown: false
+        }} />
 
 
       </Tab.Navigator>

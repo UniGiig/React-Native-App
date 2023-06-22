@@ -27,6 +27,13 @@ export default function DetailsScreen({ navigation }) {
 
             <Text
                 style={{ fontSize: 15, paddingTop: 15, paddingBottom:20 }}>⬛️ $20/hr</Text>
+            <Text
+                style={{fontSize:15}}> ⬛️ Location</Text>
+
+            <Text onPress={() => {navigation.navigate('Profile')}}>💬</Text>
+
+          
+   
 
 
 
@@ -48,7 +55,6 @@ export default function DetailsScreen({ navigation }) {
 
                 <Text style={{fontSize:25, alignItems:"center"}}>Apply</Text>
             </Pressable>
-
 
         </>
     );
