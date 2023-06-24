@@ -2,18 +2,20 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import HomeStack from './screens/HomeStack';
 
 // Screens
 import HomeScreen from './screens/HomeScreen';
-import DetailsScreen from './screens/DetailsScreen';
+import PostScreen from './screens/PostScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import InboxScreen from './screens/InboxScreen';
 
+
 //Screen names
-const homeName = "Home";
-const detailsName = "Gigs";
+const homeName = "Home Stack";
+const postName = "Gigs";
 const settingsName = "Post";
-const InboxName = "Inbox";
+const InboxName = "Details";
 
 const Tab = createBottomTabNavigator();
 
@@ -21,7 +23,7 @@ function MainContainer() {
   return (
     <NavigationContainer>
       <Tab.Navigator
-        initialRouteName="Home Stack"
+        initialRouteName={homeName}
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
@@ -30,7 +32,7 @@ function MainContainer() {
             if (rn === homeName) {
               iconName = focused ? 'home' : 'home-outline';
 
-            } else if (rn === detailsName) {
+            } else if (rn === postName) {
               iconName = focused ? 'list' : 'list-outline';
 
             } else if (rn === settingsName) {
@@ -51,10 +53,12 @@ function MainContainer() {
         }}
         >
 
-        <Tab.Screen name="Home" component={HomeScreen} />
-        <Tab.Screen name={detailsName} component={DetailsScreen} />
+        <Tab.Screen name={homeName} component={HomeStack} options={{
+          headerShown: false
+        }} />
+        <Tab.Screen name={postName} component={PostScreen} />
         <Tab.Screen name={settingsName} component={SettingsScreen} />
-        <Tab.Screen name='Details' component={InboxScreen} options={{
+        <Tab.Screen name={InboxName} component={InboxScreen} options={{
           headerShown: false
         }} />
 

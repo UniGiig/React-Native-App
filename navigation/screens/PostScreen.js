@@ -9,7 +9,7 @@ import Checkbox from 'expo-checkbox';
 import Constants from 'expo-constants';
 import GooglePlacesAutocomplete from 'react-google-places-autocomplete';
 
-export default function DetailsScreen({ navigation }) {
+export default function PostScreen({ navigation }) {
     const apiKey = Constants.expoConfig.extra.apiKey
 
     const [title, setTitle] = useState('')
