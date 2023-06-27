@@ -66,15 +66,45 @@ export default function HomeScreen({ navigation }) {
     );    
 }
 */
-import { Text, View } from "react-native";
+import { Text, View, FlatList, Image, StyleSheet, TouchableOpacity } from "react-native";
 
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
+
+
 export default function HomeScreen({ navigation }) {
   const [location, setLocation] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [data, setData] = useState([
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Lawn Care',
+      isSelected: false
+    },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Lawn Care',
+      isSelected: false
+    }, {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Lawn Care',
+      isSelected: false
+    }, {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Lawn Care',
+      isSelected: false
+    }, {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Lawn Care',
+      isSelected: false
+    }, {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Lawn Care',
+      isSelected: false
+    },
+  ])
 
   const [address, setAddress] = useState("fetching ...");
   useEffect(() => {
@@ -99,41 +129,67 @@ export default function HomeScreen({ navigation }) {
     text = JSON.stringify(location);
   }
 
-  async function fetchLocation(location){
-    const {coords} =location
-   
+  async function fetchLocation(location) {
+    const { coords } = location
+
     const response = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${coords.latitude},${coords.longitude}&key=AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo`);
     const jsonData = await response.json();
-//alert(JSON.stringify(jsonData))
-console.log(JSON.stringify(jsonData.results[0]['formatted_address']))
-setAddress(JSON.stringify(jsonData.results[0]['formatted_address']));
-jsonData.results[0].address_components.forEach(element => {
-    console.log(element)
-   if (element.types.includes("postal_code")){
+    //alert(JSON.stringify(jsonData))
+    console.log(JSON.stringify(jsonData.results[0]['formatted_address']))
+    setAddress(JSON.stringify(jsonData.results[0]['formatted_address']));
+    jsonData.results[0].address_components.forEach(element => {
+      console.log(element)
+      if (element.types.includes("postal_code")) {
 
 
-       
+
         setAddress(element.long_name)
 
-    
 
+
+      }
+
+    });
+  }
+
+  function selectTask(index) {
+    const temp = data
+
+    for (let i = 0; i < temp.length; i++) {
+      if (i == index) {
+        temp[i].isSelected = true
+      } else {
+        temp[i].isSelected = false
+      }
     }
-    
-});
-}
-  
+    setData([...temp])
+  }
+  const renderItem = useCallback(({ item, index }) => {
+    return <TouchableOpacity
+      onPress={() => selectTask(index)}
+
+      style={[styles.boxContainer, { backgroundColor: item.isSelected ? "#F26647" : "white" }]}
+
+    >
+
+      <MaterialIcons name="house" size={60} color="black" />
+      {/* <Image resizeMode="contain" source={{uri:"https://w7.pngwing.com/pngs/407/726/png-transparent-cartoon-school-cartoon-child-child-photography-hand-thumbnail.png"}}/> */}
+      <Text style={styles.textStyle}>{item.title}</Text>
+    </TouchableOpacity>
+  }, [])
+
 
   return (
-    <View style={{flex:1,paddingHorizontal:30}}>
+    <View style={{ flex: 1, paddingHorizontal: 10 }}>
 
-        <MaterialIcons name="house" size={30} color="black" />
+      <MaterialIcons name="house" size={30} color="black" />
 
       <Text >You are in</Text>
-      <View style={{flexDirection:"row"}}>
-      <Text style={{ fontWeight: "bold", paddingTop: 6,}}>
-       {address}
-        <Entypo name="location-pin" size={20} color="black" />
-      </Text>
+      <View style={{ flexDirection: "row" }}>
+        <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
+          {address}
+          <Entypo name="location-pin" size={20} color="black" />
+        </Text>
       </View>
       <Text style={{ fontSize: 30, fontWeight: "bold" }}>
         25 students are available nearby!
@@ -143,39 +199,42 @@ jsonData.results[0].address_components.forEach(element => {
       </Text>
       <Text style={{ fontSize: 20 }}>Choose a category</Text>
 
-      <View
-        style={{
-          flexDirection: "row",
-          width: "100%",
-          justifyContent: "space-between",
-          paddingHorizontal: 50,
-        }}
-      >
-        <Text>Lawn Care</Text>
-        <Text>Massage</Text>
-      </View>
-      <View
-        style={{
-          flexDirection: "row",
-          width: "100%",
-          justifyContent: "space-between",
-          paddingHorizontal: 50,
-        }}
-      >
-        <Text>Yoga Trainer </Text>
-        <Text>Tutor</Text>
-      </View>
-      <View
-        style={{
-          flexDirection: "row",
-          width: "100%",
-          justifyContent: "space-between",
-          paddingHorizontal: 50,
-        }}
-      >
-        <Text>Helper </Text>
-        <Text>PC Repair</Text>
-      </View>
+
+      <FlatList
+        numColumns={2}
+        data={data}
+        style={{ flex: 1, }}
+        contentContainerStyle={{ alignItems: 'center' }}
+        renderItem={renderItem}
+        keyExtractor={item => item.id}
+      />
+
+
+
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  boxContainer: {
+    height: 100,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
+    shadowOpacity: 0.44,
+    shadowRadius: 10.32,
+
+    elevation: 16,
+    margin: 10,
+    paddingHorizontal: 50,
+    backgroundColor: "#F26647",
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center'
+  }, textStyle: {
+    fontSize: 15, color: "balck"
+
+  }
+})
