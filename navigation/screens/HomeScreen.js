@@ -66,6 +66,7 @@ export default function HomeScreen({ navigation }) {
     return (
         
         <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}>
+            <Text onPress  ={() => {navigation.navigate('Hireme')}}> ✔️</Text>
             <Text onPress  ={() => {navigation.navigate('Categories')}}>📍</Text>
             <Text style={[{fontSize:20,paddingBottom:30}]}>Future Searchbar - Algolia API</Text>
             <Text

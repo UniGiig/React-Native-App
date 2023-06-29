@@ -8,7 +8,8 @@ import { useState } from 'react';
 import Checkbox from 'expo-checkbox';
 import Constants from 'expo-constants';
 import GooglePlacesAutocomplete from 'react-google-places-autocomplete';
-
+import { color } from 'react-native-reanimated';
+import { fontSize,verticalScale } from '../constants/responsive';
 export default function PostScreen({ navigation }) {
     const apiKey = Constants.expoConfig.extra.apiKey
 
@@ -25,13 +26,13 @@ export default function PostScreen({ navigation }) {
     const [address, setAddress] = useState('')
 
     return (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-start', paddingLeft: 40 }}>
-            <Text onPress = {() => Alert.alert('Post a GiG')}>  <MaterialIcons name="house-siding" size={80} color="black" /></Text>
+        <View style={{ flex: 1,padding:10 }}>
+            
           
-            <Text style={{ fontSize: 30, alignContent: "center", alignSelf: "center" }}>Post a GIG</Text>
-            <View style={{ justifyContent: "flex-start", alignItems: "flex-start", alignSelf: "flex-start", paddingTop: 60 }}>
-                <TextInput placeholder="Gig Title" value={title} onChangeText={setTitle} style={{fontSize: 25, marginBottom: 30}} />
-                <TextInput placeholder="Gig Description" value={description} onChangeText={setDescription} style={{fontSize: 15}} />
+         
+
+                <TextInput placeholder="Gig Title" value={title} onChangeText={setTitle} style={{fontSize: fontSize(15),height:verticalScale(100),width:undefined,alignSelf:'stretch',borderRadius:10,borderWidth:1,borderColor:"gray"}} />
+                <TextInput placeholder="Gig Description" value={description} onChangeText={setDescription} style={{fontSize: 15,height:verticalScale(100)}} />
                 <Text style={{ fontSize: 20, paddingTop: 50 }}>When do you need it?</Text>
                 {Platform.OS == 'android' ?
                     (<><Text style={styles.option}> <FontAwesome name="square" size={24} color="black" /> Date</Text>
@@ -84,7 +85,7 @@ export default function PostScreen({ navigation }) {
                     
                     
                 </View>
-            </View>
+
 
 
 
