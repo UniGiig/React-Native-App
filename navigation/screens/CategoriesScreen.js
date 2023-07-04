@@ -66,7 +66,7 @@ export default function HomeScreen({ navigation }) {
     );    
 }
 */
-import { Text, View, FlatList, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { Text, View, FlatList, Image, StyleSheet, TouchableOpacity, Pressable } from "react-native";
 
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
@@ -80,28 +80,28 @@ export default function HomeScreen({ navigation }) {
   const [data, setData] = useState([
     {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-      title: 'Lawn Care',
+      title: 'Tutoring',
       isSelected: false
     },
     {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-      title: 'Lawn Care',
+      title: 'Sports Coaching',
       isSelected: false
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-      title: 'Lawn Care',
+      title: 'Baby/Pet Care',
       isSelected: false
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-      title: 'Lawn Care',
+      title: 'Driving',
       isSelected: false
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-      title: 'Lawn Care',
+      title: 'Party Helper',
       isSelected: false
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-      title: 'Lawn Care',
+      title: 'Art/Music',
       isSelected: false
     },
   ])
@@ -165,7 +165,7 @@ export default function HomeScreen({ navigation }) {
     setData([...temp])
   }
   const renderItem = useCallback(({ item, index }) => {
-    return <TouchableOpacity
+    return <Pressable
       onPress={() => selectTask(index)}
 
       style={[styles.boxContainer, { backgroundColor: item.isSelected ? "#F26647" : "white" }]}
@@ -175,7 +175,7 @@ export default function HomeScreen({ navigation }) {
       <MaterialIcons name="house" size={60} color="black" />
       {/* <Image resizeMode="contain" source={{uri:"https://w7.pngwing.com/pngs/407/726/png-transparent-cartoon-school-cartoon-child-child-photography-hand-thumbnail.png"}}/> */}
       <Text style={styles.textStyle}>{item.title}</Text>
-    </TouchableOpacity>
+    </Pressable>
   }, [])
 
 
@@ -207,6 +207,7 @@ export default function HomeScreen({ navigation }) {
         contentContainerStyle={{ alignItems: 'center' }}
         renderItem={renderItem}
         keyExtractor={item => item.id}
+        columnWrapperStyle={{width: "50%"}}
       />
 
 
@@ -217,6 +218,7 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   boxContainer: {
+    width:"50%",
     height: 100,
     shadowColor: "#000",
     shadowOffset: {
@@ -227,8 +229,9 @@ const styles = StyleSheet.create({
     shadowRadius: 10.32,
 
     elevation: 16,
+    width:50,
     margin: 10,
-    paddingHorizontal: 50,
+    // paddingHorizontal: 50,
     backgroundColor: "#F26647",
     borderRadius: 10,
     alignItems: 'center',

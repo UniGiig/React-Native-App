@@ -3,6 +3,8 @@ import CategoriesScreen from './CategoriesScreen';
 import HomeScreen from './HomeScreen';
 import Hireme from './hireme.js';
 import HiremeScreen from './hireme.js';
+import StudentCategories from './studentCategories.js'
+import ReviewPost from './reviewpost.js'
 
 const Stack = createNativeStackNavigator()
 
@@ -12,6 +14,8 @@ export default function HomeStack() {
             <Stack.Screen name='Home' component={HomeScreen} />
             <Stack.Screen name='Categories' component={CategoriesScreen} />
             <Stack.Screen name='Hireme' component={HiremeScreen}/>
+            <Stack.Screen name='StudentCategories' component={StudentCategories}/>
+            <Stack.Screen name='ReviewPost' component={ReviewPost}/>
         </Stack.Navigator>
     )
 }
