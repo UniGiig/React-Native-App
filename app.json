@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Unigiig",
+    "slug": "Unigiig",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "unigiig",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.unigiig.main"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.unigiig.main",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "46c363c9-16c4-4905-8b7b-626968c087b3"
+      },
+      "apiURL": "http://localhost:3000"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Upload your profile picture, and add pictures of your gigs."
+        }
+      ]
+    ],
+    // "owner": "aaravj",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/46c363c9-16c4-4905-8b7b-626968c087b3"
+    }
+  }
+}
