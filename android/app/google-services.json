@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "901463129344",
+    "project_id": "unigiig-39d93",
+    "storage_bucket": "unigiig-39d93.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901463129344:android:c90e1c8400c1965d7347e5",
+        "android_client_info": {
+          "package_name": "com.unigiig.main"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "901463129344-jn6souv01n1mvpf97sajl8sjvrr5sr6v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.unigiig.main",
+            "certificate_hash": "fa10cceda55e0d655362d96f490afa08b0d0d298"
+          }
+        },
+        {
+          "client_id": "901463129344-o54q4s77n5gutsc9jfj2gcfpt1ofl045.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "901463129344-7l7aklqbfq3o8kj0h37e4t0apia9nk7j.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "901463129344-4rcfc6dl1g1fqljccv9k1f5ene7n4ml9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.unigiig"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

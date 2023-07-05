@@ -1,14 +1,28 @@
-import { StrictMode } from 'react';
-import Routes from './src/navigator/Routes';
-import { StateContextProvider } from './StateContext';
 
-export default function App() {
+
+import React, { useEffect, useRef, useState } from "react";
+import { Provider } from "react-redux";
+
+import configureStore from "./src/redux/configue";
+
+
+const store = configureStore();
+
+import Routes from "./src/navigator/Routes";
+import { StateContextProvider } from "./StateContext";
+
+function App() {
+  
 
   return (
-    <StrictMode>
+    <Provider store={store}>
+
         <StateContextProvider>
             <Routes />
         </StateContextProvider>
-    </StrictMode>
+   
+    </Provider>
   );
 }
+
+export default App;

@@ -17,3 +17,5 @@ web-build/
 .metro-health-check*
 
 assets/res
+
+ios/

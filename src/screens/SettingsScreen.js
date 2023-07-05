@@ -1,5 +1,5 @@
-import { StyleSheet, Text } from 'react-native';
-import Button from '../../components/Button';
+import { StyleSheet, Text, View } from 'react-native';
+import Button from '../components/Button';
 import { SetStateContext, StateContext } from '../../StateContext';
 import { useContext } from 'react';
 import { signOut } from 'firebase/auth';
@@ -18,9 +18,13 @@ export default function SettingsScreen() {
             <Button 
                 onPress={() => {
                     signOut(auth).then(() => {
+                        // The only reason I am leaving the ...state, is to stop the code from breakinga s new updates are added
                         setState({
                             ...state,
-                            user: null
+                            user: null,
+                            stage: 0,
+                            role: '',
+                            ref: null
                         })
                     })
                 }}
@@ -31,5 +35,4 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-
 })

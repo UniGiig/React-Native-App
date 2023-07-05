@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import Button from '../../../components/Button';
+import Button from '../../components/Button';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { useContext, useState } from 'react';
 import { SharedStyles } from '../SharedStyles';
@@ -7,12 +7,14 @@ import { db, auth } from '../../../firebase';
 // import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth/react-native";
 import { setUserProperties } from 'firebase/analytics';
+import { collection, doc, getDocs, query, where } from 'firebase/firestore';
 
-export default function LoginScreen() {
+// TODO: Find a good method to sign in students, that enables us to authenticate them
+export default function LoginScreen({ routes, navigation }) {
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
 
-    const [email, setEmail] = useState('')
+    const [email, setEmail] = useState((routes && routes.params && routes.params.email) ? routes.params.email : '')
     const [password, setPassword] = useState('')
 
     const [error, setError] = useState(null)
@@ -30,30 +32,45 @@ export default function LoginScreen() {
                     { error ? error : ''}
                 </Text>
             </View>
+            {/* FIXME: Don't let someone random just login */}
             <TextInput 
                 placeholder="Email"
-                style={styles.username_text}
+                style={SharedStyles.username_text}
                 onChangeText={setEmail}
                 text={email}
             />
-            <TextInput 
+            {/* <TextInput 
                 placeholder="Password"
-                style={styles.username_text}
+                style={SharedStyles.username_text}
                 onChangeText={setPassword}
                 text={password}
                 secureTextEntry={true}
-            />
+            /> */}
             <Button 
-                onPress={()=>{
-                    signInWithEmailAndPassword(auth, email, password)
-                    .then(userCredential => {
-                        // Ideally, our databases will be in sync with this
-                        setState({
-                            ...state,
-                            user: userCredential.user
-                        })
-                    }).catch(e=>{
-                        setError(e.message)
+                onPress={async ()=>{
+                    // signInWithEmailAndPassword(auth, email, password)
+                    // .then(userCredential => {
+                    //     // Ideally, our databases will be in sync with this
+                    //     setState({
+                    //         ...state,
+                    //         user: userCredential.user
+                    //     })
+                    // }).catch(e=>{
+                    //     setError(e.message)
+                    // })
+                    // const q = query(collection(db, "students"), where("email", "==", email.toLowerCase()));
+                    // const docs = await getDocs(q)
+                    // if (docs.empty) {
+                    //     return
+                    // }
+                    // setState({
+                    //     role: 'student',
+                    //     ref: docs.docs[0].ref,
+                    //     stage: 1
+                    // })
+                    navigation.navigate('Email OTP', {
+                        email,
+                        destination: 'Home'
                     })
                 }}
                 title="Log in"

@@ -1,18 +1,22 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { useContext, useState } from 'react';
-import Button from '../../../components/Button';
-import { SharedStyles } from '../SharedStyles';
-import { doc, getDocs, setDoc, query, collection, where, addDoc } from 'firebase/firestore';
-import { setUserProperties } from 'firebase/analytics';
-import { db, auth } from '../../../firebase';
-import { createUserWithEmailAndPassword } from 'firebase/auth/react-native';
+import Button from '../../components/Button';
+import { SharedStyles, buttonStyles } from '../SharedStyles';
+import { getDocs, query, collection, where } from 'firebase/firestore';
+import { db } from '../../../firebase';
 import { SelectList } from 'react-native-dropdown-select-list';
 import * as ImagePicker from 'expo-image-picker';
+import Constants from 'expo-constants';
+import Input from '../../components/Input';
 
-export default function RegisterScreen() {
+export default function RegisterScreen({ navigation }) {
+    const apiUrl = Constants.expoConfig.extra.apiURL;
+
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
+
+    const [isValid, setIsValid] = useState()
 
     // Do NOT use function
     // https://docs.expo.dev/versions/latest/sdk/imagepicker/
@@ -32,20 +36,10 @@ export default function RegisterScreen() {
         }
       };
 
-    const [firstName, setFirstName] = useState('')
-    const [lastName, setLastName] = useState('')
-    const [zipcode, setZipcode] = useState('')
     const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
 
-    // Dropdown
-    const [selected, setSelected] = useState("");
-    const dropdownData = [
-        {key: 1, value: "High School"},
-        {key: 2, value: "College"}
-    ]
-
-    const [error, setError] = useState(null)
+    const [error, setError] = useState(false)
+    const [userExists, setUserExists] = useState(false)
 
     const errors = {
         username_used: "This Username is already taken"
@@ -54,6 +48,7 @@ export default function RegisterScreen() {
     return (
         <View style={SharedStyles.signin_content}>
             <Text style={SharedStyles.signin_header}>Register to create an account</Text>
+            <Text style={SharedStyles.h2}>Enter a edu email</Text>
             <View>
                 <Text error={SharedStyles.error_txt}>
                     { error ? error : ''}
@@ -70,70 +65,84 @@ export default function RegisterScreen() {
                 />
             </View>
                 */}
-            <View style={styles.name}>
-                <TextInput style={styles.first_name} placeholder='First name' text={firstName} onChangeText={setFirstName} />
-                <TextInput style={styles.last_name} placeholder='Last name' text={lastName} onChangeText={setLastName} />
-            </View>
-            <SelectList 
-                setSelected={setSelected}
-                data={dropdownData}
-                save="value"
+            <Input 
+                placeholder="Email"
+                style={SharedStyles.username_text}
+                onChangeText={setEmail}
+                text={email}
+                autoComplete='email'
+                inputMode='email'
+                pattern={[
+                    ".{3,}@.{3,}[.].{2,}",
+                    ".{3,}@.{3,}[.]edu"
+                ]}
+                onValidation={setIsValid}
             />
-            <TextInput style={styles.email} placeholder='Email' text={email} onChangeText={setEmail} />
-            <TextInput 
-                placeholder="Password"
-                style={styles.password}
-                onChangeText={setPassword}
-                text={password}
-                secureTextEntry={true}
-            />
+            <Text style={{ color: isValid && isValid[0] ? 'green' : 'red' }}>
+                Rule 1: Has to be valid email
+            </Text>
+            <Text style={{ color: isValid && isValid[1] ? 'green' : 'red' }}>
+                Rule 2: Must have the edu extension
+            </Text>
+            
+            {userExists && (
+                <Pressable onPress={()=>{
+                    navigation.navigate("Login", {
+                        email
+                    })
+                }}
+                >
+                    <Text>An account with this username already exists, go to 
+                        <Text style={{color: 'blue', fontSize: 15}}> login</Text>
+                    ?</Text>
+                </Pressable>
+            )}
+
             <Button 
-                onPress={()=>{
-                        createUserWithEmailAndPassword(auth, email, password)
-                        .then(async userCredential => {
-                            await setDoc(doc(db, "users", userCredential.user.uid), {
-                                firstName,
-                                lastName,
-                                email
-                            });
-                            setState({
-                                ...state,
-                                user: userCredential.user
-                            });
-                        }).catch(e=>{
-                            setError(e.message)
+                onPress={async ()=>{
+                        if (!(isValid && isValid[1])) {
+                            setError("Email did not pass requirements")
+                            return
+                        }
+                        
+                        const q = query(collection(db, "students"), where("email", "==", email.toLowerCase()));
+                        const docs = await getDocs(q)
+
+                        if (!docs.empty) {
+                            setUserExists(true)
+                            return
+                        }
+
+                        setState({
+                            ...state,
+                            role: 'student'
                         })
+                        // /*
+                        await fetch(`${apiUrl}/email/create`, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({
+                                email
+                            }),
+                        });
+                        navigation.navigate("Email OTP", {
+                            email: email.toLowerCase()
+                        })
+                        // */
                     }}
                 title="Register"
+                style={{
+                    button: StyleSheet.compose(buttonStyles.button, {marginTop: "8%"}),
+                    text: buttonStyles.text
+                }}
             />
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    name: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        marginBottom: 10
-    },
-    first_name: {
-        width: "50%",
-        padding: 3
-    },
-    last_name: {
-        width: "50%",
-        padding: 3
-    },
-    zipcode: {
-        padding: 3
-    },
-    email: {
-        padding: 3,
-        marginTop: 10
-    },
-    password: {
-        padding: 3
-    },
     text: {
       fontWeight: "600",
       fontSize: 30,
@@ -141,4 +150,3 @@ const styles = StyleSheet.create({
       margin: "auto"
     }
   });
-  

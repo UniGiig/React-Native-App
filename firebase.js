@@ -1,4 +1,5 @@
-import { initializeApp } from 'firebase/app';
+/*import { initializeApp } from 'firebase/app';
+// TODO: Setup Google Analytics
 import { getAnalytics } from "firebase/analytics";
 import { getFirestore, collection, getDocs } from "firebase/firestore";
 
@@ -26,3 +27,4 @@ export const auth = initializeAuth(app)
 
 // For more information on how to access Firebase in your project,
 // see the Firebase documentation: https://firebase.google.com/docs/web/setup#access-firebase
+*/
