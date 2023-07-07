@@ -30,6 +30,7 @@ export default function ProfileScreen({ navigation }) {
            
             <Text style={{fontSize:20,paddingTop:15}}>Work History</Text>
             <Text style={{fontSize:20,paddingTop:15}}>Completed jobs (3)</Text>
+            
             <Text>___________________________</Text>
             <Text style={{fontSize:30,fontWeight:'bold'}}>Reviews (2)</Text>
             <Text style={{paddingTop:15,color:"green",fontSize:20,fontWeight:"bold"}}>Coop Web Developer</Text>

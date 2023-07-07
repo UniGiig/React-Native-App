@@ -21,25 +21,34 @@ import { fontSize } from '../constants/responsive';
 import {verticalScale } from '../constants/responsive';
 
 
-export default function ProfileScreen({ navigation }) {
-    const [title, setTitle] = useState('')
+export default function ProfileScreen({ navigation,route}) {
+      const {gigtitle,gigdescription,gigservice,gigprice,gigtime,isDateTimeFlexible} = route.params
+      const [title, setTitle] = useState('')
     return (
-        <View style={{paddingRight:20,paddingLeft:20}} >
-        <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center'}}>
+        <View style={{paddingRight:20,paddingLeft:20,alignItems:"center"}} >
+        {/* <ScrollView contentContainerStyle={{alignItems: 'center'}}> */}
         <Text style={{fontWeight:"bold",fontSize:30,paddingBottom:30}}>Review</Text>
         <Image source={require('../../Ellipse11126.png')}style={{paddingBottom:30}}  />
-        <Text style={{paddingTop:20,fontSize:20,fontWeight:"bold",paddingBottom:20}}>Miekie K.</Text>
-        <Text style={{fontSize:20,fontWeight:'bold',paddingBottom:20}}>Help me to arrange party for my friend's Birthday</Text>
-        <Text style={{fontWeight:'bold',alignSelf:"flex-end"}}>Immediately</Text>
+        <Text style={{paddingTop:20,fontSize:20,fontWeight:"bold",paddingBottom:20}}>{gigdescription}</Text>
+        <Text style={{fontSize:20,fontWeight:'bold',paddingBottom:20}}>{gigservice}</Text>
+        <Text style={{fontSize:17,fontWeight:'bold',paddingBottom:20}}>{gigtitle}</Text>
         <View style={{flexDirection:"row",justifyContent:"space-between", width: "100%"}}>
-        <Text style={{color:"red",fontWeight:'bold',fontSize:16,alignSelf:'flex-start',paddingTop:20}}>$45/hr</Text>
-        <Text style={{fontWeight:'bold',fontSize:16,alignSelf:'flex-end',paddingTop:20}}>Negotiable</Text>
+        <Text style={{color:"red",fontWeight:'bold',fontSize:16,alignSelf:'flex-start',paddingTop:20}}></Text>
+        <Text style={{fontWeight:'bold',fontSize:16,alignSelf:'flex-end',paddingTop:20}}>Negotiable</Text>  
         </View>
-        <Text style={{fontSize:16,alignSelf:'right',paddingTop:20}}>Duration: 3 hours</Text>
-        <Text style={{fontSize:16,alignSelf:'right',paddingTop:20}}>Flexible</Text>
-        <Text style={{fontSize:16,alignSelf:'right',paddingTop:20}}>124 Street, USA</Text>
+
+        <View style={{alignSelf:"flex-start",fontSize:20,justifyContent: "space-between",height:"20%"}}>
+
+
+        <Text >{gigprice}</Text>
+        <Text>Duration: 3 hours</Text>
+        <Text >{(isDateTimeFlexible ===true) ?'flexible':'not flexible'}</Text>
+        <Text >124 Street, USA</Text>
+        <Text>{gigtime.toLocaleTimeString().slice(0,-6)} <AntDesign name="clockcircle" size={15} color="black" /></Text>
+
+        </View>
         <TextInput placeholder="Comments" value={title} onChangeText={setTitle} style={{fontSize: fontSize(15),height:verticalScale(100),width:undefined,alignSelf:'stretch',borderRadius:10,borderWidth:1,borderColor:"gray"}} />
-        <Text style={{paddingBottom:20}}></Text>
+        
         <Pressable
                 style={{
 
@@ -70,7 +79,7 @@ export default function ProfileScreen({ navigation }) {
 
 
 
-        </ScrollView>
+        {/* </ScrollView> */}
         </View>
        
         

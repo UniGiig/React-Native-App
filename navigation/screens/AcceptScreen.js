@@ -1,7 +1,10 @@
 // @ts-nocheck
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons, FontAwesome } from '@expo/vector-icons';
-export default function DetailsScreen({ navigation }) {
+export default function DetailsScreen({ navigation,route }) {
+    console.log(route)
+    const {gigtitle,gigdescription,gigservice,gigprice,gigtime} = route.params
+    
     return (
         <>
             <Pressable style={{ alignItems: 'center' }}>
@@ -16,17 +19,17 @@ export default function DetailsScreen({ navigation }) {
                 style={{ fontSize: 20, paddingTop: 1 }}> Dont worry, you wont be billed until your task is complete </Text>
 
             <Text
-                style={{ fontWeight: "bold", fontSize: 25, paddingTop: 25 }}>Party Help on Birthday</Text>
+                style={{ fontWeight: "bold", fontSize: 25, paddingTop: 25 }}>{gigdescription}</Text>
 
             <Text
-                style={{ fontSize: 15, paddingTop: 15}}> ⬛️ Thursday June 15, 2023</Text>
+                style={{ fontSize: 15, paddingTop: 15}}> ⬛️ {gigtitle}</Text>
             <Text
-                style={{ fontSize: 15, paddingTop: 15 }}>⬛️ 8:30 AM PDT</Text>
+                style={{ fontSize: 15, paddingTop: 15 }}>⬛️ {gigtime.toLocaleTimeString()}</Text>
             <Text
                 style={{ fontSize: 15, paddingTop: 15 }}>⬛️ 3 Hours</Text>
 
             <Text
-                style={{ fontSize: 15, paddingTop: 15, paddingBottom:20 }}>⬛️ $20/hr</Text>
+                style={{ fontSize: 15, paddingTop: 15, paddingBottom:20 }}>⬛️ {gigprice}</Text>
             <Text
                 style={{fontSize:15}}> ⬛️ Location</Text>
 

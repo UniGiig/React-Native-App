@@ -101,12 +101,9 @@ export default function PostScreen({ navigation }) {
     );
 }
 
-const styles = StyleSheet.create({
-    option: { fontSize: 20 }
-})
 */
 import * as React from 'react';
-import { View, Text, Image, ScrollView, Button,TextInput,time } from 'react-native';
+import { View, Text, Image, ScrollView, Button,TextInput,time,Pressable, Switch, useState,StyleSheet } from 'react-native';
 import Svg, { Path, Circle } from "react-native-svg";
 import { LinearGradient } from 'expo-linear-gradient';
 import Constants from 'expo-constants'
@@ -114,32 +111,38 @@ import * as Font from 'expo-font';
 import AppLoading from 'expo-app-loading';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
-import { Dimensions } from "react-native";
+import { DimensionsSwitch } from "react-native";
 import { AntDesign } from '@expo/vector-icons';
 import { Ionicons } from '@expo/vector-icons';
 import { FontAwesome } from '@expo/vector-icons';
+import apis from '../../api_services/apis.js';
+import {endpoints} from '../../api_services/endpoints.js'
+import Checkbox from 'expo-checkbox';
+import { fontSize } from '../constants/responsive.js';
+import DropDownPicker from 'react-native-dropdown-picker';
+
 
 // npm install --save react-native-safe-area
-
 export default function PostScreen({ navigation }) {
-    const [IsReady, SetIsReady] = React.useState(false);
-    const [date, setDate] = React.useState(new Date())
-    const LoadFonts = async () => {
-      await Font.loadAsync({
-        'Poppins': require('./Poppins-Regular.ttf'),
-      });
-      // await request(PERMISSIONS.IOS.LOCATION_ALWAYS);      
-    };
 
-    if (!IsReady) {
-      return (
-        <AppLoading
-          startAsync={LoadFonts}
-          onFinish={() => SetIsReady(true)}
-          onError={() => {}}
-        />
-      );
-    }
+    const [IsReady, SetIsReady] = React.useState(false)
+    const [gigtitle,SetGigTitle] = React.useState('');
+    const [gigdescription,Setgigdescription] = React.useState('');
+    const [gigservice,Setgigservice] = React.useState('');
+    const [gigprice,SetgigPrice] = React.useState(0);
+    const [date, setDate] = React.useState(new Date())
+    const [flexDate,setFlexDate]=React.useState(true)
+    const [isPriceNegotiable, setIsPriceNegotiable] = React.useState(false)
+    const [showNumber, setShowNumber] = React.useState(false)
+    const [showAddress, setShowAddress] = React.useState(false) 
+    
+    const [open, setOpen] = React.useState(false);
+    const [value, setValue] = React.useState(null);
+    const [items, setItems] = React.useState([
+    {label: 'Monhly', value: 'monthly'},
+    {label: 'weekly', value: 'weekly'},
+    {label: 'daily', value: 'daily'}
+  ]);
 
     return (
         <>
@@ -160,40 +163,159 @@ export default function PostScreen({ navigation }) {
             </View>
             <View style={{ flex: 1, alignItems: "center", position: "absolute", top: 25, left: 0, right: 0, marginLeft: "auto", marginRight: "auto"}}>
                 <Text style={{color: "#263238", fontSize: 18, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 600, lineHeight: 34, letterSpacing: 0.18}}>Post a Gig</Text>
-                <TextInput style={{width: 332, height: 60, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 25, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true}></TextInput>
-                <TextInput style={{width: 332, height: 96, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 25, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true}></TextInput>
-                <Text style={{color:'#000000',fontSize:13,fontFamily:'Poppins',fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Flexible with Date and Time <FontAwesome name="toggle-on" size={24} color="#F26647" /></Text>
+                <TextInput style={{width: 332, height: 60, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 25, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetGigTitle}></TextInput>
+                <TextInput style={{width: 332, height: 96, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 25, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigdescription}></TextInput>
+                <View style={{flexDirection:"row"}}>
+                <Text style={{color:'#000000',fontSize:13,fontFamily:'Poppins',fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Flexible with Date and Time </Text>
+                <Switch
+                value={flexDate}
+                onValueChange={()=>setFlexDate(!flexDate)}
+                
+                />
+                </View>
+               
                 {/* <Image source={require('../../Group1171276720.png')} style={{width:47,height:27,flexShrink:0}}  /> */}
                 <View style={{flexDirection:"row"}}>
-                <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Date/Time <AntDesign name="calendar" size={24} color="#F26647" /></Text>
-                {/* <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Time <AntDesign name="calendar" size={24} color="#F26647" /></Text> */}
-                <DateTimePicker
+                {/* <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Date/Time <AntDesign name="calendar" size={24} color="#F26647" /></Text>
+                <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Pxoppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Time <AntDesign name="calendar" size={24} color="#F26647" /></Text> */}
+
+                {Platform.OS == 'android' ?
+                    (<>
+                        <DateTimePicker
+                            mode="date"
+                            value={date}
+                            onChange={(event, date) => setDate(date)}
+                        />
+                        <DateTimePicker
+                            mode="time"
+                            value={time}
+                            onChange={(event, time) => setTime(time)}
+                        />
+                    </>)
+                    : (<>
+                        <DateTimePicker
                             mode="datetime"
                             value={date}
-                            onChange={(e, date) => setDate(date)}
+                            onChange={(event, date) => setDate(date)}
                         />
+                    </>)
+                }
+
+
+             
 
 
 
               
                 </View>
-                <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 10, paddingLeft: 15, paddingTop: 15}} placeholder="How often do you need the service?" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true}></TextInput>
+                <TextInput style={{width: 332, height: 45, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 30, paddingLeft: 15, paddingTop: 15}} placeholder="How often do you need the service??" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigservice}></TextInput>
+                <DropDownPicker
+                  open={open}
+                  placeholder='How often do you need this service?'
+                  value={Setgigservice}
+                  items={items}
+                  setOpen={setOpen}
+                  setValue={setValue}
+                  setItems={setItems}
+                  style={{marginTop:30}}
+                  />
+
+
+
+               
+
+
              
-                <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 10, paddingLeft: 15, paddingTop: 15}} placeholder="Price?" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true}></TextInput>
-                <Text style={{color:"#000",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right",paddingLeft:20}}>Negotiable                                                  <Ionicons name="checkbox" size={24} color="#F26647" /></Text>
+                <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 10, paddingLeft: 15, paddingTop: 15}} placeholder="Price?" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
+                <View style={styles.switches}>
+                    <Text style={{color:"#000",fontSize:fontSize(13),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right"}}>Price Negotiable </Text>
+                    <Switch
+                    value={isPriceNegotiable}
+                    onValueChange={()=>setIsPriceNegotiable(!isPriceNegotiable)}
+                    // style={{alignSelf: 'flex-end'}}
+                    />
+                </View>
               
-                <Text style={{color:"#000",fontSize:15,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right",paddingLeft:20}}>Show my number                               <FontAwesome name="toggle-on" size={24} color="#F26647" /></Text>
-                <Text style={{color:"#000",fontSize:15,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignItems:"right",alignContent:"right",alignSelf:"right",paddingLeft:20}}>Show Gig Address                             <FontAwesome name="toggle-on" size={24} color="#F26647" /></Text>
-                <Text onPress  ={() => {navigation.navigate('ReviewPost')}}>❌</Text>
-
-
-
-
-
-
-
-
+                <View style={styles.switches}>
+                    <Text style={{color:"#000",fontSize:fontSize(15),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right"}}>Show my number </Text>
+                    <Switch
+                    value={showNumber}
+                    onValueChange={()=>setShowNumber(!showNumber)}
+                    // style={{alignSelf: 'flex-end'}}
+                    />
+                </View>
                 
+                <View style={styles.switches}>
+                    <Text style={{color:"#000",fontSize:fontSize(15),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignItems:"right"}}>Show Gig Address </Text>
+                    <Switch
+                    value={showAddress}
+                    onValueChange={()=>setShowAddress(!showAddress)}
+                    // style={{alignSelf: 'flex-end'}}
+                    />
+                </View>                            
+                <Pressable
+                style={{
+
+                    paddingTop: 10,
+                    width: 319,
+                    height: 58,
+                    backgroundColor: '#F26647',
+                    //alignContent:"center",
+                    alignSelf:'center',
+                    alignItems:'center',
+                    borderRadius:11,
+                    marginTop:25,
+                    marginBottom:25,
+                    
+
+                }}
+                onPress={()=>{
+                    apis.postApiCall(endpoints.postGig,{
+                        
+                        title: gigtitle,
+                        category:gigdescription,
+                        address:gigservice,
+                        price:gigprice,
+                        isShowMobileNo:true,
+                        isShowLocation:true,
+                        dateTime:date,
+                        isDateTimeFlexible:flexDate,
+
+
+                        
+                    },{headers: {Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGE1ZDAyMzU1YmZhZTU2OGQ5MjEzOTMiLCJhY2NvdW50TGV2ZWwiOjEsImlhdCI6MTY4ODU4ODMyMywiZXhwIjoxNzA0MTQwMzIzfQ.0NJNmXAPEBVL1SRVq5JQuriEEqEkff5vGL6hloZZzDk"}},(res)=>{
+                        console.log('good');
+                        console.log(res)
+                    },(error)=>{
+                        if (error.response) {
+                            // The request was made and the server responded with a status code
+                            // that falls out of the range of 2xx
+                            console.log("Read this");
+                            console.log(error.response.data);
+                            console.log(error.response.status);
+                            console.log(error.response.headers);
+                          } else if (error.request) {
+                            // The request was made but no response was received
+                            // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
+                            // http.ClientRequest in node.js
+                            console.log("Serverside error");
+                            console.log(error.request);
+                          } else {
+                            console.log("Our problem");
+                            // Something happened in setting up the request that triggered an Error
+                            console.log('Error', error.message);
+                          }
+                    })
+                    navigation.navigate('ReviewPost', {gigtitle,gigdescription,gigservice,gigprice,gigtime: new Date(),isDateTimeFlexible:flexDate})
+                }}
+
+            >
+
+                <Text style={{fontSize:25, alignItems:"center"}} >Next</Text>
+            </Pressable>
+                
+                <Text>❌</Text>
+
 
 
 
@@ -202,3 +324,12 @@ export default function PostScreen({ navigation }) {
         </>
     );
 }
+
+const styles = StyleSheet.create({
+    option: { fontSize: 20 },
+    switches: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: "55%"
+    }
+})

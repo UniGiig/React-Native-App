@@ -81,28 +81,34 @@ export default function HomeScreen({ navigation }) {
     {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Tutoring',
-      isSelected: false
+      isSelected: false,
+      source: '../../003_teaching.png'
     },
     {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Sports Coaching',
-      isSelected: false
+      isSelected: false,
+      source:'../../003_coaching.png'
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Baby/Pet Care',
-      isSelected: false
+      isSelected: false,
+      source:'../../003_coaching.png'
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Driving',
-      isSelected: false
+      isSelected: false,
+      source:'../../003_coaching.png'
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Party Helper',
-      isSelected: false
+      isSelected: false,
+      source:'../../003_coaching.png'
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Art/Music',
-      isSelected: false
+      isSelected: false,
+      source:'../../003_coaching.png'
     },
   ])
 
@@ -172,8 +178,8 @@ export default function HomeScreen({ navigation }) {
 
     >
 
-      <MaterialIcons name="house" size={60} color="black" />
-      {/* <Image resizeMode="contain" source={{uri:"https://w7.pngwing.com/pngs/407/726/png-transparent-cartoon-school-cartoon-child-child-photography-hand-thumbnail.png"}}/> */}
+      <Image resizeMode="contain" source={{uri: item.source}}/>
+      {/* <Image resizeMode="contain" source={require(item.source)}  /> */}
       <Text style={styles.textStyle}>{item.title}</Text>
     </Pressable>
   }, [])
@@ -194,9 +200,7 @@ export default function HomeScreen({ navigation }) {
       <Text style={{ fontSize: 30, fontWeight: "bold" }}>
         25 students are available nearby!
       </Text>
-      <Text style={{ paddingLeft: 200, fontSize: 25, fontWeight: "bold" }}>
-        Post a Gig
-      </Text>
+      
       <Text style={{ fontSize: 20 }}>Choose a category</Text>
 
 
@@ -207,8 +211,25 @@ export default function HomeScreen({ navigation }) {
         contentContainerStyle={{ alignItems: 'center' }}
         renderItem={renderItem}
         keyExtractor={item => item.id}
-        columnWrapperStyle={{width: "50%"}}
       />
+      <Pressable
+                style={{
+
+                    paddingTop: 10,
+                    width: 300,
+                    height: 50,
+                    backgroundColor: 'red',
+                    //alignContent:"center",
+                    alignSelf:'center',
+                    alignItems:'center',
+                    borderRadius:60,
+
+                }}
+
+            >
+
+                <Text style={{fontSize:25, alignItems:"center"}}onPress  ={() => {navigation.navigate('PostScreen')}} >Next</Text>
+            </Pressable>
 
 
 
@@ -218,8 +239,8 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   boxContainer: {
-    width:"50%",
     height: 100,
+    width:"42%",
     shadowColor: "#000",
     shadowOffset: {
       width: 0,
@@ -229,9 +250,7 @@ const styles = StyleSheet.create({
     shadowRadius: 10.32,
 
     elevation: 16,
-    width:50,
-    margin: 10,
-    // paddingHorizontal: 50,
+    margin: "4%",
     backgroundColor: "#F26647",
     borderRadius: 10,
     alignItems: 'center',

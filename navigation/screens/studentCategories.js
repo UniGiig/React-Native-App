@@ -191,13 +191,11 @@ export default function StudentCategories({ navigation }) {
           <Entypo name="location-pin" size={20} color="black" />
         </Text> */}
       </View>
-      <Text style={{ fontSize: 30, fontWeight: "bold" }}>
-        25 students are available nearby!
+    
+      <Text style={{ fontSize: 25, fontWeight: "bold" }}>
+        Pick Gigs you are interested in(Select all that apply)
       </Text>
-      <Text style={{ paddingLeft: 150, fontSize: 25, fontWeight: "bold" }}>
-        Pick Gigs you are interested in
-      </Text>
-      <Text style={{ fontSize: 20 }}>Select all that apply</Text>
+      
 
 
       <FlatList
@@ -226,7 +224,7 @@ export default function StudentCategories({ navigation }) {
 
             >
 
-                <Text style={{fontSize:25, alignItems:"center"}}>Finish</Text>
+                <Text style={{fontSize:25, alignItems:"center"}} >Next</Text>
             </Pressable>
 
 
