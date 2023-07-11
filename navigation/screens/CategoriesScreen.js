@@ -82,33 +82,33 @@ export default function HomeScreen({ navigation }) {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Tutoring',
       isSelected: false,
-      source: '../../003_teaching.png'
+      source: require('../../003_teaching.png')
     },
     {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Sports Coaching',
       isSelected: false,
-      source:'../../003_coaching.png'
+      source:require('../../003_coaching.png')
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Baby/Pet Care',
       isSelected: false,
-      source:'../../003_coaching.png'
+      source:require('../../004-baby.png')
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Driving',
       isSelected: false,
-      source:'../../003_coaching.png'
+      source:require('../../002-hands.png')
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Party Helper',
       isSelected: false,
-      source:'../../003_coaching.png'
+      source:require('../../005-elf.png')
     }, {
       id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
       title: 'Art/Music',
       isSelected: false,
-      source:'../../003_coaching.png'
+      source:require('../../001-musical-notes.png')
     },
   ])
 
@@ -178,7 +178,7 @@ export default function HomeScreen({ navigation }) {
 
     >
 
-      <Image resizeMode="contain" source={{uri: item.source}}/>
+      <Image resizeMode="contain" source={item.source}/>
       {/* <Image resizeMode="contain" source={require(item.source)}  /> */}
       <Text style={styles.textStyle}>{item.title}</Text>
     </Pressable>

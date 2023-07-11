@@ -135,6 +135,10 @@ export default function PostScreen({ navigation }) {
     const [isPriceNegotiable, setIsPriceNegotiable] = React.useState(false)
     const [showNumber, setShowNumber] = React.useState(false)
     const [showAddress, setShowAddress] = React.useState(false) 
+    const [enddate, setEndDate] = React.useState(new Date())
+    const [endtime, setEndTime] = React.useState(new Date())
+
+
     
     const [open, setOpen] = React.useState(false);
     const [value, setValue] = React.useState(null);
@@ -163,8 +167,8 @@ export default function PostScreen({ navigation }) {
             </View>
             <View style={{ flex: 1, alignItems: "center", position: "absolute", top: 25, left: 0, right: 0, marginLeft: "auto", marginRight: "auto"}}>
                 <Text style={{color: "#263238", fontSize: 18, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 600, lineHeight: 34, letterSpacing: 0.18}}>Post a Gig</Text>
-                <TextInput style={{width: 332, height: 60, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 25, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetGigTitle}></TextInput>
-                <TextInput style={{width: 332, height: 96, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 25, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigdescription}></TextInput>
+                <TextInput style={{width: 332, height: 60, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetGigTitle}></TextInput>
+                <TextInput style={{width: 332, height: 96, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigdescription}></TextInput>
                 <View style={{flexDirection:"row"}}>
                 <Text style={{color:'#000000',fontSize:13,fontFamily:'Poppins',fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Flexible with Date and Time </Text>
                 <Switch
@@ -176,10 +180,12 @@ export default function PostScreen({ navigation }) {
                
                 {/* <Image source={require('../../Group1171276720.png')} style={{width:47,height:27,flexShrink:0}}  /> */}
                 <View style={{flexDirection:"row"}}>
+                <Text style={{fontSize:13,fontWeight:500}}>Start Time</Text>
                 {/* <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Date/Time <AntDesign name="calendar" size={24} color="#F26647" /></Text>
                 <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Pxoppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Time <AntDesign name="calendar" size={24} color="#F26647" /></Text> */}
 
                 {Platform.OS == 'android' ?
+                
                     (<>
                         <DateTimePicker
                             mode="date"
@@ -200,15 +206,42 @@ export default function PostScreen({ navigation }) {
                         />
                     </>)
                 }
+                
 
 
-             
-
+         
 
 
               
                 </View>
-                <TextInput style={{width: 332, height: 45, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 30, paddingLeft: 15, paddingTop: 15}} placeholder="How often do you need the service??" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigservice}></TextInput>
+                <View style={{flexDirection:"row"}}>
+                    <Text style={{fontSize:13,fontWeight:500}}>End Time</Text>
+                {Platform.OS == 'android' ?
+                    (<>
+                        <DateTimePicker
+                            mode="date"
+                            value={enddate}
+                            onChange={(event, enddate) => setEndDate(enddate)}
+                        />
+                        <DateTimePicker
+                            mode="time"
+                            value={time}
+                            onChange={(event, endtime) => setEndTime(endtime)}
+                        />
+                    </>)
+                    : (<>
+                        <DateTimePicker
+                            mode="datetime"
+                            value={date}
+                            onChange={(event, enddate) => setEndDate(enddate)}
+                        />
+                    </>)
+                }
+
+
+
+                </View>
+             
                 <DropDownPicker
                   open={open}
                   placeholder='How often do you need this service?'
@@ -217,7 +250,7 @@ export default function PostScreen({ navigation }) {
                   setOpen={setOpen}
                   setValue={setValue}
                   setItems={setItems}
-                  style={{marginTop:30}}
+                  style={{width:332,height:45,flexShrink:0,borderRadius:8,borderWidth:1,borderStyle:"solid",borderColor:"rgba(0, 0, 0, 0.22)",marginTop:15,marginLeft:30,paddingLeft:15,paddingTop:15}}
                   />
 
 
@@ -226,7 +259,7 @@ export default function PostScreen({ navigation }) {
 
 
              
-                <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 10, paddingLeft: 15, paddingTop: 15}} placeholder="Price?" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
+                <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Price $" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
                 <View style={styles.switches}>
                     <Text style={{color:"#000",fontSize:fontSize(13),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right"}}>Price Negotiable </Text>
                     <Switch
@@ -256,7 +289,7 @@ export default function PostScreen({ navigation }) {
                 <Pressable
                 style={{
 
-                    paddingTop: 10,
+                    paddingTop: 15,
                     width: 319,
                     height: 58,
                     backgroundColor: '#F26647',
@@ -264,7 +297,7 @@ export default function PostScreen({ navigation }) {
                     alignSelf:'center',
                     alignItems:'center',
                     borderRadius:11,
-                    marginTop:25,
+                    marginTop:15,
                     marginBottom:25,
                     
 
@@ -280,6 +313,8 @@ export default function PostScreen({ navigation }) {
                         isShowLocation:true,
                         dateTime:date,
                         isDateTimeFlexible:flexDate,
+                        enddate:enddate
+
 
 
                         
@@ -305,8 +340,11 @@ export default function PostScreen({ navigation }) {
                             // Something happened in setting up the request that triggered an Error
                             console.log('Error', error.message);
                           }
+
+                          
                     })
-                    navigation.navigate('ReviewPost', {gigtitle,gigdescription,gigservice,gigprice,gigtime: new Date(),isDateTimeFlexible:flexDate})
+                    
+                    navigation.navigate('ReviewPost', {gigtitle,gigdescription,gigservice,gigprice,date,isDateTimeFlexible:flexDate})
                 }}
 
             >

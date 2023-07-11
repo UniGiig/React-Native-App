@@ -22,32 +22,45 @@ import {verticalScale } from '../constants/responsive';
 
 
 export default function ProfileScreen({ navigation,route}) {
-      const {gigtitle,gigdescription,gigservice,gigprice,gigtime,isDateTimeFlexible} = route.params
+      const {gigtitle,gigdescription,gigservice,gigprice,date,isDateTimeFlexible} = route.params
       const [title, setTitle] = useState('')
     return (
         <View style={{paddingRight:20,paddingLeft:20,alignItems:"center"}} >
         {/* <ScrollView contentContainerStyle={{alignItems: 'center'}}> */}
-        <Text style={{fontWeight:"bold",fontSize:30,paddingBottom:30}}>Review</Text>
-        <Image source={require('../../Ellipse11126.png')}style={{paddingBottom:30}}  />
-        <Text style={{paddingTop:20,fontSize:20,fontWeight:"bold",paddingBottom:20}}>{gigdescription}</Text>
-        <Text style={{fontSize:20,fontWeight:'bold',paddingBottom:20}}>{gigservice}</Text>
-        <Text style={{fontSize:17,fontWeight:'bold',paddingBottom:20}}>{gigtitle}</Text>
+        <Text style={{fontWeight:"bold",fontSize:30,paddingBottom:30,paddingTop:10}}>Review</Text>
+        <Image source={require('../../Ellipse11126.png')}    />
+        <Text style={{paddingTop:20,fontSize:20,fontWeight:"bold",paddingBottom:1}}>{gigdescription}</Text>
+        <Text style={{fontSize:20,fontWeight:'bold',paddingBottom:10}}>{gigservice}</Text>
+        <Text style={{fontSize:17,fontWeight:'bold',paddingBottom:10}}>{gigtitle}</Text>
         <View style={{flexDirection:"row",justifyContent:"space-between", width: "100%"}}>
-        <Text style={{color:"red",fontWeight:'bold',fontSize:16,alignSelf:'flex-start',paddingTop:20}}></Text>
-        <Text style={{fontWeight:'bold',fontSize:16,alignSelf:'flex-end',paddingTop:20}}>Negotiable</Text>  
+        <Text style={{color:"red",fontWeight:'bold',fontSize:16,alignSelf:'flex-start'}}></Text>
+        
         </View>
 
-        <View style={{alignSelf:"flex-start",fontSize:20,justifyContent: "space-between",height:"20%"}}>
+        <View style={{alignSelf:"flex-start",fontSize:20,justifyContent: "space-between",height:"20%",marginBottom:30,paddingBottom:30}}>
+
+        <View style={{flexDirection:"row",fontSize:20,paddingBottom:15}}>
+        <Text style={{fontSize:20,paddingBottom:15,fontWeight:700,letterSpacing:0.16,color:'rgba(242,101,72,1)'}}>{gigprice}$/hr</Text>
+        <Text style={{fontSize:20,paddingBottom:15,fontWeight:"bold"}}>{(isDateTimeFlexible ===true) ?'     Negotiable':'    not Negotiable'}</Text>
+            
+            
+        </View>   
 
 
-        <Text >{gigprice}</Text>
-        <Text>Duration: 3 hours</Text>
-        <Text >{(isDateTimeFlexible ===true) ?'flexible':'not flexible'}</Text>
-        <Text >124 Street, USA</Text>
-        <Text>{gigtime.toLocaleTimeString().slice(0,-6)} <AntDesign name="clockcircle" size={15} color="black" /></Text>
+        
+        <Text style={{fontSize:20,paddingBottom:15}}>Duration: 3 hours</Text>
+
+        <View style={{flexDirection:"row",fontSize:20,fontWeight:400,lineHeight:34,letterSpacing:0.13,paddingBottom:20}}>
+       
+        <Text style={{fontSize:20}}>{date.toLocaleDateString()}<AntDesign name="calendar" size={24} color="black" />                          </Text>
+        <Text style={{fontSize:20}}>{date.toLocaleTimeString().slice(0,-6)} <AntDesign name="clockcircle" size={24} color="black" /></Text>
+        </View>
+        <Text style={{fontSize:20}}><Entypo name="map" size={20} color="black" /> 124 Street, USA</Text>
+
+        
 
         </View>
-        <TextInput placeholder="Comments" value={title} onChangeText={setTitle} style={{fontSize: fontSize(15),height:verticalScale(100),width:undefined,alignSelf:'stretch',borderRadius:10,borderWidth:1,borderColor:"gray"}} />
+        <TextInput placeholder="Comments" value={title} onChangeText={setTitle} style={{marginTop:15,marginBottom:15,fontSize: fontSize(15),height:verticalScale(100),width:undefined,alignSelf:'stretch',borderRadius:10,borderWidth:1,borderColor:"gray",paddingLeft:10}} />
         
         <Pressable
                 style={{
@@ -55,11 +68,14 @@ export default function ProfileScreen({ navigation,route}) {
                     paddingTop: 10,
                     width: 300,
                     height: 50,
-                    backgroundColor: 'red',
+                    backgroundColor: '#F26647',
                     //alignContent:"center",
                     alignSelf:'center',
                     alignItems:'center',
-                    borderRadius:60,
+                    borderRadius:11,
+                    marginTop:15,
+                    
+                    
                     
 
                 }}
