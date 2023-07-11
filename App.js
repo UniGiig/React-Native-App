@@ -1,14 +1,23 @@
-import { StrictMode } from 'react';
-import Routes from './src/navigator/Routes';
-import { StateContextProvider } from './StateContext';
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+import HomeScreen from "./src/HomeScreen"
+
 
 export default function App() {
-
   return (
-    <StrictMode>
-        <StateContextProvider>
-            <Routes />
-        </StateContextProvider>
-    </StrictMode>
+    <View style={styles.container}>
+      <HomeScreen/>
+      
+      <StatusBar style="auto" />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff'
+  }
+});
+
+

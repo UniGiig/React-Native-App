@@ -6,36 +6,18 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
-    "clean": "rm -rf node_modules\nnpm cache clean --force\nnpm install\nwatchman watch-del-all\nrm -fr $TMPDIR/haste-map-*\nrm -rf $TMPDIR/metro-cache\nexpo start --clear"
+    "web": "expo start --web"
   },
   "dependencies": {
-    "@expo/vector-icons": "^13.0.0",
-    "@expo/webpack-config": "^18.0.1",
-    "@react-navigation/bottom-tabs": "^6.5.7",
-    "@react-navigation/material-top-tabs": "^6.6.2",
-    "@react-navigation/native": "^6.1.6",
-    "@react-navigation/native-stack": "^6.9.12",
-    "@twotalltotems/react-native-otp-input": "^1.3.11",
     "expo": "~48.0.18",
-    "expo-auth-session": "~4.0.3",
-    "expo-checkbox": "~2.3.1",
-    "expo-crypto": "~12.2.1",
-    "expo-dev-client": "~2.2.1",
-    "expo-image-picker": "~14.1.1",
+    "expo-app-loading": "^2.1.1",
+    "expo-font": "~11.1.1",
+    "expo-linear-gradient": "~12.1.2",
+    "expo-location": "~15.1.1",
     "expo-status-bar": "~1.4.4",
-    "expo-web-browser": "~12.1.1",
-    "firebase": "^9.22.1",
     "react": "18.2.0",
-    "react-dom": "18.2.0",
     "react-native": "0.71.8",
-    "react-native-dropdown-select-list": "^2.0.4",
-    "react-native-pager-view": "6.1.2",
-    "react-native-safe-area-context": "4.5.0",
-    "react-native-screens": "~3.20.0",
-    "react-native-tab-view": "^3.5.1",
-    "react-native-web": "~0.18.10",
-    "expo-updates": "~0.16.4"
+    "react-native-svg": "13.4.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"
