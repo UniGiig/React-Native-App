@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useEffect, useCallback } from "react";
 import {SafeAreaView, StyleSheet, TextInput} from 'react-native';
 import React from 'react';
+import { ScrollView } from "react-native-gesture-handler";
 
 
   
@@ -14,9 +15,10 @@ export default function HiremeScreen({ navigation }) {
 
     
     return (
-        <View>
+        <ScrollView>
+        <View style={{marginLeft:20}}>
 
-            <Text style={{fontSize:30,paddingTop:30}}>Why Hire You?</Text>
+            <Text style={{fontSize:25,fontFamily:"Mazzard",paddingTop:30,fontWeight:600,lineHeight:34,letterSpacing:0.25}}>Why Hire You ?</Text>
             <Text style={{paddingTop:20,color:'gray',fontSize:15}}>Tell us about yourself, your skills etc.</Text>
             {/* <Image source={require('../Problemsolving-pana 1.png')}/> */} 
             <TextInput
@@ -27,34 +29,41 @@ export default function HiremeScreen({ navigation }) {
              maxLength={40}
              style={{padding:10}}
              />
-             <Image source={require('../../question_mark.png')}  />
-
-            
-            <Pressable
+             <Image style={{alignSelf:"center",width:187,height:187}} source={require('../../question_mark.png')}  />
+             <TextInput style={{width: 310, height: 319, flexShrink: 0, borderRadius: 9, marginRight:15,borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingTop: 15,alignSelf:"center"}} placeholder="Type Here" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true}></TextInput>
+             <Pressable
                 style={{
 
                     paddingTop: 10,
                     width: 300,
                     height: 50,
-                    backgroundColor: 'orange',
+                    backgroundColor: '#F26647',
                     //alignContent:"center",
                     alignSelf:'center',
                     alignItems:'center',
-                    borderRadius:60
+                    borderRadius:11,
+                    marginTop:15,
+                    
+                    
+                    
 
                 }}
 
             >
 
-                <Text style={{fontSize:25, alignItems:"center"}}>Next</Text>
+                <Text style={{fontSize:25, alignItems:"center",color:'white'}}>Agree & Sign Up</Text>
             </Pressable>
 
+
+            
+           
 
 
 
 
 
         </View>
+        </ScrollView>
         
         
     );

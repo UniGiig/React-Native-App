@@ -120,12 +120,12 @@ import {endpoints} from '../../api_services/endpoints.js'
 import Checkbox from 'expo-checkbox';
 import { fontSize } from '../constants/responsive.js';
 import DropDownPicker from 'react-native-dropdown-picker';
-
-
+import { useEffect, useCallback } from "react";
+import { Entypo } from '@expo/vector-icons';
 // npm install --save react-native-safe-area
 export default function PostScreen({ navigation }) {
 
-    const [IsReady, SetIsReady] = React.useState(false)
+    const [IsReady, SetIsReady] = React.useState(false);
     const [gigtitle,SetGigTitle] = React.useState('');
     const [gigdescription,Setgigdescription] = React.useState('');
     const [gigservice,Setgigservice] = React.useState('');
@@ -137,6 +137,7 @@ export default function PostScreen({ navigation }) {
     const [showAddress, setShowAddress] = React.useState(false) 
     const [enddate, setEndDate] = React.useState(new Date())
     const [endtime, setEndTime] = React.useState(new Date())
+
 
 
     
@@ -215,7 +216,7 @@ export default function PostScreen({ navigation }) {
               
                 </View>
                 <View style={{flexDirection:"row"}}>
-                    <Text style={{fontSize:13,fontWeight:500}}>End Time</Text>
+                    <Text style={{fontSize:13,fontWeight:500}}>  End Time</Text>
                 {Platform.OS == 'android' ?
                     (<>
                         <DateTimePicker
@@ -280,6 +281,7 @@ export default function PostScreen({ navigation }) {
                 
                 <View style={styles.switches}>
                     <Text style={{color:"#000",fontSize:fontSize(15),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignItems:"right"}}>Show Gig Address </Text>
+                    
                     <Switch
                     value={showAddress}
                     onValueChange={()=>setShowAddress(!showAddress)}

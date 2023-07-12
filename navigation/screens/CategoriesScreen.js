@@ -193,7 +193,7 @@ export default function HomeScreen({ navigation }) {
       <Text >You are in</Text>
       <View style={{ flexDirection: "row" }}>
         <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
-          {address}
+          {address}\
           <Entypo name="location-pin" size={20} color="black" />
         </Text>
       </View>

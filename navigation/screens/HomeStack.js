@@ -7,6 +7,7 @@ import StudentCategories from './studentCategories.js'
 import ReviewPost from './reviewpost.js'
 import PostScreen from './PostScreen.js';
 import AcceptScreen from './AcceptScreen.js';
+import SetupScreen from './setupprofile.js';
 
 const Stack = createNativeStackNavigator()
 
@@ -20,6 +21,7 @@ export default function HomeStack() {
             <Stack.Screen name='ReviewPost' component={ReviewPost}/>
             <Stack.Screen name='PostScreen' component={PostScreen}/>
             <Stack.Screen name='AcceptScreen' component={AcceptScreen}/>
+            <Stack.Screen name='SetupScreen' component={SetupScreen}/>
         </Stack.Navigator>
     )
 }
