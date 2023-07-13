@@ -1,4 +1,4 @@
-// forgot password
+// TODO: forgot password
 import * as React from "react";
 import { View, Text, Image, TextInput, TouchableOpacity, Pressable, StatusBar, Dimensions, Platform, KeyboardAvoidingView } from "react-native";
 import Svg, { Path } from "react-native-svg";

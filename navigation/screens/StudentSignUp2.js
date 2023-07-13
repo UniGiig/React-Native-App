@@ -1,4 +1,4 @@
-// privacy policy and terms of service
+// TODO: privacy policy and terms of service
 import * as React from "react";
 import { Platform, View, Text, Image, ScrollView, TouchableOpacity, Pressable, Animated, Dimensions, StatusBar } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -143,7 +143,7 @@ export default function StudentSignUp2({navigation, route}) {
                         <View style={{flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", marginLeft: 30, marginTop: 10, columnGap: 20, rowGap: 20, marginBottom: 10}}>
                             {
                                 categories.map((categoryInfo, index) => {
-                                    selectedCategories[categoryInfo.title.toLowerCase().replace(/[\W_]+/g,"_")] = categoryInfo.clickFunctions[0];
+                                    selectedCategories[categoryInfo.title.toLowerCase().replace(/[\W_]+/g, "_")] = categoryInfo.clickFunctions[0];
                                     if (categoryInfo.wide) {
                                         return (
                                             <Pressable onPress={(e) => {categoryInfo.clickFunctions[1](!categoryInfo.clickFunctions[0])}}>

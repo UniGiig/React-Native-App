@@ -1,4 +1,4 @@
-// resend code, error message for otp
+// TODO: resend code, error message for otp
 import * as React from "react";
 import { View, Text, Image, TextInput, TouchableOpacity, Pressable, StatusBar, KeyboardAvoidingView, Dimensions, Keyboard } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
