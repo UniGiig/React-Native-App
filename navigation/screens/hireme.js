@@ -27,7 +27,7 @@ export default function HiremeScreen({ navigation }) {
              multiline
              numberOfLines={10}
              maxLength={40}
-             style={{padding:10}}
+             style={{}}
              />
              <Image style={{alignSelf:"center",width:187,height:187}} source={require('../../question_mark.png')}  />
              <TextInput style={{width: 310, height: 319, flexShrink: 0, borderRadius: 9, marginRight:15,borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingTop: 15,alignSelf:"center"}} placeholder="Type Here" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true}></TextInput>

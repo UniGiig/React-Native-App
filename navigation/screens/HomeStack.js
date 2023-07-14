@@ -8,7 +8,8 @@ import ReviewPost from './reviewpost.js'
 import PostScreen from './PostScreen.js';
 import AcceptScreen from './AcceptScreen.js';
 import SetupScreen from './setupprofile.js';
-
+import ReviewStudent from './reviewstudent.js';
+import PhoneNumber from './verifyPhoneNumber.js';
 const Stack = createNativeStackNavigator()
 
 export default function HomeStack() {
@@ -22,6 +23,8 @@ export default function HomeStack() {
             <Stack.Screen name='PostScreen' component={PostScreen}/>
             <Stack.Screen name='AcceptScreen' component={AcceptScreen}/>
             <Stack.Screen name='SetupScreen' component={SetupScreen}/>
+            <Stack.Screen name='ReviewStudent'component={ReviewStudent}/>
+            <Stack.Screen name = 'PhoneNumber' component={PhoneNumber} />
         </Stack.Navigator>
     )
 }
