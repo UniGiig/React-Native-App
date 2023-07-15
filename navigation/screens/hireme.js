@@ -51,7 +51,7 @@ export default function HiremeScreen({ navigation }) {
 
             >
 
-                <Text style={{fontSize:25, alignItems:"center",color:'white'}}>Agree & Sign Up</Text>
+                <Text style={{fontSize:25, alignItems:"center",color:'white'}} onPress  ={() => {navigation.navigate('ReviewStudent')}}>Agree & Sign Up</Text>
             </Pressable>
 
 

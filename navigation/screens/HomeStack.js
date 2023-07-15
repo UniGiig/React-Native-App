@@ -10,11 +10,17 @@ import AcceptScreen from './AcceptScreen.js';
 import SetupScreen from './setupprofile.js';
 import ReviewStudent from './reviewstudent.js';
 import PhoneNumber from './verifyPhoneNumber.js';
+import { useSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context';
+import { View } from 'react-native';
+
+
 const Stack = createNativeStackNavigator()
 
 export default function HomeStack() {
+    const insets = useSafeAreaInsets();
     return (
-        <Stack.Navigator initialRouteName='Home'>
+        <SafeAreaProvider style={{marginTop: 10}}>
+        <Stack.Navigator initialRouteName='Home'screenOptions={{headerShown: false}}>
             <Stack.Screen name='Home' component={HomeScreen} />
             <Stack.Screen name='Categories' component={CategoriesScreen} />
             <Stack.Screen name='Hireme' component={HiremeScreen}/>
@@ -22,9 +28,11 @@ export default function HomeStack() {
             <Stack.Screen name='ReviewPost' component={ReviewPost}/>
             <Stack.Screen name='PostScreen' component={PostScreen}/>
             <Stack.Screen name='AcceptScreen' component={AcceptScreen}/>
-            <Stack.Screen name='SetupScreen' component={SetupScreen}/>
+            <Stack.Screen name='SetupScreen' component={SetupScreen}/> 
+            
             <Stack.Screen name='ReviewStudent'component={ReviewStudent}/>
             <Stack.Screen name = 'PhoneNumber' component={PhoneNumber} />
         </Stack.Navigator>
+        </SafeAreaProvider>
     )
 }

@@ -36,10 +36,13 @@ export default function SetupScreen({ navigation, route }) {
     const [blurDisplay, setBlurDisplay] = React.useState(-999999);
     const [bottomSheetOpen, setBottomSheetOpen] = React.useState(false);
     const [otp, setOtp] = React.useState("");
-    const [email, setEmail] = React.useState("lol@lol.edu");
+    const [email, setEmail] = React.useState("+1 408-382-4927");
 
     async function submitOTP(e) {
         console.log(Number(otp));
+        navigation.navigate('Hireme')
+
+
     }
 
     const sheetRef = React.useRef(null);
@@ -80,8 +83,8 @@ export default function SetupScreen({ navigation, route }) {
         <>
             <View style={{marginLeft:20, zIndex: 999999}}>
 
-            <Text style={{color:"#263238",fontSize:25,fontFamily:"Maxxard",fontWeight:600,lineHeight:34,letterSpacing:0.25,paddingTop:25}}>Setup Profile</Text>
-            <Text style={{color:"rgba(26,28,31,0.58)",fontSize:13,fontFamily:"Poppins",fontWeight:400,lineHeight:27}}>This information needs to be accurate</Text>
+            <Text style={{color:"#263238",fontSize:25,fontWeight:600,lineHeight:34,letterSpacing:0.25,paddingTop:25}}>Setup Profile</Text>
+            <Text style={{color:"rgba(26,28,31,0.58)",fontSize:13,fontWeight:400,lineHeight:27}}>This information needs to be accurate</Text>
             <View style={{lexDirection:"row",justifyContent:"center"}}>
             <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  />
             <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
@@ -132,20 +135,12 @@ export default function SetupScreen({ navigation, route }) {
                         <View style={{width: Dimensions.get("window").widths, height: 650, borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: 75}}>
                             <View style={{width: 191, height: 191, borderRadius: 191, backgroundColor: "rgba(0, 0, 0, 0.05)", justifyContent: "center", alignItems: "center"}}>
                                 <View>
-                                    <Svg width={100} height={80} viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <Path d="M4.279 4.464V.644a3.82 3.82 0 00-3.82 3.82h3.82zm91.671 0h3.82a3.82 3.82 0 00-3.82-3.82v3.82zM4.279 8.284H95.95V.644H4.279v7.64zm87.851-3.82V65.58h7.64V4.464h-7.64zm-6.366 67.48h-71.3v7.64h71.3v-7.64zM8.098 65.58V4.464H.458V65.58h7.64zm6.366 6.366a6.368 6.368 0 01-6.366-6.366H.458a14.005 14.005 0 0014.006 14.005v-7.64zm77.666-6.366a6.368 6.368 0 01-6.366 6.366v7.639A14.005 14.005 0 0099.77 65.579h-7.64z"
-                                        fill="#EC3229" />
-                                        <Path d="M5.162 5.264L50.114 49.29 93.551 6.274" stroke="#EC3229" strokeWidth={8.5} strokeLinecap="round" strokeLinejoin="round" />
-                                    </Svg>
-                                    <Svg width={25} height={26} viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg" style={{position: "absolute", top: -10, right: -10}}>
-                                        <Circle cx={12.4419} cy={12.7674} r={12.3953} fill="#fff" />
-                                    </Svg>
-                                    <Svg width={6} height={11} viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg" style={{position: "absolute", top: -2.5, right: 0}}>
-                                        <Path d="M3.065 3.53l-1.59.72-.99-2.235L3.8.5h1.905V11h-2.64V3.53z" fill="#EC3229" />
+                                    <Svg width={103} height={103} viewBox="0 0 103 103" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <Path d="M47.208 68.667a4.292 4.292 0 000 8.583h8.584a4.291 4.291 0 100-8.583h-8.584zM38.625 8.583A12.875 12.875 0 0025.75 21.458v60.084a12.875 12.875 0 0012.875 12.875h25.75A12.875 12.875 0 0077.25 81.542V21.458A12.875 12.875 0 0064.375 8.583h-25.75zm-4.292 12.875a4.292 4.292 0 014.292-4.291h25.75a4.292 4.292 0 014.292 4.291v60.084a4.292 4.292 0 01-4.292 4.291h-25.75a4.292 4.292 0 01-4.292-4.291V21.458z" fill="#EC3229" />
                                     </Svg>
                                 </View>
                             </View>
-                            <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, fontFamily: "PoppinsRegular", lineHeight: 27, paddingTop: 30}}>Please enter the 6 digit code sent to{"\n"}{email}</Text>
+                            <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, lineHeight: 27, paddingTop: 30}}>Please enter the 6 digit code sent to{"\n"}{email}</Text>
                             <View style={{ flexDirection: "row", paddingTop: 30 }}>
                                 <OtpInputs
                                     handleChange={setOtp}
@@ -155,7 +150,7 @@ export default function SetupScreen({ navigation, route }) {
                                     inputStyles={{textAlign: "center", width: 46, height: 49, borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.28)", marginRight: 7}}
                                 />
                             </View>
-                            <Text style={{color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: 500, lineHeight: 27, textDecorationLine: "underline", paddingTop: 30, paddingBottom: 30}}>Resend Code</Text>
+                            <Text style={{color: "#000", textAlign: "center", fontSize: 14,  fontWeight: 500, lineHeight: 27, textDecorationLine: "underline", paddingTop: 30, paddingBottom: 30}}>Resend Code</Text>
                             <TouchableOpacity onPress={submitOTP}>
                                 <LinearGradient colors={["#F26647", "#E91B1B"]} style={{borderRadius: 11, width: 319, height: 58.748, justifyContent: "center", alignItems: "center"}} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
                                     <Svg width={50} height={19} viewBox="0 0 50 19" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -18,7 +18,13 @@ export default function ReviewStudent({ navigation }) {
         <ScrollView>
         <View style={{marginLeft:20,marginRight:20}}>
 
+        <View style={{lexDirection:"row",justifyContent:"center"}}>
         <Image style={{alignSelf:"center",width:93,height:93,marginTop:100}} source={require('../../teenyicons_tick-circle-solid.png')}  />
+            <Image style={{position:"relative",alignSelf:"center",bottom:150,right:-10}}source={require('../../groupdots.png')}  />
+
+            </View>
+
+        
         <Text style={{textAlign:"center",color: 'rgba(0, 0, 0, 0.75)', fontSize: 21, fontFamily: 'Poppins', fontWeight: '600',lineHeight: 31, wordWrap: 'break-word'}}>Review and Apply</Text>
         <Text style={{textAlign:"center",fontSize:14,fontFamily:"Poppins",marginTop:30,justifyContent:"center",fontWeight:400,lineHeight:24,}}>Don't worry, you wont be billed unil your task is complete</Text>
         <View style={{marginLeft:30,marginRight:20,borderRadius:10,justifyContent:"center",backgroundColor: "rgb(235,235,235)",borderShadow:10}}>
@@ -74,7 +80,7 @@ export default function ReviewStudent({ navigation }) {
 
                 }}
 
-                onPress={handleNext}
+                // onPress={handleNext}
                 
 
             >

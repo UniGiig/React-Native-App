@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "NavTest",
-    "slug": "NavTest",
+    "name": "Unigiig",
+    "slug": "Unigiig",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -17,10 +17,14 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.unigiig.main"
     },
     "extra": {
-      "apiKey": "AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo"
+      "apiKey": "AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo",
+      "eas": {
+        "projectId": "46c363c9-16c4-4905-8b7b-626968c087b3"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -30,6 +34,7 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "owner": "unigiig"
   }
 }
