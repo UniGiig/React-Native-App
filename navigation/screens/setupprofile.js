@@ -81,7 +81,7 @@ export default function SetupScreen({ navigation, route }) {
     
     return (
         <>
-            <View style={{marginLeft:20, zIndex: 999999}}>
+            <View style={{marginLeft:20, zIndex: 999999,marginTop:30}}>
 
             <Text style={{color:"#263238",fontSize:25,fontWeight:600,lineHeight:34,letterSpacing:0.25,paddingTop:25}}>Setup Profile</Text>
             <Text style={{color:"rgba(26,28,31,0.58)",fontSize:13,fontWeight:400,lineHeight:27}}>This information needs to be accurate</Text>

@@ -167,11 +167,11 @@ export default function PostScreen({ navigation }) {
             </Svg>
             </View>
             <View style={{ flex: 1, alignItems: "center", position: "absolute", top: 25, left: 0, right: 0, marginLeft: "auto", marginRight: "auto"}}>
-                <Text style={{color: "#263238", fontSize: 18, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 600, lineHeight: 34, letterSpacing: 0.18}}>Post a Gig</Text>
+                <Text style={{color: "#263238", fontSize: 18,  fontStyle: "normal", fontWeight: 600, lineHeight: 34, letterSpacing: 0.18}}>Post a Gig</Text>
                 <TextInput style={{width: 332, height: 60, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetGigTitle}></TextInput>
                 <TextInput style={{width: 332, height: 96, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigdescription}></TextInput>
                 <View style={{flexDirection:"row"}}>
-                <Text style={{color:'#000000',fontSize:13,fontFamily:'Poppins',fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Flexible with Date and Time </Text>
+                <Text style={{color:'#000000',fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Flexible with Date and Time </Text>
                 <Switch
                 value={flexDate}
                 onValueChange={()=>setFlexDate(!flexDate)}
@@ -262,7 +262,7 @@ export default function PostScreen({ navigation }) {
              
                 <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Price $" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
                 <View style={styles.switches}>
-                    <Text style={{color:"#000",fontSize:fontSize(13),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right"}}>Price Negotiable </Text>
+                    <Text style={{color:"#000",fontSize:fontSize(13),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Price Negotiable </Text>
                     <Switch
                     value={isPriceNegotiable}
                     onValueChange={()=>setIsPriceNegotiable(!isPriceNegotiable)}
@@ -271,7 +271,7 @@ export default function PostScreen({ navigation }) {
                 </View>
               
                 <View style={styles.switches}>
-                    <Text style={{color:"#000",fontSize:fontSize(15),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignSelf:"right"}}>Show my number </Text>
+                    <Text style={{color:"#000",fontSize:fontSize(15),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,}}>Show my number </Text>
                     <Switch
                     value={showNumber}
                     onValueChange={()=>setShowNumber(!showNumber)}
@@ -280,7 +280,7 @@ export default function PostScreen({ navigation }) {
                 </View>
                 
                 <View style={styles.switches}>
-                    <Text style={{color:"#000",fontSize:fontSize(15),fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,alignItems:"right"}}>Show Gig Address </Text>
+                    <Text style={{color:"#000",fontSize:fontSize(15),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Show Gig Address </Text>
                     
                     <Switch
                     value={showAddress}
@@ -315,7 +315,8 @@ export default function PostScreen({ navigation }) {
                         isShowLocation:true,
                         dateTime:date,
                         isDateTimeFlexible:flexDate,
-                        enddate:enddate
+                        endDateTime:enddate,
+                        address:"fdfd"
 
 
 

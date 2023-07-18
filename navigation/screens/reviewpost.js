@@ -26,8 +26,9 @@ export default function ProfileScreen({ navigation,route}) {
       const [title, setTitle] = useState('')
     return (
         <ScrollView>
-        <View style={{paddingRight:20,paddingLeft:20,alignItems:"center"}} >
+        <View style={{paddingRight:20,paddingLeft:20,alignItems:"center",marginTop:60}} >
         {/* <ScrollView contentContainerStyle={{alignItems: 'center'}}> */}
+        <Text onPress  ={() => {navigation.navigate('ReviewHire', route.params)}}>📍</Text>
         <Text style={{fontWeight:"bold",fontSize:30,paddingBottom:30,paddingTop:10}}>Review</Text>
         <Image source={require('../../Ellipse11126.png')}    />
         <Text style={{fontSize:17,fontWeight:'bold',paddingBottom:10,paddingTop:10}}>{gigtitle}</Text>

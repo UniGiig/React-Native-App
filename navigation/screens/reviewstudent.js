@@ -25,14 +25,14 @@ export default function ReviewStudent({ navigation }) {
             </View>
 
         
-        <Text style={{textAlign:"center",color: 'rgba(0, 0, 0, 0.75)', fontSize: 21, fontFamily: 'Poppins', fontWeight: '600',lineHeight: 31, wordWrap: 'break-word'}}>Review and Apply</Text>
-        <Text style={{textAlign:"center",fontSize:14,fontFamily:"Poppins",marginTop:30,justifyContent:"center",fontWeight:400,lineHeight:24,}}>Don't worry, you wont be billed unil your task is complete</Text>
+        <Text style={{textAlign:"center",color: 'rgba(0, 0, 0, 0.75)', fontSize: 21, fontWeight: '600',lineHeight: 31, wordWrap: 'break-word',marginTop:-60}}>Review and Apply</Text>
+        <Text style={{textAlign:"center",fontSize:14,marginTop:30,justifyContent:"center",fontWeight:400,lineHeight:24,}}>Don't worry, you wont be billed unil your task is complete</Text>
         <View style={{marginLeft:30,marginRight:20,borderRadius:10,justifyContent:"center",backgroundColor: "rgb(235,235,235)",borderShadow:10}}>
 
             <View style={{flexDirection:"row",marginRight:20}}>
 
 
-            <Text style={{fontSize:15,fontFamily:"Poppins",fontWeight:600,lineHeight:24,paddingTop:20}}>Help me to arrange party for my friend's birthday</Text>
+            <Text style={{fontSize:15,fontWeight:600,lineHeight:24,paddingTop:20}}>Help me to arrange party for my friend's birthday</Text>
             <Image style={{alignSelf:"center",width:93,height:93,marginTop:20}} source={require('../../Ellipse11126.png')}  />
 
 
@@ -46,7 +46,7 @@ export default function ReviewStudent({ navigation }) {
             </View>
 
 
-            <View style={{flexDirection:"row",marginRight:20,fontSize:16,marginTop:20,fontSize:13,fontFamily:"poppins",fontWeight:400,lineHeight:34}}>
+            <View style={{flexDirection:"row",marginRight:20,fontSize:16,marginTop:20,fontSize:13,fontWeight:400,lineHeight:34}}>
                 <Text>Thursday June 18,2023 </Text>
                 <Text>                9:00 AM PDT </Text>
 

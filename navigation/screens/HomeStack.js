@@ -10,6 +10,7 @@ import AcceptScreen from './AcceptScreen.js';
 import SetupScreen from './setupprofile.js';
 import ReviewStudent from './reviewstudent.js';
 import PhoneNumber from './verifyPhoneNumber.js';
+import ReviewHire from './reviewhire.js';
 import { useSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 
@@ -29,6 +30,8 @@ export default function HomeStack() {
             <Stack.Screen name='PostScreen' component={PostScreen}/>
             <Stack.Screen name='AcceptScreen' component={AcceptScreen}/>
             <Stack.Screen name='SetupScreen' component={SetupScreen}/> 
+
+            <Stack.Screen name='ReviewHire' component={ReviewHire}/> 
             
             <Stack.Screen name='ReviewStudent'component={ReviewStudent}/>
             <Stack.Screen name = 'PhoneNumber' component={PhoneNumber} />

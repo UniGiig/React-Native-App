@@ -65,9 +65,10 @@ const data = [
 export default function HomeScreen({ navigation }) {
     return (
         
-        <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center',marginTop:50 }}>
             <Text onPress  ={() => {navigation.navigate('Hireme')}}> ✔️</Text>
             <Text onPress  ={() => {navigation.navigate('Categories')}}>📍</Text>
+         
             <Text onPress  ={() => {navigation.navigate('StudentCategories')}}>💬</Text>
             <Text onPress  ={() => {navigation.navigate('SetupScreen')}}>🍎</Text>
             <Text onPress={() => {navigation.navigate("ReviewStudent")}}>🍉</Text>

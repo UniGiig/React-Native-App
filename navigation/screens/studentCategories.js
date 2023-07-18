@@ -180,7 +180,7 @@ export default function StudentCategories({ navigation }) {
 
 
   return (
-    <View style={{ flex: 1, paddingHorizontal: 10 }}>
+    <View style={{ flex: 1, paddingHorizontal: 10,marginTop:80 }}>
 
       <MaterialIcons name="house" size={30} color="black" />
 
