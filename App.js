@@ -6,6 +6,7 @@ import HireNow from './src/HireNow'
 import ViewJob from './src/ViewJob';
 
 
+
 export default function App() {
   return (
     <View style={styles.container}>
