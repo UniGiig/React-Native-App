@@ -1,7 +1,7 @@
 import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView} from "react-native";
 import React, { Component, useState } from 'react';
 import * as Font from 'expo-font';
-import Svg, { Path, G } from "react-native-svg"
+import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
 import * as Location from 'expo-location';
 
 export default function JobPosting() {
@@ -15,7 +15,7 @@ export default function JobPosting() {
             });
             
         };
-        //loadDependencies();
+        loadDependencies();
     }, []);
 
     return (
@@ -98,7 +98,7 @@ export default function JobPosting() {
                         fontFamily: "Poppins", 
                         fontSize: 15, 
                         fontStyle: "normal", 
-                        fontWeight: 600, 
+                        fontWeight: 700, 
                         lineHeight: 24,
                         letterSpacing: 0.09,
                         marginTop: "-3.25%",
@@ -115,15 +115,29 @@ export default function JobPosting() {
                     <Path stroke="#000" strokeOpacity={0.17} d="M0 0.5L91 0.5" />
                 </Svg>
 
-                <View style={{width: 342,height: 202,borderRadius: 10,backgroundColor: "rgb(246,246,246)",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
-                    <Text style={{width:252,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 600,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-15%",marginTop:"4%"}}>Help me to arrange party for my friend’s birthday.</Text>       
+                <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 202,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
+                    <Text style={{width:252,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 700,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-15%",marginTop:"4.5%"}}>Help me to arrange party for my friend’s birthday.</Text>       
+                    <Svg
+                        width={60}
+                        height={60}
+                        viewBox="0 0 60 60"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginLeft:"78%",marginTop:"-18%"}}
+                        >
+                        <G filter="url(#filter0_d_379_1682)">
+                            <Circle cx={28} cy={28} r={16} fill="#fff" />
+                            <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
+                        </G>
+                        <Defs></Defs>
+                    </Svg>
                     <Svg
                         width={16}
                         height={17}
                         viewBox="0 0 16 17"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"78%",marginTop:"-12%"}}
+                        style={{marginLeft:"77%",marginTop:"-12%"}}
                         >
                         <G
                             stroke="#000"
@@ -165,7 +179,7 @@ export default function JobPosting() {
                     </Svg>
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"-41.5%",marginTop:"-7.5%"}}>Expires in 5 days</Text>
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:11,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.11, marginLeft:"57%",marginTop:"-9.5%"}}>Posted 12 hr ago</Text>
-                    <View style={{width: 342,height: 50,borderRadius: (0,0,10,10),backgroundColor: "rgba(237.5,64.5,49,1)",marginTop: '3%'}}>
+                    <View style={{width: 342,height: 50,borderRadius: (0,0,10,10),backgroundColor: "rgba(237.5,64.5,49,1)",marginTop: '4%'}}>
                         <Svg
                             width={31}
                             height={31}
@@ -183,15 +197,29 @@ export default function JobPosting() {
                     </View>
                 </View>
 
-                <View style={{width: 342,height: 202,borderRadius: 10,backgroundColor: "rgb(246,246,246)",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
-                    <Text style={{width:252,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 600,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-15%",marginTop:"4%"}}>Help me to arrange party for my friend's birthday.</Text>       
+                <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 202,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
+                    <Text style={{width:252,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 700,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-15%",marginTop:"4.5%"}}>Help me to arrange party for my friend's birthday.</Text>       
+                    <Svg
+                        width={60}
+                        height={60}
+                        viewBox="0 0 60 60"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginLeft:"78%",marginTop:"-18%"}}
+                        >
+                        <G filter="url(#filter0_d_379_1682)">
+                            <Circle cx={28} cy={28} r={16} fill="#fff" />
+                            <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
+                        </G>
+                        <Defs></Defs>
+                    </Svg>
                     <Svg
                         width={16}
                         height={17}
                         viewBox="0 0 16 17"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"78%",marginTop:"-12%"}}
+                        style={{marginLeft:"77%",marginTop:"-12%"}}
                         >
                         <G
                             stroke="#000"
@@ -233,7 +261,7 @@ export default function JobPosting() {
                     </Svg>
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"-41.5%",marginTop:"-7.5%"}}>Expires in 3 days</Text>
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:11,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.11, marginLeft:"57%",marginTop:"-9.5%"}}>Posted 1d ago</Text>
-                    <View style={{width: 342,height: 50,borderRadius: (0,0,10,10),backgroundColor: "rgba(237.5,64.5,49,1)",marginTop: '3%'}}>
+                    <View style={{width: 342,height: 50,borderRadius: (0,0,10,10),backgroundColor: "rgba(237.5,64.5,49,1)",marginTop: '4%'}}>
                         <Svg
                             width={31}
                             height={31}
@@ -251,15 +279,29 @@ export default function JobPosting() {
                     </View>
                 </View>
 
-                <View style={{width: 342,height: 202,borderRadius: 10,backgroundColor: "rgb(246,246,246)",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
-                    <Text style={{width:252,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 600,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-15%",marginTop:"4%"}}>Help me to arrange party for my friend's birthday.</Text>       
+                <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 202,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
+                    <Text style={{width:252,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 700,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-15%",marginTop:"4.5%"}}>Help me to arrange party for my friend's birthday.</Text>       
+                    <Svg
+                        width={60}
+                        height={60}
+                        viewBox="0 0 60 60"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginLeft:"78%",marginTop:"-18%"}}
+                        >
+                        <G filter="url(#filter0_d_379_1682)">
+                            <Circle cx={28} cy={28} r={16} fill="#fff" />
+                            <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
+                        </G>
+                        <Defs></Defs>
+                    </Svg>
                     <Svg
                         width={16}
                         height={17}
                         viewBox="0 0 16 17"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"78%",marginTop:"-12%"}}
+                        style={{marginLeft:"77%",marginTop:"-12%"}}
                         >
                         <G
                             stroke="#000"
@@ -301,7 +343,7 @@ export default function JobPosting() {
                     </Svg>
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"-41.5%",marginTop:"-7.5%"}}>Expires in 5 days</Text>
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:11,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.11, marginLeft:"57%",marginTop:"-9.5%"}}>Posted 12 hr ago</Text>
-                    <View style={{width: 342,height: 50,borderRadius: (0,0,10,10),backgroundColor: "rgba(237.5,64.5,49,1)",marginTop: '3%'}}>
+                    <View style={{width: 342,height: 50,borderRadius: (0,0,10,10),backgroundColor: "rgba(237.5,64.5,49,1)",marginTop: '4%'}}>
                         <Svg
                             width={31}
                             height={31}

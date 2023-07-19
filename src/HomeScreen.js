@@ -1,7 +1,7 @@
-import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView } from "react-native";
+import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView, Platform } from "react-native";
 import React, { Component, useState } from 'react';
 import * as Font from 'expo-font';
-import Svg, { Path, G } from "react-native-svg"
+import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
 import * as Location from 'expo-location';
 
 export default function HomeScreen() {
@@ -23,14 +23,17 @@ export default function HomeScreen() {
         loadDependencies();
     }, []);
 
-    if (!coordinates) {
-        return null;
-        console.log("Invalid coordinates")
-        console.warn("Oops")
-    }
+    // if (!coordinates) {
+    //     return null;
+    // }
 
     async function massageOnPress(e) {
         console.log(coordinates);
+
+    }
+
+    async function lawnCareOnPress(e){
+        console.log(coordinates)
     }
 
     return (
@@ -75,40 +78,55 @@ export default function HomeScreen() {
                     }}
                 >124 Street, USA</Text>
 
-                <TextInput
-                    style={{
-                        display: "flex",
-                        width: 288,
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        letterSpacing: -0.08,
-                        marginTop: "10%",
-                        marginLeft: "10%",
-                        borderWidth: 1,
-                        borderColor: "black",
-                        borderRadius: 12,
-                        padding: 5,
-                        width: 342,
-                        height: 59,
-                        marginLeft: "6.5%",
-                        
-                    }}
-
-
-                    placeholder="Search Services" />
+                <View>
+                    <TextInput
+                        style={{
+                            paddingLeft: 20,
+                            display: "flex",
+                            width: 288,
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            letterSpacing: -0.08,
+                            marginTop: "10%",
+                            marginLeft: "10%",
+                            borderWidth: 1,
+                            borderColor: "black",
+                            borderRadius: 12,
+                            padding: 5,
+                            width: 342,
+                            height: 59,
+                            marginLeft: "6.5%",
+                            
+                        }} placeholder="Search Services" />
+                    <View style={{width: 48, height: 46, borderRadius:8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "absolute", right: "12%",top:"47.5%"}}>
+                        <Svg
+                            width={25}
+                            height={25}
+                            viewBox="0 0 25 25"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            style={{right:"-25%",top:"21%"}}
+                        >
+                            <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
+                            <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
+                            <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
+                            </G>
+                        </Svg>
+                    </View>
+                </View>
 
                 
 
                 <Pressable onPress={massageOnPress}>
-                    <View style={{flexDirection: "row", borderRadius: 9, borderWidth: 2, borderStyle: "solid", borderColor: "#EC3229", backgroundColor: "#FFF", width: 125, height: 53, justifyContent: "center", alignItems: "center", marginTop: "5%", marginLeft: "6.5%"}}>
+                    <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), flexDirection: "row", borderRadius: 9, borderWidth: 2, borderStyle: "solid", borderColor: "#EC3229", backgroundColor: "#FFF", width: 125, height: 53, justifyContent: "center", alignItems: "center", marginTop: "5%", marginLeft: "6.5%"}}>
                         <Image source={require("../assets/004-massage.png")} style={{width: 28, height: 28}}></Image>
                         <Text style={{color: "#000", textAlign: "center", fontFamily: "Mazzard", fontSize: 14, fontWeight: 500, marginLeft: 5}}>Massage</Text>
                     </View>
                 </Pressable>
 
-                <Pressable onPress={massageOnPress}>
-                    <View style={{flexDirection: "row", borderRadius: 9, borderWidth: 2, borderStyle: "solid", borderColor: "rgb(211,211,211)", backgroundColor: "#FFF", width: 125, height: 53, justifyContent: "center", alignItems: "center", marginTop: "-12.7%", marginLeft: "45%"}}>
+                <Pressable onPress={lawnCareOnPress}>
+                    <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), flexDirection: "row", borderRadius: 9, borderWidth: 2, borderStyle: "solid", borderColor: "rgb(211,211,211)", backgroundColor: "#FFF", width: 125, height: 53, justifyContent: "center", alignItems: "center", marginTop: "-12.7%", marginLeft: "45%"}}>
                         <Image source={require("../assets/006-orchard.png")} style={{width: 28, height: 28}}></Image>
                         <Text style={{color: "#000", textAlign: "center", fontFamily: "Mazzard", fontSize: 14, fontWeight: 500, marginLeft: 5}}>Lawn Care</Text>
                     </View>
@@ -144,8 +162,8 @@ export default function HomeScreen() {
                         width: 166,
                         height: 48,
                         borderColor: 'rgba(273.5,64.5,49,1)',
-                        backgroundColor: 'rgba(273.5, 64.5, 49, 1)'
-
+                        backgroundColor: 'rgba(273.5, 64.5, 49, 1)',
+                        ...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}})
                     }}
                 >Most Recent</Text>
 
@@ -169,15 +187,29 @@ export default function HomeScreen() {
                     }}
                 >Best Matches</Text>
 
-                <View style={{width: 342,height: 195,borderRadius: 10,backgroundColor: "rgb(246,246,246)",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
+                <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 195,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
                     <Text style={{width:202,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 700,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-30%",marginTop:"0%"}}>Help me to arrange party for my friend’s birthday.</Text>       
+                    <Svg
+                        width={67}
+                        height={67}
+                        viewBox="0 0 67 67"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginTop:"-17%",marginLeft:"52%"}}
+                        >
+                        <G filter="url(#filter0_d_63_446)">
+                            <Circle cx={31.5} cy={31.5} r={19.5} fill="#fff" />
+                            <Circle cx={31.5} cy={31.5} r={19} stroke="#000" strokeOpacity={0.26} />
+                        </G>
+                        <Defs></Defs>
+                    </Svg>
                     <Svg
                         width={22}
                         height={22}
                         viewBox="0 0 22 22"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginTop:"-11.5%",marginLeft:"52%"}}
+                        style={{marginTop:"-13.75%",marginLeft:"51%"}}
                         >
                         <Path
                             d="M7.333 8.25h7.334m-7.334 3.667h5.5m3.667-8.25a2.75 2.75 0 012.75 2.75v7.333a2.75 2.75 0 01-2.75 2.75h-4.583l-4.584 2.75V16.5H5.5a2.75 2.75 0 01-2.75-2.75V6.417a2.75 2.75 0 012.75-2.75h11z"
@@ -188,12 +220,35 @@ export default function HomeScreen() {
                         />
                     </Svg>
                     <Svg
+                        width={39}
+                        height={39}
+                        viewBox="0 0 39 39"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginTop:"-8.5%",marginLeft:"78%"}}
+                        >
+                        <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
+                        <Defs>
+                            <LinearGradient
+                            id="paint0_linear_63_445"
+                            x1={9.45451e-8}
+                            y1={9.62588}
+                            x2={39.0103}
+                            y2={10.4583}
+                            gradientUnits="userSpaceOnUse"
+                            >
+                            <Stop stopColor="#F26647" />
+                            <Stop offset={1} stopColor="#E91B1B" />
+                            </LinearGradient>
+                        </Defs>
+                    </Svg>
+                    <Svg
                         width={19}
                         height={20}
                         viewBox="0 0 19 20"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginTop:"-6%",marginLeft:"78%"}}
+                        style={{marginTop:"-8.75%",marginLeft:"78%"}}
                         >
                         <G clipPath="url(#clip0_195_1168)">
                             <Path
@@ -202,6 +257,7 @@ export default function HomeScreen() {
                             />
                         </G>
                     </Svg>
+
                     <Text 
                         style={{
                             fontFamily:"Poppins",
@@ -211,7 +267,8 @@ export default function HomeScreen() {
                             lineHeight:34,
                             letterSpacing:0.16,
                             marginLeft:"-75%",
-                            marginTop:"6%"}}
+                            marginTop:"6%",
+                            color:"rgba(237.5, 64.5, 49, 1)"}}
                         >$45/hr</Text>
 
                     <Text
@@ -301,15 +358,29 @@ export default function HomeScreen() {
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:10,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.1, marginLeft:"62%",marginTop:"-9.5%"}}>Posted 3 mins ago</Text>
                 </View>
 
-                <View style={{width: 342,height: 195,borderRadius: 10,backgroundColor: "rgb(246,246,246)",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
+                <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 195,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
                     <Text style={{width:202,color:"#000",fontFamily: "Poppins",fontSize: 15,fontStyle: "normal",fontWeight: 700,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-30%",marginTop:"0%"}}>Help me to do a shopping for a birthday birthday.</Text>       
+                    <Svg
+                        width={67}
+                        height={67}
+                        viewBox="0 0 67 67"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginTop:"-17%",marginLeft:"52%"}}
+                        >
+                        <G filter="url(#filter0_d_63_446)">
+                            <Circle cx={31.5} cy={31.5} r={19.5} fill="#fff" />
+                            <Circle cx={31.5} cy={31.5} r={19} stroke="#000" strokeOpacity={0.26} />
+                        </G>
+                        <Defs></Defs>
+                    </Svg>
                     <Svg
                         width={22}
                         height={22}
                         viewBox="0 0 22 22"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginTop:"-11.5%",marginLeft:"52%"}}
+                        style={{marginTop:"-13.75%",marginLeft:"51%"}}
                         >
                         <Path
                             d="M7.333 8.25h7.334m-7.334 3.667h5.5m3.667-8.25a2.75 2.75 0 012.75 2.75v7.333a2.75 2.75 0 01-2.75 2.75h-4.583l-4.584 2.75V16.5H5.5a2.75 2.75 0 01-2.75-2.75V6.417a2.75 2.75 0 012.75-2.75h11z"
@@ -320,12 +391,35 @@ export default function HomeScreen() {
                         />
                     </Svg>
                     <Svg
+                        width={39}
+                        height={39}
+                        viewBox="0 0 39 39"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{marginTop:"-8.5%",marginLeft:"78%"}}
+                        >
+                        <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
+                        <Defs>
+                            <LinearGradient
+                            id="paint0_linear_63_445"
+                            x1={9.45451e-8}
+                            y1={9.62588}
+                            x2={39.0103}
+                            y2={10.4583}
+                            gradientUnits="userSpaceOnUse"
+                            >
+                            <Stop stopColor="#F26647" />
+                            <Stop offset={1} stopColor="#E91B1B" />
+                            </LinearGradient>
+                        </Defs>
+                    </Svg>
+                    <Svg
                         width={19}
                         height={20}
                         viewBox="0 0 19 20"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginTop:"-6%",marginLeft:"78%"}}
+                        style={{marginTop:"-8.75%",marginLeft:"78%"}}
                         >
                         <G clipPath="url(#clip0_195_1168)">
                             <Path
@@ -343,7 +437,8 @@ export default function HomeScreen() {
                             lineHeight:34,
                             letterSpacing:0.16,
                             marginLeft:"-75%",
-                            marginTop:"6%"}}
+                            marginTop:"6%",
+                            color:"rgba(237.5, 64.5, 49, 1)"}}
                         >$20/hr</Text>
 
                     <Text
