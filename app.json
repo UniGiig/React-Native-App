@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "NavTest",
-    "slug": "NavTest",
+    "name": "Unigiig",
+    "slug": "Unigiig",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon_knight.png",
@@ -30,6 +30,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "46c363c9-16c4-4905-8b7b-626968c087b3"
+      }
+    },
+    "owner": "unigiig",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     }
   }
 }
