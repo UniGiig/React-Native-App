@@ -1,4 +1,4 @@
-// TODO: privacy policy and terms of service
+// privacy policy and terms of service
 import * as React from "react";
 import { Platform, View, Text, Image, ScrollView, TouchableOpacity, Pressable, Animated, Dimensions, StatusBar } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -106,10 +106,9 @@ export default function StudentSignUp2({navigation, route}) {
         }
     ];
     const [offset, setOffset] = React.useState(0);
-    const [IsReady, SetIsReady] = React.useState(false);
 
     async function handleStudentSignUp(e) {
-        var req = await fetch("http://35.175.139.115:4300/api/v1/user/student/finish", {
+        var req = await fetch("http://2d6f-98-42-210-112.ngrok-free.app/api/v1/user/student/finish", {
             method: "POST",
             headers: {
                 "Accept": "application/json",
@@ -120,7 +119,6 @@ export default function StudentSignUp2({navigation, route}) {
                 categories: Object.keys(selectedCategories).filter(key => selectedCategories[key] === true)
             }),
         });
-        console.log(await req.json());
         navigation.navigate("StudentHomePage", {jwt: route.params.jwt});
     }
 
