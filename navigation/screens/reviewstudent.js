@@ -85,7 +85,7 @@ export default function ReviewStudent({ navigation }) {
 
             >
 
-                <Text style={{fontSize:25, alignItems:"center"}} >Next</Text>
+                <Text onPress={() => {navigation.navigate("StudentHomeScreen")}} style={{fontSize:25, alignItems:"center"}} >Submit</Text>
             </Pressable>
 
 

@@ -85,6 +85,8 @@ export default function SetupScreen({ navigation, route }) {
 
             <Text style={{color:"#263238",fontSize:25,fontWeight:600,lineHeight:34,letterSpacing:0.25,paddingTop:25}}>Setup Profile</Text>
             <Text style={{color:"rgba(26,28,31,0.58)",fontSize:13,fontWeight:400,lineHeight:27}}>This information needs to be accurate</Text>
+            <Text onPress  ={() => {navigation.navigate('SuccesfulHireScreen')}}>💬</Text>
+
             <View style={{lexDirection:"row",justifyContent:"center"}}>
             <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  />
             <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
