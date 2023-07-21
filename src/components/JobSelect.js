@@ -1,7 +1,7 @@
-import { StyleSheet } from "react-native"
+import { Image, Pressable, StyleSheet, Text, View } from "react-native"
 
 export default function JobSelect(props) {
-    const { categories } = props
+    const { categories, items, setItems } = props
 
     return (
         <View style={styles.job_checkbox_container}>

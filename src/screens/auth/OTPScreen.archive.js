@@ -4,8 +4,6 @@ import Constants from 'expo-constants';
 import { useContext, useState } from "react";
 import { SetStateContext, StateContext } from "../../../StateContext";
 import { SharedStyles } from "../SharedStyles";
-import { updateDoc } from "firebase/firestore";
-import { db } from "../../../firebase";
 // import * as Notifications from 'expo-notifications';
 
 

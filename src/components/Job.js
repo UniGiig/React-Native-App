@@ -3,7 +3,6 @@ import { SetStateContext, StateContext } from "../../StateContext"
 import { SharedStyles } from "../screens/SharedStyles"
 import { Text, View, StyleSheet } from "react-native"
 import { AntDesign, Ionicons } from "@expo/vector-icons"
-import { getDoc } from "firebase/firestore"
 
 export default function Job(props) {
     const {item, navigation} = props
@@ -69,7 +68,6 @@ export default function Job(props) {
             </View>
         </View>
     )
-
 }
 
 const styles = StyleSheet.create({

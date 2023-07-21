@@ -5,8 +5,11 @@ import Checkbox from 'expo-checkbox';
 import { categories } from "../../../staticData";
 import { SharedStyles, buttonStyles } from "../SharedStyles";
 import { SetStateContext, StateContext } from "../../../StateContext";
-import { updateDoc } from "firebase/firestore";
 import JobSelect from "../../components/JobSelect";
+import { useDispatch } from "react-redux";
+import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
+import { endpoints } from "../../api_services/endpoints";
+import { login } from "../../redux/reducers/authReducer";
 // import { Image } from 'expo-image';
 
 export default function SignUp1Screen({ navigation }) {
@@ -14,6 +17,8 @@ export default function SignUp1Screen({ navigation }) {
 
     const state = useContext(StateContext)
     const setState = useContext(SetStateContext)
+
+    const dispatch = useDispatch()
 
     return (
         <View style={styles.content}>
@@ -24,7 +29,7 @@ export default function SignUp1Screen({ navigation }) {
                 We're almost there
             </Text>
             <Text>Please choose your jobs</Text>
-            <JobSelect categories={categories} />
+            <JobSelect categories={categories} items={items} setItems={setItems} />
             <Button onPress={async () => {
                 // TODO: Setup
                 console.log('b');
@@ -32,16 +37,13 @@ export default function SignUp1Screen({ navigation }) {
                 tmp = {
                     categories: items
                 }
-                ref = state.ref
-                console.log(ref);
-                console.log('d')
-                await updateDoc(ref, tmp)
-                console.log('c');
-                setState({
-                    ...state,
-                    stage: 1
-                })
-                console.log('a');
+                dispatch(apiPostRequest({
+                    endPoint: endpoints.studentSignupFinish,
+                    data: {
+                        categories: items
+                    },
+                    action: login({ isClient: false })
+                }))
             }} 
             style={StyleSheet.create({
                 button: StyleSheet.compose(buttonStyles.button, styles.button),

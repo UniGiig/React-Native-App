@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 /** 
  * Global state context
  * Used to store data
- * - user: Current firebase user
+ * - JWT
  * - stage: Lifecycle stage [Signup, Main]
 */
 export const StateContext =  createContext();

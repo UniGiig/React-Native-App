@@ -1,19 +1,18 @@
 import { useContext, useState } from "react";
 import { StyleSheet, TextInput, Text, View } from "react-native";
 import { SetStateContext, StateContext } from "../../../StateContext";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
-import { db } from "../../../firebase";
-import Checkbox from 'expo-checkbox';
 import { SharedStyles, buttonStyles } from "../SharedStyles";
 import Button from "../../components/Button";
+import { useDispatch } from "react-redux";
+import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
+import { endpoints } from "../../api_services/endpoints";
+import { login } from "../../redux/reducers/authReducer";
 
-export default function SignUp1Screen({ route, navigation }) {
-    const state = useContext(StateContext)
-    const setState = useContext(SetStateContext)
-
+export default function SignUp1Screen() {
     const [firstName, setFirstName] = useState('')
     const [lastName, setLastName] = useState('')
     const [address, setAddress] = useState('')
+    const dispatch = useDispatch()
 
     return (
         <View style={styles.content}>
@@ -44,17 +43,15 @@ export default function SignUp1Screen({ route, navigation }) {
                 placeholder="123 Main Street, CA 45678"
             />
             <Button title="Next" onPress={async () => {
-                await updateDoc(state.ref, {
-                    firstName,
-                    lastName,
-                    address,
-                    setup: true
-                })
-                console.log(state);
-                setState({
-                    ...state,
-                    stage: 2
-                })
+                dispatch(apiPostRequest({
+                    endPoint: endpoints.finishClientAuth,
+                    data: {
+                        firstName,
+                        lastName,
+                        address
+                    },
+                    action: login({ isClient: true })
+                }))
             }}
             style={{
                 button: StyleSheet.compose(buttonStyles.button, styles.button),

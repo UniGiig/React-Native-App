@@ -1,6 +1,7 @@
-import { NavigationContainer, getFocusedRouteNameFromRoute } from '@react-navigation/native';
+import { NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef } from '@react-navigation/native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { useContext } from 'react';
+import { useReduxDevToolsExtension } from "@react-navigation/devtools"
+import { useCallback, useContext, useEffect, useRef } from 'react';
 import { StateContext } from '../../StateContext';
 import HomeScreen from '../screens/HomeScreen'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -15,80 +16,136 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
 import StudentInboxStack from '../screens/student/StudentInboxStack';
 import ClientHomeStack from '../screens/client/ClientHomeStack'
-
+import { View } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
+import { useFonts } from 'expo-font';
+import { connect, useSelector } from 'react-redux';
 
 const Tab = createBottomTabNavigator();
 const TopTobs = createMaterialTopTabNavigator();
 
+SplashScreen.preventAutoHideAsync()
+
 export default function Routes() {
-    const state = useContext(StateContext)
+    // const state = useContext(StateContext)
     const insets = useSafeAreaInsets()
-    // 
+
+    const loggedIn = useSelector(state => state.auth.isLogin)
+    const isClient = useSelector(state => state.auth.isClient)
+
+    const navigationRef = useNavigationContainerRef()
+    const routeNameRef = useRef()
+
+    // useReduxDevToolsExtension(ref)
+    
+    // Fonts
+    const [fontsLoaded, error] = useFonts({
+        'Poppins': require('../../assets/Poppins-Regular.ttf'),
+      });
+
+    const onLayoutRootView = useCallback(async () => {
+        if (fontsLoaded) {
+            await SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded]);
+
+    useEffect(() => {
+        if (error) {
+            console.error(error)
+        }
+    }, [error])
+
+    if (!fontsLoaded) {
+        return null;
+    }
 
     return (
-        <NavigationContainer>
-            {state.stage == 0 ? (
-                <TopTobs.Navigator initialRouteName='Student Auth Stack' style={{marginTop: insets.top}}>
-                    <TopTobs.Screen name="Client Auth Stack" component={ClientAuthStack} 
-                        options={({ route }) => {
-                            tabBarStyle = tabBarStyleSetup(route)
+        <View style={{flex: 1}} onLayout={onLayoutRootView}>
+            <NavigationContainer 
+                ref={navigationRef} 
+                onReady={() => {
+                    routeNameRef.current = navigationRef.getCurrentRoute().name;
+                }}
+                onStateChange={async () => {
+                    const previousRouteName = routeNameRef.current;
+                    const currentRouteName = navigationRef.getCurrentRoute().name;
+                    const trackScreenView = () => {
+                      // Your implementation of analytics goes here!
+                    };
+            
+                    if (previousRouteName !== currentRouteName) {
+                        // Save the current route name for later comparison
+                        routeNameRef.current = currentRouteName;
+                        
+                        // Replace the line below to add the tracker from a mobile analytics SDK
+                        await trackScreenView(currentRouteName);
+                    }
+                }}>
+                {!loggedIn ? (
+                    <TopTobs.Navigator initialRouteName='Student Auth Stack' style={{marginTop: insets.top}}>
+                        <TopTobs.Screen name="Client Auth Stack" component={ClientAuthStack} 
+                            options={({ route }) => {
+                                tabBarStyle = tabBarStyleSetup(route)
 
-                            return {
-                                tabBarStyle,
-                                title: "Client"
-                            }
-                        }}
-                      />
-                    <TopTobs.Screen name='Student Auth Stack' component={StudentAuthStack} 
-                        options={({ route }) => {
-                            tabBarStyle = tabBarStyleSetup(route)
+                                return {
+                                    tabBarStyle,
+                                    title: "Client"
+                                }
+                            }}
+                        />
+                        <TopTobs.Screen name='Student Auth Stack' component={StudentAuthStack} 
+                            options={({ route }) => {
+                                tabBarStyle = tabBarStyleSetup(route)
 
-                            return {
-                                tabBarStyle,
-                                title: "Student"
-                            }
-                        }}
-                    />
-                </TopTobs.Navigator>
-            ) : (state.stage == 1 ? (
-                    <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
-                            return {
-                                tabBarIcon: ({ focused, color, size }) => {
-                                    return iconSetup(route, focused, color, size)
+                                return {
+                                    tabBarStyle,
+                                    title: "Student"
                                 }
-                            }
-                        }} >
-                        <Tab.Screen name="Home Stack" component={StudentHomeStack} options={{
-                            title: "Home",
-                            headerShown: false
-                        }} /> 
-                        <Tab.Screen name="Gigs" component={HomeScreen} />
-                        <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
-                            title: "Inbox",
-                            headerShown: false
-                        }}/>
-                        <Tab.Screen name="Settings" component={SettingsScreen} />
-                    </Tab.Navigator>
-                ) : (
-                    <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
-                            return {
-                                tabBarIcon: ({ focused, color, size }) => {
-                                    return iconSetup(route, focused, color, size)
+                            }}
+                        />
+                    </TopTobs.Navigator>
+                ) : (!isClient ? (
+                        <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
+                                return {
+                                    tabBarIcon: ({ focused, color, size }) => {
+                                        return iconSetup(route, focused, color, size)
+                                    }
                                 }
-                            }
-                        }} >
-                        <Tab.Screen name="Home Stack" component={ClientHomeStack} options={{
-                            title: 'Home',
-                            headerShown: false
-                        }} /> 
-                        <Tab.Screen name="Gigs" component={GigsScreen} />
-                        <Tab.Screen name="Post" component={NewPostScreen} />
-                        <Tab.Screen name="Inbox" component={InboxScreen} />
-                        <Tab.Screen name="Settings" component={SettingsScreen} />
-                    </Tab.Navigator>
-                )
-            )}
-        </NavigationContainer>
+                            }} >
+                            <Tab.Screen name="Home Stack" component={StudentHomeStack} options={{
+                                title: "Home",
+                                headerShown: false
+                            }} /> 
+                            <Tab.Screen name="Gigs" component={HomeScreen} />
+                            <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
+                                title: "Inbox",
+                                headerShown: false
+                            }}/>
+                            <Tab.Screen name="Settings" component={SettingsScreen} />
+                        </Tab.Navigator>
+                    ) : (
+                        <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
+                                return {
+                                    tabBarIcon: ({ focused, color, size }) => {
+                                        return iconSetup(route, focused, color, size)
+                                    }
+                                }
+                            }} >
+                            <Tab.Screen name="Home Stack" component={ClientHomeStack} options={{
+                                title: 'Home',
+                                headerShown: false
+                            }} /> 
+                            <Tab.Screen name="Gigs" component={GigsScreen} />
+                            <Tab.Screen name="Post" component={ClientHomeStack} options={{
+                                headerShown: false
+                            }} />
+                            <Tab.Screen name="Inbox" component={InboxScreen} />
+                            <Tab.Screen name="Settings" component={SettingsScreen} />
+                        </Tab.Navigator>
+                    )
+                )}
+            </NavigationContainer>
+        </View>
     );
 }
 

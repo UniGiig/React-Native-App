@@ -5,15 +5,6 @@ import React, {
     useContext
 } from 'react';
 import { GiftedChat } from 'react-native-gifted-chat';
-import {
-    collection,
-    addDoc,
-    orderBy,
-    query,
-    onSnapshot,
-    getDoc
-} from 'firebase/firestore';
-import { db } from '../../firebase';
 import { StateContext } from '../../StateContext';
 
 
@@ -22,7 +13,7 @@ export default function ChatScreen({ navigation, route }) {
     const location = state.tmpData
 
     const [messages, setMessages] = useState([]);
-    var [currentUser, setCurrentUser] = useState(null);
+    const [currentUser, setCurrentUser] = useState(null);
 
     useEffect(() => {
         const collectionRef = collection(db, location || 'chats');

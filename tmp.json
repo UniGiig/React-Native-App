@@ -1,0 +1,52 @@
+[
+    {
+        "_id": "649c6ce45530364b4b9c244d",
+        "appliedUsers": 1,
+        "category": "Party",
+        "comment": "",
+        "createdAt": "2023-06-28T17:24:52.733Z",
+        "description": "Must server food from the trays, from which they order from the menus. Need someone who can prepare and heat up meals, as well as deliver them.",
+        "isDateTimeFlexible": false,
+        "isPriceNegotiable": false,
+        "isShowLocation": false,
+        "isShowMobileNo": false,
+        "title": "Party waiter",
+        "updatedAt": "2023-07-18T20:06:37.950Z",
+        "viewedUsers": 0
+    },
+    {
+        "_id": "649c6d7b83a14b24ab07f4d3",
+        "appliedUsers": 0,
+        "category": "Party",
+        "comment": "",
+        "createdAt": "2023-06-28T17:27:23.358Z",
+        "dateTime": "2023-06-28T17:17:40.770Z",
+        "description": "Must server food from the trays, from which they order from the menus. Need someone who can prepare and heat up meals, as well as deliver them.",
+        "isDateTimeFlexible": false,
+        "isPriceNegotiable": false,
+        "isShowLocation": false,
+        "isShowMobileNo": false,
+        "title": "Party waiter",
+        "updatedAt": "2023-06-28T17:27:23.358Z",
+        "viewedUsers": 0
+    },
+    {
+        "_id": "64a72bc70c5bca4d2f99db7d",
+        "address": "Rrr",
+        "appliedUsers": 0,
+        "category": "We",
+        "comment": "",
+        "createdAt": "2023-07-06T21:01:59.179Z",
+        "dateTime": "2023-07-06T21:01:40.982Z",
+        "description": "",
+        "isDateTimeFlexible": true,
+        "isPriceNegotiable": false,
+        "isShowLocation": true,
+        "isShowMobileNo": true,
+        "mobileNo": "",
+        "title": "We",
+        "updatedAt": "2023-07-06T21:01:59.179Z",
+        "userId": "64a5d02355bfae568d921393",
+        "viewedUsers": 0
+    }
+]

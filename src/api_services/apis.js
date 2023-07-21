@@ -1,27 +1,30 @@
+import constants from "../constants/constants";
+import { setToken } from "../redux/reducers/authReducer";
+import { basicEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
+import { Buffer } from 'buffer'
 // import { errorhandlers } from "../constants///errorhandling";
 
 /**
  * for HEAD API request
  * @param endPoint
- * @param params
  * @param successCallback
  * @param errorCallBAck
  */
 const headApiCall = (
-  endPoint,
-  successCallback,
-  errorCallBack
+    endPoint,
+    successCallback,
+    errorCallBack
 ) => {
-  networkBuilder.axiosInstance
-    .head(endPoint)
-    .then((response) => {
-      successCallback(response);
-    })
-    .catch((error) => {
-    //   //errorhandlers(error);
-      errorCallBack(error);
-    });
+    networkBuilder.axiosInstance
+        .head(endPoint)
+        .then((response) => {
+            successCallback(response);
+        })
+        .catch((error) => {
+        //   //errorhandlers(error);
+            errorCallBack(error);
+        });
 };
 
 /**
@@ -32,21 +35,28 @@ const headApiCall = (
  * @param errorCallBAck
  */
 const postApiCall = (
-  endPoint,
-  params,
-  successCallback,
-  errorCallBack
+        endPoint,
+        params,
+        token,
+        successCallback,
+        errorCallBack
 ) => {
-  console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
-  networkBuilder.axiosInstance
-    .post(endPoint, params)
-    .then((response) => {
-      successCallback(response);
-    })
-    .catch((error) => {
-    //   //errorhandlers(error);
-      errorCallBack(error);
-    });
+    console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    networkBuilder.axiosInstance
+        .post(endPoint, params, {
+                headers: {
+                        'Authorization': token !== constants.basicRequest ? `Bearer ${token}` : 'Basic ' + Buffer.from(constants.basicUsername + ':' + constants.basicPassword).toString('base64')
+                }
+        })
+        .then((response) => {
+            successCallback(response);
+        })
+        .catch((error) => {
+                // errorhandlers(error);
+                
+                // errorCallBack(error);
+                errorHandler(error, errorCallBack)
+        });
 };
 
 /**
@@ -57,21 +67,27 @@ const postApiCall = (
  * @param errorCallBack
  */
 const getApiCall = (
-  endPoint,
-  paramsData,
-  successCallback,
-  errorCallBack
+    endPoint,
+    paramsData,
+    token,
+    successCallback,
+    errorCallBack
 ) => {
-  console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
-  networkBuilder.axiosInstance
-    .get(endPoint + paramsData)
-    .then((response) => {
-      successCallback(response);
-    })
-    .catch((error) => {
-      //errorhandlers(error);
-      errorCallBack(error);
-    });
+        console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint + paramsData);
+        networkBuilder.axiosInstance
+                .get(endPoint + paramsData, {
+                    headers: {
+                            'Authorization': token !== constants.basicRequest ? `Bearer ${token}` : 'Basic ' + Buffer.from(constants.basicUsername + ':' + constants.basicPassword).toString('base64')
+                    }
+                })
+                .then((response) => {
+                    successCallback(response);
+                })
+                .catch((error) => {
+                        //errorhandlers(error);
+                        // errorCallBack(error);
+                        errorHandler(error, errorCallBack)
+                });
 };
 
 /**
@@ -82,21 +98,21 @@ const getApiCall = (
  * @param errorCallBack
  */
 const putApiCall = (
-  endPoint,
-  paramsData,
-  successCallback,
-  errorCallBack
+    endPoint,
+    paramsData,
+    successCallback,
+    errorCallBack
 ) => {
-  console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
-  networkBuilder.axiosInstance
-    .put(endPoint, paramsData)
-    .then((response) => {
-      successCallback(response);
-    })
-    .catch((error) => {
-      //errorhandlers(error);
-      errorCallBack(error);
-    });
+    console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    networkBuilder.axiosInstance
+        .put(endPoint, paramsData)
+        .then((response) => {
+            successCallback(response);
+        })
+        .catch((error) => {
+            //errorhandlers(error);
+            errorCallBack(error);
+        });
 };
 
 /**
@@ -107,20 +123,20 @@ const putApiCall = (
  * @param errorCallBack
  */
 const deleteApiCall = (
-  endPoint,
-  successCallback,
-  errorCallBack
+    endPoint,
+    successCallback,
+    errorCallBack
 ) => {
-  console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
-  networkBuilder.axiosInstance
-    .delete(endPoint, {})
-    .then((response) => {
-      successCallback(response);
-    })
-    .catch((error) => {
-      //errorhandlers(error);
-      errorCallBack(error);
-    });
+    console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    networkBuilder.axiosInstance
+        .delete(endPoint, {})
+        .then((response) => {
+            successCallback(response);
+        })
+        .catch((error) => {
+            //errorhandlers(error);
+            errorCallBack(error);
+        });
 };
 
 /**
@@ -131,28 +147,93 @@ const deleteApiCall = (
  * @param errorCallBack
  */
 const patchApiCall = (
-  endPoint,
-  params,
-  successCallback,
-  errorCallBack
+        endPoint,
+        params,
+        successCallback,
+        errorCallBack
 ) => {
-  console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
-  networkBuilder.axiosInstance
-    .patch(endPoint, params)
-    .then((response) => {
-      successCallback(response);
-    })
-    .catch((error) => {
-      //errorhandlers(error);
-      errorCallBack(error);
-    });
+    console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+        networkBuilder.axiosInstance
+                .patch(endPoint, params)
+                .then((response) => {
+                        successCallback(response);
+                })
+                .catch((error) => {
+                        //errorhandlers(error);
+                        errorCallBack(error);
+                });
 };
 
 export default {
-  postApiCall,
-  getApiCall,
-  putApiCall,
-  patchApiCall,
-  deleteApiCall,
-  headApiCall,
+    postApiCall,
+    getApiCall,
+    putApiCall,
+    patchApiCall,
+    deleteApiCall,
+    headApiCall,
+}
+// This huge API will be used later.
+const apiPostRequest = ({ endPoint, data, failure: cb=()=>{}, action, success: finish=({})=>{} }) => (dispatch, getState) => {
+    postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
+        (res)=>{
+                console.log('good');
+                // console.log(res)
+                console.log(res.data)
+                // If it's a function call it first.
+                // If it isn't, make sure it actually exists
+
+                // This code will through if the action is originally undefined. 
+                // In that case, the user is supposed to call the boring fucntion
+                const isFunc = ((typeof action) === 'function')
+                const updatedAction = isFunc ? action(res.data) : action
+
+                updatedAction && dispatch(updatedAction)
+
+                (res?.data?.data?.token) && dispatch(setToken(res.data.data.token))
+                finish(res.data)
+        }, cb
+    )
+}
+// This is not ready to go
+export const boringApiPostRequest = ({ 
+    endPoint, 
+    data, 
+    failure: 
+    cb=()=>{}, 
+    success: finish=({})=>{},
+    token
+}) => {
+    postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : token,
+        (res)=>{
+                console.log('good');
+                // console.log(res)
+                console.log(res.data)
+                finish(res.data)
+        }, cb
+    )
+}
+// This is already being used.
+export const errorHandler = (error, cb) => {
+    newError = 'An error occured: '
+    if (error.response) {
+            // The request was made and the server responded with a status code
+            // that falls out of the range of 2xx
+            console.log("Read this");
+            console.log(error.response.data);
+            console.log(error.response.status);
+            console.log(error.response.headers);
+            newError += error.response.data.message ? error.response.data.message : error.response.data
+    } else if (error.request) {
+            // The request was made but no response was received
+            // `error.request` is an instance of http.ClientRequest in node.js
+            console.log("Serverside error");
+            console.log(error.request);
+            newError += "Our servers may be down. Try again in a couple minutes."
+    } else {
+            console.log("Our problem");
+            // Something happened in setting up the request that triggered an Error
+            console.log('Error', error.message);
+            newError += error.message
+    }
+    cb(newError)
 }

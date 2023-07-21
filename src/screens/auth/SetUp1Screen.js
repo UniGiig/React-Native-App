@@ -3,8 +3,6 @@ import { StyleSheet, TextInput, Text, View } from "react-native";
 import { StateContext } from "../../../StateContext";
 import Button from "../../components/Button";
 import { SharedStyles, buttonStyles } from "../SharedStyles";
-import { doc, updateDoc } from "firebase/firestore";
-import { db } from "../../../firebase";
 import Constants from 'expo-constants';
 
 export default function SetUp1Screen({ route, navigation }) {

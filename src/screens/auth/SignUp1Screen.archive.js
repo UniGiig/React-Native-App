@@ -5,8 +5,6 @@ import Checkbox from 'expo-checkbox';
 import { categories } from "../../../staticData";
 import { SharedStyles, buttonStyles } from "../SharedStyles";
 import { SetStateContext, StateContext } from "../../../StateContext";
-import { doc, updateDoc } from "firebase/firestore";
-import { db } from "../../../firebase";
 
 export default function SignUp1Screen({ navigation }) {
     const [description, setDescription] = useState()

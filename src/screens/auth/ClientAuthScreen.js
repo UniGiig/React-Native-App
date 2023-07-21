@@ -3,29 +3,29 @@ import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
 import Button from '../../components/Button'
 import { useContext } from 'react';
 import { SetStateContext, StateContext } from '../../../StateContext';
-import { doc } from 'firebase/firestore';
-import { db } from '../../../firebase';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../redux/reducers/authReducer';
 
 // TODO: Create a good method for signing in the client and evaluate usefullness of Firebase auth API vs. other options
 export default function AuthScreen({navigation}) {
-    const state = useContext(StateContext)
-    const setState = useContext(SetStateContext)
+    // // If a user decides to ever "go back", completely reset the auth state.
+    // const dispatch = useDispatch()
+    // dispatch(logout())
 
-  return (
-    <View style={styles.view}>
-        <StatusBar style="auto" />
-        <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
-        <View>
-            <Button 
-                title="Start"
-                onPress={()=>{
-                    navigation.navigate('Phone Number')
-                }}
-                style={styles.google_button} />
-            <Button title="Dev Login" onPress={() => { setState({ ...state, stage: 2, ref: doc(db, "clients/NnO7qsUXpgDP0mFQP6Y7") }) }} style={styles.signin_button} />
+    return (
+        <View style={styles.view}>
+            <StatusBar style="auto" />
+            <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
+            <View>
+                <Button 
+                    title="Start"
+                    onPress={()=>{
+                        navigation.navigate('Phone Number')
+                    }}
+                    style={styles.google_button} />
+            </View>
         </View>
-    </View>
-  );
+    );
 }
 
 const styles = StyleSheet.create({

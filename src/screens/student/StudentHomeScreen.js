@@ -12,13 +12,8 @@ import {
     Pressable,
     StyleSheet
 } from 'react-native';
-import { data } from '../../../staticData';
-import { SharedStyles } from '../SharedStyles';
 import { StateContext, SetStateContext } from '../../../StateContext';
-import { collection, getDoc, getDocs, orderBy, query } from 'firebase/firestore';
 import { useContext, useEffect, useState } from 'react';
-import { db } from '../../../firebase';
-import { AntDesign, FontAwesome, Ionicons } from '@expo/vector-icons';
 import Job from '../../components/Job';
 
 export default function StudentHomeScreen({ navigation }) {
@@ -52,10 +47,6 @@ export default function StudentHomeScreen({ navigation }) {
     }, []);
 
     return (
-        // <ScrollView contentContainerStyle={styles.container}>
-        //     <Header />
-        //     {jobs.map((item, index) => <Job navigation={navigation} key={index} item={item} />)}
-        // </ScrollView>
         <FlatList
             ListHeaderComponent={<Header />}
             data={jobs}

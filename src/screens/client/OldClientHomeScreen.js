@@ -1,8 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native"
 import { SetStateContext, StateContext } from "../../../StateContext";
-import { collection, getDocs, orderBy, query, where } from "firebase/firestore";
-import { db } from "../../../firebase";
 import JobPost from "../../components/JobPost";
 
 export default function ClientHomeScreen({ navigation }) {

@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import StudentHomeScreen from "./StudentHomeScreen";
+import StudentHomeScreen from "./NewStudentHomeScreen";
 import SetUp1Screen from "../auth/SetUp1Screen";
-import OTPScreen from "../auth/OTPScreen";
+import OTPScreen from "../auth/OTPScreen.archive";
 import ReviewScreen from "./ReviewScreen";
 
 const Stack = createNativeStackNavigator()

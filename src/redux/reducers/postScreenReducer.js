@@ -1,0 +1,41 @@
+import { createSlice } from "@reduxjs/toolkit"
+
+const initialState = {
+    title: "",
+    description: "",
+    dateTimeFlexible: "",
+    startDate: "",
+    endDate: "",
+    recurring: "",
+    price: 0,
+    priceNegotiable: false,
+    showNumber: false,
+    showAddress: false,
+    category: ""
+}
+
+export const postScreenSlice = createSlice({
+    name: "Post Screen",
+    initialState,
+    reducers: {
+        setCategory: (state, action) => {
+            state.category = action.payload
+        },
+        updateGigInfo: (state, action) => {
+            state.title = action.payload.title
+            state.description = action.payload.description
+            state.dateTimeFlexible = action.payload.dateTimeFlexible
+            state.startDate = action.payload.startDate
+            state.endDate = action.payload.endDate
+            state.recurring = action.payload.recurring
+            state.price = action.payload.price
+            state.priceNegotiable = action.payload.priceNegotiable
+            state.showNumber = action.payload.showNumber
+            state.showAddress = action.payload.showAddress
+        }
+    }
+})
+
+export const { setCategory, updateGigInfo } = postScreenSlice.actions;
+
+export default postScreenSlice.reducer;
