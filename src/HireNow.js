@@ -3,6 +3,8 @@ import React, { Component, useState } from 'react';
 import * as Font from 'expo-font';
 import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
 import * as Location from 'expo-location';
+import apis, {constants } from "./apis";
+import { endpoints } from "./endpoints";
 
 export default function HireNow() {
 
@@ -15,8 +17,20 @@ export default function HireNow() {
             });
             
         };
-        loadDependencies();
+        //loadDependencies();
     }, []);
+
+    const callApi = () => {
+        apis.postApiCall(endpoints.hireUser, {
+            gigId: '64b60dfc6d4a493caae1b84c',
+            applicantId: '64b5acb7c4042eda42485c0e'
+        }, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGI1YWRkNGM0MDQyZWRhNDI0ODVjMWIiLCJhY2NvdW50TGV2ZWwiOjEsInBsYXRmb3JtIjoiaW9zIiwiaWF0IjoxNjg5ODAyMjc5LCJleHAiOjE3MDUzNTQyNzl9.qeS5uEWSC24x0z2mUZonwO8DFXDHgnaIthy8Bl1SQRc", data=> {
+            console.log(data.data);
+        }, error => {
+            console.log(error);
+        })
+    }
+
 
     return (
      
@@ -57,35 +71,7 @@ export default function HireNow() {
 
                 <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 261,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
 
-                    <Svg
-                        width={67}
-                        height={68}
-                        viewBox="0 0 68 68"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"-67%",marginTop:"3%"}}
-                        >
-                        <Ellipse
-                            cx={34}
-                            cy={34}
-                            rx={33.5}
-                            ry={34}
-                            fill="url(#paint0_linear_379_1906)"
-                        />
-                        <Defs>
-                            <LinearGradient
-                            id="paint0_linear_379_1906"
-                            x1={0.5}
-                            y1={16.7836}
-                            x2={67.5185}
-                            y2={18.1927}
-                            gradientUnits="userSpaceOnUse"
-                            >
-                            <Stop stopColor="#F26647" />
-                            <Stop offset={1} stopColor="#E91B1B" />
-                            </LinearGradient>
-                        </Defs>
-                    </Svg>
+                    <Image source={require("../assets/ellipse-11126.png")} style={{width:67, height: 68,marginLeft:"-67%",marginTop:"3%"}}></Image>
 
                     <Text style={{color:"#000",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:24,letterSpacing:-0.102,marginLeft:"-20%",marginTop:"-13%"}}>Edria H.</Text>
 
@@ -129,43 +115,17 @@ export default function HireNow() {
                         <Text style={{color:"#000",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:400,lineHeight:24,letterSpacing:-0.072}}>Lorem ipsum dolor sit amet consectetur. Rhoncus ut justo vel pretium dui mattis. Fermentum donec turpis eu eu consectetur gravida sapien mollis.</Text>
                     </View>
 
-                    <View style={{width:342,height:50,borderRadius:(0,0,10,10),backgroundColor:"rgba(237.5, 64.5, 49, 1)",marginTop:"-1%"}}>
-                        <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.17,marginTop:"2.25%",marginLeft:"38.5%"}}>Hire Now</Text>
-                    </View>
+                    <Pressable onPress={callApi}>
+                        <View style={{width:342,height:50,borderRadius:(0,0,10,10),backgroundColor:"rgba(237.5, 64.5, 49, 1)",marginTop:"-1%"}}>
+                            <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.17,marginTop:"2.25%",marginLeft:"38.5%"}}>Hire Now</Text>
+                        </View>
+                    </Pressable>
 
                 </View>
 
                 <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 261,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
 
-                    <Svg
-                        width={67}
-                        height={68}
-                        viewBox="0 0 68 68"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"-67%",marginTop:"3%"}}
-                        >
-                        <Ellipse
-                            cx={34}
-                            cy={34}
-                            rx={33.5}
-                            ry={34}
-                            fill="url(#paint0_linear_379_1906)"
-                        />
-                        <Defs>
-                            <LinearGradient
-                            id="paint0_linear_379_1906"
-                            x1={0.5}
-                            y1={16.7836}
-                            x2={67.5185}
-                            y2={18.1927}
-                            gradientUnits="userSpaceOnUse"
-                            >
-                            <Stop stopColor="#F26647" />
-                            <Stop offset={1} stopColor="#E91B1B" />
-                            </LinearGradient>
-                        </Defs>
-                    </Svg>
+                    <Image source={require("../assets/pfp1.png")} style={{width:67, height: 68,marginLeft:"-67%",marginTop:"3%"}}></Image>
 
                     <Text style={{color:"#000",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:24,letterSpacing:-0.102,marginLeft:"-20%",marginTop:"-13%"}}>James S.</Text>
 
@@ -209,10 +169,11 @@ export default function HireNow() {
                         <Text style={{color:"#000",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:400,lineHeight:24,letterSpacing:-0.072}}>Lorem ipsum dolor sit amet consectetur. Rhoncus ut justo vel pretium dui mattis. Fermentum donec turpis eu eu consectetur gravida sapien mollis.</Text>
                     </View>
 
-                    <View style={{width:342,height:50,borderRadius:(0,0,10,10),backgroundColor:"rgba(237.5, 64.5, 49, 1)",marginTop:"-1%"}}>
-                        <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.17,marginTop:"2.25%",marginLeft:"38.5%"}}>Hire Now</Text>
-                    </View>
-
+                    <Pressable onPress={callApi}>
+                        <View style={{width:342,height:50,borderRadius:(0,0,10,10),backgroundColor:"rgba(237.5, 64.5, 49, 1)",marginTop:"-1%"}}>
+                            <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.17,marginTop:"2.25%",marginLeft:"38.5%"}}>Hire Now</Text>
+                        </View>
+                    </Pressable>
                 </View>
 
 

@@ -3,14 +3,15 @@ import { StyleSheet, Text, View } from 'react-native';
 import HomeScreen from "./src/HomeScreen"
 import JobPosting from "./src/JobPosting"
 import HireNow from './src/HireNow'
-import ViewJob from './src/ViewJob';
+import ViewJob from './src/ViewJob'
+import InboxScreen from './src/InboxScreen'
 
 
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <ViewJob/>
+      <InboxScreen/>
       
       <StatusBar style="auto" />
     </View>
