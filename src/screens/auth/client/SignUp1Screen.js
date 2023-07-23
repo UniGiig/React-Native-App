@@ -1,12 +1,12 @@
 import { useContext, useState } from "react";
 import { StyleSheet, TextInput, Text, View } from "react-native";
-import { SetStateContext, StateContext } from "../../../StateContext";
-import { SharedStyles, buttonStyles } from "../SharedStyles";
-import Button from "../../components/Button";
+import { SetStateContext, StateContext } from "../../../../StateContext";
+import { SharedStyles, buttonStyles } from "../../SharedStyles";
+import Button from "../../../components/Button";
 import { useDispatch } from "react-redux";
-import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
-import { endpoints } from "../../api_services/endpoints";
-import { login } from "../../redux/reducers/authReducer";
+import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
+import { endpoints } from "../../../api_services/endpoints";
+import { login } from "../../../redux/reducers/authReducer";
 
 export default function SignUp1Screen() {
     const [firstName, setFirstName] = useState('')

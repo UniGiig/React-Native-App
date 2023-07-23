@@ -1,15 +1,15 @@
 import { useContext, useState } from "react"
 import { StyleSheet, Text, TextInput, View, Image, Pressable } from "react-native"
-import Button from "../../components/Button"
+import Button from "../../../components/Button"
 import Checkbox from 'expo-checkbox';
-import { categories } from "../../../staticData";
-import { SharedStyles, buttonStyles } from "../SharedStyles";
-import { SetStateContext, StateContext } from "../../../StateContext";
-import JobSelect from "../../components/JobSelect";
+import { categories } from "../../../../staticData";
+import { SharedStyles, buttonStyles } from "../../SharedStyles";
+import { SetStateContext, StateContext } from "../../../../StateContext";
+import JobSelect from "../../../components/JobSelect";
 import { useDispatch } from "react-redux";
-import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
-import { endpoints } from "../../api_services/endpoints";
-import { login } from "../../redux/reducers/authReducer";
+import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
+import { endpoints } from "../../../api_services/endpoints";
+import { login } from "../../../redux/reducers/authReducer";
 // import { Image } from 'expo-image';
 
 export default function SignUp1Screen({ navigation }) {

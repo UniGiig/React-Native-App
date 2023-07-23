@@ -4,7 +4,7 @@
         "slug": "Unigiig",
         "version": "1.0.0",
         "orientation": "portrait",
-        "icon": "./assets/icon.png",
+        "icon": "./assets/app_logo.png",
         "userInterfaceStyle": "light",
         "scheme": "unigiig",
         "splash": {
@@ -19,12 +19,12 @@
             "supportsTablet": true,
             "bundleIdentifier": "com.unigiig.main",
             "googleServicesFile": "./GoogleService-Info.plist",
-            "infoPlist": {
-                "UIBackgroundModes": [
-                    "fetch",
-                    "remote-notifications"
-                ]
-            }
+            // "infoPlist": {
+            //     "UIBackgroundModes": [
+            //         "fetch",
+            //         "remote-notifications"
+            //     ]
+            // }
         },
         "android": {
             "adaptiveIcon": {
@@ -55,11 +55,12 @@
                 "expo-build-properties",
                 {
                     "ios": {
-                        "useFrameworks": "static"
+                        "useFrameworks": "static",
+                        // "deploymentTarget": "13.0"
                     }
                 }
             ],
-            "@react-native-firebase/crashlytics"
+            // "@react-native-firebase/crashlytics"
         ],
         "owner": "unigiig",
         "runtimeVersion": {

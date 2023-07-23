@@ -1,17 +1,17 @@
 import { StyleSheet, Text, TextInput, View, Image, Pressable, Alert } from 'react-native';
-import Button from '../../components/Button';
-import { SetStateContext, StateContext } from '../../../StateContext';
+import Button from '../../../components/Button';
+import { SetStateContext, StateContext } from '../../../../StateContext';
 import { useContext, useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Defs, Stop, LinearGradient as SvgLinearGradient } from "react-native-svg";
-import apis from '../../api_services/apis';
+import apis from '../../../api_services/apis';
 import { Platform } from "react-native";
-import { endpoints } from '../../api_services/endpoints';
-import RegexInput from '../../components/Input';
-import constants from '../../constants/constants';
+import { endpoints } from '../../../api_services/endpoints';
+import RegexInput from '../../../components/Input';
+import constants from '../../../constants/constants';
 import { useDispatch } from 'react-redux';
-import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
-import { login } from '../../redux/reducers/authReducer';
+import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
+import { login } from '../../../redux/reducers/authReducer';
 
 // TODO: Find a good method to sign in students, that enables us to authenticate them
 export default function LoginScreen({ routes, navigation }) {
@@ -41,7 +41,7 @@ export default function LoginScreen({ routes, navigation }) {
                 platform: Platform.OS
             },
             failure: setError,
-            action: login({ isClient: false })
+            action: data => login({ isClient: false, status: data.data.status })
         }))
     };
 

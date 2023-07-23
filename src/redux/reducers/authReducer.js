@@ -1,9 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
+import jwt_decode from "jwt-decode";
 
 const initialState = {
   token: "",
+  tokenData: {},
   isLogin: false,
-  isClient: null
+  isClient: null,
+  status: "inactive"
 };
 
 export const authSlice = createSlice({
@@ -12,11 +15,13 @@ export const authSlice = createSlice({
     reducers: {
         setToken: (state, action) => {
             state.token = action.payload
+            state.tokenData = jwt_decode(action.payload)
         },
         login: (state, action) => {
             state.isLogin = true
             console.log(action)
             state.isClient = action.payload.isClient
+            state.status = action.payload.status ? "active" : "inactive"
         },
         logout: () => initialState
     }

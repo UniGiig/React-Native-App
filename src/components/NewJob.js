@@ -1,7 +1,36 @@
-import { Text, TextInput, View, Pressable, Image, SafeAreaView, ScrollView, Platform, StyleSheet } from "react-native";
-import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
+import { Text, View, Platform } from "react-native";
+import Svg, { Path, G, Circle, Defs, LinearGradient, Stop } from "react-native-svg"
+import apis from "../api_services/apis";
+import { endpoints } from "../api_services/endpoints";
 
-export default function Job({ data }) {
+function validateUserSetup(nav, navigation, userData) {
+    if (userData.status !== "active") {
+        apis.getApiCall(endpoints.userSetup, "", userData.token, data => {
+            // I just love data!
+            if (data.data.data === true) {
+                return navigation.navigate(nav.route, nav.data);
+            } else {
+                navigation.navigate("Setup", nav)
+            }
+        }, ()=>{})
+    } else {
+        navigation.navigate(nav.route, nav.data)
+    }
+}
+
+export default function Job({ data, userData, navigation }) {
+    const handleChat = () => {
+        validateUserSetup({
+            route: "Inbox",
+            data: {
+                screen: "Chat",
+                params: {
+                    location: `chats/${data._id}|${userData._id}/chats`
+                }
+            }
+        }, navigation, userData)
+    }
+
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 195, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
             <Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "0%" }}>{data.title}</Text>
@@ -12,12 +41,12 @@ export default function Job({ data }) {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 style={{ marginTop: "-17%", marginLeft: "52%" }}
+                onPress={handleChat}
             >
                 <G filter="url(#filter0_d_63_446)">
                     <Circle cx={31.5} cy={31.5} r={19.5} fill="#fff" />
                     <Circle cx={31.5} cy={31.5} r={19} stroke="#000" strokeOpacity={0.26} />
                 </G>
-                <Defs></Defs>
             </Svg>
             <Svg
                 width={22}
@@ -26,6 +55,7 @@ export default function Job({ data }) {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 style={{ marginTop: "-13.75%", marginLeft: "51%" }}
+                onPress={handleChat}
             >
                 <Path
                     d="M7.333 8.25h7.334m-7.334 3.667h5.5m3.667-8.25a2.75 2.75 0 012.75 2.75v7.333a2.75 2.75 0 01-2.75 2.75h-4.583l-4.584 2.75V16.5H5.5a2.75 2.75 0 01-2.75-2.75V6.417a2.75 2.75 0 012.75-2.75h11z"
@@ -42,6 +72,10 @@ export default function Job({ data }) {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 style={{ marginTop: "-8.5%", marginLeft: "78%" }}
+                onPress={()=>validateUserSetup({
+                    route: "Apply",
+                    data: data._id
+                }, navigation, userData)}
             >
                 <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
                 <Defs>

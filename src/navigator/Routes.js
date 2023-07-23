@@ -1,27 +1,32 @@
 import { NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef } from '@react-navigation/native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { useReduxDevToolsExtension } from "@react-navigation/devtools"
-import { useCallback, useContext, useEffect, useRef } from 'react';
-import { StateContext } from '../../StateContext';
-import HomeScreen from '../screens/HomeScreen'
+import { useCallback, useEffect, useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import GigsScreen from '../screens/GigsScreen';
-import NewPostScreen from '../screens/client/NewPostScreen';
 import InboxScreen from '../screens/InboxScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
-import ClientAuthStack from './ClientAuthStack';
-import StudentAuthStack from './StudentAuthStack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
 import StudentInboxStack from '../screens/student/StudentInboxStack';
-import ClientHomeStack from '../screens/client/ClientHomeStack'
+import ClientPostStack from '../screens/client/ClientPostStack'
 import { View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
-import { connect, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import SetupScreen from '../screens/student/SetupScreen';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import AuthScreen from '../screens/auth/AuthScreen';
+import ClientAuthScreen from '../screens/auth/client/PhoneNumberScreen'
+import RegisterScreen from '../screens/auth/student/RegisterScreen';
+import LoginScreen from '../screens/auth/student/LoginScreen';
+import ClientSignUp1Screen from '../screens/auth/client/SignUp1Screen';
+import StudentSignUp1Screen from '../screens/auth/student/SignUp1Screen'
+import EmailOTPScreen from '../screens/auth/EmailOTPScreen';
 
 const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator()
 const TopTobs = createMaterialTopTabNavigator();
 
 SplashScreen.preventAutoHideAsync()
@@ -41,6 +46,13 @@ export default function Routes() {
     // Fonts
     const [fontsLoaded, error] = useFonts({
         'Poppins': require('../../assets/Poppins-Regular.ttf'),
+        "MazzardRegular": require("../../assets/MazzardRegular.otf"),
+        "MazzardBold1": require("../../assets/MazzardBold1.otf"),
+        "MazzardBold2": require("../../assets/MazzardBold2.otf"),
+        "MazzardBold3": require("../../assets/MazzardBold3.otf"),
+        "PoppinsRegular": require("../../assets/PoppinsRegular.ttf"),
+        "PoppinsBold": require("../../assets/PoppinsBold.ttf"),
+        "Sk-Modernist": require("../../assets/Sk-Modernist-Regular.otf")
       });
 
     const onLayoutRootView = useCallback(async () => {
@@ -69,7 +81,7 @@ export default function Routes() {
                 onStateChange={async () => {
                     const previousRouteName = routeNameRef.current;
                     const currentRouteName = navigationRef.getCurrentRoute().name;
-                    const trackScreenView = () => {
+                    const trackScreenView = async () => {
                       // Your implementation of analytics goes here!
                     };
             
@@ -82,28 +94,25 @@ export default function Routes() {
                     }
                 }}>
                 {!loggedIn ? (
-                    <TopTobs.Navigator initialRouteName='Student Auth Stack' style={{marginTop: insets.top}}>
-                        <TopTobs.Screen name="Client Auth Stack" component={ClientAuthStack} 
-                            options={({ route }) => {
-                                tabBarStyle = tabBarStyleSetup(route)
-
-                                return {
-                                    tabBarStyle,
-                                    title: "Client"
-                                }
+                    <Stack.Navigator>
+                        <Stack.Screen name="Auth Home" component={AuthScreen} options={({ route }) => {
+                            return {
+                                headerShown: false
+                            }
+                        }} />
+                        <Stack.Screen name="Client" component={ClientAuthScreen} />
+                        <Stack.Screen name="Client Sign Up 1" component={ClientSignUp1Screen} options={{
+                                title: "Welcome to Unigiig"
                             }}
                         />
-                        <TopTobs.Screen name='Student Auth Stack' component={StudentAuthStack} 
-                            options={({ route }) => {
-                                tabBarStyle = tabBarStyleSetup(route)
-
-                                return {
-                                    tabBarStyle,
-                                    title: "Student"
-                                }
+                        <Stack.Screen name="Student Register" component={RegisterScreen} />
+                        <Stack.Screen name="Student Login" component={LoginScreen} />
+                        <Stack.Screen name="Email OTP" component={EmailOTPScreen} />
+                        <Stack.Screen name="Student Sign Up 1" component={StudentSignUp1Screen} options={{
+                                title: "Welcome to Unigiig"
                             }}
                         />
-                    </TopTobs.Navigator>
+                    </Stack.Navigator>
                 ) : (!isClient ? (
                         <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
                                 return {
@@ -116,7 +125,7 @@ export default function Routes() {
                                 title: "Home",
                                 headerShown: false
                             }} /> 
-                            <Tab.Screen name="Gigs" component={HomeScreen} />
+                            <Tab.Screen name="Gigs" component={SetupScreen} />
                             <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
                                 title: "Inbox",
                                 headerShown: false
@@ -131,12 +140,12 @@ export default function Routes() {
                                     }
                                 }
                             }} >
-                            <Tab.Screen name="Home Stack" component={ClientHomeStack} options={{
+                            <Tab.Screen name="Home Stack" component={ClientPostStack} options={{
                                 title: 'Home',
                                 headerShown: false
                             }} /> 
                             <Tab.Screen name="Gigs" component={GigsScreen} />
-                            <Tab.Screen name="Post" component={ClientHomeStack} options={{
+                            <Tab.Screen name="Post" component={ClientPostStack} options={{
                                 headerShown: false
                             }} />
                             <Tab.Screen name="Inbox" component={InboxScreen} />

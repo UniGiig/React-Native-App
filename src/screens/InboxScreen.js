@@ -25,7 +25,7 @@ export default function InboxScreen({ navigation }) {
     const [currentUser, setCurrentUser] = useState()
 
     useEffect(() => {
-        tmp = async () => {
+        const tmp = async () => {
             const currentUser = await getDoc(state.ref)
             setCurrentUser(currentUser)
             const collectionRef = collection(db, 'jobs');

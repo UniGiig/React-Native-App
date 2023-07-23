@@ -173,7 +173,7 @@ export default {
     headApiCall,
 }
 // This huge API will be used later.
-const apiPostRequest = ({ endPoint, data, failure: cb=()=>{}, action, success: finish=({})=>{} }) => (dispatch, getState) => {
+const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success: finish=({})=>{} }) => (dispatch, getState) => {
     postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
         (res)=>{
                 console.log('good');
@@ -191,16 +191,15 @@ const apiPostRequest = ({ endPoint, data, failure: cb=()=>{}, action, success: f
 
                 (res?.data?.data?.token) && dispatch(setToken(res.data.data.token))
                 finish(res.data)
-        }, cb
+        }, failure
     )
 }
 // This is not ready to go
 export const boringApiPostRequest = ({ 
     endPoint, 
     data, 
-    failure: 
-    cb=()=>{}, 
-    success: finish=({})=>{},
+    failure=()=>{}, 
+    success=({})=>{},
     token
 }) => {
     postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : token,
@@ -208,8 +207,8 @@ export const boringApiPostRequest = ({
                 console.log('good');
                 // console.log(res)
                 console.log(res.data)
-                finish(res.data)
-        }, cb
+                success(res.data)
+        }, failure
     )
 }
 // This is already being used.

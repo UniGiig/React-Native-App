@@ -6,7 +6,10 @@ export const endpoints = {
     verifyEmailOtp: '/user/email/verify',
     studentSignupFinish: '/user/student/signup/finish',
     studentLogin: '/user/student/login',
+    studentSetup: '/user/student/setup',
     studentHomePageData: "/gig/",
+    postGig: "/gig/",
+    userSetup: "/user/student/isSetup"
 }
 
 export const basicEndpoints = [

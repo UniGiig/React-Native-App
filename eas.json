@@ -1,24 +1,28 @@
 {
-    "build": {
-        "development": {
-            "developmentClient": true,
-            "distribution": "internal",
-            "channel": "canary"
-        },
-        "simulator": {
-            "developmentClient": true,
-            "distribution": "internal",
-            "ios": {
-                "simulator": true
-            },
-            "channel": "simulator"
-        },
-        "preview": {
-            "distribution": "internal",
-            "channel": "preview"
-        },
-        "production": {
-            "channel": "production"
-        }
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "canary"
+    },
+    "simulator": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      },
+      "channel": "simulator"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "credentialsSource": "local"
+    },
+    "production": {
+      "channel": "production"
     }
+  },
+  "cli": {
+    "promptToConfigurePushNotifications": false
+  }
 }

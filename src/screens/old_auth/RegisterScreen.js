@@ -17,6 +17,7 @@ export default function RegisterScreen({ navigation }) {
     const [isEmailValid, setIsEmailValid] = useState(false)
     const [isPasswordValid, setIsPasswordValid] = useState(false)
     const [emailOtp, setEmailOtp] = useState(false)
+    const [error, setError] = useState("")
 
     const dispatch = useDispatch()
 
@@ -38,6 +39,9 @@ export default function RegisterScreen({ navigation }) {
                     />
                 </Svg>
                 <View style={{ width: 116, height: 3, borderRadius: 11, backgroundColor: "rgba(0, 0, 0, 0.46)", marginBottom: 25 }}></View>
+                <Text>
+                    {error}
+                </Text>
                 <RegexInput
                     style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20, marginBottom: 25 }}
                     placeholder="Enter edu email here"
@@ -49,7 +53,7 @@ export default function RegisterScreen({ navigation }) {
                     pattern='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.edu'
                     onValidation={setIsEmailValid}
                 />
-                {!isEmailValid && <Text>Inavlid Email</Text>}
+                {!isEmailValid && <Text>Invalid Email</Text>}
                 <RegexInput
                     style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20 }}
                     secureTextEntry={true}
@@ -90,7 +94,8 @@ export default function RegisterScreen({ navigation }) {
                             platform: Platform.OS
                         },
                         action: enterEmail(email),
-                        success: ()=>setEmailOtp(true)
+                        success: ()=>setEmailOtp(true),
+                        failure: setError
                     }))
                     
                 }}>

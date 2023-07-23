@@ -5,9 +5,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useDispatch } from 'react-redux';
-import { apiPostRequest, enterPhone } from '../../redux/reducers/otpDataReducer'
-import OTPSheet from '../../components/OTPSheet';
-import { endpoints } from '../../api_services/endpoints';
+import { apiPostRequest, enterPhone } from '../../../redux/reducers/otpDataReducer'
+import OTPSheet from '../../../components/OTPSheet';
+import { endpoints } from '../../../api_services/endpoints';
 
 // SplashScreen.preventAutoHideAsync()
 

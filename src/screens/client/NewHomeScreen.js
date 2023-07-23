@@ -77,15 +77,16 @@ export default function HomeScreen({ navigation }) {
         const response = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${coords.latitude},${coords.longitude}&key=AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo`);
         const jsonData = await response.json();
         //alert(JSON.stringify(jsonData))
-        console.log(JSON.stringify(jsonData.results[0]['formatted_address']))
-        setAddress(JSON.stringify(jsonData.results[0]['formatted_address']));
-        jsonData.results[0].address_components.forEach(element => {
-            console.log(element)
-            if (element.types.includes("postal_code")) {
-                setAddress(element.long_name)
-            }
+        console.log(jsonData.results[0]['formatted_address'])
+        setAddress(jsonData.results[0]['formatted_address']);
+        setAddress(jsonData.results[0]["formatted_address"]);
+        // jsonData.results[0].address_components.forEach(element => {
+        //     console.log(element)
+        //     if (element.types.includes("postal_code")) {
+        //         setAddress(element.long_name)
+        //     }
 
-        });
+        // });
     }
 
     function selectTask(index) {
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center'
     }, textStyle: {
-        fontSize: 15, color: "balck"
-
+        fontSize: 15, 
+        color: "black"
     }
 })

@@ -26,11 +26,12 @@ export default function PostScreen({ navigation }) {
 
 
     const [open, setOpen] = useState(false);
-    const [value, setValue] = useState(null);
+    const [value, setValue] = useState('onetime');
     const [items, setItems] = useState([
-        { label: 'Monhly', value: 'monthly' },
-        { label: 'weekly', value: 'weekly' },
-        { label: 'daily', value: 'daily' }
+        { label: 'Monthly', value: 'monthly' },
+        { label: 'Weekly', value: 'weekly' },
+        { label: 'Daily', value: 'daily' },
+        { label: 'One Time', value: 'onetime'}
     ]);
 
     return (
@@ -90,13 +91,6 @@ export default function PostScreen({ navigation }) {
                             />
                         )
                     }
-
-
-
-
-
-
-
                 </View>
                 <View style={{ flexDirection: "row" }}>
                     <Text style={{ fontSize: 13, fontWeight: 500 }}>  End Time</Text>
@@ -129,12 +123,13 @@ export default function PostScreen({ navigation }) {
                 <DropDownPicker
                     open={open}
                     placeholder='How often do you need this service?'
-                    value={Setgigservice}
+                    value={value}
                     items={items}
                     setOpen={setOpen}
                     setValue={setValue}
                     setItems={setItems}
-                    style={{ width: 332, height: 45, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, marginLeft: 30, paddingLeft: 15, paddingTop: 15 }}
+                    style={{ width: "80%", height: 45, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, alignSelf: 'center' }}
+                    containerStyle={{ width: "80%"}}
                 />
                 <TextInput style={{ width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Price $" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
                 <View style={styles.switches}>
@@ -183,8 +178,8 @@ export default function PostScreen({ navigation }) {
                             title: gigtitle,
                             description: gigdescription,
                             dateTimeFlexible: flexDate,
-                            startDate: date,
-                            endDate: enddate,
+                            startDate: JSON.stringify(date),
+                            endDate: JSON.stringify(enddate),
                             recurring: "",
                             price: gigprice,
                             priceNegotiable: isPriceNegotiable,
@@ -192,7 +187,7 @@ export default function PostScreen({ navigation }) {
                             showAddress: showAddress,
                         }))
 
-                        navigation.navigate('ReviewPost', { gigtitle, gigdescription, gigservice, gigprice, date, isDateTimeFlexible: flexDate })
+                        navigation.navigate('Review Post')
                     }}
 
                 >

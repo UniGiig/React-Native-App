@@ -28,7 +28,7 @@ export const { enterPhone, enterEmail } = otpDataSlice.actions
 
 export default otpDataSlice.reducer
 
-export const apiPostRequest = ({ endPoint, data, failure: cb=()=>{}, action, success: finish=({})=>{} }) => (dispatch, getState) => {
+export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{} }) => (dispatch, getState) => {
     apis.postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
         (res)=>{
             console.log('good');
@@ -49,7 +49,7 @@ export const apiPostRequest = ({ endPoint, data, failure: cb=()=>{}, action, suc
             }
 
             (res?.data?.data?.token) && dispatch(setToken(res.data.data.token))
-            finish(res.data)
-        }, cb
+            success(res.data)
+        }, failure
     )
 }

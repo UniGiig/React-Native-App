@@ -5,15 +5,26 @@ import Job from "../../components/NewJob";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
 
-export default function HomeScreen() {
+export default function HomeScreen({ navigation }) {
+    const userDataSelector = createSelector([
+        state => state.authtokenData,
+        state => state.auth.status,
+        state => state.auth.token
+    ], (tokenData, status, token) => ({
+        ...tokenData,
+        status,
+        token
+    }))
+
     const [sortBestMatches, setSortBestMatches] = useState(false);
     const token = useSelector(state => state.auth.token)
+    const userData = useSelector(userDataSelector);
     const [DATA, setData] = useState([])
     const [refreshing, setRefreshing] = useState(false)
 
-    const loadData = async () => {
-        setRefreshing(true)
+    const loadData = async cb => {
         apis.getApiCall(endpoints.studentHomePageData, '', token, data => {
             console.log(data.data)
             const newData = data.data.map(item => {
@@ -25,20 +36,23 @@ export default function HomeScreen() {
                 }
             })
             setData(newData)
-            setRefreshing(false)
-        }, () => {setRefreshing(false)})
+            cb()
+        }, cb)
     }
 
     useEffect(() => {  
-        loadData()
-    }, [])
+        loadData(()=>{})
+    }, [token])
 
     return (
         <FlatList
             data={DATA}
-            renderItem={({item}) => <Job data={item} />} 
+            renderItem={({item}) => <Job data={item} userData={userData} navigation={navigation} />} 
             ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} />}
-            onRefresh={loadData}
+            onRefresh={()=>{
+                setRefreshing(true)
+                loadData(()=>setRefreshing(false))
+            }}
             refreshing={refreshing}
         />
     )
