@@ -723,6 +723,8 @@ export default function HomeScreen({navigation}) {
                     <Svg
                         width={67}
                         height={67}
+                        onPress={()=>navigation.navigate('SetupScreen')}
+
                         viewBox="0 0 67 67"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -737,6 +739,9 @@ export default function HomeScreen({navigation}) {
                     <Svg
                         width={22}
                         height={22}
+                        onPress={()=>navigation.navigate('SetupScreen')}
+
+
                         viewBox="0 0 22 22"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -750,36 +755,15 @@ export default function HomeScreen({navigation}) {
                             strokeLinejoin="round"
                         />
                     </Svg>
-                    <Pressable onPress={()=>navigation.navigate('SetupScreen')}>  
-                        {/* <Svg
-                            width={39}
-                            
-                           
-                            height={39}
-                            viewBox="0 0 39 39"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            style={{marginTop:"-8.5%",marginLeft:"78%"}}
-                            >
-                            
-                            <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
-                            <Defs>
-                                <LinearGradient
-                                id="paint0_linear_63_445"
-                                x1={9.45451e-8}
-                                y1={9.62588}
-
-                                x2={39.0103}
-                                y2={10.4583}
-                                gradientUnits="userSpaceOnUse"
-                                >
-                                <Stop stopColor="#F26647" />
-                                <Stop offset={1} stopColor="#E91B1B" />
-                                </LinearGradient>
-                            </Defs>
-                        </Svg> */}
-                        <Svg
+               
+            <Svg
                 width={39}
+                onPress={()=>navigation.navigate('PostScreen')}
+
+
+
+
+
                 height={39}
                 viewBox="0 0 39 39"
                 fill="none"
@@ -795,6 +779,7 @@ export default function HomeScreen({navigation}) {
                         x2={39.0103}
                         y2={10.4583}
                         gradientUnits="userSpaceOnUse"
+                        
                     >
                         <Stop stopColor="#F26647" />
                         <Stop offset={1} stopColor="#E91B1B" />
@@ -804,6 +789,10 @@ export default function HomeScreen({navigation}) {
               
                         <Svg
                             width={19}
+                            onPress={()=>navigation.navigate('SetupScreen')}
+
+
+
                             height={20}
                             viewBox="0 0 19 20"
                             fill="none"
@@ -817,7 +806,7 @@ export default function HomeScreen({navigation}) {
                                 />
                             </G>
                         </Svg>
-                    </Pressable>
+                    {/* </Pressable> */}
 
                     <Text 
                         style={{
@@ -843,10 +832,13 @@ export default function HomeScreen({navigation}) {
                             marginTop:"-10%"
                         }}
                     >   |    03 Hours</Text>
+
+
                     
-                    <Svg
+                   <Svg
                             width={17}
                             height={17}
+                            onPress={()=>navigation.navigate('PostScreen')}
                             viewBox="0 0 17 17"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
@@ -867,10 +859,13 @@ export default function HomeScreen({navigation}) {
                             letterSpacing:0.13,
                             marginLeft:"-32.5%",
                             marginTop:"-7.5%"}}
-                            >Thursday December 19,2023</Text>
+                            >Thursday December 19</Text>
                         
                     <Svg
-                        width={19}
+                        width={15}
+                       
+
+
                         height={19}
                         viewBox="0 0 19 19"
                         fill="none"
@@ -893,11 +888,13 @@ export default function HomeScreen({navigation}) {
                             letterSpacing:0.13,
                             marginLeft:"62%",
                             marginTop:"-7.9%"}}
-                            >09:00 AM PDT</Text>
+                            > 09:00 AM PDT</Text>
                     
                     <Svg
                         width={19}
                         height={19}
+                        onPress={()=>navigation.navigate('PostScreen')}
+
                         viewBox="0 0 19 19"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -919,6 +916,7 @@ export default function HomeScreen({navigation}) {
                     <Text style={{width:202,color:"#000",fontSize: 15,fontStyle: "normal",fontWeight: 700,lineHeight: 24,letterSpacing: -0.09,marginLeft:"-30%",marginTop:"0%"}}>Help me to do a shopping for a birthday birthday.</Text>       
                     <Svg
                         width={67}
+
                         height={67}
                         viewBox="0 0 67 67"
                         fill="none"
@@ -932,6 +930,8 @@ export default function HomeScreen({navigation}) {
                         <Defs></Defs>
                     </Svg>
                     <Svg
+                        onPress={()=>navigation.navigate('PostScreen')}
+
                         width={22}
                         height={22}
                         viewBox="0 0 22 22"
@@ -949,6 +949,8 @@ export default function HomeScreen({navigation}) {
                     </Svg>
                     <Svg
                         width={39}
+                        onPress={()=>navigation.navigate('PostScreen')}
+
                         height={39}
                         viewBox="0 0 39 39"
                         fill="none"
@@ -972,6 +974,9 @@ export default function HomeScreen({navigation}) {
                     </Svg>
                     <Svg
                         width={19}
+                        onPress={()=>navigation.navigate('SetupScreen')}
+
+
                         height={20}
                         viewBox="0 0 19 20"
                         fill="none"
@@ -1012,6 +1017,9 @@ export default function HomeScreen({navigation}) {
                     
                     <Svg
                             width={17}
+                            onPress={()=>navigation.navigate('PostScreen')}
+
+
                             height={17}
                             viewBox="0 0 17 17"
                             fill="none"
@@ -1033,11 +1041,14 @@ export default function HomeScreen({navigation}) {
                             letterSpacing:0.13,
                             marginLeft:"-32.5%",
                             marginTop:"-7.5%"}}
-                            >Thursday June 19,2023</Text>
+                            >Thursday June 19</Text>
                         
                     <Svg
                         width={19}
                         height={19}
+                        onPress={()=>navigation.navigate('PostScreen')}
+
+
                         viewBox="0 0 19 19"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -1063,6 +1074,7 @@ export default function HomeScreen({navigation}) {
                     
                     <Svg
                         width={19}
+
                         height={19}
                         viewBox="0 0 19 19"
                         fill="none"

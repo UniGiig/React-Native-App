@@ -110,6 +110,44 @@ export default function HomeScreen({ navigation }) {
       isSelected: false,
       source:require('../../001-musical-notes.png')
     },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Personal Assistant',
+      isSelected: false,
+      source:require('../../008-language.png')
+    },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Senior Support',
+      isSelected: false,
+      source:require('../../003-social-care.png')
+    },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'College prep',
+      isSelected: false,
+      source:require('../../002-school.png')
+    },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'House Help',
+      isSelected: false,
+      source:require('../../006-house-cleaning.png')
+    },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Party Entertainer',
+      isSelected: false,
+      source:require('../../001-dancer.png')
+    },
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      title: 'Senior Support',
+      isSelected: false,
+      source:require('../../001-computer1.png')
+    },
+    
+    
   ])
 
   const [address, setAddress] = useState("fetching ...");
@@ -142,14 +180,14 @@ export default function HomeScreen({ navigation }) {
     const jsonData = await response.json();
     //alert(JSON.stringify(jsonData))
     console.log(JSON.stringify(jsonData.results[0]['formatted_address']))
-    setAddress(JSON.stringify(jsonData.results[0]['formatted_address']));
+    setAddress(JSON.stringify(jsonData.results[2]['formatted_address']));
     jsonData.results[0].address_components.forEach(element => {
       console.log(element)
       if (element.types.includes("postal_code")) {
 
 
 
-        setAddress(element.long_name)
+        // setAddress(element.long_name)
 
 
 
@@ -188,16 +226,18 @@ export default function HomeScreen({ navigation }) {
   return (
     <View style={{ flex: 1, paddingHorizontal: 10 }}>
 
+      
+
       <MaterialIcons name="house" size={30} color="black" />
 
       <Text >You are in</Text>
       <View style={{ flexDirection: "row" }}>
         <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
-          {address}\
+          {address}
           <Entypo name="location-pin" size={20} color="black" />
         </Text>
       </View>
-      <Text style={{ fontSize: 30, fontWeight: "bold" }}>
+      <Text style={{ fontSize: 20,marginTop:20, fontWeight: "bold" }}>
         25 students are available nearby!
       </Text>
       

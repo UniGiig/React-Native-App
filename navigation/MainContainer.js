@@ -3,12 +3,14 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import HomeStack from './screens/HomeStack';
+import {View} from 'react-native';
 
 // Screens
 import HomeScreen from './screens/HomeScreen';
 import PostScreen from './screens/PostScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import InboxScreen from './screens/InboxScreen';
+import {useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 //Screen names
@@ -20,7 +22,9 @@ const InboxName = "Details";
 const Tab = createBottomTabNavigator();
 
 function MainContainer() {
+  const insets = useSafeAreaInsets();
   return (
+    <View style={{marginTop:insets.top,flex: 1}}>
     <NavigationContainer>
       <Tab.Navigator
         initialRouteName={homeName}
@@ -65,6 +69,7 @@ function MainContainer() {
 
       </Tab.Navigator>
     </NavigationContainer>
+    </View>
   );
 }
 

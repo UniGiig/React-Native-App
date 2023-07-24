@@ -103,7 +103,7 @@ export default function PostScreen({ navigation }) {
 
 */
 import * as React from 'react';
-import { View, Text, Image, ScrollView, Button,TextInput,time,Pressable, Switch, useState,StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, Button,TextInput,time,Pressable, Switch,StyleSheet } from 'react-native';
 import Svg, { Path, Circle } from "react-native-svg";
 import { LinearGradient } from 'expo-linear-gradient';
 import Constants from 'expo-constants'
@@ -120,10 +120,58 @@ import {endpoints} from '../../api_services/endpoints.js'
 import Checkbox from 'expo-checkbox';
 import { fontSize } from '../constants/responsive.js';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback,useState } from "react";
 import { Entypo } from '@expo/vector-icons';
 // npm install --save react-native-safe-area
 export default function PostScreen({ navigation }) {
+
+
+//     const [address, showAddress] = useState("fetching ...");
+//   useEffect(() => {
+//     (async () => {
+//       let { status } = await Location.requestForegroundPermissionsAsync();
+//       if (status !== "granted") {
+//         setErrorMsg("Permission to access location was denied");
+//         return;
+//       }
+
+//       let location = await Location.getCurrentPositionAsync({});
+//       setLocation(location);
+//       console.log(JSON.stringify(location))
+//       fetchLocation(location)
+//     })();
+//   }, []);
+
+//   let text = "Waiting..";
+//   if (errorMsg) {
+//     text = errorMsg;
+//   } else if (location) {
+//     text = JSON.stringify(location);
+//   }
+
+//   async function fetchLocation(location) {
+//     const { coords } = location
+
+//     const response = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${coords.latitude},${coords.longitude}&key=AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo`);
+//     const jsonData = await response.json();
+//     //alert(JSON.stringify(jsonData))
+//     console.log(JSON.stringify(jsonData.results[0]['formatted_address']))
+//     setAddress(JSON.stringify(jsonData.results[2]['formatted_address']));
+//     jsonData.results[0].address_components.forEach(element => {
+//       console.log(element)
+//       if (element.types.includes("postal_code")) {
+
+
+
+//         // setAddress(element.long_name)
+
+
+
+//       }
+
+//     });
+//   }
+
 
     const [IsReady, SetIsReady] = React.useState(false);
     const [gigtitle,SetGigTitle] = React.useState('');
@@ -134,7 +182,7 @@ export default function PostScreen({ navigation }) {
     const [flexDate,setFlexDate]=React.useState(true)
     const [isPriceNegotiable, setIsPriceNegotiable] = React.useState(false)
     const [showNumber, setShowNumber] = React.useState(false)
-    const [showAddress, setShowAddress] = React.useState(false) 
+    // const [showAddress, setShowAddress] = React.useState(false) 
     const [enddate, setEndDate] = React.useState(new Date())
     const [endtime, setEndTime] = React.useState(new Date())
 
@@ -150,6 +198,7 @@ export default function PostScreen({ navigation }) {
   ]);
 
     return (
+
         <>
             <View style={{width: 35, height: 35, borderRadius: 100, borderWidth: 1, borderStyle: "solid", borderColor: "#000", marginTop: 25, marginLeft: 25, justifyContent: "center", alignItems: "center"}}>
             <Svg
@@ -171,7 +220,7 @@ export default function PostScreen({ navigation }) {
                 <TextInput style={{width: 332, height: 60, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetGigTitle}></TextInput>
                 <TextInput style={{width: 332, height: 96, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigdescription}></TextInput>
                 <View style={{flexDirection:"row"}}>
-                <Text style={{color:'#000000',fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Flexible with Date and Time </Text>
+                <Text style={{color:'#000000',fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,fontSize:15}}>Flexible with Date and Time </Text>
                 <Switch
                 value={flexDate}
                 onValueChange={()=>setFlexDate(!flexDate)}
@@ -181,7 +230,7 @@ export default function PostScreen({ navigation }) {
                
                 {/* <Image source={require('../../Group1171276720.png')} style={{width:47,height:27,flexShrink:0}}  /> */}
                 <View style={{flexDirection:"row"}}>
-                <Text style={{fontSize:13,fontWeight:500}}>Start Time</Text>
+                <Text style={{fontSize:13,fontWeight:500,fontSize:15}}>Start Time</Text>
                 {/* <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Date/Time <AntDesign name="calendar" size={24} color="#F26647" /></Text>
                 <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Pxoppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Time <AntDesign name="calendar" size={24} color="#F26647" /></Text> */}
 
@@ -216,7 +265,7 @@ export default function PostScreen({ navigation }) {
               
                 </View>
                 <View style={{flexDirection:"row"}}>
-                    <Text style={{fontSize:13,fontWeight:500}}>  End Time</Text>
+                    <Text style={{fontSize:13,fontWeight:500,fontSize:15}}>End Time</Text>
                 {Platform.OS == 'android' ?
                     (<>
                         <DateTimePicker
@@ -262,7 +311,7 @@ export default function PostScreen({ navigation }) {
              
                 <TextInput style={{width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15}} placeholder="Price $" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
                 <View style={styles.switches}>
-                    <Text style={{color:"#000",fontSize:fontSize(13),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Price Negotiable </Text>
+                    <Text style={{color:"#000",fontSize:fontSize(13),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,fontSize:15}}>Price Negotiable </Text>
                     <Switch
                     value={isPriceNegotiable}
                     onValueChange={()=>setIsPriceNegotiable(!isPriceNegotiable)}
@@ -281,10 +330,11 @@ export default function PostScreen({ navigation }) {
                 
                 <View style={styles.switches}>
                     <Text style={{color:"#000",fontSize:fontSize(15),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Show Gig Address </Text>
+
                     
                     <Switch
                     value={showAddress}
-                    onValueChange={()=>setShowAddress(!showAddress)}
+                   xP onValueChange={()=>setShowAddress(!showAddress)}
                     // style={{alignSelf: 'flex-end'}}
                     />
                 </View>                            
@@ -365,6 +415,9 @@ export default function PostScreen({ navigation }) {
         </>
     );
 }
+
+
+
 
 const styles = StyleSheet.create({
     option: { fontSize: 20 },

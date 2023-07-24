@@ -16,9 +16,9 @@ export default function HiremeScreen({ navigation }) {
     
     return (
         <ScrollView>
-        <View style={{marginLeft:20,marginTop:30}}>
+        <View style={{marginLeft:20}}>
 
-            <Text style={{fontSize:25,paddingTop:30,fontWeight:600,lineHeight:34,letterSpacing:0.25}}>Why Hire You ?</Text>
+            <Text style={{fontSize:25,paddingTop:20,fontWeight:600,lineHeight:34,letterSpacing:0.25}}>Why Hire You ?</Text>
             <Text style={{paddingTop:20,color:'gray',fontSize:15}}>Tell us about yourself, your skills etc.</Text>
             {/* <Image source={require('../Problemsolving-pana 1.png')}/> */} 
             <TextInput
@@ -51,7 +51,7 @@ export default function HiremeScreen({ navigation }) {
 
             >
 
-                <Text style={{fontSize:25, alignItems:"center",color:'white'}} onPress  ={() => {navigation.navigate('ReviewStudent')}}>Agree & Sign Up</Text>
+                <Text style={{fontSize:25, alignItems:"center",color:'white'}} onPress  ={() => {navigation.navigate('ReviewStudent')}}>Finish Setup</Text>
             </Pressable>
 
 

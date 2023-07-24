@@ -72,7 +72,7 @@ export default function HomeScreen({ navigation }) {
             <Text onPress  ={() => {navigation.navigate('StudentCategories')}}>💬</Text>
             <Text onPress  ={() => {navigation.navigate('SetupScreen')}}>🍎</Text>
             <Text onPress={() => {navigation.navigate("ReviewStudent")}}>🍉</Text>
-            <Text onPress={() => {navigation.navigate("PhoneNumber")}}>🍉</Text>
+            <Text onPress={() => {navigation.navigate("HireNow")}}>🍉</Text>
             <Text onPress={() => {navigation.navigate("SetupScreen")}}>🍉</Text>
             <Text style={[{fontSize:20,paddingBottom:30}]}>Future Searchbar - Algolia API</Text>
             <Text onPress={() => {navigation.navigate("StudentHomeScreen")}}>🍉</Text>
