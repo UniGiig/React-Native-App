@@ -73,17 +73,44 @@ const postApiCall = (
 const getApiCall = (
         endPoint,
         paramsData,
+        token,
         successCallback,
         errorCallBack
 ) => {
         console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
         networkBuilder.axiosInstance
-                .get(endPoint + paramsData)
+                .get(endPoint + paramsData, {
+                    headers: {
+                        Authorization: "Bearer: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGEwMDc5MWNiOGI2NWE2Y2IyYThkYWUiLCJhY2NvdW50TGV2ZWwiOjEsImlhdCI6MTY5MDI2MTM5NiwiZXhwIjoxNzA1ODEzMzk2fQ.SkAoyEW75qSkwH1pUYFXXZMQdYDOqMHRnsrSVJz1tHI"
+                    }
+                })
                 .then((response) => {
                         successCallback(response);
                 })
                 .catch((error) => {
-                        //errorhandlers(error);
+                        //errorhandlers(error);'
+                        let newError = ''
+                        if (error.response) {
+                            // The request was made and the server responded with a status code
+                            // that falls out of the range of 2xx
+                            console.log("Read this");
+                            console.log(error.response.data);
+                            console.log(error.response.status);
+                            console.log(error.response.headers);
+                            newError += error.response.data.message ? error.response.data.message : error.response.data
+                    } else if (error.request) {
+                            // The request was made but no response was received
+                            // `error.request` is an instance of http.ClientRequest in node.js
+                            console.log("Serverside error");
+                            console.log(error.request);
+                            newError += "Our servers may be down. Try again in a couple minutes."
+                    } else {
+                            console.log("Our problem");
+                            // Something happened in setting up the request that triggered an Error
+                            console.log('Error', error.message);
+                            newError += error.message
+                    }
+                    console.log(newError)
                         errorCallBack(error);
                 });
 };

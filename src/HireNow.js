@@ -21,10 +21,8 @@ export default function HireNow() {
     }, []);
 
     const callApi = () => {
-        apis.postApiCall(endpoints.hireUser, {
-            gigId: '64b60dfc6d4a493caae1b84c',
-            applicantId: '64b5acb7c4042eda42485c0e'
-        }, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGI1YWRkNGM0MDQyZWRhNDI0ODVjMWIiLCJhY2NvdW50TGV2ZWwiOjEsInBsYXRmb3JtIjoiaW9zIiwiaWF0IjoxNjg5ODAyMjc5LCJleHAiOjE3MDUzNTQyNzl9.qeS5uEWSC24x0z2mUZonwO8DFXDHgnaIthy8Bl1SQRc", data=> {
+        apis.getApiCall('/gig/mine/', "", 
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGEwMDc5MWNiOGI2NWE2Y2IyYThkYWUiLCJhY2NvdW50TGV2ZWwiOjEsImlhdCI6MTY5MDI2MTM5NiwiZXhwIjoxNzA1ODEzMzk2fQ.SkAoyEW75qSkwH1pUYFXXZMQdYDOqMHRnsrSVJz1tHI", data=> {
             console.log(data.data);
         }, error => {
             console.log(error);

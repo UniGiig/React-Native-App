@@ -20,6 +20,11 @@ export default function InboxScreen() {
         //loadDependencies();
     }, []);
 
+    async function applyOnPress(e) {
+        return null;
+
+    }
+
     const data = [
         {
             name: "Code F.",
@@ -109,19 +114,20 @@ export default function InboxScreen() {
                 
                     <Text style={{width:269,height:95,color:"#000",fontFamily:"Poppins",fontSize:11,fontStyle:"normal",fontWeight:400,lineHeight:16.5,marginLeft:"24.5%"}}>Lorem ipsum dolor sit amet consectetur. Lacus sed a sit pretium duis semper nisl mollis. Ultrices suspendisse.</Text> 
                     
-                    <Svg
-                        width={63}
-                        height={28}
-                        viewBox="0 0 63 28"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"65%",marginTop:"-7%"}}
-                        >
-                        <Rect width={63} height={28} rx={6} fill="#474747" />
+                    <Pressable onPress={applyOnPress}>
+                        <Svg
+                            width={63}
+                            height={28}
+                            viewBox="0 0 63 28"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            style={{marginLeft:"65%",marginTop:"-7%"}}
+                            >
+                            <Rect width={63} height={28} rx={6} fill="#474747" />
 
-                        <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.12,marginLeft:"25%",marginTop:"-5%"}}>Apply</Text>
-                    </Svg>
-
+                            <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.12,marginLeft:"25%",marginTop:"-5%"}}>Apply</Text>
+                        </Svg>
+                    </Pressable>
                     <Svg
                         width={343}
                         height={1}
@@ -150,19 +156,21 @@ export default function InboxScreen() {
                 
                     <Text style={{width:269,height:95,color:"#000",fontFamily:"Poppins",fontSize:11,fontStyle:"normal",fontWeight:400,lineHeight:16.5,marginLeft:"24.5%"}}>Lorem ipsum dolor sit amet consectetur. Lacus sed a sit pretium duis semper nisl mollis. Ultrices suspendisse condimentum rutrum id lacus vitae. Viverra mauris molestie.</Text> 
 
-                    <TouchableOpacity
-                        style={{
-                            marginLeft:"65%",
-                            marginTop:"-7%",
-                            width: 63,
-                            height: 28,
-                            backgroundColor: "#474747",
-                            borderRadius: 6,
-                            overflow: "hidden",
-                        }}
-                        >
-                        <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.12,marginLeft:"25%",marginTop:"-5%"}}>Apply</Text>
-                    </TouchableOpacity>
+                    <Pressable onPress={applyOnPress}>
+                        <TouchableOpacity
+                            style={{
+                                marginLeft:"65%",
+                                marginTop:"-7%",
+                                width: 63,
+                                height: 28,
+                                backgroundColor: "#474747",
+                                borderRadius: 6,
+                                overflow: "hidden",
+                            }}
+                            >
+                            <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.12,marginLeft:"25%",marginTop:"-5%"}}>Apply</Text>
+                        </TouchableOpacity>
+                    </Pressable>
 
                     <Svg
                         width={343}
@@ -201,21 +209,21 @@ function Job({data}) {
         <Text style={{width:222.956,height:24.773,color:"rgba(0,0,0,0.81)",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:"700",marginTop:"1.75%",marginLeft:"11%"}}>{data.category}</Text> 
     
         <Text style={{width:269,height:95,color:"#000",fontFamily:"Poppins",fontSize:11,fontStyle:"normal",fontWeight:400,lineHeight:16.5,marginLeft:"24.5%"}}>{data.description}</Text> 
-        
-        <TouchableOpacity
-            style={{
-                marginLeft:"65%",
-                marginTop:"-7%",
-                width: 63,
-                height: 28,
-                backgroundColor: "#474747",
-                borderRadius: 6,
-                overflow: "hidden",
-            }}
-            >
-            <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.12,marginLeft:"25%",marginTop:"-5%"}}>Apply</Text>
-        </TouchableOpacity>
-
+        <Pressable onPress={applyOnPress}>
+            <TouchableOpacity
+                style={{
+                    marginLeft:"65%",
+                    marginTop:"-7%",
+                    width: 63,
+                    height: 28,
+                    backgroundColor: "#474747",
+                    borderRadius: 6,
+                    overflow: "hidden",
+                }}
+                >
+                <Text style={{color:"#FFF",fontFamily:"Poppins",fontSize:12,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.12,marginLeft:"25%",marginTop:"-5%"}}>Apply</Text>
+            </TouchableOpacity>
+        </Pressable>
         <Svg
             width={343}
             height={1}
