@@ -31,7 +31,7 @@ export default function EmailOTPSheet({ navigation }) {
                     },
                     failure: setError,
                     success: () => {
-                        navigation.navigate("Sign Up 1")
+                        navigation.navigate("Student Sign Up 1")
                     },
                     token
                 })

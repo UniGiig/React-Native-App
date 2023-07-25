@@ -8,8 +8,10 @@ export const endpoints = {
     studentLogin: '/user/student/login',
     studentSetup: '/user/student/setup',
     studentHomePageData: "/gig/",
+    gigInfo: "/gig/?id=",
     postGig: "/gig/",
-    userSetup: "/user/student/isSetup"
+    userSetup: "/user/student/isSetup",
+    applyGig: "/studentGig/apply"
 }
 
 export const basicEndpoints = [

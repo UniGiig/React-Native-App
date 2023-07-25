@@ -3,7 +3,6 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useReduxDevToolsExtension } from "@react-navigation/devtools"
 import { useCallback, useEffect, useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import GigsScreen from '../screens/GigsScreen';
 import InboxScreen from '../screens/InboxScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
@@ -144,7 +143,7 @@ export default function Routes() {
                                 title: 'Home',
                                 headerShown: false
                             }} /> 
-                            <Tab.Screen name="Gigs" component={GigsScreen} />
+                            <Tab.Screen name="Gigs" component={ClientPostStack} />
                             <Tab.Screen name="Post" component={ClientPostStack} options={{
                                 headerShown: false
                             }} />

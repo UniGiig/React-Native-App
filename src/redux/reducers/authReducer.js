@@ -23,10 +23,13 @@ export const authSlice = createSlice({
             state.isClient = action.payload.isClient
             state.status = action.payload.status ? "active" : "inactive"
         },
+        updateStatus: (state, action) => {
+            state.status = action.payload
+        },
         logout: () => initialState
     }
 })
 
-export const { setToken, login, logout } = authSlice.actions
+export const { setToken, login, logout, updateStatus } = authSlice.actions
 
 export default authSlice.reducer

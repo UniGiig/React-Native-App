@@ -20,7 +20,7 @@ export default function PhoneNumberScreen({ navigation }) {
     return (
     <>
     <View style={{ alignItems: 'center', position: "absolute", top: 50, left: 0, right: 0, marginLeft: "auto", marginRight: "auto", opacity: otpScreen ? '.6' : undefined,}}>
-        <Image source={require("../../../assets/app_logo_small.png")} style={{width: 131, height: 145, marginBottom: 50}}></Image>
+        <Image source={require("../../../../assets/app_logo_small.png")} style={{width: 131, height: 145, marginBottom: 50}}></Image>
         <Svg
             width={275}
             height={24}

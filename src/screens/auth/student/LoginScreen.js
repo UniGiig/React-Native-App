@@ -47,7 +47,7 @@ export default function LoginScreen({ routes, navigation }) {
 
     return (
         <View style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }}>
-            <Image source={require("../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginVertical: 40 }}></Image>
+            <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginVertical: 40 }}></Image>
             <Svg
                 width={154}
                 height={24}

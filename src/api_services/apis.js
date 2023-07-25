@@ -90,6 +90,16 @@ const getApiCall = (
                 });
 };
 
+const getApiCallPromise = (...args) => {
+    return new Promise((resolve, reject) => {
+        getApiCall(...args, e => {
+            resolve(e)
+        }, e => {
+            reject(e)
+        })
+    })
+}
+
 /**
  * for PUT API request
  * @param endPoint
@@ -167,6 +177,7 @@ const patchApiCall = (
 export default {
     postApiCall,
     getApiCall,
+    getApiCallPromise,
     putApiCall,
     patchApiCall,
     deleteApiCall,

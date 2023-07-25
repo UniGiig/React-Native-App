@@ -1,21 +1,56 @@
 import { Text, TextInput, View, Image, ScrollView, FlatList, TouchableOpacity, Pressable } from "react-native";
-import React from 'react';
+import { useEffect, useState } from 'react';
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
+import firestore from '@react-native-firebase/firestore';
+import apis from "../../api_services/apis"
+import { endpoints } from "../../api_services/endpoints";
 
 export default function InboxScreen({ navigation }) {
+    const token = useSelector(state => state.auth.token)
     const userId = useSelector(state => state.auth.tokenData._id);
 
-    const data = [
-        {
-            name: "Code F.",
-            category: "Event Mangement",
-            description: "Lorem ipsum dolor sit amet consectetur. Lacus sed a sit pretium duis semper nisl mollis. Ultrices suspendisse condimentum rutrum id lacus vitae. Viverra mauris molestie.",
-            duration: "23 min",
-            img: require("../../../assets/filter.png"),
-            id: "tmp"
-        }
-    ]
+    const [data, setData] = useState([])
+    const [refreshing, setRefreshing] = useState(false)
+
+    const updateFirestore = async () => {
+        const docs = await firestore().collection("chats").where("userId", "==", userId).get()
+        const newTmp = docs.docs.map(async doc => {
+            const chatNum = (await doc.ref.collection("chats").count().get()).data().count
+            console.log(chatNum);
+            if (chatNum > 0) {
+                const latestMessage = await doc.ref.collection("chats").orderBy("createdAt", "desc").limit(1).get()
+                const gig = await apis.getApiCallPromise(endpoints.gigInfo, doc.data().gigId, token)
+                item = {
+                    _id: doc.get("gigId"),
+                    name: gig.data[0]?.userData?.name ?? 'name',
+                    duration: '3 hours',
+                    category: gig.data[0].category,
+                    description: latestMessage.docs[0].get("text")
+                }
+            } else {
+                item = false
+            }
+            return item
+        })
+        const countTmp = await Promise.all(newTmp)
+        console.log(countTmp)
+
+        const newData = countTmp.filter(a=>(a ? true : false))
+        console.log(newData)
+
+        setData(newData)
+    }
+
+    useEffect(() => {
+        updateFirestore()
+    }, [])
+
+    const refresh = () => {
+        setRefreshing(true)
+        updateFirestore()
+        setRefreshing(false)
+    }
 
     return (
         <>
@@ -80,6 +115,13 @@ export default function InboxScreen({ navigation }) {
             <FlatList
                 data={data}
                 renderItem={({ item }) => <Job data={item} navigation={navigation} userId={userId} />}
+                style={{marginTop: "10%"}}
+                keyExtractor={item => item._id}
+                contentContainerStyle={{
+                    alignItems: "center",
+                }}
+                refreshing={refreshing}
+                onRefresh={refresh}
             />
         </>
     )
@@ -88,50 +130,42 @@ export default function InboxScreen({ navigation }) {
 
 function Job({ data, navigation, userId }) {
     return (
-        <Pressable style={{ width: 342, height: 170, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: "12%" }} onPress={() => {
+        <Pressable style={{ width: "70%", borderRadius: 10, backgroundColor: "#FFF", flexDirection: "row" }} onPress={() => {
                 navigation.navigate("Chat", {
-                    location: `chat/${userId}/chats`
+                    gigId: data._id,
+                    userId
                 })
             }}>
-            <Image source={data.img} style={{ width: 56.624, height: 56.624, marginLeft: "-80%", marginTop: "0%" }}></Image>
+            <View style={{alignSelf: "flex-start", marginTop: "2%", marginLeft: "2%",}}>
+                <Image source={data.img} style={{ width: 56.624, height: 56.624}}/>
+            </View>
 
-            <Text style={{ width: 187.566, height: 24.773, color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 700, marginTop: "-15%", marginLeft: "0%" }}>{data.name}</Text>
+            <View style={{alignContent: "flex-start", alignItems: "flex-start", marginLeft: "4%"}}>
+                <Pressable onPress={() => navigation.navigate("View Job")} style={{alignSelf: "flex-start"}}>
+                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 700, marginBottom: "5%"}}>{data.name}</Text>
+                </Pressable>
 
-            <Text style={{ color: "#ADAFBB", textAlign: "right", fontFamily: "Sk-Modernist", fontSize: 12, fontStyle: "normal", fontWeight: 700, marginTop: "-6%", marginLeft: "70%" }}>{data.duration}</Text>
+                <Text style={{ color: "#ADAFBB", textAlign: "right", fontFamily: "Sk-Modernist", fontSize: 12, fontStyle: "normal", fontWeight: 700, marginTop: "-6%", marginLeft: "70%" }}>{data.duration}</Text>
 
-            <Text style={{ width: 222.956, height: 24.773, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 12, fontStyle: "normal", fontWeight: "700", marginTop: "1.75%", marginLeft: "11%" }}>{data.category}</Text>
+                <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 12, fontStyle: "normal", fontWeight: "700", marginTop: "1.75%", }}>{data.category}</Text>
 
-            <Text style={{ width: 269, height: 95, color: "#000", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 16.5, marginLeft: "24.5%" }}>{data.description}</Text>
+                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 16.5}}>{data.description}</Text>
 
-            <TouchableOpacity
-                style={{
-                    marginLeft: "65%",
-                    marginTop: "-7%",
-                    width: 63,
-                    height: 28,
-                    backgroundColor: "#474747",
-                    borderRadius: 6,
-                    overflow: "hidden",
-                }}
-            >
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 12, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.12, marginLeft: "25%", marginTop: "-5%" }}>Apply</Text>
-            </TouchableOpacity>
-
-            <Svg
-                width={343}
-                height={1}
-                viewBox="0 0 343 1"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginTop: "3%" }}
-            >
-                <Path
-                    stroke="#000"
-                    strokeOpacity={0.04}
-                    d="M4.37114e-8 0.5L343 0.50003"
-                />
-            </Svg>
-
+                <TouchableOpacity
+                    style={{
+                        alignSelf: "flex-end",
+                        marginBottom: "7%",
+                        marginRight: "1%",
+                        width: 63,
+                        height: 28,
+                        backgroundColor: "#474747",
+                        borderRadius: 6,
+                        overflow: "hidden",
+                    }}
+                >
+                    <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 12, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.12, marginLeft: "25%", marginTop: "-5%" }}>Apply</Text>
+                </TouchableOpacity>
+            </View>
         </Pressable>
     )
 }

@@ -50,13 +50,20 @@
                     "photosPermission": "Upload your profile picture, and add pictures of your gigs."
                 }
             ],
+            [
+                "expo-location",
+                {
+                  "locationAlwaysAndWhenInUsePermission": "Unigiig uses your location to find nearby gigs.",
+                  "locationWhenInUsePermission": "Unigiig uses your location to find nearby gigs."
+                }
+            ],
             "@react-native-firebase/app",
             [
                 "expo-build-properties",
                 {
                     "ios": {
                         "useFrameworks": "static",
-                        // "deploymentTarget": "13.0"
+                        "deploymentTarget": "13.0"
                     }
                 }
             ],
