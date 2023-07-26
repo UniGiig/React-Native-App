@@ -1,7 +1,5 @@
 import { useContext, useEffect, useState } from "react"
 import { FlatList, Image, StyleSheet, Text, View } from "react-native"
-import { collection, doc, getDoc, getDocs, query } from "firebase/firestore"
-import { db } from '../../../firebase'
 import { StateContext } from '../../../StateContext'
 import Button from "../../components/Button"
 import { Ionicons } from "@expo/vector-icons"

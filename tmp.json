@@ -1,26 +1,52 @@
-{
-    "authentication": {
-        "accessToken": "ya29.a0AWY7Ckmp7FCA0CYQyGt3JJ-971HQs55WimuyLScLfHbhKcsk_j1eOE1-GtXd2xT9gih6B75PrtjWsDyjuBJZqgRZ4lwNuVJYt9HA16YGnnv3L0f6rlzaBAy1r5Kb8frC10YEULKPZ4qK4tFf7pR495tQEUSpiAaCgYKAa4SARMSFQG1tDrpXPFh_18GAoaez5IPEELdfQ0165",
-        "expiresIn": "3598",
-        "idToken": undefined,
-        "issuedAt": 1686600852,
-        "refreshToken": undefined,
-        "scope": "email profile https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email",
-        "state": "txiXGwvqKK",
-        "tokenType": "Bearer"
+[
+    {
+        "_id": "649c6ce45530364b4b9c244d",
+        "appliedUsers": 1,
+        "category": "Party",
+        "comment": "",
+        "createdAt": "2023-06-28T17:24:52.733Z",
+        "description": "Must server food from the trays, from which they order from the menus. Need someone who can prepare and heat up meals, as well as deliver them.",
+        "isDateTimeFlexible": false,
+        "isPriceNegotiable": false,
+        "isShowLocation": false,
+        "isShowMobileNo": false,
+        "title": "Party waiter",
+        "updatedAt": "2023-07-18T20:06:37.950Z",
+        "viewedUsers": 0
     },
-    "error": null,
-    "errorCode": null,
-    "params": {
-        "access_token": "ya29.a0AWY7Ckmp7FCA0CYQyGt3JJ-971HQs55WimuyLScLfHbhKcsk_j1eOE1-GtXd2xT9gih6B75PrtjWsDyjuBJZqgRZ4lwNuVJYt9HA16YGnnv3L0f6rlzaBAy1r5Kb8frC10YEULKPZ4qK4tFf7pR495tQEUSpiAaCgYKAa4SARMSFQG1tDrpXPFh_18GAoaez5IPEELdfQ0165",
-        "authuser": "0",
-        "exp://172.28.143.141:19000/--/expo-auth-session": "",
-        "expires_in": "3598",
-        "prompt": "none",
-        "scope": "email profile https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email",
-        "state": "txiXGwvqKK",
-        "token_type": "Bearer"
+    {
+        "_id": "649c6d7b83a14b24ab07f4d3",
+        "appliedUsers": 0,
+        "category": "Party",
+        "comment": "",
+        "createdAt": "2023-06-28T17:27:23.358Z",
+        "dateTime": "2023-06-28T17:17:40.770Z",
+        "description": "Must server food from the trays, from which they order from the menus. Need someone who can prepare and heat up meals, as well as deliver them.",
+        "isDateTimeFlexible": false,
+        "isPriceNegotiable": false,
+        "isShowLocation": false,
+        "isShowMobileNo": false,
+        "title": "Party waiter",
+        "updatedAt": "2023-06-28T17:27:23.358Z",
+        "viewedUsers": 0
     },
-    "type": "success",
-    "url": "exp://172.28.143.141:19000/--/expo-auth-session#state=txiXGwvqKK&access_token=ya29.a0AWY7Ckmp7FCA0CYQyGt3JJ-971HQs55WimuyLScLfHbhKcsk_j1eOE1-GtXd2xT9gih6B75PrtjWsDyjuBJZqgRZ4lwNuVJYt9HA16YGnnv3L0f6rlzaBAy1r5Kb8frC10YEULKPZ4qK4tFf7pR495tQEUSpiAaCgYKAa4SARMSFQG1tDrpXPFh_18GAoaez5IPEELdfQ0165&token_type=Bearer&expires_in=3598&scope=email%20profile%20https://www.googleapis.com/auth/userinfo.profile%20openid%20https://www.googleapis.com/auth/userinfo.email&authuser=0&prompt=none"
-}
+    {
+        "_id": "64a72bc70c5bca4d2f99db7d",
+        "address": "Rrr",
+        "appliedUsers": 0,
+        "category": "We",
+        "comment": "",
+        "createdAt": "2023-07-06T21:01:59.179Z",
+        "dateTime": "2023-07-06T21:01:40.982Z",
+        "description": "",
+        "isDateTimeFlexible": true,
+        "isPriceNegotiable": false,
+        "isShowLocation": true,
+        "isShowMobileNo": true,
+        "mobileNo": "",
+        "title": "We",
+        "updatedAt": "2023-07-06T21:01:59.179Z",
+        "userId": "64a5d02355bfae568d921393",
+        "viewedUsers": 0
+    }
+]
