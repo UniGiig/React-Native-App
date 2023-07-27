@@ -170,7 +170,8 @@ export default function HomeScreen({ navigation }) {
   if (errorMsg) {
     text = errorMsg;
   } else if (location) {
-    text = JSON.stringify(location);
+    // text = JSON.stringify(location);
+    // text = location;
   }
 
   async function fetchLocation(location) {
@@ -180,7 +181,7 @@ export default function HomeScreen({ navigation }) {
     const jsonData = await response.json();
     //alert(JSON.stringify(jsonData))
     console.log(JSON.stringify(jsonData.results[0]['formatted_address']))
-    setAddress(JSON.stringify(jsonData.results[2]['formatted_address']));
+    setAddress(jsonData.results[2]['formatted_address']);
     jsonData.results[0].address_components.forEach(element => {
       console.log(element)
       if (element.types.includes("postal_code")) {

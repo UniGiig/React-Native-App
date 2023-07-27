@@ -88,8 +88,10 @@ export default function SetupScreen({ navigation, route }) {
             <Text onPress  ={() => {navigation.navigate('SuccesfulHireScreen')}}>💬</Text>
 
             <View style={{lexDirection:"row",justifyContent:"center"}}>
-            <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  />
-            <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
+            <Image style={{alignSelf:"center",marginTop:50, width:138,height:138}}source={require('../../Ellipse11392-removebg-preview.png')}  />
+
+            {/* <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  /> */}
+            {/* <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  /> */}
 
             </View>
         

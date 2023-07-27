@@ -1,6 +1,8 @@
 import { Text, View, FlatList, TouchableOpacity, Pressable, Image } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 
+import { AntDesign } from '@expo/vector-icons';
+import { Entypo } from '@expo/vector-icons';
 
 
 export default function ReviewStudent({ navigation }) {
@@ -28,18 +30,19 @@ export default function ReviewStudent({ navigation }) {
 
 
                     </View >
+                    <Text style={{ fontSize: 16, fontWeight: 700,marginLeft:50 }}>aaeeaaaaaaaaaa.</Text>
                     <View style={{ flexDirection: "row", marginRight: 20, fontSize: 16, marginTop: 20,justifyContent:"space-between", marginLeft: 10 }}>
                         <Text style={{ color: 'red', fontSize: 16, fontWeight: 700 }}>$45/hr</Text>
                         <Text style={{ fontSize: 16, fontWeight: 400 }}>03 Hours</Text>
-                        <Text style={{ fontSize: 16, fontWeight: 700 }}>Miekie K.</Text>
+                        {/* <Text style={{ fontSize: 16, fontWeight: 700 }}>aaeeaaaaaaaaaa.</Text> */}
 
 
                     </View>
 
 
                     <View style={{ flexDirection: "row",justifyContent:"space-between", marginLeft: 10, fontSize: 16, marginTop: 20, fontSize: 13, fontWeight: 400, lineHeight: 34 }}>
-                        <Text>Thursday June 18,2023 </Text>
-                        <Text>9:00 AM PDT </Text>
+                        <Text><AntDesign name="calendar" size={14} color="black" /> Thursday June 18,2023 </Text>
+                       
 
 
 
@@ -47,7 +50,10 @@ export default function ReviewStudent({ navigation }) {
 
 
                     </View>
-                    <Text style={{ marginLeft: 10 }}>124 Street USA</Text>
+                    <View style={{justifyContent:"space-between",marginLeft: 10, fontSize: 16, fontSize: 13, fontWeight: 400, marginBottom:10,lineHeight: 34 }}>
+                    <Text style={{marginTop:10}}><AntDesign name="clockcircleo" size={14} color="black" /> 9:00 AM PDT </Text>
+                    </View>
+                    <Text style={{ marginLeft: 10 }}><Entypo name="location-pin" size={14} color="black" />124 Street USA</Text>
 
 
 

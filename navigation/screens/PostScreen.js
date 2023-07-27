@@ -116,12 +116,13 @@ import { AntDesign } from '@expo/vector-icons';
 import { Ionicons } from '@expo/vector-icons';
 import { FontAwesome } from '@expo/vector-icons';
 import apis from '../../api_services/apis.js';
-import {endpoints} from '../../api_services/endpoints.js'
+import { endpoints } from '../../api_services/endpoints.js'
 import Checkbox from 'expo-checkbox';
 import { fontSize } from '../constants/responsive.js';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { useEffect, useCallback,useState } from "react";
 import { Entypo } from '@expo/vector-icons';
+import { FontAwesome5 } from '@expo/vector-icons';
 // npm install --save react-native-safe-area
 export default function PostScreen({ navigation }) {
 
@@ -182,7 +183,7 @@ export default function PostScreen({ navigation }) {
     const [flexDate,setFlexDate]=React.useState(true)
     const [isPriceNegotiable, setIsPriceNegotiable] = React.useState(false)
     const [showNumber, setShowNumber] = React.useState(false)
-    // const [showAddress, setShowAddress] = React.useState(false) 
+    const [showAddress, setShowAddress] = React.useState(false) 
     const [enddate, setEndDate] = React.useState(new Date())
     const [endtime, setEndTime] = React.useState(new Date())
 
@@ -200,6 +201,8 @@ export default function PostScreen({ navigation }) {
     return (
 
         <>
+
+            <ScrollView>
             <View style={{width: 35, height: 35, borderRadius: 100, borderWidth: 1, borderStyle: "solid", borderColor: "#000", marginTop: 25, marginLeft: 25, justifyContent: "center", alignItems: "center"}}>
             <Svg
                 width={22}
@@ -332,12 +335,26 @@ export default function PostScreen({ navigation }) {
                     <Text style={{color:"#000",fontSize:fontSize(15),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Show Gig Address </Text>
 
                     
+
+                    
                     <Switch
                     value={showAddress}
                    xP onValueChange={()=>setShowAddress(!showAddress)}
                     // style={{alignSelf: 'flex-end'}}
                     />
-                </View>                            
+                </View> 
+                {showAddress &&
+                    <View style={{justifyContent:"center"}}>
+                    <Image style={{width:342,height:53,alignSelf:"center"}} source={require('../../Rectangle34626616.png')}  />
+                    <Text style={{position:"relative",alignSelf:"center",bottom:30,right:100}}>124 Street USA</Text>
+                    <Text style={{position:"relative",alignSelf:"center",bottom:50,right:-150}}><Entypo name="location-pin" size={24} color="black" /></Text>
+                    </View>
+                }
+                {/* <View style={{lexDirection:"row",justifyContent:"center"}}>
+            <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  />
+            <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
+
+            </View> */}
                 <Pressable
                 style={{
 
@@ -412,6 +429,7 @@ export default function PostScreen({ navigation }) {
 
 
             </View>
+            </ScrollView>
         </>
     );
 }
@@ -427,3 +445,6 @@ const styles = StyleSheet.create({
         width: "55%"
     }
 })
+
+
+

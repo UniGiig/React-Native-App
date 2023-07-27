@@ -909,7 +909,7 @@ export default function HomeScreen({navigation}) {
                     </Svg>
                     <Text style={{color:"#263238",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"-34%",marginTop:"-8%"}}>45 street XYZ, London</Text>
                     
-                    <Text style={{color:"#263238",fontSize:10,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.1, marginLeft:"62%",marginTop:"-9.5%"}}>Posted 3 mins ago</Text>
+                    <Text style={{color:"#263238",fontSize:10,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.1, marginLeft:"62%",marginTop:"-5%"}}>Posted 3 mins ago</Text>
                 </View>
 
                 <View style={{...Platform.select({ios: {shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5}, android: {elevation: 5}}), width: 342,height: 195,borderRadius: 10,backgroundColor: "#FFF",justifyContent: 'center',alignItems: 'center',alignSelf: 'center',marginTop: '5%'}}>
@@ -1090,7 +1090,7 @@ export default function HomeScreen({navigation}) {
                     </Svg>
                     <Text style={{color:"#263238",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"-34%",marginTop:"-8%"}}>79 street XYZ, London</Text>
                     
-                    <Text style={{color:"#263238",fontSize:10,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.1, marginLeft:"62%",marginTop:"-9.5%"}}>Posted 19 mins ago</Text>
+                    <Text style={{color:"#263238",fontSize:10,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.1, marginLeft:"62%",marginTop:"-5%"}}>Posted 19 mins ago</Text>
                 </View>
                 <Job />
             

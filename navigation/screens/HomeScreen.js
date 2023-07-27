@@ -66,15 +66,20 @@ export default function HomeScreen({ navigation }) {
     return (
         
         <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center',marginTop:50 }}>
-            <Text onPress  ={() => {navigation.navigate('Hireme')}}> ✔️</Text>
+            {/* <Text onPress  ={() => {navigation.navigate('Hireme')}}> ✔️</Text> */}
             <Text onPress  ={() => {navigation.navigate('Categories')}}>📍</Text>
          
             <Text onPress  ={() => {navigation.navigate('StudentCategories')}}>💬</Text>
             <Text onPress  ={() => {navigation.navigate('SetupScreen')}}>🍎</Text>
+
             <Text onPress={() => {navigation.navigate("ReviewStudent")}}>🍉</Text>
             <Text onPress={() => {navigation.navigate("HireNow")}}>🍉</Text>
             <Text onPress={() => {navigation.navigate("SetupScreen")}}>🍉</Text>
+            <Text onPress  ={() => {navigation.navigate('ChangePassword')}}>📍</Text>
+
             <Text style={[{fontSize:20,paddingBottom:30}]}>Future Searchbar - Algolia API</Text>
+            <Text onPress={() => {navigation.navigate("AccountInfo")}}>🍉</Text>
+
             <Text onPress={() => {navigation.navigate("StudentHomeScreen")}}>🍉</Text>
             <Text
                 onPress={() => alert('This is the "Jobs" screen.')}
