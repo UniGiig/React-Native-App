@@ -81,7 +81,7 @@ const getApiCall = (
         networkBuilder.axiosInstance
                 .get(endPoint + paramsData, {
                     headers: {
-                        Authorization: "Bearer: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGEwMDc5MWNiOGI2NWE2Y2IyYThkYWUiLCJhY2NvdW50TGV2ZWwiOjEsImlhdCI6MTY5MDI2MTM5NiwiZXhwIjoxNzA1ODEzMzk2fQ.SkAoyEW75qSkwH1pUYFXXZMQdYDOqMHRnsrSVJz1tHI"
+                        Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NGEwMDc5MWNiOGI2NWE2Y2IyYThkYWUiLCJhY2NvdW50TGV2ZWwiOjEsImlhdCI6MTY5MDI2MTM5NiwiZXhwIjoxNzA1ODEzMzk2fQ.SkAoyEW75qSkwH1pUYFXXZMQdYDOqMHRnsrSVJz1tHI"
                     }
                 })
                 .then((response) => {
