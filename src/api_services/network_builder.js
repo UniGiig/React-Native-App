@@ -1,13 +1,12 @@
 import Axios from "axios";
-import Constants from 'expo-constants';
 
 const $http = Axios.create({
-  baseURL: "https://localhost:3000",
+  // baseURL: "http://35.175.139.115:4300/api/v1",
+  baseURL: "http://localhost:3200/api/v1",
   timeout: 30000,
   headers: {
-    'Content-type': 'Application/json',
-    Accept: 'Application/json',
- 
+      'Content-type': 'Application/json',
+      Accept: 'Application/json',
   },
 });
 

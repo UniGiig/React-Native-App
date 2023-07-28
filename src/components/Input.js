@@ -1,6 +1,6 @@
 import React from "react";
 import { TextInput } from "react-native";
-function Input(props) {
+function RegexInput(props) {
     const { onChangeText, onValidation, children, style, pattern, ...extraProps } = props;
     function handleValidation(value) {
         if (!pattern) return true;
@@ -30,4 +30,4 @@ function Input(props) {
         </TextInput>
     );
 }
-export default Input;
+export default RegexInput;

@@ -18,4 +18,9 @@ web-build/
 
 assets/res
 
+android/
 ios/
+
+credentials.json
+credentials
+.vscode

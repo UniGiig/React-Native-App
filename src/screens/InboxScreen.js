@@ -3,8 +3,6 @@ import { View, Text, Image, ScrollView, Pressable, Alert } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { styled } from 'nativewind';
 import { SetStateContext, StateContext } from '../../StateContext';
-import { FieldPath, collection, doc, getDoc, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
-import { db } from '../../firebase';
 const StyledView = styled(View);
 const StyledImage = styled(Image);
 const StyledText = styled(Text);
@@ -27,7 +25,7 @@ export default function InboxScreen({ navigation }) {
     const [currentUser, setCurrentUser] = useState()
 
     useEffect(() => {
-        tmp = async () => {
+        const tmp = async () => {
             const currentUser = await getDoc(state.ref)
             setCurrentUser(currentUser)
             const collectionRef = collection(db, 'jobs');

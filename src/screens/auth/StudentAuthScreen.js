@@ -4,8 +4,8 @@ import Button from '../../components/Button'
 import { useContext, useState } from 'react';
 import { SetStateContext, StateContext } from '../../../StateContext';
 import { SharedStyles } from '../SharedStyles';
-import { doc } from 'firebase/firestore';
-import { db } from '../../../firebase';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../redux/reducers/authReducer';
 
 
 export default function AuthScreen({ navigation }) {
@@ -14,6 +14,9 @@ export default function AuthScreen({ navigation }) {
 
     const [error, setError] = useState('')
 
+    // // If a user decides to ever "go back", completely reset the auth state.
+    // const dispatch = useDispatch()
+    // dispatch(logout())
 
     return (
         <View style={styles.view}>
@@ -27,8 +30,6 @@ export default function AuthScreen({ navigation }) {
             <View>
                 <Button title="Register" onPress={() => { navigation.navigate("Register") }} style={styles.register_button} />
                 <Button title="Log in" onPress={() => { navigation.navigate("Login") }} style={styles.signin_button} />
-                {/* TODO: Remove before depolyment */}
-                <Button title="Dev Login" onPress={() => { setState({ ...state, stage: 1, ref: doc(db, "students/6pBenlP4n91RCCsCflD1") }) }} style={styles.signin_button} />
             </View>
         </View>
     );
