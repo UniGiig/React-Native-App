@@ -1,89 +1,62 @@
 export const categories = [
     {
-        name: "Tutoring",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '0',
+        title: 'Tutoring',
+        source: require('./assets/003_teaching.png')
     },
     {
-        name: "Coaching",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '1',
+        title: 'Sports Coaching',
+        source: require('./assets/003_coaching.png')
+    }, {
+        id: '2',
+        title: 'Baby/Pet Care',
+        source: require('./assets/004-baby.png')
+    }, {
+        id: '3',
+        title: 'Driving',
+        source: require('./assets/002-hands.png')
+    }, {
+        id: '4',
+        title: 'Party Helper',
+        source: require('./assets/005-elf.png')
+    }, {
+        id: '5',
+        title: 'Art/Music',
+        source: require('./assets/001-musical-notes.png')
     },
     {
-        name: "Baby/Pet Care",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '6',
+        title: 'Personal Assistant',
+        source: require('./assets/008-language.png')
     },
     {
-        name: "Driving",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '7',
+        title: 'Senior Support',
+        source: require('./assets/003-social-care.png')
     },
     {
-        name: "Technology",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '8',
+        title: 'College prep',
+        source: require('./assets/002-school.png')
     },
     {
-        name: "Senior Support",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '9',
+        title: 'House Help',
+        source: require('./assets/006-house-cleaning.png')
     },
     {
-        name: "House Help",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        id: '10',
+        title: 'Party Entertainer',
+        source: require('./assets/001-dancer.png')
     },
     {
-        name: "Party Help",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
+        title: "Technology Help",
+        image: require("./assets/001-computer1.png"),
     },
     {
-        name: "Event Entertainer",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
-    },
-    {
-        name: "College Prep",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
-    },
-    {
-        name: "Art/Music",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
-    },
-    {
-        name: "Internship",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png"
-    },
-]
-
-export const data = [
-    {
-        title: "Lawn mower",
-        date: "Thursday June 2",
-        time: "3 hours",
-        price: "$20/hr",
-        location: "Pleasanton, California",
-        spent: "$200",
-        description: "This is a long term position"
-    },
-    {
-        title: "Babysitter",
-        date: "Thursday, June 15, 2023",
-        time: "5 hours",
-        price: "$20/hr",
-        location: "Pleasanton, California",
-        spent: "$300",
-        description: "This is a long term position. This is a long term position. This is a long term position"
-    },
-    {
-        title: "Tennis Coach",
-        date: "Thursday, June 17, 2023",
-        time: "9 hours",
-        price: "$20/hr",
-        location: "Pleasanton, California",
-        spent: "$20/hr",
-        description: "This is a long term position"
-    },
-    {
-        title: "Golf Instructor",
-        date: "Thursday, June 20, 2023",
-        time: "7 hours",
-        price: "$20/hr",
-        location: "Pleasanton, California",
-        spent: "$200",
-        description: "This is a long term position"
+        title: "Other",
+        image: require("./assets/icon.png"),
+        wide: true
     }
 ]

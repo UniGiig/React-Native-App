@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextInput, View, Image, Pressable, Alert } from 'react-native';
+import { StyleSheet, Text, TextInput, View, Image, Pressable, Alert, KeyboardAvoidingView } from 'react-native';
 import Button from '../../../components/Button';
 import { SetStateContext, StateContext } from '../../../../StateContext';
 import { useContext, useState } from 'react';
@@ -46,7 +46,7 @@ export default function LoginScreen({ routes, navigation }) {
     };
 
     return (
-        <View style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }}>
+        <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }}>
             <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginVertical: 40 }}></Image>
             <Svg
                 width={154}
@@ -159,7 +159,7 @@ export default function LoginScreen({ routes, navigation }) {
                     />
                 <Pressable onPress={()=>navigation.navigate('Register')} style={{width: 80, marginLeft: 248-70, height: 20}}></Pressable>
             </Svg>
-        </View>
+        </KeyboardAvoidingView>
     );
 }
 

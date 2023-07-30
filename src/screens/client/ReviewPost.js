@@ -25,7 +25,6 @@ export default function ReviewPostScreen({ navigation, route }) {
     return (
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
-                <Text onPress={() => { navigation.navigate('ReviewHire', route.params) }}>📍</Text>
                 <Text style={{ fontWeight: "bold", fontSize: 30, paddingBottom: 30, paddingTop: 10 }}>Review</Text>
                 {/* <Image source={require('../../Ellipse11126.png')} /> */}
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: 10, paddingTop: 10 }}>{postData.title}</Text>
@@ -55,7 +54,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     <Text style={{ fontSize: 20 }}><Entypo name="map" size={20} color="black" /> 124 Street, USA</Text>
 
                 </View>
-                <TextInput placeholder="Comments" value={comment} onChangeText={setComment} style={{ marginTop: 35, marginBottom: 15, fontSize: fontSize(15), height: verticalScale(100), width: undefined, alignSelf: 'stretch', borderRadius: 10, borderWidth: 1, borderColor: "gray", paddingLeft: 10 }} />
+                <TextInput placeholder="Comments" value={comment} onChangeText={setComment} style={{ marginBottom: 15, fontSize: fontSize(15), height: verticalScale(100), width: undefined, alignSelf: 'stretch', borderRadius: 10, borderWidth: 1, borderColor: "gray", paddingLeft: 10 }} />
 
                 <Pressable
                     style={{

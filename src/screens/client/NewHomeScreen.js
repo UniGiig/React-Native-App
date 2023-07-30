@@ -5,47 +5,16 @@ import * as Location from "expo-location";
 import { useEffect, useCallback, useState } from "react";
 import { setCategory } from "../../redux/reducers/postScreenReducer";
 import { useDispatch } from "react-redux";
+import { useMemo } from "react";
+import { categories } from "../../../staticData";
 
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
     const [errorMsg, setErrorMsg] = useState(null);
-    const [selected, setSelected] = useState('Tutoring');
-    const [extraData, setExtraData] = useState(0);
-    const [data, setData] = useState([
-        {
-            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba1',
-            title: 'Tutoring',
-            isSelected: false,
-            source: require('../../../assets/003_teaching.png')
-        },
-        {
-            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba2',
-            title: 'Sports Coaching',
-            isSelected: false,
-            source: require('../../../assets/003_coaching.png')
-        }, {
-            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba3',
-            title: 'Baby/Pet Care',
-            isSelected: false,
-            source: require('../../../assets/004-baby.png')
-        }, {
-            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba4',
-            title: 'Driving',
-            isSelected: false,
-            source: require('../../../assets/002-hands.png')
-        }, {
-            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba5',
-            title: 'Party Helper',
-            isSelected: false,
-            source: require('../../../assets/005-elf.png')
-        }, {
-            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba6',
-            title: 'Art/Music',
-            isSelected: false,
-            source: require('../../../assets/001-musical-notes.png')
-        },
-    ])
+    const [data, setData] = useState(
+        categories
+    )
     const dispatch = useDispatch();
 
     const [address, setAddress] = useState("fetching ...");
@@ -59,35 +28,34 @@ export default function HomeScreen({ navigation }) {
 
             let location = await Location.getCurrentPositionAsync({});
             setLocation(location);
+            console.log("1");
             console.log(JSON.stringify(location))
-            fetchLocation(location)
+
+            const newAddress = await apiData
+            setAddress(newAddress)
+            setErrorMsg(null)
+            console.log("2");
+            console.log(newAddress)
+            console.log("3")
         })();
     }, []);
 
-    let text = "Waiting..";
-    if (errorMsg) {
-        text = errorMsg;
-    } else if (location) {
-        text = JSON.stringify(location);
-    }
+    const apiData = useMemo(async () => {
+        console.log("api");
+        if (location) {
+            const { coords } = location
+            console.log(location);
 
-    async function fetchLocation(location) {
-        const { coords } = location
+            const response = await Location.reverseGeocodeAsync(coords)
+            console.log(response);
+            console.log('end api2')
 
-        const response = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${coords.latitude},${coords.longitude}&key=AIzaSyAs7fOivQeVLBR5tYjM_3VIMq9p9k0nqSo`);
-        const jsonData = await response.json();
-        //alert(JSON.stringify(jsonData))
-        console.log(jsonData.results[0]['formatted_address'])
-        setAddress(jsonData.results[0]['formatted_address']);
-        setAddress(jsonData.results[0]["formatted_address"]);
-        // jsonData.results[0].address_components.forEach(element => {
-        //     console.log(element)
-        //     if (element.types.includes("postal_code")) {
-        //         setAddress(element.long_name)
-        //     }
-
-        // });
-    }
+            // console.log(response[0].)
+            return response[0].name + ', ' + response[0].street + ', ' + response[0].city
+        }
+        console.log('end api')
+        return null
+    }, [location?.coords?.latitude, location?.coords?.longitude])
 
     function selectTask(index) {
         const temp = data
@@ -114,8 +82,7 @@ export default function HomeScreen({ navigation }) {
                 alignItems: 'center',
                 borderRadius: 60,
             }}
-        >
-            <Text style={{ fontSize: 25, alignItems: "center" }} onPress={() => {
+            onPress={() => {
                 let selectedCategory = ""
                 data.forEach(element => {
                     if (element.isSelected) {
@@ -124,14 +91,18 @@ export default function HomeScreen({ navigation }) {
                 })
                 dispatch(setCategory(selectedCategory))
                 navigation.navigate('Post Screen')
-            }} >Next</Text>
+            }}
+        >
+            <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
         </Pressable>
     )
 
     const renderItem = useCallback(({ item, index }) => {
         return <Pressable
             onPress={() => selectTask(index)}
-            style={[styles.boxContainer, { backgroundColor: item.isSelected ? "#F26647" : "white" }]}
+            style={[styles.boxContainer, { backgroundColor: item.isSelected ? "#F26647" : "white" }, item.wide && {
+                width: '92%'
+            }]}
             // onPress={() => {
             //     setSelected(i => item.id);
             //     // setExtraData(existing => existing + 1)}
@@ -153,20 +124,20 @@ export default function HomeScreen({ navigation }) {
             <Text >You are in</Text>
             <View style={{ flexDirection: "row" }}>
                 <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
-                    {address}
                     <Entypo name="location-pin" size={20} color="black" />
+                    {errorMsg ?? address}
                 </Text>
             </View>
             <Text style={{ fontSize: 30, fontWeight: "bold" }}>
                 25 students are available nearby!
             </Text>
 
-            <Text style={{ fontSize: 20 }}>Choose a category {selected}</Text>
+            <Text style={{ fontSize: 20 }}>Choose a category:</Text>
 
             <FlatList
                 numColumns={2}
                 data={data}
-                style={{ flex: 1, }}
+                style={{ flex: 1 }}
                 contentContainerStyle={{ alignItems: 'center' }}
                 renderItem={renderItem}
                 keyExtractor={item => item.id}
@@ -176,8 +147,6 @@ export default function HomeScreen({ navigation }) {
         </View>
     );
 }
-
-
 
 const styles = StyleSheet.create({
     boxContainer: {

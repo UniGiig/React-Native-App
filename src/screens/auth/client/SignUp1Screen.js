@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { StyleSheet, TextInput, Text, View } from "react-native";
+import { StyleSheet, TextInput, Text, View, KeyboardAvoidingView } from "react-native";
 import { SetStateContext, StateContext } from "../../../../StateContext";
 import { SharedStyles, buttonStyles } from "../../SharedStyles";
 import Button from "../../../components/Button";
@@ -15,7 +15,7 @@ export default function SignUp1Screen() {
     const dispatch = useDispatch()
 
     return (
-        <View style={styles.content}>
+        <KeyboardAvoidingView behavior="padding" enabled style={styles.content}>
             <Text style={styles.title}>
                 Welcome to Unigiig
             </Text>
@@ -57,7 +57,7 @@ export default function SignUp1Screen() {
                 button: StyleSheet.compose(buttonStyles.button, styles.button),
                 text: buttonStyles.text
             }} />
-        </View>
+        </KeyboardAvoidingView>
     )
 }
 
