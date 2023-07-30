@@ -3,7 +3,10 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "channel": "canary"
+      "channel": "canary",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "http://localhost:3200/api/v1"
+      }
     },
     "simulator": {
       "developmentClient": true,
@@ -11,15 +14,24 @@
       "ios": {
         "simulator": true
       },
-      "channel": "simulator"
+      "channel": "simulator",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "http://localhost:3200/api/v1"
+      }
     },
     "preview": {
       "distribution": "internal",
       "channel": "preview",
-      "credentialsSource": "local"
+      "credentialsSource": "local",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "http://35.175.139.115:4300/api/v1"
+      }
     },
     "production": {
-      "channel": "production"
+      "channel": "production",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "http://35.175.139.115:4300/api/v1"
+      }
     }
   },
   "cli": {

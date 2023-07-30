@@ -34,7 +34,7 @@ export default function SetupScreen({ navigation, route }) {
     }
 
     const sheetRef = useRef(null);
-    const snapPoints = useMemo(() => [650, "90%"], []);
+    const snapPoints = useMemo(() => ["82%", "91%"], []);
 
     Keyboard.addListener("keyboardDidShow", () => {
         if (bottomSheetOpen) {

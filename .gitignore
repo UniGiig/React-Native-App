@@ -24,3 +24,6 @@ ios/
 credentials.json
 credentials
 .vscode
+*.icloud
+*.app
+build-*.tar.gz

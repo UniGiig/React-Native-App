@@ -1,7 +1,7 @@
 import Checkbox from "expo-checkbox";
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
-import { Alert, Image, Pressable, Text, View, Platform } from "react-native";
+import { Alert, Image, Pressable, Text, View, Platform, KeyboardAvoidingView, ScrollView } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import RegexInput from "../../../components/Input";
 import EmailOTPSheet from "../../../components/EmailOTPSheet";
@@ -22,7 +22,7 @@ export default function RegisterScreen({ navigation }) {
 
     return (
         <>
-            <View style={{ alignItems: 'center', alignSelf: 'center', marginHorizontal: "auto", marginTop: "10%" }}>
+            <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', alignSelf: 'center', marginHorizontal: "auto", marginTop: "10%" }}>
                 <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginBottom: 80 }}></Image>
                 <Svg
                     width={185}
@@ -77,6 +77,10 @@ export default function RegisterScreen({ navigation }) {
                     </Svg>
                     {/* This view should be deleted. This is supposed to be We should make this text. I also have more work beyond this. */}
                 </View>}
+                <View style={{ flexDirection: 'row', paddingTop: 15 }}>
+                    <Checkbox style={{ alignSelf: 'center', marginRight: 10, width: 15, height: 15 }} value={isChecked} onValueChange={setIsChecked} />
+                    <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 12, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 400, lineHeight: 18, paddingTop: 15 }}>By continuing, you confirm that you're the owner{"\n"}or primary user of this email address.</Text>
+                </View>
                 <Pressable onPress={() => {
                     if (!(isPasswordValid && isEmailValid)) {
                         return
@@ -93,10 +97,10 @@ export default function RegisterScreen({ navigation }) {
                             platform: Platform.OS
                         },
                         action: enterEmail(email),
-                        success: ()=>setEmailOtp(true),
+                        success: () => setEmailOtp(true),
                         failure: setError
                     }))
-                    
+
                 }}>
                     <LinearGradient colors={['#F26647', '#E91B1B']} style={{ "borderRadius": 11, "backgroundColor": "linear-gradient(122deg,  0%,  100%)", "width": 319, "height": 58.748, justifyContent: 'center', alignItems: 'center', marginTop: 15 }} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
                         <Svg width={78} height={15} viewBox="0 0 78 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -106,12 +110,11 @@ export default function RegisterScreen({ navigation }) {
                         </Svg>
                     </LinearGradient>
                 </Pressable>
-                <View style={{ flexDirection: 'row', paddingTop: 15 }}>
-                    <Checkbox style={{ alignSelf: 'center', marginRight: 10, width: 15, height: 15 }} value={isChecked} onValueChange={setIsChecked} />
-                    <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 12, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 400, lineHeight: 18, paddingTop: 15 }}>By continuing, you confirm that you're the owner{"\n"}or primary user of this email address.</Text>
+                <View flexDirection="row" style={{ marginTop: "2%" }}>
+                    <Text>Already Member? </Text>
+                    <Text style={{ color: "#EC3229", fontWeight: "bold" }} onPress={() => navigation.navigate("Student Login")}>Login</Text>
                 </View>
-                <Text style={{color: "#EC3229"}} onPress={()=>navigation.navigate("Student Login")}>Login</Text>
-            </View>
+            </KeyboardAvoidingView>
             {emailOtp && <EmailOTPSheet navigation={navigation} />}
         </>
     )

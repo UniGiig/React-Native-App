@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
 import Button from '../../../components/Button'
 import { useContext } from 'react';
 import { SetStateContext, StateContext } from '../../../../StateContext';
@@ -13,7 +13,7 @@ export default function AuthScreen({navigation}) {
     // dispatch(logout())
 
     return (
-        <View style={styles.view}>
+        <KeyboardAvoidingView behavior="padding" enabled style={styles.view}>
             <StatusBar style="auto" />
             <Image source={require("../../../assets/app_logo.png")} style={styles.image} />
             <View>
@@ -24,7 +24,7 @@ export default function AuthScreen({navigation}) {
                     }}
                     style={styles.google_button} />
             </View>
-        </View>
+        </KeyboardAvoidingView>
     );
 }
 

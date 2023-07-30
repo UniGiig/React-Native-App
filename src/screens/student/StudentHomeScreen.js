@@ -1,4 +1,4 @@
-import { Text, TextInput, View, Pressable, Image, SafeAreaView, ScrollView, Platform, StyleSheet, FlatList, Alert } from "react-native";
+import { Text, TextInput, View, Platform, StyleSheet, FlatList, Alert } from "react-native";
 import React, { useEffect, useState } from 'react';
 import Svg, { Path, G } from "react-native-svg"
 import Job from "../../components/Job";
@@ -6,6 +6,7 @@ import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 
 export default function HomeScreen({ navigation, route }) {
     const userDataSelector = createSelector([
@@ -42,28 +43,31 @@ export default function HomeScreen({ navigation, route }) {
         }, cb)
     }
 
-    useEffect(() => {  
-        loadData(()=>{})
+    const [address, setAddress] = useState("")
+
+    useEffect(() => {
+        loadData(() => { })
     }, [token])
 
     return (
         <FlatList
             data={DATA}
-            renderItem={({item}) => <Job data={item} userData={userData} navigation={navigation} />} 
-            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} />}
-            onRefresh={()=>{
+            renderItem={({ item }) => <Job data={item} userData={userData} navigation={navigation} />}
+            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} />}
+            onRefresh={() => {
                 setRefreshing(true)
-                loadData(()=>setRefreshing(false))
+                loadData(() => setRefreshing(false))
             }}
             refreshing={refreshing}
         />
     )
 }
 
-export function Header({ sortBestMatches, setSortBestMatches }) {
+export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress }) {
     return (
         <>
-        <View style={{flexDirection: 'row'}}>
+            <View style={{ flexDirection: 'row' }}>
+
                 <Svg
                     width={24}
                     height={24}
@@ -71,7 +75,7 @@ export function Header({ sortBestMatches, setSortBestMatches }) {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     style={{
-                        padding: "2%", 
+                        padding: "2%",
                         margin: "1%"
                     }}
                 >
@@ -81,22 +85,28 @@ export function Header({ sortBestMatches, setSortBestMatches }) {
                     </G>
                 </Svg>
 
-                {/* <Image source={require("../assets/ellipse-11043.png")} style={{width: 41, height: 41, borderRadius:41, marginTop:"-8%", marginLeft:"85%"}}></Image> */}
-
-                <Text
-                    style={{
-                        color: 'rgba(0,0,0,0.71)',
-                        fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: 600,
-                        padding: "2%",
-                        margin: "1%",
-                        marginTop: 0,
+                <GooglePlacesAutocomplete
+                    enablePoweredByContainer={false}
+                    query={{ key: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0", language: "en" }} // that is Aarav's API token
+                    onPress={(data, detail) => {
+                        // setAddress(data.description)
+                        console.log(data)
+                        setRawAddress(data.description)
                     }}
-                >124 Street, USA</Text>
+                    styles={{
+                        textInput: {
+                            width: 320, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
+                        }
+                    }}
+                    placeholder={"Address"} // text input placeholder attribute goes here
+                    textInputProps={{
+                        // value: rawAddress,
+                        defaultValue: rawAddress
+                    }}
+                />
             </View>
 
-            <View style={{flexDirection: "row", padding: "3%", justifyContent: "center", alignSelf: "center"}}> 
+            <View style={{ flexDirection: "row", padding: "3%", justifyContent: "center", alignSelf: "center" }}>
                 <TextInput
                     style={{
                         width: "80%",
@@ -109,7 +119,7 @@ export function Header({ sortBestMatches, setSortBestMatches }) {
                         borderRadius: 12,
                         padding: '5%',
                     }} placeholder="Search Services" />
-                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "1.5%"}}>
+                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "1.5%" }}>
                     <Svg
                         width={25}
                         height={25}
@@ -139,18 +149,18 @@ export function Header({ sortBestMatches, setSortBestMatches }) {
                 }}
             >Jobs You May Like</Text>
 
-            <View style={{flexDirection: "row", justifyContent: 'space-evenly'}}>
+            <View style={{ flexDirection: "row", justifyContent: 'space-evenly' }}>
                 <Text
                     style={[styles.baseSelector, sortBestMatches ? styles.inactiveSelector : styles.activeSelector]}
-                    onPress={()=>setSortBestMatches(false)}
+                    onPress={() => setSortBestMatches(false)}
                 >Most Recent</Text>
 
                 <Text
                     style={[styles.baseSelector, sortBestMatches ? styles.activeSelector : styles.inactiveSelector]}
-                    onPress={()=>setSortBestMatches(true)}
+                    onPress={() => setSortBestMatches(true)}
                 >Best Matches</Text>
             </View>
-            </>
+        </>
     )
 }
 
@@ -170,11 +180,11 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(273.5, 64.5, 49, 1)',
         ...Platform.select({
             ios: {
-                shadowColor: "#000", 
+                shadowColor: "#000",
                 shadowOffset: {
                     width: 0,
                     height: 0
-                }, 
+                },
                 shadowOpacity: 0.14,
                 shadowRadius: 5
             },
