@@ -37,7 +37,8 @@ export default function ApplyScreen({ navigation , route: {params: data}}) {
                     </View >
                     <View style={{ flexDirection: "row", marginRight: 20, fontSize: 16, marginTop: 20,justifyContent:"space-between", marginLeft: 10 }}>
                         <Text style={{ color: 'red', fontSize: 16, fontWeight: 700 }}>${item.price}/hr</Text>
-                        <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(), new Date(item.dateTime))}</Text>
+                        {/* <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(), new Date(item.dateTime))}</Text> */}
+                        <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(item.dateTime), new Date())}</Text>
                         <Text style={{ fontSize: 16, fontWeight: 700 }}>{item.userData?.firstName || "Name"}</Text>
                     </View>
 

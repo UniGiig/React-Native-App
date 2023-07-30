@@ -1,5 +1,8 @@
 export function subtractDateAndFormat(date1, date2) {
-    const milliseconds = date1.getTime() - date2.getTime();
+    const originalMilliseconds = date1.getTime() - date2.getTime();
+    // Enable negative time without breaking functionality
+    const multiplier = originalMilliseconds < 0 ? -1 : 1
+    const milliseconds = Math.abs(originalMilliseconds);
 
     if (milliseconds < 1000) {
         simplified = 1
@@ -23,5 +26,6 @@ export function subtractDateAndFormat(date1, date2) {
         simplified = 1000 * 60 * 60 * 24 * 30 * 12
         str = " year(s)"
     }
-    return Math.round(milliseconds / simplified) + str
+
+    return (multiplier * Math.round(milliseconds / simplified)) + str
 }

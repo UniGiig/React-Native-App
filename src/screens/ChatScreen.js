@@ -3,7 +3,7 @@ import Svg, { G, Path, Defs, ClipPath } from "react-native-svg";
 import { View, Image, Text, Pressable } from "react-native";
 import TouchableOpacity from "../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
-import { Bubble, GiftedChat, MessageText, Time } from "react-native-gifted-chat";
+import { Bubble, GiftedChat, Message, MessageText, Time } from "react-native-gifted-chat";
 import firestore from '@react-native-firebase/firestore';
 import { useSelector } from "react-redux";
 
@@ -26,6 +26,7 @@ export default function ChatScreen({ navigation, route }) {
     })
 
     useEffect(() => {
+        console.log('effect 1')
         if (gigId && userId) {
             const baseChatId = `${gigId}|${userId}`;
             const baseDoc = firestore().doc('chats/' + baseChatId)
@@ -40,18 +41,23 @@ export default function ChatScreen({ navigation, route }) {
 
     // Recieve data
     useEffect(() => {
+        console.log('effect 2')
         console.log(collectionRef.path);
         const unsubscribe = collectionRef.orderBy('createdAt', 'desc').onSnapshot(querySnapshot => {
                 console.log('querySnapshot unsusbscribe');
+                const newMessages = querySnapshot?.docs.map(doc => ({
+                    data: doc.data(),
+                    _id: doc.data()._id,
+                    createdAt: doc.data().createdAt.toDate(),
+                    text: doc.data().text,
+                    user: doc.data().user,
+                }))
+                console.log("=========")
+                console.log(newMessages)
                 setMessages(
-                    querySnapshot?.docs.map(doc => ({
-                        _id: doc.data()._id,
-                        createdAt: doc.data().createdAt.toDate(),
-                        text: doc.data().text,
-                        user: doc.data().user
-                    }))
+                    [...newMessages]
                 );
-            }, () => {})
+            })
         return unsubscribe;
     }, [collectionRef]);
 
@@ -66,7 +72,8 @@ export default function ChatScreen({ navigation, route }) {
             _id,
             createdAt,
             text,
-            user
+            user,
+            read: false
         });
     }, [collectionRef]);
 
@@ -82,13 +89,13 @@ export default function ChatScreen({ navigation, route }) {
                 <Image source={{uri: "https://b5bb-98-42-210-112.ngrok-free.app/photo.png"}} style={{width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30}}></Image>
                 <View style={{marginLeft: 20}}>
                     <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500}}>Cody Fisher</Text>
-                    <Text>{userId}</Text>
+                    {/* <Text>{userId}</Text> */}
                     <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 13, fontWeight: 500}}>{gigData.category} Gig</Text>
                     <View style={{flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 3}}>
                         <View style={{width: 7.302, height: 7.302, borderRadius: 7.302, backgroundColor: "#7d7d7d"}}></View>
                         <Text style={{color: "#6E5541", fontFamily: "Sk-Modernist", fontSize: 12, fontWeight: 400, marginLeft: 5}}>Offline</Text>
                     </View>
-                    <Text>{gigId}</Text>
+                    {/* <Text>{gigId}</Text> */}
                 </View>
                 <View style={{ flexDirection: "row", justifyContent: "flex-end", flexGrow: 1, marginRight: '2%'}}>
                     <TouchableOpacity onPress={() => alert("review and apply")}>
@@ -174,12 +181,17 @@ export default function ChatScreen({ navigation, route }) {
                         }
                     }} />)
                 }}
+                renderMessage={props => {
+                    return (
+                        <Message {...props} containerStyle={{paddingRight: 100}} />
+                    )
+                }}
                 renderTime={props => {
                     return (
                         <>
                             <Time {...props} timeTextStyle={{fontFamily: "Sk-Modernist"}} />
                             {props.position !== "left" && 
-                                <Svg style={{aspectRatio: 0.5, marginTop: -15, marginLeft: 5, marginBottom: -10}} width={20} height={21} viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <Svg style={{}} width={20} height={20} viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <G fill={props.currentMessage.read ? "#F0615A" : "#6e6e6e"}>
                                         <Path d="M14.894 7.052a.811.811 0 10-1.148-1.147l-7.539 7.54-3.483-3.483a.811.811 0 00-1.147 1.147l4.056 4.056a.811.811 0 001.148 0l8.113-8.113zM18.95 7.052a.811.811 0 00-1.147-1.147l-7.543 7.543a.811.811 0 00-1.077 1.21l.507.507a.811.811 0 001.147 0l8.113-8.113z" /><Path d="M7.288 10.469l-.507-.507a.811.811 0 00-1.148 1.147l.508.507a.811.811 0 001.147-1.147z" />
                                     </G>

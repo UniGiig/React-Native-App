@@ -1,5 +1,5 @@
 import { useContext, useState } from "react"
-import { StyleSheet, Text, TextInput, View, Image, Pressable } from "react-native"
+import { StyleSheet, Text, TextInput, View, Image, Pressable, KeyboardAvoidingView } from "react-native"
 import Button from "../../../components/Button"
 import Checkbox from 'expo-checkbox';
 import { categories } from "../../../../staticData";
@@ -21,7 +21,7 @@ export default function SignUp1Screen({ navigation }) {
     const dispatch = useDispatch()
 
     return (
-        <View style={styles.content}>
+        <KeyboardAvoidingView behavior="padding" enabled style={styles.content}>
             <Text style={styles.heading}>
                 Last Step
             </Text>
@@ -50,7 +50,7 @@ export default function SignUp1Screen({ navigation }) {
                 text: buttonStyles.text
             })}
             />
-        </View>
+        </KeyboardAvoidingView>
     )
 }
 

@@ -31,7 +31,6 @@ export default function Job({ data, userData, navigation }) {
             data: {
                 screen: "Chat",
                 params: {
-                    location: `chats/${data._id}|${userData._id}/chats`,
                     gigId: data._id,
                     userId: userData._id
                 },
@@ -170,7 +169,7 @@ export default function Job({ data, userData, navigation }) {
                     marginTop: "-7.5%"
                 }}
             >{data.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
-
+            
             <Svg
                 width={19}
                 height={19}
