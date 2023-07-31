@@ -1,0 +1,16 @@
+import { createNativeStackNavigator } from "@react-navigation/native-stack"
+import ViewGigClient from './ViewGigClient'
+import ProfileScreen from './ProfileScreen'
+import MyGigs from "./MyGigs"
+
+const Stack = createNativeStackNavigator()
+
+export default function ClientMyGigsStack() {
+    return (
+        <Stack.Navigator>
+            <Stack.Screen name="MyGigs" component={MyGigs} />
+            <Stack.Screen name="ViewGigClient" component={ViewGigClient} />
+            <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+        </Stack.Navigator>
+    )
+}

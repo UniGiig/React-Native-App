@@ -1,15 +1,29 @@
 import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView} from "react-native";
-import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
+import React, { Component, useState } from 'react';
+import * as Font from 'expo-font';
+import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop, props, ClipPath } from "react-native-svg"
+import * as Location from 'expo-location';
 
-import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete"; // npx expo install react-native-google-places-autocomplete
+export default function ViewGigStudent() {
 
-export default function ViewJob() {
+    React.useEffect(() => {
+        const loadDependencies = async () => {
+            await Font.loadAsync({
+                'Poppins': require('../../../assets/Poppins-Regular.ttf'),
+                'Mazzard': require('../../../assets/MazzardM-Regular.otf'),
+                'MazzardBold': require('../../../assets/MazzardH-SemiBold.otf')
+            });
+            
+        };
+        //loadDependencies();
+    }, []);
 
     return (
      
         <SafeAreaView>
 
             <ScrollView>
+
 
                 <View>
                     <Svg
@@ -82,7 +96,7 @@ export default function ViewJob() {
                         viewBox="0 0 19 19"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginTop:"-6%",marginLeft:"59%"}}
+                        style={{marginTop:"2%",marginLeft:"11.8%"}}
                         >
                         <Path
                             d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
@@ -99,7 +113,7 @@ export default function ViewJob() {
                             fontWeight:400,
                             lineHeight:34,
                             letterSpacing:0.13,
-                            marginLeft:"66.25%",
+                            marginLeft:"19.5%",
                             marginTop:"-6.75%"}}
                             >09:00 AM PDT</Text>
                     
@@ -109,7 +123,7 @@ export default function ViewJob() {
                         viewBox="0 0 19 19"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"12%",marginTop:"3.5%"}}
+                        style={{marginLeft:"12%",marginTop:"2%"}}
                         >
                         <Path
                             fillRule="evenodd"
@@ -122,10 +136,72 @@ export default function ViewJob() {
                     <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"19.5%",marginTop:"-6.5%"}}>45 street XYZ, London</Text> 
 
                     <Text style={{width:319,height:189,color:"rgba(0,0,0,0.91)",fontFamily:"Poppins",fontSize:14,fontStyle:"normal",fontWeight:400,lineHeight:24,letterSpacing:-0.084,marginLeft:"12%",marginTop:"3%"}}>Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris.</Text>
+                    
+                    <View style={{flexDirection: 'row', width:342,height:100,borderRadius:10,backgroundColor:"#FFF",alignSelf:'center',marginTop:"-3%"}}>
+                        <View>
+                            <Svg
+                                width={125}     
+                                height={125}
+                                viewBox="0 0 67 67"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                style={{marginLeft:"30%",marginTop:"-4%"}}
+                            >
+                                <G filter="url(#filter0_d_63_446)">
+                                <Circle cx={31.5} cy={31.5} r={19.5} fill="#fff" />
+                                <Circle cx={31.5} cy={31.5} r={19} stroke="#000" strokeOpacity={0.26} />
+                                </G>
+                                <Defs></Defs>
+                            </Svg>
 
-                    <View style={{width:319,height:58.748,borderRadius:11,backgroundColor:"rgba(237.5, 64.5, 49, 1)",alignSelf:"center"}}>
-                        <Text style={{color:"#FFF",textAlign:"center",fontFamily:"Mazzard",fontSize:18,fontStyle:"normal",fontWeight:700,marginTop:"5%"}}>Update</Text>
-                    </View>
+                            <Svg
+                                width={50}
+                                height={50}
+                                viewBox="0 0 22 22"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                style={{marginTop:"-40%",marginLeft:"45%"}}
+                                >
+                                <Path
+                                    d="M7.333 8.25h7.334m-7.334 3.667h5.5m3.667-8.25a2.75 2.75 0 012.75 2.75v7.333a2.75 2.75 0 01-2.75 2.75h-4.583l-4.584 2.75V16.5H5.5a2.75 2.75 0 01-2.75-2.75V6.417a2.75 2.75 0 012.75-2.75h11z"
+                                    stroke="#000"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </Svg>
+
+                        </View>
+
+                        <View style={{marginLeft:"-10%",marginTop:"5%"}}>
+                            <Svg
+                                width={66}
+                                height={66}
+                                viewBox="0 0 39 39"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                style={{}}
+                            >
+                                <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
+                                <Defs>
+                                <LinearGradient
+                                    id="paint0_linear_63_445"
+                                    x1={9.45451e-8}
+                                    y1={9.62588}
+                                    x2={39.0103}
+                                    y2={10.4583}
+                                    gradientUnits="userSpaceOnUse"
+                                >
+                                    <Stop stopColor="#F26647" />
+                                    <Stop offset={1} stopColor="#E91B1B" />
+                                </LinearGradient>
+                                </Defs>
+                            </Svg>
+
+                            <Image source={require("../../../assets/Vector2.png")} style={{width: 50, height: 50,borderRadius:58,marginTop:"-68%",marginLeft:"9.5%"}}></Image>
+                            
+                        </View>
+                </View>  
 
             </ScrollView>
 
@@ -133,3 +209,4 @@ export default function ViewJob() {
     )
     
 }
+

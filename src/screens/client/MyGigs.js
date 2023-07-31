@@ -119,7 +119,7 @@ function GigsScheduled({ data: contents, navigation }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 11 }, android: { elevation: 11 } }), width: 342, height: 271, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: "center", marginTop: "5%" }}>
 
-            <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "5%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
+            <Pressable onPress={(e) => { navigation.navigate("ViewGigClient") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "5%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
 
             <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
                 <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58, marginTop: "-13%", marginLeft: "65%" }} />
@@ -425,7 +425,7 @@ function GigsPassed({ data: contents, navigation }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 220, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: "center", marginTop: "5%" }}>
 
-            <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "6%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
+            <Pressable onPress={(e) => { navigation.navigate("ViewGigClient") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "6%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
 
             <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
                 <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58, marginTop: "-13%", marginLeft: "65%" }} />

@@ -23,7 +23,11 @@ import ClientSignUp1Screen from '../screens/auth/client/SignUp2Screen';
 import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
 import NewStudentHomeScreen from '../screens/student/NewStudentHomeScreen'
 import ClientMyGigs from '../screens/client/MyGigs';
+import ClientMyGigsStack from '../screens/client/ClientMyGigsStack';
 import ClientHomeStack from '../screens/client/ClientHomeStack';
+import ViewGigStudent from '../screens/student/ViewGigStudent';
+import ViewGigClient from '../screens/client/ViewGigClient';
+
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
@@ -143,7 +147,9 @@ export default function Routes() {
                                 title: 'Home',
                                 headerShown: false
                             }} /> 
-                            <Tab.Screen name="Gigs" component={ClientMyGigs} />
+                            <Tab.Screen name="Gigs" component={ClientMyGigsStack} options={{
+                                headerShown: false
+                            }} />
                             <Tab.Screen name="Post" component={ClientPostStack} options={{
                                 headerShown: false
                             }} />

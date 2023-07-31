@@ -45,9 +45,18 @@ export default function HomeScreen({ navigation, route }) {
 
     const [address, setAddress] = useState("")
 
-    useEffect(() => {
-        loadData(() => { })
-    }, [token])
+    useEffect(()=>{
+        setData([
+            {
+                _id: 'abc',
+                title: "Help me to arrange party for my friend's birthday.",
+                price: 45,
+                duration: "03 hours",
+                date: new Date(),
+                address: "45 street XYZ,London"
+            }
+        ])
+    }, [])
 
     return (
         <FlatList
@@ -76,7 +85,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     xmlns="http://www.w3.org/2000/svg"
                     style={{
                         padding: "2%",
-                        margin: "1%"
+                        margin: "3%"
                     }}
                 >
                     <G fill="#000" fillOpacity={0.73}>
@@ -106,7 +115,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                 />
             </View>
 
-            <View style={{ flexDirection: "row", padding: "3%", justifyContent: "center", alignSelf: "center" }}>
+            <View style={{ flexDirection: "row", padding: "3%", justifyContent: "center", alignSelf:'center' }}>
                 <TextInput
                     style={{
                         width: "80%",
@@ -119,7 +128,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                         borderRadius: 12,
                         padding: '5%',
                     }} placeholder="Search Services" />
-                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "1.5%" }}>
+                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "2.75%" }}>
                     <Svg
                         width={25}
                         height={25}
@@ -144,12 +153,12 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     fontWeight: 600,
                     lineHeight: 34,
                     letterSpacing: 0.16,
-                    marginTop: "4%",
+                    marginTop: "2%",
                     marginLeft: "7%"
                 }}
             >Jobs You May Like</Text>
 
-            <View style={{ flexDirection: "row", justifyContent: 'space-evenly' }}>
+            <View style={{ flexDirection: "row", justifyContent: 'space-evenly',top:"2%" }}>
                 <Text
                     style={[styles.baseSelector, sortBestMatches ? styles.inactiveSelector : styles.activeSelector]}
                     onPress={() => setSortBestMatches(false)}
