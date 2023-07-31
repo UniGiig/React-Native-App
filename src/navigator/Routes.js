@@ -14,7 +14,6 @@ import { View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { useSelector } from 'react-redux';
-import SetupScreen from '../screens/student/SetupScreen';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AuthScreen from '../screens/auth/AuthScreen';
 import ClientAuthScreen from '../screens/auth/client/PhoneNumberScreen'
@@ -22,9 +21,9 @@ import RegisterScreen from '../screens/auth/student/RegisterScreen';
 import LoginScreen from '../screens/auth/student/LoginScreen';
 import ClientSignUp1Screen from '../screens/auth/client/SignUp2Screen';
 import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
-import EmailOTPScreen from '../screens/auth/EmailOTPScreen';
 import NewStudentHomeScreen from '../screens/student/NewStudentHomeScreen'
 import ClientMyGigs from '../screens/client/MyGigs';
+import ClientHomeStack from '../screens/client/ClientHomeStack';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
@@ -108,7 +107,6 @@ export default function Routes() {
                         />
                         <Stack.Screen name="Student Register" component={RegisterScreen} />
                         <Stack.Screen name="Student Login" component={LoginScreen} />
-                        <Stack.Screen name="Email OTP" component={EmailOTPScreen} />
                         <Stack.Screen name="Student Sign Up 1" component={StudentSignUp1Screen} options={{
                                 title: "Welcome to Unigiig"
                             }}
@@ -141,7 +139,7 @@ export default function Routes() {
                                     }
                                 }
                             }} >
-                            <Tab.Screen name="Home Stack" component={ClientPostStack} options={{
+                            <Tab.Screen name="Home Stack" component={ClientHomeStack} options={{
                                 title: 'Home',
                                 headerShown: false
                             }} /> 

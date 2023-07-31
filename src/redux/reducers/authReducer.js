@@ -6,7 +6,8 @@ const initialState = {
   tokenData: {},
   isLogin: false,
   isClient: null,
-  status: "inactive"
+  status: "inactive",
+  hasGigs: false
 };
 
 export const authSlice = createSlice({
@@ -25,6 +26,9 @@ export const authSlice = createSlice({
         },
         updateStatus: (state, action) => {
             state.status = action.payload
+        },
+        foundGig: (state, action) => {
+            state.hasGigs = true
         },
         logout: () => initialState
     }

@@ -16,7 +16,6 @@ export default function ChatScreen({ navigation, route }) {
     const baseDoc = baseChatId && firestore().collection('chats').doc(baseChatId)
 
     const [collectionRef, setCollectionRef] = useState(baseDoc?.collection("chats"))
-    const q2 = collectionRef.orderBy("createdAt", "desc")
 
     const [messages, setMessages] = useState([])
 
