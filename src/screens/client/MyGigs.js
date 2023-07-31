@@ -57,7 +57,7 @@ export default function MyGigs({ navigation, route }) {
         },
         {
             name: "William H.",
-            profilePic: "../assets/pfp5.png",
+            profilePic: 30,
             description: "Need a yoga expert for me to do yoga.",
             hourlyPay: 37,
             duration: "04 Hours",

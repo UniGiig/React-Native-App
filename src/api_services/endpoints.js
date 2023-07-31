@@ -1,5 +1,5 @@
 export const endpoints = {
-    clientAuth: `/user/client/signup`,
+    clientAuth: '/user/client/signup',
     verifyOtp: '/user/otp/verify',
     finishClientAuth: '/user/client/signup/finish',
     studentSignup: '/user/student/signup',
@@ -11,7 +11,19 @@ export const endpoints = {
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
     userSetup: "/user/student/isSetup",
-    applyGig: "/studentGig/apply"
+    applyGig: "/studentGig/apply",
+    student: {
+
+    },
+    client: {
+        myGigs: "/gig/mine",
+    },
+    auth: {
+
+    },
+    shared: {
+
+    }
 }
 
 export const basicEndpoints = [

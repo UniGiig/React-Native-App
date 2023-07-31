@@ -1,0 +1,203 @@
+import { Text, TextInput, View, Platform, StyleSheet, FlatList } from "react-native";
+import React, { useEffect, useState } from 'react';
+import Svg, { Path, G } from "react-native-svg"
+import Job from "../../components/Job";
+import apis from "../../api_services/apis";
+import { endpoints } from "../../api_services/endpoints";
+import { useSelector } from "react-redux";
+
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete"; // npx expo install react-native-google-places-autocomplete
+import { v4 as generateRandomID } from "uuid";
+
+export default function HomeScreen() {
+    const [sortBestMatches, setSortBestMatches] = useState(false);
+    const token = useSelector(state => state.auth.token)
+    const [DATA, setData] = useState([])
+    const [refreshing, setRefreshing] = useState(false)
+    const [address, setAddress] = useState("124 Street")
+
+    const loadData = async () => {
+        setRefreshing(true)
+        apis.getApiCall(endpoints.studentHomePageData, '', token, data => {
+            console.log(data.data)
+            const newData = data.data.map(item => {
+
+                return {
+                    ...item,
+                    date: new Date(item.dateTime),
+                    duration: "02 hours"
+                }
+            })
+            setData(newData)
+            setRefreshing(false)
+        }, () => { setRefreshing(false) })
+    }
+
+    useEffect(() => {
+        loadData()
+    }, [])
+
+    return (
+        <FlatList
+            data={DATA}
+            renderItem={({ item }) => <Job data={item} />}
+            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} address={address} setAddress={setAddress} />}
+            onRefresh={loadData}
+            refreshing={refreshing}
+        />
+    )
+}
+
+export function Header({ sortBestMatches, setSortBestMatches, address, setAddress }) {
+    // I am getting the address has already been declared. Delete the next line if you dont need it.
+
+    //const [address, setAddress] = useState("124 Street, USA"); // formattedText will be filled if the user uses the autocomplete suggestion, or else it will be empty
+    const [rawAddress, setRawAddress] = useState(""); // for API calls, use formattedText if it's not empty, else use rawText
+    const sessiontoken = generateRandomID(); // sessiontoken can be anything, just that it needs to be different user to user; I just generate one using the uuid library
+
+    return (
+        <>
+            <View style={{ flexDirection: 'row' }}>
+                <Svg
+                    width={24}
+                    height={24}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style={{
+                        position: "absolute",
+                        top: 20,
+                        right: 0
+                    }}
+                >
+                    <G fill="#000" fillOpacity={0.73}>
+                        <Path d="M12 20.25c-4.55 0-8.25-3.7-8.25-8.25S7.45 3.75 12 3.75s8.25 3.7 8.25 8.25-3.7 8.25-8.25 8.25zm0-15c-3.72 0-6.75 3.03-6.75 6.75s3.03 6.75 6.75 6.75 6.75-3.03 6.75-6.75S15.72 5.25 12 5.25z" />
+                        <Path d="M12 15.75c-2.07 0-3.75-1.68-3.75-3.75 0-2.07 1.68-3.75 3.75-3.75 2.07 0 3.75 1.68 3.75 3.75 0 2.07-1.68 3.75-3.75 3.75zm0-6c-1.24 0-2.25 1.01-2.25 2.25s1.01 2.25 2.25 2.25 2.25-1.01 2.25-2.25S13.24 9.75 12 9.75zM12 4.75c-.41 0-.75-.34-.75-.75V2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM4 12.75H2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75zM12 22.75c-.41 0-.75-.34-.75-.75v-2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM22 12.75h-2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75z" />
+                    </G>
+                </Svg>
+
+                <GooglePlacesAutocomplete
+                    enablePoweredByContainer={false}
+                    query={{ key: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0", language: "en" }} // that is Aarav's API token
+                    onPress={(data, detail) => {
+                        setAddress(data.description)
+                        console.log(data)
+                        setRawAddress(data.description)
+                    }}
+                    onChangeText={setRawAddress}
+                    styles={{
+                        textInput: {
+                            width: 320, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
+                        }
+                    }}
+                    placeholder={""} // text input placeholder attribute goes here
+                    textInputProps={{
+                        value: rawAddress,
+                        defaultValue: rawAddress
+                    }}
+                />
+            </View>
+
+            <View style={{ flexDirection: "row", padding: "3%" }}>
+                <TextInput
+                    style={{
+                        width: 288,
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        letterSpacing: -0.08,
+                        borderWidth: 1,
+                        borderColor: "black",
+                        borderRadius: 12,
+                        padding: 5,
+                        width: 342,
+                        height: 59,
+                    }} placeholder="Search Services" />
+                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)" }}>
+                    <Svg
+                        width={25}
+                        height={25}
+                        viewBox="0 0 25 25"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{ right: "-25%", top: "21%" }}
+                    >
+                        <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
+                            <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
+                            <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
+                        </G>
+                    </Svg>
+                </View>
+            </View>
+
+            <Text
+                style={{
+                    color: 'rgba(0,0,0,0.71)',
+                    fontSize: 16,
+                    fontStyle: "normal",
+                    fontWeight: 600,
+                    lineHeight: 34,
+                    letterSpacing: 0.16,
+                    marginTop: "4%",
+                    marginLeft: "7%"
+                }}
+            >Jobs You May Like</Text>
+
+            <View style={{ flexDirection: "row", justifyContent: 'space-evenly' }}>
+                <Text
+                    style={[styles.baseSelector, sortBestMatches ? styles.inactiveSelector : styles.activeSelector]}
+                    onPress={() => setSortBestMatches(false)}
+                >Most Recent</Text>
+
+                <Text
+                    style={[styles.baseSelector, sortBestMatches ? styles.activeSelector : styles.inactiveSelector]}
+                    onPress={() => setSortBestMatches(true)}
+                >Best Matches</Text>
+            </View>
+        </>
+    )
+}
+
+const styles = StyleSheet.create({
+    inactiveSelector: {
+        color: 'rgba(0, 0, 0, 1)',
+        // marginTop: "-11.56%",
+        // marginLeft: "52.5%",
+        borderColor: 'black'
+    },
+    activeSelector: {
+        color: 'white',
+        // marginTop: "4%",
+        // marginLeft: "6.5%",
+        borderColor: 'rgba(273.5,64.5,49,1)',
+        overflow: "hidden",
+        backgroundColor: 'rgba(273.5, 64.5, 49, 1)',
+        ...Platform.select({
+            ios: {
+                shadowColor: "#000",
+                shadowOffset: {
+                    width: 0,
+                    height: 0
+                },
+                shadowOpacity: 0.14,
+                shadowRadius: 5
+            },
+            android: {
+                elevation: 5
+            }
+        })
+    },
+    baseSelector: {
+        borderWidth: 1,
+        borderRadius: 12,
+        fontSize: 13,
+        fontStyle: "normal",
+        height: 48,
+        padding: 5,
+        width: 166,
+        letterSpacing: 0.13,
+        textAlign: "center",
+        lineHeight: 34,
+        fontWeight: 600,
+    }
+})
