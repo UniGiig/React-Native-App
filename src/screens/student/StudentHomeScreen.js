@@ -76,7 +76,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     xmlns="http://www.w3.org/2000/svg"
                     style={{
                         padding: "2%",
-                        margin: "1%"
+                        margin: "3%"
                     }}
                 >
                     <G fill="#000" fillOpacity={0.73}>
@@ -95,7 +95,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     }}
                     styles={{
                         textInput: {
-                            width: 320, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
+                            width: 225, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
                         }
                     }}
                     placeholder={"Address"} // text input placeholder attribute goes here
@@ -106,7 +106,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                 />
             </View>
 
-            <View style={{ flexDirection: "row", padding: "3%", justifyContent: "center", alignSelf: "center" }}>
+            <View style={{ flexDirection: "row", padding:"3%", alignSelf:'center' }}>
                 <TextInput
                     style={{
                         width: "80%",
@@ -119,7 +119,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                         borderRadius: 12,
                         padding: '5%',
                     }} placeholder="Search Services" />
-                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "1.5%" }}>
+                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "2.75%" }}>
                     <Svg
                         width={25}
                         height={25}
@@ -144,12 +144,12 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     fontWeight: 600,
                     lineHeight: 34,
                     letterSpacing: 0.16,
-                    marginTop: "4%",
+                    marginTop: "2%",
                     marginLeft: "7%"
                 }}
             >Jobs You May Like</Text>
 
-            <View style={{ flexDirection: "row", justifyContent: 'space-evenly' }}>
+            <View style={{ flexDirection: "row", justifyContent: 'space-evenly',top:"2%" }}>
                 <Text
                     style={[styles.baseSelector, sortBestMatches ? styles.inactiveSelector : styles.activeSelector]}
                     onPress={() => setSortBestMatches(false)}

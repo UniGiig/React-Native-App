@@ -119,7 +119,7 @@ function GigsScheduled({ data: contents, navigation }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 11 }, android: { elevation: 11 } }), width: 342, height: 271, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: "center", marginTop: "5%" }}>
 
-            <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "5%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
+            <Pressable onPress={(e) => { navigation.navigate("ViewGigClient") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "5%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
 
             <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
                 <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58, marginTop: "-13%", marginLeft: "65%" }} />
@@ -183,7 +183,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     fontWeight: 400,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginLeft: "-41%",
+                    marginLeft: "-47%",
                     marginTop: "-7.75%"
                 }}
             >{contents.date.toLocaleTimeString()}</Text>
@@ -204,7 +204,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-27.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-24.75%", marginTop: "-7.75%" }}>{contents.address}</Text>
 
             <View style={{ width: 343, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%' }}>
 
@@ -324,7 +324,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     lineHeight: 34,
                     letterSpacing: 0.13,
                     marginTop: "-7.5%",
-                    marginLeft: "-26%"
+                    marginRight: "26%"
                 }}
             >{contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
 
@@ -352,7 +352,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     fontWeight: 400,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginLeft: "-41%",
+                    marginLeft: "-48%",
                     marginTop: "-7.75%"
                 }}
             >{contents.date.toLocaleTimeString()}</Text>
@@ -373,7 +373,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-27.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-25.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
 
             {!isPast ? <Text style={{ color: "#D95721", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Applied</Text> :
                 <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>}
@@ -425,7 +425,7 @@ function GigsPassed({ data: contents, navigation }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 220, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: "center", marginTop: "5%" }}>
 
-            <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "6%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
+            <Pressable onPress={(e) => { navigation.navigate("ViewGigClient") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "6%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
 
             <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
                 <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58, marginTop: "-13%", marginLeft: "65%" }} />

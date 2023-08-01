@@ -1,9 +1,8 @@
 import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView} from "react-native";
 import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
 
-import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete"; // npx expo install react-native-google-places-autocomplete
+export default function ViewGigClient() {
 
-export default function ViewJob() {
 
     return (
      
@@ -82,7 +81,7 @@ export default function ViewJob() {
                         viewBox="0 0 19 19"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginTop:"-6%",marginLeft:"59%"}}
+                        style={{marginTop:"2%",marginLeft:"11.8%"}}
                         >
                         <Path
                             d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
@@ -99,7 +98,7 @@ export default function ViewJob() {
                             fontWeight:400,
                             lineHeight:34,
                             letterSpacing:0.13,
-                            marginLeft:"66.25%",
+                            marginLeft:"19.5%",
                             marginTop:"-6.75%"}}
                             >09:00 AM PDT</Text>
                     
@@ -109,7 +108,7 @@ export default function ViewJob() {
                         viewBox="0 0 19 19"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{marginLeft:"12%",marginTop:"3.5%"}}
+                        style={{marginLeft:"12%",marginTop:"2%"}}
                         >
                         <Path
                             fillRule="evenodd"

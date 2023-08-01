@@ -1,4 +1,4 @@
-import { Text, View, Platform } from "react-native";
+import { Text, View, Platform, Pressable } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop } from "react-native-svg"
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
@@ -40,8 +40,10 @@ export default function Job({ data, userData, navigation }) {
     }
 
     return (
-        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 195, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "0%" }}>{data.title}</Text>
+        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 230, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '8%' }}>
+            <Pressable onPress={(e) => {navigation.navigate("ViewGigStudent")}}>
+                <Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "5%" }}>{data.title}</Text>
+            </Pressable>
             <Svg
                 width={67}
                 height={67}
@@ -166,7 +168,7 @@ export default function Job({ data, userData, navigation }) {
                     lineHeight: 34,
                     letterSpacing: 0.13,
                     marginLeft: "-32.5%",
-                    marginTop: "-7.5%"
+                    marginTop: "-7%"
                 }}
             >{data.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
             
@@ -176,7 +178,7 @@ export default function Job({ data, userData, navigation }) {
                 viewBox="0 0 19 19"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                style={{ marginTop: "-7.5%", marginLeft: "26.25%" }}
+                style={{right:"42%",top:"4%"}}
             >
                 <Path
                     d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
@@ -193,8 +195,8 @@ export default function Job({ data, userData, navigation }) {
                     fontWeight: 400,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginLeft: "62%",
-                    marginTop: "-7.9%"
+                    marginRight: "49%",
+                    marginTop: "-4.75%"
                 }}
             >11:00 AM PDT</Text>
 
@@ -204,7 +206,7 @@ export default function Job({ data, userData, navigation }) {
                 viewBox="0 0 19 19"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-85%", marginTop: "4.5%" }}
+                style={{ marginRight: "83.75%", marginTop: "3%" }}
             >
                 <Path
                     fillRule="evenodd"
@@ -213,9 +215,9 @@ export default function Job({ data, userData, navigation }) {
                     fill="#000"
                 />
             </Svg>
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-34%", marginTop: "-8%" }}>{data.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginRight: "34%", marginTop: "-8%" }}>{data.address}</Text>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 10, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.1, marginLeft: "62%", marginTop: "-9.5%" }}>Posted 19 mins ago</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 10, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.1, marginLeft: "62%", marginTop: "-4%" }}>Posted 19 mins ago</Text>
         </View>
     )
 }
