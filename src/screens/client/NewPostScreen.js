@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View, Text, TextInput, time, Pressable, Switch, StyleSheet,Image, Alert } from 'react-native';
+import { ScrollView } from 'react-native';
 import Svg, { Path } from "react-native-svg";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import apis, { boringApiPostRequest } from '../../api_services/apis.js';
@@ -37,6 +38,9 @@ export default function PostScreen({ navigation }) {
 
     return (
         <>
+
+
+            <ScrollView>
             <View style={{ width: 35, height: 35, borderRadius: 100, borderWidth: 1, borderStyle: "solid", borderColor: "#000", marginTop: 25, marginLeft: 25, justifyContent: "center", alignItems: "center" }}>
                 <Svg
                     width={22}
@@ -161,14 +165,25 @@ export default function PostScreen({ navigation }) {
                     <Switch
                     value={showAddress}
                    xP onValueChange={()=>setShowAddress(!showAddress)}
+                   
+
+
+                   
                     // style={{alignSelf: 'flex-end'}}
                     />
                 </View> 
+                
                 {showAddress &&
-                    <View style={{justifyContent:"center"}}>
+                
+                    <View style={{justifyContent:"center",width:100,height:100,marginBottom:"-15%"}}>
                     <Image style={{width:342,height:53,alignSelf:"center"}} source={require('../../../Rectangle34626616.png')}  />
                     <Text style={{position:"relative",alignSelf:"center",bottom:30,right:100}}>124 Street USA</Text>
                     <Text style={{position:"relative",alignSelf:"center",bottom:50,right:-150}}><Entypo name="location-pin" size={24} color="black" /></Text>
+
+
+                    
+                    
+                    
                     </View>
                 }
                 {/* <View style={{lexDirection:"row",justifyContent:"center"}}>
@@ -176,7 +191,7 @@ export default function PostScreen({ navigation }) {
             <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
 
             </View> */}
-                <Pressable
+            <Pressable
                     style={{
 
                         paddingTop: 15,
@@ -187,7 +202,7 @@ export default function PostScreen({ navigation }) {
                         alignSelf: 'center',
                         alignItems: 'center',
                         borderRadius: 11,
-                        marginTop: 15,
+                        marginTop: "5%",
                         marginBottom: 25,
                     }}
                     onPress={() => {
@@ -226,7 +241,9 @@ export default function PostScreen({ navigation }) {
                 >
                     <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
                 </Pressable>
-            </View>
+
+           </View>
+           </ScrollView>
         </>
     );
 }

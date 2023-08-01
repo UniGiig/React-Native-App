@@ -37,17 +37,17 @@ export default function ReviewPostScreen({ navigation, route }) {
 
                 <View style={{ alignSelf: "flex-start", fontSize: 20, justifyContent: "space-between", height: "20%", marginBottom: 30, paddingBottom: 30 }}>
 
-                    <View style={{ flexDirection: "row", fontSize: 20, paddingTop: "5%" }}>
-                        <Text style={{ fontSize: 20, paddingBottom: "10%", fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
-                        <Text style={{ fontSize: 20, paddingBottom: "5%", fontWeight: "semibold" }}>{(postData.dateTimeFlexible === true) ? '     Negotiable' : '    not Negotiable'}</Text>
+                    <View style={{ flexDirection: "row", fontSize: 20, paddingTop: "1%",paddingBottom:"-1%" }}>
+                        <Text style={{ fontSize: 20,  fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
+                        <Text style={{ fontSize: 20, fontWeight: "semibold" }}>{(postData.dateTimeFlexible === true) ? '     Negotiable' : '    not Negotiable'}</Text>
 
                     </View>
 
-                    <Text style={{ fontSize: 20, paddingBottom: "5%" }}>Duration: 3 hours</Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: 3 hours</Text>
 
                     <View style={{ flexDirection: "column", fontSize: 20, fontWeight: 400, lineHeight: 34, letterSpacing: 0.13 }}>
 
-                        <Text style={{ fontSize: 20, paddingBottom: "5%",paddingTop:"-10%" }}><AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString()}                          </Text>
+                        <Text style={{ fontSize: 20, paddingBottom:"10%" }}><AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString()}                          </Text>
                         <Text style={{ fontSize: 20 }}><AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)} </Text>
                     </View>
                     <Text style={{ fontSize: 20 }}><Entypo name="map" size={20} color="black" /> 124 Street, USA</Text>
