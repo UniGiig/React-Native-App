@@ -66,42 +66,64 @@ export default function HiremeScreen({ navigation }) {
         );
 
     return (
-        <ScrollView>
+        <ScrollView style={{marginLeft:15}}>
             <View style={{ width: 388, height: 307, backgroundColor: "rgba(233, 27, 27, 1)", borderRadius: 15 }}>
                 <Text style={{ color: "white", fontSize: 21, fontWeight: 600, alignSelf: "center", marginTop: 30, marginBottom: 30 }}>Account</Text>
                 {/* <Image style={{alignSelf:"center",width:97,height:97}} source={require('../../Ellipse11401.png')}  /> */}
+                <Image style={{alignSelf:"center",marginTop:"10%%", width:100,height:100}}source={require('../../Ellipse11392-removebg-preview.png')}  />
                 <Text style={{ color: "white", fontSize: 17, fontWeight: 700, marginTop: 30, alignSelf: "center" }}>William Jones </Text>
+
+
             </View>
 
 
 
             <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
                 <Text><Ionicons name="person" size={24} color="red" /></Text>
-                <Text style={{ fontSize: 15, fontWeight: 500 }}>Account Info <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+                <Text style={{ fontSize: 15, fontWeight: 500,marginLeft:"30%" }}>Account Info</Text>
+                <Text style={{marginLeft:"74%"}}> <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
             </View>
 
             <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
+                <Text><FontAwesome name="flag" size={24} color="red" /></Text>
+                <Text style={{ fontSize: 15, fontWeight: 500, marginLeft:"30%" }}>Saved Gigs </Text>
+                <Text style={{marginLeft:"77%"}}> <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+
+            </View> 
+
+            <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
                 <Text><FontAwesome name="bell" size={24} color="red" /></Text>
-                <Text style={{ fontSize: 15, fontWeight: 500, marginLeft: 50 }}>Notifications Preferences <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+                <Text style={{ fontSize: 15, fontWeight: 500, marginLeft: "30%" }}>Notifications Preferences </Text>
+                <Text style={{marginLeft:"72%"}}> <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+
             </View>
 
 
             <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
                 <Text><Entypo name="lock" size={24} color="red" /></Text>
-                <Text style={{ fontSize: 15, fontWeight: 500, marginRight: -30 }}>Login & Security <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+                <Text style={{ fontSize: 15, fontWeight: 500, marginLeft:"30%" }}>Login & Security </Text>
+                <Text style={{marginLeft:"57%"}}> <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+
             </View>
             <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
                 <Text><Ionicons name="md-person-sharp" size={24} color="red" /></Text>
-                <Text style={{ fontSize: 15, fontWeight: 500, marginRight: -15 }}>Data & Privacy<SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+                <Text  style={{ fontSize: 15, fontWeight: 500, marginLeft:"30%" }}>Data & Privacy</Text>
+                <Text style={{marginLeft:"65%"}}> <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+
             </View>
-            <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
+            <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 210 }}>
                 <Text><Foundation name="lightbulb" size={24} color="red" /></Text>
-                <Text style={{ fontSize: 15, fontWeight: 500, marginRight: 30 }}>Support<SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+                <Text style={{ fontSize: 15, fontWeight: 500, marginLeft:"30%" }}>Support</Text>
+                <Text style={{marginLeft:"85%"}}><SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+
             </View>
             <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between', width: 200 }}>
                 <Text><FontAwesome name="flag" size={24} color="red" /></Text>
-                <Text style={{ fontSize: 15, fontWeight: 500, marginRight: -55 }}>Close Your Account <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+                <Text style={{ fontSize: 15, fontWeight: 500, marginLeft: "30%" }}>Close Your Account </Text>
+                <Text style={{marginLeft:"42%"}}> <SimpleLineIcons name="arrow-right" size={24} color="black" /></Text>
+
             </View>
+        
 
 
             <Pressable

@@ -41,13 +41,15 @@ export default function ViewJob() {
 
                 <Text style={{color:"rgba(0,0,0,0.75)",textAlign:"center",fontFamily:"Poppins",fontSize:21,fontStyle:"normal",fontWeight:700,lineHeight:31,marginTop:"-7%"}}>View Job</Text>
 
-                <Text style={{width:289, color:"#000",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:28,letterSpacing:-0.102,marginLeft:"12%",marginTop:"6%"}}>Help me to arrange party for my friend's birthday.</Text>
+                <TextInput style={{width:289, color:"#000",fontFamily:"Poppins",fontSize:17,fontStyle:"normal",fontWeight:700,lineHeight:28,letterSpacing:-0.102,marginLeft:"12%",marginTop:"6%"}}>Help me to arrange party for my friend's birthday.</TextInput>
 
-                <Text style={{color:"#000",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,marginLeft:"12%",marginTop:"3%"}}>Expires in 4 hours</Text>
+                <TextInput style={{color:"#000",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,marginLeft:"12%",marginTop:"3%"}}>Expires in 4 hours</TextInput>
 
-                <Text style={{fontFamily:"Poppins",fontSize:16,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.16,color:"rgba(237.5, 64.5, 49, 1)",marginLeft:"12%",marginTop:"3%"}}>$45/hr</Text>
+                <TextInput style={{fontFamily:"Poppins",fontSize:16,fontStyle:"normal",fontWeight:700,lineHeight:34,letterSpacing:0.16,color:"rgba(237.5, 64.5, 49, 1)",marginLeft:"12%",marginTop:"3%"}}>$45/hr</TextInput>
 
-                <Text style={{color:"#000",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,marginLeft:"30%",marginTop:"-8.25%"}}>|    3 Hours</Text>
+                <TextInput style={{color:"#000",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13,marginLeft:"30%",marginTop:"-8.25%"}}>|    3 Hours</TextInput>
+
+                <View style={{flexDirection:"row"}}>
 
                     <Svg
                             width={17}
@@ -63,7 +65,7 @@ export default function ViewJob() {
                             />
                     </Svg>
 
-                     <Text 
+                     <TextInput 
                         style={{
                             color:"#263238",
                             fontFamily:"Poppins",
@@ -74,7 +76,14 @@ export default function ViewJob() {
                             letterSpacing:0.13,
                             marginLeft:"19%",
                             marginTop:"-6.25%"}}
-                            >Thursday June 19,2023</Text>
+                            >Thursday June 19,2023</TextInput>
+                            </View>
+
+
+
+                <View style={{flexDirection:"row"}}>
+
+
                      
                     <Svg
                         width={19}
@@ -90,7 +99,7 @@ export default function ViewJob() {
                         />
                     </Svg>
                      
-                    <Text 
+                    <TextInput 
                         style={{
                             color:"#263238",
                             fontFamily:"Poppins",
@@ -101,7 +110,9 @@ export default function ViewJob() {
                             letterSpacing:0.13,
                             marginLeft:"66.25%",
                             marginTop:"-6.75%"}}
-                            >09:00 AM PDT</Text>
+                            >09:00 AM PDT</TextInput>
+
+</View>
                     
                     <Svg
                         width={19}
@@ -111,6 +122,7 @@ export default function ViewJob() {
                         xmlns="http://www.w3.org/2000/svg"
                         style={{marginLeft:"12%",marginTop:"3.5%"}}
                         >
+                            
                         <Path
                             fillRule="evenodd"
                             clipRule="evenodd"
@@ -119,9 +131,11 @@ export default function ViewJob() {
                         />
                     </Svg>
                     
-                    <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"19.5%",marginTop:"-6.5%"}}>45 street XYZ, London</Text> 
+                    <TextInput style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginLeft:"19.5%",marginTop:"-6.5%"}}>45 street XYZ, London</TextInput> 
 
-                    <Text style={{width:319,height:189,color:"rgba(0,0,0,0.91)",fontFamily:"Poppins",fontSize:14,fontStyle:"normal",fontWeight:400,lineHeight:24,letterSpacing:-0.084,marginLeft:"12%",marginTop:"3%"}}>Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris.</Text>
+                    {/* <Text style={{width:319,height:189,color:"rgba(0,0,0,0.91)",fontFamily:"Poppins",fontSize:14,fontStyle:"normal",fontWeight:400,lineHeight:24,letterSpacing:-0.084,marginLeft:"12%",marginTop:"3%"}}>Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris.</Text> */}
+                    <TextInput style={{width:319,height:189,color:"rgba(0,0,0,0.91)",fontFamily:"Poppins",fontSize:14,fontStyle:"normal",fontWeight:400,lineHeight:24,letterSpacing:-0.084,marginLeft:"12%",marginTop:"3%"}}>Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris.</TextInput>
+
 
                     <View style={{width:319,height:58.748,borderRadius:11,backgroundColor:"rgba(237.5, 64.5, 49, 1)",alignSelf:"center"}}>
                         <Text style={{color:"#FFF",textAlign:"center",fontFamily:"Mazzard",fontSize:18,fontStyle:"normal",fontWeight:700,marginTop:"5%"}}>Update</Text>

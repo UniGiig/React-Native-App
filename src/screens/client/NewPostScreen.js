@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TextInput, time, Pressable, Switch, StyleSheet } from 'react-native';
+import { View, Text, TextInput, time, Pressable, Switch, StyleSheet,Image, Alert } from 'react-native';
 import Svg, { Path } from "react-native-svg";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import apis, { boringApiPostRequest } from '../../api_services/apis.js';
@@ -8,6 +8,7 @@ import { fontSize } from '../../constants/responsive.js';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { setCategory, updateGigInfo } from '../../redux/reducers/postScreenReducer.js';
 import { useDispatch } from 'react-redux';
+import { Entypo } from '@expo/vector-icons';
 
 export default function PostScreen({ navigation }) {
     const [gigtitle, SetGigTitle] = useState('');
@@ -150,15 +151,31 @@ export default function PostScreen({ navigation }) {
                     />
                 </View>
 
+              
                 <View style={styles.switches}>
-                    <Text style={{ color: "#000", fontSize: fontSize(15), fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13 }}>Show Gig Address </Text>
+                    <Text style={{color:"#000",fontSize:fontSize(15),fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Show Gig Address </Text>
 
+                    
+
+                    
                     <Switch
-                        value={showAddress}
-                        onValueChange={() => setShowAddress(!showAddress)}
+                    value={showAddress}
+                   xP onValueChange={()=>setShowAddress(!showAddress)}
                     // style={{alignSelf: 'flex-end'}}
                     />
-                </View>
+                </View> 
+                {showAddress &&
+                    <View style={{justifyContent:"center"}}>
+                    <Image style={{width:342,height:53,alignSelf:"center"}} source={require('../../../Rectangle34626616.png')}  />
+                    <Text style={{position:"relative",alignSelf:"center",bottom:30,right:100}}>124 Street USA</Text>
+                    <Text style={{position:"relative",alignSelf:"center",bottom:50,right:-150}}><Entypo name="location-pin" size={24} color="black" /></Text>
+                    </View>
+                }
+                {/* <View style={{lexDirection:"row",justifyContent:"center"}}>
+            <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  />
+            <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
+
+            </View> */}
                 <Pressable
                     style={{
 
@@ -174,6 +191,17 @@ export default function PostScreen({ navigation }) {
                         marginBottom: 25,
                     }}
                     onPress={() => {
+
+
+                        if (!gigtitle  || !gigprice || !gigdescription){
+                            Alert.alert("One or more required fields are missing");
+                       
+
+
+                        }
+                        else{
+                            navigation.navigate('Review Post')
+                        }
                         dispatch(updateGigInfo({
                             title: gigtitle,
                             description: gigdescription,
@@ -187,7 +215,12 @@ export default function PostScreen({ navigation }) {
                             showAddress: showAddress,
                         }))
 
-                        navigation.navigate('Review Post')
+                        
+                            // navigation.navigate('Review Post')
+
+                        
+
+                        // navigation.navigate('Review Post')
                     }}
 
                 >

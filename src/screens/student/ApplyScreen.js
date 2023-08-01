@@ -73,6 +73,7 @@ export default function ApplyScreen({ navigation , route: {params: data}}) {
                             },
                             token: token,
                             success: () => {
+                                Alert.alert("You have successfully applied"),
                                 navigation.navigate("Home", {
                                     message: {
                                         title: "Applied to Gig",

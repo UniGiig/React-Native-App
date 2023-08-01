@@ -35,13 +35,13 @@ export default function ViewJob() {
 
                 <Text style={{ color: "rgba(0,0,0,0.75)", textAlign: "center", fontFamily: "Poppins", fontSize: 21, fontStyle: "normal", fontWeight: 700, lineHeight: 31, marginTop: "-7%" }}>View Job</Text>
 
-                <Text style={{ width: 289, color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 28, letterSpacing: -0.102, marginLeft: "12%", marginTop: "6%" }}>Help me to arrange party for my friend's birthday.</Text>
+                <Textinput style={{ width: 289, color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 28, letterSpacing: -0.102, marginLeft: "12%", marginTop: "6%" }}>Help me to arrange party for my friend's birthday.</Textinput>
 
                 <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13, marginLeft: "12%", marginTop: "3%" }}>Expires in 4 hours</Text>
 
-                <Text style={{ fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(237.5, 64.5, 49, 1)", marginLeft: "12%", marginTop: "3%" }}>$45/hr</Text>
+                <Textinput style={{ fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(237.5, 64.5, 49, 1)", marginLeft: "12%", marginTop: "3%" }}>$45/hr</Textinput>
 
-                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13, marginLeft: "30%", marginTop: "-8.25%" }}>|    3 Hours</Text>
+                <Textinput style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13, marginLeft: "30%", marginTop: "-8.25%" }}>|    3 Hours</Textinput>
 
                 <Svg
                     width={17}

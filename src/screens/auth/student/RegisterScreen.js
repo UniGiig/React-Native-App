@@ -49,7 +49,7 @@ export default function RegisterScreen({ navigation }) {
                     onChangeText={setEmail}
                     inputMode='email'
                     autoComplete='email'
-                    pattern='[A-Za-z0-9._%+-]{,254}@[A-Za-z0-9.-]+\.edu'
+                    pattern='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.edu'
                     onValidation={setIsEmailValid}
                 />
                 {!isEmailValid && <Text>Invalid Email</Text>}

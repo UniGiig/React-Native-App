@@ -60,6 +60,9 @@ export default function ReviewScreen({ navigation, route }) {
                     alignItems: "center",
                     borderRadius: 60,
                 }}
+                onPress={() => {
+                    Alert.alert("You have successfully aplied for the Gig");
+                }}
             >
                 <Text style={{ fontSize: 25, alignItems: "center" }}>Apply</Text>
             </Pressable>
