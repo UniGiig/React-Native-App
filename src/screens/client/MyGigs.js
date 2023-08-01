@@ -183,7 +183,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     fontWeight: 400,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginLeft: "-41%",
+                    marginLeft: "-47%",
                     marginTop: "-7.75%"
                 }}
             >{contents.date.toLocaleTimeString()}</Text>
@@ -204,7 +204,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-27.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-24.75%", marginTop: "-7.75%" }}>{contents.address}</Text>
 
             <View style={{ width: 343, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%' }}>
 
@@ -324,7 +324,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     lineHeight: 34,
                     letterSpacing: 0.13,
                     marginTop: "-7.5%",
-                    marginLeft: "-26%"
+                    marginRight: "26%"
                 }}
             >{contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
 
@@ -352,7 +352,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     fontWeight: 400,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginLeft: "-41%",
+                    marginLeft: "-48%",
                     marginTop: "-7.75%"
                 }}
             >{contents.date.toLocaleTimeString()}</Text>
@@ -373,7 +373,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-27.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-25.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
 
             {!isPast ? <Text style={{ color: "#D95721", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Applied</Text> :
                 <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>}

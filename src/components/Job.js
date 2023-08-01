@@ -1,4 +1,4 @@
-import { Text, View, Platform } from "react-native";
+import { Text, View, Platform, Pressable } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop } from "react-native-svg"
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
@@ -41,7 +41,7 @@ export default function Job({ data, userData, navigation }) {
 
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 230, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '8%' }}>
-            <Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "5%" }}>{data.title}</Text>
+            <Pressable onPress={(e) => {navigation.navigate("ViewGigStudent")}}><Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "5%" }}>{data.title}</Text></Pressable>
             <Svg
                 width={67}
                 height={67}

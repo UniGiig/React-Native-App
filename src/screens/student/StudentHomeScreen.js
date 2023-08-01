@@ -104,7 +104,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     }}
                     styles={{
                         textInput: {
-                            width: 320, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
+                            width: 225, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
                         }
                     }}
                     placeholder={"Address"} // text input placeholder attribute goes here
@@ -115,7 +115,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                 />
             </View>
 
-            <View style={{ flexDirection: "row", padding: "3%", justifyContent: "center", alignSelf:'center' }}>
+            <View style={{ flexDirection: "row", padding:"3%", alignSelf:'center' }}>
                 <TextInput
                     style={{
                         width: "80%",
