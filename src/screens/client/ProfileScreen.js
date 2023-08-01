@@ -1,24 +1,8 @@
 
-import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView, FlatList} from "react-native";
-import React, { Component, useState } from 'react';
-import * as Font from 'expo-font';
-import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop } from "react-native-svg"
-import * as Location from 'expo-location';
-
+import { Text, View, Image, SafeAreaView, ScrollView, FlatList} from "react-native";
+import Svg, { Path, Rect } from "react-native-svg"
 
 export default function ProfileScreen({ navigation, route }) {
-
-    // React.useEffect(() => {
-    //     const loadDependencies = async () => {
-    //         await Font.loadAsync({
-    //             'Poppins': require('../assets/Poppins-Regular.ttf'),
-    //             'Mazzard': require('../assets/MazzardM-Regular.otf'),
-    //             'MazzardBold': require('../assets/MazzardH-SemiBold.otf')
-    //         });
-            
-    //     };
-    //     //loadDependencies();
-    // }, []);
 
     const contents = [
         {

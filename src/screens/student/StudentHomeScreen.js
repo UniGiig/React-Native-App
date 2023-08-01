@@ -45,18 +45,9 @@ export default function HomeScreen({ navigation, route }) {
 
     const [address, setAddress] = useState("")
 
-    useEffect(()=>{
-        setData([
-            {
-                _id: 'abc',
-                title: "Help me to arrange party for my friend's birthday.",
-                price: 45,
-                duration: "03 hours",
-                date: new Date(),
-                address: "45 street XYZ,London"
-            }
-        ])
-    }, [])
+    useEffect(() => {
+        loadData(() => { })
+    }, [token])
 
     return (
         <FlatList

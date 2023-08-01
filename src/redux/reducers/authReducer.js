@@ -4,10 +4,10 @@ import jwt_decode from "jwt-decode";
 const initialState = {
   token: "",
   tokenData: {},
-  isLogin: true,
-  isClient: true,
-  status: "active",
-  hasGigs: true
+  isLogin: false,
+  isClient: null,
+  status: "inactive",
+  hasGigs: false
 };
 
 export const authSlice = createSlice({

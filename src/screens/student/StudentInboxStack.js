@@ -1,7 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import InboxScreen from "./InboxScreen";
 import ChatScreen from "../ChatScreen";
-import ViewJob from "./ViewGigStudent";
 import ViewGigStudent from "./ViewGigStudent";
 
 const Stack = createNativeStackNavigator()

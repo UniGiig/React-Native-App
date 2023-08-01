@@ -1,4 +1,4 @@
-import { Text, View, Image, SafeAreaView, ScrollView, FlatList, TextInput, Pressable, Modal} from "react-native";
+import { Text, View, Image, FlatList, TextInput } from "react-native";
 import React, { useEffect, useState } from 'react';
 import Svg, { Path, G, Circle, Defs } from "react-native-svg"
 import apis from "../../api_services/apis";
