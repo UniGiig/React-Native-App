@@ -6,7 +6,6 @@ export const endpoints = {
     verifyEmailOtp: '/user/email/verify',
     studentSignupFinish: '/user/student/signup/finish',
     studentLogin: '/user/student/login',
-    studentSetup: '/user/student/setup',
     studentHomePageData: "/gig/",
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
@@ -17,9 +16,15 @@ export const endpoints = {
     },
     client: {
         myGigs: "/gig/mine",
+        applicants: "/studentGig/applicants?gigId=",
+        // badApplicants: "/studentGig/mine",
+        hireStudent: "/gig/hire"
     },
     auth: {
-
+        student: {
+            studentSetup: '/user/student/setup',
+            studentSetupOtp: '/user/student/setup/otp'
+        }
     },
     shared: {
 

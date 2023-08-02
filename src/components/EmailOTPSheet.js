@@ -12,7 +12,6 @@ export default function EmailOTPSheet({ navigation }) {
     const token = useSelector(state => state.auth.token)
     const studentAuthData = useSelector(state => state.otpData)
 
-
     const [error, setError] = useState('')
 
     return (

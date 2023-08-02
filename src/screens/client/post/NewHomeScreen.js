@@ -3,19 +3,23 @@ import { Text, View, FlatList, Image, StyleSheet, TouchableOpacity, Pressable } 
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useEffect, useCallback, useState } from "react";
-import { setCategory } from "../../redux/reducers/postScreenReducer";
-import { useDispatch } from "react-redux";
+import { setCategory } from "../../../redux/reducers/postScreenReducer";
+import { useDispatch, useSelector } from "react-redux";
 import { useMemo } from "react";
-import { categories } from "../../../staticData";
-
+import { categories } from "../../../../staticData";
+import apis from "../../../api_services/apis";
+import { endpoints } from "../../../api_services/endpoints";
+import { foundGig } from "../../../redux/reducers/authReducer";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
     const [errorMsg, setErrorMsg] = useState(null);
+    const [refreshing, setRefreshing] = useState(false)
     const [data, setData] = useState(
         categories
     )
     const dispatch = useDispatch();
+    const token = useSelector(state => state.auth.token);
 
     const [address, setAddress] = useState("fetching ...");
     useEffect(() => {
@@ -38,6 +42,7 @@ export default function HomeScreen({ navigation }) {
             console.log(newAddress)
             console.log("3")
         })();
+        checkForGigs()
     }, []);
 
     const apiData = useMemo(async () => {
@@ -56,6 +61,17 @@ export default function HomeScreen({ navigation }) {
         console.log('end api')
         return null
     }, [location?.coords?.latitude, location?.coords?.longitude])
+
+    function checkForGigs(cb= () => {}) {
+        // const finish = cb || function () {}
+        apis.getApiCall(endpoints.client.myGigs, '', token, data => {
+            console.log(data.data);
+            if (data.data.length > 0) {
+                dispatch(foundGig())
+            }
+            cb()
+        }, cb)
+    }
 
     function selectTask(index) {
         const temp = data
@@ -142,6 +158,11 @@ export default function HomeScreen({ navigation }) {
                 renderItem={renderItem}
                 keyExtractor={item => item.id}
                 ListFooterComponent={<Footer />}
+                refreshing={refreshing}
+                onRefresh={() => {
+                    setRefreshing(true)
+                    checkForGigs(() => setRefreshing(false))
+                }}
                 // extraData={selected + extraData}
             />
         </View>

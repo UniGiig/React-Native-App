@@ -4,16 +4,17 @@ import {
     TextInput,
     ScrollView,
     Image,
-    Pressable
+    Pressable,
+    Alert
 } from 'react-native';
 import { useState } from 'react';
 import { AntDesign, Entypo } from '@expo/vector-icons';
-import { fontSize } from '../../constants/responsive';
-import { verticalScale } from '../../constants/responsive';
+import { fontSize } from '../../../constants/responsive';
+import { verticalScale } from '../../../constants/responsive';
 import { useDispatch, useSelector } from 'react-redux';
-import { addComment } from '../../redux/reducers/postScreenReducer';
-import { boringApiPostRequest } from '../../api_services/apis';
-import { endpoints } from '../../api_services/endpoints';
+import { addComment } from '../../../redux/reducers/postScreenReducer';
+import { boringApiPostRequest } from '../../../api_services/apis';
+import { endpoints } from '../../../api_services/endpoints';
 
 
 export default function ReviewPostScreen({ navigation, route }) {
@@ -25,31 +26,29 @@ export default function ReviewPostScreen({ navigation, route }) {
     return (
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
-                <Text style={{ fontWeight: "bold", fontSize: 30, paddingBottom: 30, paddingTop: 10 }}>Review</Text>
+            <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}}source={require('../../../../assets/Ellipse11392-removebg-preview.png')}  />
+
                 {/* <Image source={require('../../Ellipse11126.png')} /> */}
-                <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: 10, paddingTop: 10 }}>{postData.title}</Text>
-                <Text style={{ paddingTop: 20, fontSize: 20, fontWeight: "bold", paddingBottom: 1 }}>{postData.description}</Text>
-                <Text style={{ fontSize: 20, fontWeight: 'bold', paddingBottom: 10 }}>{postData.category}</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: "10%", paddingTop: "10%" }}>{postData.title}</Text>
+                <Text style={{ paddingTop: "10%", paddingBottom:"10%",fontSize: 20, fontWeight: "bold",alignSelf:"left" }}>{postData.description}</Text>
+                {/* <Text style={{ fontSize: 20, fontWeight: 'semibold', paddingBottom: 10 }}>{postData.category}</Text> */}
 
-                <View style={{ flexDirection: "row", justifyContent: "space-between", width: "100%" }}>
-                    <Text style={{ color: "red", fontWeight: 'bold', fontSize: 16, alignSelf: 'flex-start' }}></Text>
-
-                </View>
+             
 
                 <View style={{ alignSelf: "flex-start", fontSize: 20, justifyContent: "space-between", height: "20%", marginBottom: 30, paddingBottom: 30 }}>
 
-                    <View style={{ flexDirection: "row", fontSize: 20, paddingBottom: 15 }}>
-                        <Text style={{ fontSize: 20, paddingBottom: 15, fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
-                        <Text style={{ fontSize: 20, paddingBottom: 15, fontWeight: "bold" }}>{(postData.dateTimeFlexible === true) ? '     Negotiable' : '    not Negotiable'}</Text>
+                    <View style={{ flexDirection: "row", fontSize: 20, paddingTop: "1%",paddingBottom:"-1%" }}>
+                        <Text style={{ fontSize: 20,  fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
+                        <Text style={{ fontSize: 20, fontWeight: "semibold" }}>{(postData.isPriceNegotiable === true) ? '     Negotiable' : '    not Negotiable'}</Text>
 
                     </View>
 
-                    <Text style={{ fontSize: 20, paddingBottom: 15 }}>Duration: 3 hours</Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: 3 hours</Text>
 
-                    <View style={{ flexDirection: "row", fontSize: 20, fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingBottom: 20 }}>
+                    <View style={{ flexDirection: "column", fontSize: 20, fontWeight: 400, lineHeight: 34, letterSpacing: 0.13 }}>
 
-                        <Text style={{ fontSize: 20, paddingBottom: 15 }}><AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString()}                          </Text>
-                        <Text style={{ fontSize: 20 }}><AntDesign name="clockcircleo" size={24} color="black" />{(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)} </Text>
+                        <Text style={{ fontSize: 20, paddingBottom:"10%" }}><AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString()}                          </Text>
+                        <Text style={{ fontSize: 20 }}><AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)} </Text>
                     </View>
                     <Text style={{ fontSize: 20 }}><Entypo name="map" size={20} color="black" /> 124 Street, USA</Text>
 
@@ -58,6 +57,7 @@ export default function ReviewPostScreen({ navigation, route }) {
 
                 <Pressable
                     style={{
+                        marginBottom:'200%',
                         paddingTop: 10,
                         width: 300,
                         height: 50,
@@ -69,6 +69,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                         marginTop: 15,
                     }}
                     onPress={() => {
+                        Alert.alert("Your gig is successfully posted"),
                         dispatch(addComment(comment))
                         boringApiPostRequest({
                             endPoint: endpoints.postGig,

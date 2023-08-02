@@ -3,7 +3,6 @@ import { SetStateContext, StateContext } from "../../StateContext"
 import { SharedStyles } from "../screens/SharedStyles"
 import { Text, View, StyleSheet, Pressable } from "react-native"
 import { AntDesign, Ionicons, EvilIcons } from "@expo/vector-icons"
-import Button from "./Button"
 
 export default function Job(props) {
     const {item, navigation} = props

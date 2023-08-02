@@ -10,7 +10,9 @@ import { useSelector } from "react-redux";
 
 export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
-    const userId = useSelector(state => state.auth.tokenData._id);
+    const currentUserId = useSelector(state => state.auth.tokenData._id)
+    // On client side where the paht is defiend by the student we will have to specify a custom path
+    const userId = route?.params?.userId || currentUserId;
 
     const baseChatId = (gigId && userId) ? `${gigId}|${userId}` : null;
     const baseDoc = baseChatId && firestore().collection('chats').doc(baseChatId)
@@ -127,7 +129,7 @@ export default function ChatScreen({ navigation, route }) {
                 onSend={onSend}
                 showUserAvatar={true}
                 user={{
-                    _id: userId || 1,
+                    _id: currentUserId || 1,
                     avatar: 'https://avatars.githubusercontent.com/u/388375?v=4'
                 }}
                 textInputStyle={{

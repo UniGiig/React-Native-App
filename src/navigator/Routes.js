@@ -3,13 +3,13 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useReduxDevToolsExtension } from "@react-navigation/devtools"
 import { useCallback, useEffect, useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import ClientInboxStack from '../screens/client/InboxStack';
+import ClientInboxStack from '../screens/client/inbox/InboxStack';
 import SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
 import StudentInboxStack from '../screens/student/StudentInboxStack';
-import ClientPostStack from '../screens/client/ClientPostStack'
+import ClientPostStack from '../screens/client/post/ClientPostStack'
 import { View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
@@ -21,9 +21,9 @@ import RegisterScreen from '../screens/auth/student/RegisterScreen';
 import LoginScreen from '../screens/auth/student/LoginScreen';
 import ClientSignUp1Screen from '../screens/auth/client/SignUp2Screen';
 import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
-import NewStudentHomeScreen from '../screens/student/NewStudentHomeScreen'
 import ClientMyGigsStack from '../screens/client/ClientMyGigsStack';
 import ClientHomeStack from '../screens/client/ClientHomeStack';
+import StudentMyGigsScreen from '../screens/student/MyGigsScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
@@ -112,7 +112,7 @@ export default function Routes() {
                             }}
                         />
                     </Stack.Navigator>
-                ) : (!isClient ? (
+                ) : !isClient ? (
                         <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
                                 return {
                                     tabBarIcon: ({ focused, color, size }) => {
@@ -124,7 +124,7 @@ export default function Routes() {
                                 title: "Home",
                                 headerShown: false
                             }} /> 
-                            <Tab.Screen name="Gigs" component={NewStudentHomeScreen} />
+                            <Tab.Screen name="Gigs" component={StudentMyGigsScreen} />
                             <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
                                 title: "Inbox",
                                 headerShown: false
@@ -141,7 +141,7 @@ export default function Routes() {
                             }} >
                             <Tab.Screen name="Home Stack" component={ClientHomeStack} options={{
                                 title: 'Home',
-                                headerShown: false
+                                headerShown: false,
                             }} /> 
                             <Tab.Screen name="Gigs" component={ClientMyGigsStack} options={{
                                 headerShown: false
@@ -149,11 +149,11 @@ export default function Routes() {
                             <Tab.Screen name="Post" component={ClientPostStack} options={{
                                 headerShown: false
                             }} />
-                            <Tab.Screen name="Inbox" component={ClientInboxStack} />
+                            <Tab.Screen name="Inbox Stack" component={ClientInboxStack} />
                             <Tab.Screen name="Settings" component={SettingsScreen} />
                         </Tab.Navigator>
                     )
-                )}
+                }
             </NavigationContainer>
         </View>
     );

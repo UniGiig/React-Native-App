@@ -37,7 +37,7 @@ export default function HomeScreen({ navigation, route }) {
                     date: new Date(item.dateTime),
                     duration: "02 hours"
                 }
-            })
+            }).reverse()
             setData(newData)
             cb()
         }, cb)

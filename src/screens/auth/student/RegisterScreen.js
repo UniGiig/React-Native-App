@@ -22,7 +22,7 @@ export default function RegisterScreen({ navigation }) {
 
     return (
         <>
-            <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', alignSelf: 'center', marginHorizontal: "auto", marginTop: "10%" }}>
+            <ScrollView automaticallyAdjustKeyboardInsets={true} contentContainerStyle={{ alignItems: 'center', alignSelf: 'center', marginHorizontal: "auto" }}>
                 <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginBottom: 80 }}></Image>
                 <Svg
                     width={185}
@@ -49,7 +49,7 @@ export default function RegisterScreen({ navigation }) {
                     onChangeText={setEmail}
                     inputMode='email'
                     autoComplete='email'
-                    pattern='[A-Za-z0-9._%+-]{254,}@[A-Za-z0-9.-]+\.edu'
+                    pattern='[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu'
                     onValidation={setIsEmailValid}
                 />
                 {!isEmailValid && <Text>Invalid Email</Text>}
@@ -114,7 +114,7 @@ export default function RegisterScreen({ navigation }) {
                     <Text>Already Member? </Text>
                     <Text style={{ color: "#EC3229", fontWeight: "bold" }} onPress={() => navigation.navigate("Student Login")}>Login</Text>
                 </View>
-            </KeyboardAvoidingView>
+            </ScrollView>
             {emailOtp && <EmailOTPSheet navigation={navigation} />}
         </>
     )

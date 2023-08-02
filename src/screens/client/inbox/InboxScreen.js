@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
 import firestore from '@react-native-firebase/firestore';
-import apis from "../../api_services/apis"
-import { endpoints } from "../../api_services/endpoints";
-import Job from "../../components/InboxJob";
+import apis from "../../../api_services/apis"
+import { endpoints } from "../../../api_services/endpoints";
+import Job from "../../../components/InboxJob";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
@@ -76,7 +76,7 @@ export default function InboxScreen({ navigation }) {
                         />
                     </Svg>
 
-                    <Image source={require("../../../assets/filter.png")} style={{ width: 22, height: 22 }}></Image>
+                    <Image source={require("../../../../assets/filter.png")} style={{ width: 22, height: 22 }}></Image>
                 </View>
             </View>
 

@@ -37,7 +37,7 @@ export const categories = [
     },
     {
         id: '8',
-        title: 'College prep',
+        title: 'College Prep',
         source: require('./assets/002-school.png')
     },
     {

@@ -6,9 +6,10 @@ import Svg, { Path } from "react-native-svg";
 import { BlurView } from "expo-blur";
 
 import OtpInputView from "@twotalltotems/react-native-otp-input";
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
 import { endpoints } from '../../api_services/endpoints';
+import { boringApiPostRequest } from '../../api_services/apis';
 
 export default function SetupScreen({ navigation, route }) {
     const [blurDisplay, setBlurDisplay] = useState(-999999);
@@ -18,19 +19,21 @@ export default function SetupScreen({ navigation, route }) {
     const [lastName, setLastName] = useState("")
     const [zipcode, setZipcode] = useState()
     const [phone, setPhone] = useState()
-    const [email, setEmail] = useState("");
-
-    const dispatch = useDispatch()
+    const token = useSelector(state => state.auth.token)
 
     async function submitOTP(e) {
-        console.log(Number(otp));
-        
-        dispatch(apiPostRequest({
-            endPoint: endpoints.studentSetup,
-            data: {}
-        }))
-
-        navigation.navigate('Hireme')
+        boringApiPostRequest({
+            endPoint: endpoints.auth.student.studentSetupOtp,
+            token,
+            data: {
+                countryCode: '1',
+                mobileNo: String(phone),
+                otp
+            },
+            success: () => {
+                navigation.navigate(route.params.route, route.params.data)
+            }
+        })
     }
 
     const sheetRef = useRef(null);
@@ -59,8 +62,21 @@ export default function SetupScreen({ navigation, route }) {
     }
 
     async function handleNext(e) {
-        sheetRef.current?.snapToIndex(0);
-        setBlurDisplay(999999);
+        boringApiPostRequest({
+            endPoint: endpoints.auth.student.studentSetup,
+            token,
+            data: {
+                firstName,
+                lastName,
+                countryCode: '1',
+                mobileNo: String(phone),
+                zipcode: Number(zipcode)
+            },
+            success: () => {
+                sheetRef.current?.snapToIndex(0);
+                setBlurDisplay(999999);
+            }
+        })
     }
 
     return (
@@ -117,7 +133,7 @@ export default function SetupScreen({ navigation, route }) {
                                     </Svg>
                                 </View>
                             </View>
-                            <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, lineHeight: 27, paddingTop: 30 }}>Please enter the 6 digit code sent to{"\n"}{email}</Text>
+                            <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, lineHeight: 27, paddingTop: 30 }}>Please enter the 6 digit code sent to{"\n"}{phone}</Text>
                             <View style={{ flexDirection: "row", paddingTop: 30 }}>
                                 <OtpInputView
                                     onCodeChanged={setOtp}
@@ -146,14 +162,14 @@ export default function SetupScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
     textInput: {
-        width: "80%", 
-        height: "8.8%", 
-        borderRadius: 9, 
-        borderWidth: 1, 
-        borderStyle: "solid", 
-        borderColor: "rgba(0, 0, 0, 0.22)", 
-        marginTop: 15, 
-        paddingLeft: 15, 
+        width: "80%",
+        height: "8.8%",
+        borderRadius: 9,
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: "rgba(0, 0, 0, 0.22)",
+        marginTop: 15,
+        paddingLeft: 15,
         paddingTop: 15
     }
 })

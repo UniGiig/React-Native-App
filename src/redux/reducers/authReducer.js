@@ -34,6 +34,6 @@ export const authSlice = createSlice({
     }
 })
 
-export const { setToken, login, logout, updateStatus } = authSlice.actions
+export const { setToken, login, logout, foundGig, updateStatus } = authSlice.actions
 
 export default authSlice.reducer

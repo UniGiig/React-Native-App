@@ -69,7 +69,7 @@ export default function LoginScreen({ routes, navigation }) {
                 onChangeText={setEmail}
                 inputMode='email'
                 autoComplete='email'
-                pattern='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.edu'
+                pattern='[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu'
                 onValidation={setIsValid}
             />
             <TextInput

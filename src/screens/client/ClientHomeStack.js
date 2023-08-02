@@ -1,18 +1,26 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack"
-import ClientPostStack from "./ClientPostStack"
+import ClientPostStack from "./post/ClientPostStack"
 import { useSelector } from "react-redux"
 import ClientHomeScreen from './ClientHomeScreen'
+import ApplicantsScreen from "./ApplicantsScreen"
+import ReviewHireScreen from "./ReviewHireScreen"
 
 const Stack = createNativeStackNavigator()
 
 export default function ClientHomeStack() {
-    // const hasGigs = useSelector(state => state.auth.hasGigs)
-    const hasGigs = true
+    const hasGigs = useSelector(state => state.auth.hasGigs)
+    // const hasGigs = true
 
     return (
-        <Stack.Navigator>
+        <Stack.Navigator screenOptions={{
+            headerShown: hasGigs
+        }}>
             {hasGigs ? (
-                <Stack.Screen name="Client Home Screen" component={ClientHomeScreen} />
+                <>
+                    <Stack.Screen name="Client Home Screen" component={ClientHomeScreen} />
+                    <Stack.Screen name="Applicants Screen" component={ApplicantsScreen} />
+                    <Stack.Screen name="Review Hire" component={ReviewHireScreen} />
+                </>
             ) : (
                 <Stack.Screen name='Post Screens' component={ClientPostStack} />
                 )
