@@ -1,4 +1,3 @@
-import Button from '../components/Button';
 import { useDispatch } from 'react-redux';
 import { logout } from '../redux/reducers/authReducer';
 
@@ -42,6 +41,7 @@ import { Foundation } from '@expo/vector-icons';
 
 export default function HiremeScreen({ navigation }) {
     const [description, setDescription] = useState('')
+    
     const dispatch = useDispatch()
 
     const showAlert = () =>
@@ -64,6 +64,45 @@ export default function HiremeScreen({ navigation }) {
                 cancelable: false,
             }
         );
+
+
+    const data = [
+            {
+                name: "Account Info",
+                destination: "",
+                iconUrl: <Ionicons name="person" size={24} color="red" />
+            },
+            {name: "Saved Gigs",
+            destination: "",
+            iconUrl:<FontAwesome name="flag" size={24} color="red" />},
+            {name: "Notification Preferences",
+            destination: "",
+            iconUrl: <FontAwesome name="bell" size={24} color="red" />},
+            {name: "Login & Security",
+            destination: "",
+            iconUrl: <Entypo name="lock" size={24} color="red" />},
+            {name: "Data & Privacy",
+            destination: "",
+            iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />},
+            {name: "Support",
+            destination: "",
+            iconUrl: <Foundation name="lightbulb" size={24} color="red" />},
+            {name: "Close your account",
+            destination: "",
+            iconUrl: <FontAwesome name="flag" size={24} color="red" />}
+           
+        ]
+
+
+    
+
+
+        
+
+
+    
+
+        
 
     return (
         <ScrollView style={{marginLeft:15}}>
