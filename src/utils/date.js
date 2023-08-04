@@ -4,7 +4,10 @@ export function subtractDateAndFormat(date1, date2) {
     const multiplier = originalMilliseconds < 0 ? -1 : 1
     const milliseconds = Math.abs(originalMilliseconds);
 
-    if (milliseconds < 1000) {
+    if (milliseconds === 0) {
+        simplified = 1
+        str = " hours"
+    } else if (milliseconds < 1000) {
         simplified = 1
         str = " millisecond(s)"
     } else if (milliseconds < (1000 * 60)) {

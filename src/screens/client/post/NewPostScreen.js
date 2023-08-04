@@ -71,7 +71,7 @@ export default function PostScreen({ navigation, route }) {
 
     return (
         <>
-            <KeyboardAvoidingView behavior='position' enabled>
+            <ScrollView keyboardDismissMode='interactive' keyboardShouldPersistTaps='handled' automaticallyAdjustKeyboardInsets={true}>
                 <View style={{ alignItems: "center", flexGrow: 1, width: '100%', marginLeft: "auto", marginRight: "auto" }}>
                     <TextInput style={{ width: '75%', borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingVertical: 15 }} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={setGigTitle}></TextInput>
                     <TextInput style={{ width: '75%', height: 96, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={setGigDescription}></TextInput>
@@ -238,7 +238,7 @@ export default function PostScreen({ navigation, route }) {
                         <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
                     </Pressable>
                 </View>
-            </KeyboardAvoidingView>
+            </ScrollView>
         </>
     );
 }

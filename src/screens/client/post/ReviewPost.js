@@ -28,37 +28,35 @@ export default function ReviewPostScreen({ navigation, route }) {
 
     const [comment, setComment] = useState('')
     return (
-        // <KeyboardAvoidingView enabled behavior="position">
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
             <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}}source={require('../../../../assets/Ellipse11392-removebg-preview.png')}  />
 
-                {/* <Image source={require('../../Ellipse11126.png')} /> */}
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: "10%", paddingTop: "10%" }}>{postData.title}</Text>
-                <Text style={{ paddingTop: "10%", paddingBottom:"10%",fontSize: 20, fontWeight: "bold" }}>{postData.description}</Text>
-                {/* <Text style={{ fontSize: 20, fontWeight: 'semibold', paddingBottom: 10 }}>{postData.category}</Text> */}
+                <Text style={{ paddingTop: "10%", paddingBottom:"10%", fontSize: 13 }}>{postData.description}</Text>
 
-             
+                <View style={{ alignSelf: "flex-start", justifyContent: "space-between" }}>
 
-                <View style={{ alignSelf: "flex-start", fontSize: 20, justifyContent: "space-between", height: "20%", marginBottom: 30, paddingBottom: 30 }}>
-
-                    <View style={{ flexDirection: "row", fontSize: 20, paddingTop: "1%",paddingBottom:"-1%" }}>
+                    <View style={{ flexDirection: "row", fontSize: 20, paddingTop: "1%",paddingBottom:"3%" }}>
                         <Text style={{ fontSize: 20,  fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
-                        <Text style={{ fontSize: 20, fontWeight: "semibold" }}>{(postData.isPriceNegotiable === true) ? '     Negotiable' : '    not Negotiable'}</Text>
-
+                        <Text style={{ fontSize: 20, fontWeight: "semibold" }}>{(postData.priceNegotiable === true) && '     Negotiable'}</Text>
                     </View>
 
-                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: {subtractDateAndFormat(new Date(postData.endDate), new Date(postData.startDate))}</Text>
-
-                    <View style={{ flexDirection: "column", fontSize: 20, fontWeight: 400, lineHeight: 34, letterSpacing: 0.13 }}>
-
-                        <Text style={{ fontSize: 20, paddingBottom:"10%" }}><AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString()}                          </Text>
-                        <Text style={{ fontSize: 20 }}><AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)} </Text>
-                    </View>
-                    <Text style={{ fontSize: 20 }}><Entypo name="map" size={20} color="black" /> 124 Street, USA</Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>
+                        Duration: {subtractDateAndFormat(new Date(postData.endDate), new Date(postData.startDate))}
+                    </Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>
+                        <AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>
+                        <AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)}
+                    </Text>
+                    {postData.showAddress && <Text style={{ fontSize: 20, paddingBottom: "2%" }}>
+                        <Entypo name="map" size={20} color="black" /> {postData.address}
+                    </Text>}
 
                 </View>
-                <TextInput placeholder="Comments" value={comment} onChangeText={setComment} style={{ marginBottom: 15, fontSize: fontSize(15), height: verticalScale(100), width: undefined, alignSelf: 'stretch', borderRadius: 10, borderWidth: 1, borderColor: "gray", paddingLeft: 10 }} />
+                {/* <TextInput placeholder="Comments" value={comment} onChangeText={setComment} style={{ marginBottom: 15, fontSize: fontSize(15), height: verticalScale(100), width: undefined, alignSelf: 'stretch', borderRadius: 10, borderWidth: 1, borderColor: "gray", paddingLeft: 10 }} /> */}
 
                 <Pressable
                     style={{
@@ -109,8 +107,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                 </Pressable>
             </View>
         </ScrollView>
-        // </KeyboardAvoidingView>
-
     );
 }
 

@@ -36,6 +36,7 @@ export default function HomeScreen({ navigation }) {
             const location = await Location.getCurrentPositionAsync({});
             setLocation(location)
         })()
+        checkForGigs()
     }, [])
 
     useEffect(() => {
