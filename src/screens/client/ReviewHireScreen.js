@@ -36,12 +36,8 @@ export default function ReviewHireScreen({ navigation, route }) {
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
             <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}}source={require('../../../assets/Ellipse11392-removebg-preview.png')}  />
 
-                {/* <Image source={require('../../Ellipse11126.png')} /> */}
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: "10%", paddingTop: "10%" }}>{data.title}</Text>
-                <Text style={{ paddingTop: "10%", paddingBottom:"10%",fontSize: 20, fontWeight: "bold",alignSelf:"left" }}>{data.description}</Text>
-                {/* <Text style={{ fontSize: 20, fontWeight: 'semibold', paddingBottom: 10 }}>{data.category}</Text> */}
-
-             
+                <Text style={{ paddingTop: "10%", paddingBottom:"10%",fontSize: 20, fontWeight: "bold" }}>{data.description}</Text>
 
                 <View style={{ alignSelf: "flex-start", fontSize: 20, justifyContent: "space-between", height: "20%", marginBottom: 30, paddingBottom: 30 }}>
 
@@ -64,7 +60,6 @@ export default function ReviewHireScreen({ navigation, route }) {
 
                 <Pressable
                     style={{
-                        marginBottom:'1%',
                         paddingTop: 10,
                         width: 300,
                         height: 50,

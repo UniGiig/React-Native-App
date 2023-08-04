@@ -5,7 +5,7 @@
         "version": "1.0.0",
         "orientation": "portrait",
         "icon": "./assets/app_logo.png",
-        "userInterfaceStyle": "light",
+        "userInterfaceStyle": "light", // I would keep this as automatic, but the code sucks
         "scheme": "unigiig",
         "splash": {
             "image": "./assets/splash_screen2.png",

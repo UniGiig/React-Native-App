@@ -91,12 +91,12 @@ export default function SetupScreen({ navigation, route }) {
                     <Image style={{ position: "relative", alignSelf: "center", bottom: 20, right: -20 }} source={require('../../../assets/flat-color-icons_plus.png')} />
                 </View>
 
-                <TextInput style={styles.textInput} placeholder="Legal First Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={firstName} onChangeText={setFirstName}></TextInput>
-                <TextInput style={styles.textInput} placeholder="Legal Last Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={lastName} onChangeText={setLastName}></TextInput>
+                <TextInput style={styles.textInput} placeholder="Legal First Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={firstName} onChangeText={setFirstName} autoComplete='given-name' autoFocus={true} />
+                <TextInput style={styles.textInput} placeholder="Legal Last Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={lastName} onChangeText={setLastName} autoComplete='family-name' />
 
-                <TextInput style={styles.textInput} placeholder="Zipcode" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={zipcode} onChangeText={setZipcode}></TextInput>
+                <TextInput style={styles.textInput} placeholder="Zipcode" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={zipcode} onChangeText={setZipcode} autoComplete='postal-code' />
 
-                <TextInput style={styles.textInput} placeholder="Phone Number" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={phone} onChangeText={setPhone} ></TextInput>
+                <TextInput style={styles.textInput} placeholder="Phone Number" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={phone} onChangeText={setPhone}  autoComplete='tel' />
 
                 <Pressable
                     style={{

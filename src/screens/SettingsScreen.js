@@ -26,7 +26,7 @@ import { Text, View, Alert, FlatList, TouchableOpacity, Pressable, Image } from 
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useState } from "react";
-import { useEffect, useCallback } from "react";
+import { useCallback } from "react";
 import { SafeAreaView, StyleSheet, TextInput } from 'react-native';
 import React from 'react';
 import { LinearGradient } from 'expo-linear-gradient';

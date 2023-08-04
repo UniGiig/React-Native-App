@@ -30,6 +30,7 @@ export const postScreenSlice = createSlice({
             state.endDate = JSON.parse(action.payload.endDate)
             state.recurring = action.payload.recurring
             state.price = Number(action.payload.price)
+            state.address = action.payload.address || ""
             // Boolean fixing
             state.priceNegotiable = action.payload.priceNegotiable ? true : false
             state.showNumber = action.payload.showNumber ? true : false

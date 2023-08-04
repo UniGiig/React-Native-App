@@ -10,6 +10,16 @@ export default function ClientHomeScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
 
     const [data, setData] = useState()
+    const [refreshing, setRefreshing] = useState(false)
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+          updateData()
+        });
+    
+        // Return the function to unsubscribe from the event so it gets removed on unmount
+        return unsubscribe;
+      }, [navigation]);
 
     const updateData = finish => {
         const cb = finish ?? function () { }
@@ -138,6 +148,11 @@ export default function ClientHomeScreen({ navigation }) {
             <FlatList
                 data={data}
                 renderItem={({ item }) => <Job item={item} navigation={navigation} />}
+                refreshing={refreshing}
+                onRefresh={() => {
+                    setRefreshing(true)
+                    updateData(() => setRefreshing(false))
+                }}
             />
         </>
     )

@@ -5,7 +5,8 @@ import {
     ScrollView,
     Image,
     Pressable,
-    Alert
+    Alert,
+    KeyboardAvoidingView
 } from 'react-native';
 import { useState } from 'react';
 import { AntDesign, Entypo } from '@expo/vector-icons';
@@ -15,6 +16,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addComment } from '../../../redux/reducers/postScreenReducer';
 import { boringApiPostRequest } from '../../../api_services/apis';
 import { endpoints } from '../../../api_services/endpoints';
+import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
+import { foundGig } from '../../../redux/reducers/authReducer';
+import { subtractDateAndFormat } from '../../../utils/date';
 
 
 export default function ReviewPostScreen({ navigation, route }) {
@@ -24,13 +28,14 @@ export default function ReviewPostScreen({ navigation, route }) {
 
     const [comment, setComment] = useState('')
     return (
+        // <KeyboardAvoidingView enabled behavior="position">
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
             <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}}source={require('../../../../assets/Ellipse11392-removebg-preview.png')}  />
 
                 {/* <Image source={require('../../Ellipse11126.png')} /> */}
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: "10%", paddingTop: "10%" }}>{postData.title}</Text>
-                <Text style={{ paddingTop: "10%", paddingBottom:"10%",fontSize: 20, fontWeight: "bold",alignSelf:"left" }}>{postData.description}</Text>
+                <Text style={{ paddingTop: "10%", paddingBottom:"10%",fontSize: 20, fontWeight: "bold" }}>{postData.description}</Text>
                 {/* <Text style={{ fontSize: 20, fontWeight: 'semibold', paddingBottom: 10 }}>{postData.category}</Text> */}
 
              
@@ -43,7 +48,7 @@ export default function ReviewPostScreen({ navigation, route }) {
 
                     </View>
 
-                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: 3 hours</Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: {subtractDateAndFormat(new Date(postData.endDate), new Date(postData.startDate))}</Text>
 
                     <View style={{ flexDirection: "column", fontSize: 20, fontWeight: 400, lineHeight: 34, letterSpacing: 0.13 }}>
 
@@ -57,8 +62,7 @@ export default function ReviewPostScreen({ navigation, route }) {
 
                 <Pressable
                     style={{
-                        marginBottom:'200%',
-                        paddingTop: 10,
+                        paddingVertical: 10,
                         width: 300,
                         height: 50,
                         backgroundColor: '#F26647',
@@ -69,16 +73,15 @@ export default function ReviewPostScreen({ navigation, route }) {
                         marginTop: 15,
                     }}
                     onPress={() => {
-                        Alert.alert("Your gig is successfully posted"),
-                        dispatch(addComment(comment))
-                        boringApiPostRequest({
+                        // dispatch(addComment(comment))
+                        dispatch(apiPostRequest({
                             endPoint: endpoints.postGig,
                             data: {
                                 title: postData.title,
                                 description: postData.description,
                                 category: postData.category,
                                 
-                                address: 'IDK',
+                                address: postData.address,
                                 
                                 price: postData.price,
                                 isPriceNegotiable: postData.priceNegotiable,
@@ -93,14 +96,20 @@ export default function ReviewPostScreen({ navigation, route }) {
                                 isDateTimeFlexible: postData.dateTimeFlexible,
                             },
                             token: token,
-                        })
+                            action: foundGig(),
+                            success: () => {
+                                navigation.navigate("Home Stack")
+                                Alert.alert("Your gig is successfully posted")
+                            },
+                            failure: Alert.alert
+                        }))
                     }}
                 >
                     <Text style={{ fontSize: 25, alignItems: "center" }}>Post</Text>
                 </Pressable>
             </View>
         </ScrollView>
-
+        // </KeyboardAvoidingView>
 
     );
 }

@@ -1,4 +1,4 @@
-import { NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef } from '@react-navigation/native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { useReduxDevToolsExtension } from "@react-navigation/devtools"
 import { useCallback, useEffect, useRef } from 'react';
@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
 import StudentInboxStack from '../screens/student/StudentInboxStack';
 import ClientPostStack from '../screens/client/post/ClientPostStack'
-import { View } from 'react-native';
+import { View, useColorScheme } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { useSelector } from 'react-redux';
@@ -32,7 +32,6 @@ const TopTobs = createMaterialTopTabNavigator();
 SplashScreen.preventAutoHideAsync()
 
 export default function Routes() {
-    // const state = useContext(StateContext)
     const insets = useSafeAreaInsets()
 
     const loggedIn = useSelector(state => state.auth.isLogin)
@@ -40,6 +39,8 @@ export default function Routes() {
 
     const navigationRef = useNavigationContainerRef()
     const routeNameRef = useRef()
+    
+    const currentTheme = useColorScheme()
 
     // useReduxDevToolsExtension(ref)
     
@@ -92,7 +93,9 @@ export default function Routes() {
                         // Replace the line below to add the tracker from a mobile analytics SDK
                         await trackScreenView(currentRouteName);
                     }
-                }}>
+                }}
+                theme={currentTheme === 'dark' ? DarkTheme : DefaultTheme}
+                >
                 {!loggedIn ? (
                     <Stack.Navigator>
                         <Stack.Screen name="Auth Home" component={AuthScreen} options={({ route }) => {
@@ -143,13 +146,18 @@ export default function Routes() {
                                 title: 'Home',
                                 headerShown: false,
                             }} /> 
-                            <Tab.Screen name="Gigs" component={ClientMyGigsStack} options={{
+                            <Tab.Screen name="My Gigs Stack" component={ClientMyGigsStack} options={{
+                                headerShown: false,
+                                title: "Gigs"
+                            }} />
+                            <Tab.Screen name="Post Stack" component={ClientPostStack} options={{
+                                headerShown: false,
+                                title: "Post"
+                            }} />
+                            <Tab.Screen name="Inbox Stack" component={ClientInboxStack} options={{
+                                title: "Inbox",
                                 headerShown: false
                             }} />
-                            <Tab.Screen name="Post" component={ClientPostStack} options={{
-                                headerShown: false
-                            }} />
-                            <Tab.Screen name="Inbox Stack" component={ClientInboxStack} />
                             <Tab.Screen name="Settings" component={SettingsScreen} />
                         </Tab.Navigator>
                     )
@@ -167,6 +175,7 @@ function iconSetup(route, focused, color, size) {
             icon = "home"
             break;
         case "Gigs":
+        case "My Gigs Stack":
             Component = FontAwesome5
             icon = "tasks"
             break;
@@ -180,6 +189,7 @@ function iconSetup(route, focused, color, size) {
             icon = "settings"
             break;
         case "Post":
+        case "Post Stack":
             Component = AntDesign
             icon = "pluscircle"
             break;

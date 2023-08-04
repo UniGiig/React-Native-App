@@ -10,6 +10,9 @@ import { categories } from "../../../../staticData";
 import apis from "../../../api_services/apis";
 import { endpoints } from "../../../api_services/endpoints";
 import { foundGig } from "../../../redux/reducers/authReducer";
+import Svg, { Path, G } from "react-native-svg";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import constants from "../../../constants/constants";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
@@ -21,46 +24,49 @@ export default function HomeScreen({ navigation }) {
     const dispatch = useDispatch();
     const token = useSelector(state => state.auth.token);
 
-    const [address, setAddress] = useState("fetching ...");
+    const [address, setAddress] = useState("");
+
     useEffect(() => {
         (async () => {
-            let { status } = await Location.requestForegroundPermissionsAsync();
-            if (status !== "granted") {
-                setErrorMsg("Permission to access location was denied");
-                return;
+            const permission = await Location.getForegroundPermissionsAsync()
+            if (!permission.granted) {
+                // Don't ask for permissions on screen navigation.
+                return
             }
+            const location = await Location.getCurrentPositionAsync({});
+            setLocation(location)
+        })()
+    }, [])
 
-            let location = await Location.getCurrentPositionAsync({});
-            setLocation(location);
-            console.log("1");
-            console.log(JSON.stringify(location))
+    useEffect(() => {
+        (async () => {
+            if (location?.coords) {
+                const { coords } = location
+                console.log(location);
 
-            const newAddress = await apiData
-            setAddress(newAddress)
-            setErrorMsg(null)
-            console.log("2");
-            console.log(newAddress)
-            console.log("3")
-        })();
-        checkForGigs()
-    }, []);
+                // It's free, but it's slow
+                const response = await Location.reverseGeocodeAsync(coords)
+                console.log(response);
+                console.log('end api2')
 
-    const apiData = useMemo(async () => {
-        console.log("api");
-        if (location) {
-            const { coords } = location
-            console.log(location);
-
-            const response = await Location.reverseGeocodeAsync(coords)
-            console.log(response);
-            console.log('end api2')
-
-            // console.log(response[0].)
-            return response[0].name + ', ' + response[0].street + ', ' + response[0].city
-        }
-        console.log('end api')
-        return null
+                console.log(response[0])
+                setAddress(response[0].name + ', ' + response[0].street + ', ' + response[0].city)
+            }
+        })()
     }, [location?.coords?.latitude, location?.coords?.longitude])
+
+    const getCurrentLocation = async () => {
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== "granted") {
+            setErrorMsg("Permission to access location was denied");
+            return;
+        }
+
+        let location = await Location.getCurrentPositionAsync({});
+        setLocation(location);
+        console.log("1");
+        console.log(JSON.stringify(location))
+    }
 
     function checkForGigs(cb= () => {}) {
         // const finish = cb || function () {}
@@ -97,6 +103,7 @@ export default function HomeScreen({ navigation }) {
                 alignSelf: 'center',
                 alignItems: 'center',
                 borderRadius: 60,
+                margin: 5
             }}
             onPress={() => {
                 let selectedCategory = ""
@@ -106,7 +113,7 @@ export default function HomeScreen({ navigation }) {
                     }
                 })
                 dispatch(setCategory(selectedCategory))
-                navigation.navigate('Post Screen')
+                navigation.navigate('Post Screen', { address })
             }}
         >
             <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
@@ -119,12 +126,7 @@ export default function HomeScreen({ navigation }) {
             style={[styles.boxContainer, { backgroundColor: item.isSelected ? "#F26647" : "white" }, item.wide && {
                 width: '92%'
             }]}
-            // onPress={() => {
-            //     setSelected(i => item.id);
-            //     // setExtraData(existing => existing + 1)}
-            // }
-            // style={[styles.boxContainer, { backgroundColor: selected == item.id ? "#F26647" : "white" }]}
-        >
+            >
             <Image resizeMode="contain" source={item.source} />
             {/* <Image resizeMode="contain" source={require(item.source)}  /> */}
             <Text style={styles.textStyle}>{item.title}</Text>
@@ -139,12 +141,46 @@ export default function HomeScreen({ navigation }) {
 
             <Text >You are in</Text>
             <View style={{ flexDirection: "row" }}>
-                <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
+                {/* <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
                     <Entypo name="location-pin" size={20} color="black" />
                     {errorMsg ?? address}
-                </Text>
+                </Text> */}
+                <View style={{ flexDirection: 'row', width: '100%' }}>
+                    <Svg
+                        width={24}
+                        height={24}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{
+                            padding: "2%",
+                            margin: "3%"
+                        }}
+                        onPress={getCurrentLocation}
+                    >
+                        <G fill="#000" fillOpacity={0.73}>
+                            <Path d="M12 20.25c-4.55 0-8.25-3.7-8.25-8.25S7.45 3.75 12 3.75s8.25 3.7 8.25 8.25-3.7 8.25-8.25 8.25zm0-15c-3.72 0-6.75 3.03-6.75 6.75s3.03 6.75 6.75 6.75 6.75-3.03 6.75-6.75S15.72 5.25 12 5.25z" />
+                            <Path d="M12 15.75c-2.07 0-3.75-1.68-3.75-3.75 0-2.07 1.68-3.75 3.75-3.75 2.07 0 3.75 1.68 3.75 3.75 0 2.07-1.68 3.75-3.75 3.75zm0-6c-1.24 0-2.25 1.01-2.25 2.25s1.01 2.25 2.25 2.25 2.25-1.01 2.25-2.25S13.24 9.75 12 9.75zM12 4.75c-.41 0-.75-.34-.75-.75V2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM4 12.75H2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75zM12 22.75c-.41 0-.75-.34-.75-.75v-2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM22 12.75h-2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75z" />
+                        </G>
+                    </Svg>
+
+                    <GooglePlacesAutocomplete
+                        enablePoweredByContainer={false}
+                        query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                        onPress={(data, detail) => {
+                            setAddress(data.description)
+                            console.log(data)
+                        }}
+                        placeholder={"Address"} // text input placeholder attribute goes here
+                        textInputProps={{
+                            value: address,
+                            onChangeText: setAddress,
+                            defaultValue: address,
+                        }}
+                    />
+                </View>
             </View>
-            <Text style={{ fontSize: 30, fontWeight: "bold" }}>
+            <Text style={{ fontSize: 25, fontWeight: "bold" }}>
                 25 students are available nearby!
             </Text>
 
@@ -157,7 +193,7 @@ export default function HomeScreen({ navigation }) {
                 contentContainerStyle={{ alignItems: 'center' }}
                 renderItem={renderItem}
                 keyExtractor={item => item.id}
-                ListFooterComponent={<Footer />}
+                // ListFooterComponent={<Footer />}
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true)
@@ -165,6 +201,7 @@ export default function HomeScreen({ navigation }) {
                 }}
                 // extraData={selected + extraData}
             />
+            <Footer />
         </View>
     );
 }

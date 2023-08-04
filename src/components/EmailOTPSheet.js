@@ -15,31 +15,31 @@ export default function EmailOTPSheet({ navigation }) {
     const [error, setError] = useState('')
 
     return (
-        <BottomSheet snapPoints={["50%"]} index={0}>
+        <BottomSheet snapPoints={["50%", "80%"]} index={0}>
             <View>
                 <Text error={SharedStyles.error_txt}>
                     { error ? error : ''}
                 </Text>
             </View>
             <OTPInputView pinCount={6} onCodeFilled={async code => {
-                boringApiPostRequest({
-                    endPoint: endpoints.verifyEmailOtp,
-                    data: {
-                        email: studentAuthData.email,
-                        otp: code
-                    },
-                    failure: setError,
-                    success: () => {
-                        navigation.navigate("Student Sign Up 1")
-                    },
-                    token
-                })
-            }}
-            style={{
-                width: "80%",
-                height: 200,
-                marginLeft: "10%"
-            }}
+                    boringApiPostRequest({
+                        endPoint: endpoints.verifyEmailOtp,
+                        data: {
+                            email: studentAuthData.email,
+                            otp: code
+                        },
+                        failure: setError,
+                        success: () => {
+                            navigation.navigate("Student Sign Up 1")
+                        },
+                        token
+                    })
+                }}
+                style={{
+                    width: "80%",
+                    height: 200,
+                    marginLeft: "10%"
+                }}
             />
         </BottomSheet>
     )
