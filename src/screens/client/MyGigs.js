@@ -73,17 +73,21 @@ export default function MyGigs({ navigation, route }) {
     return (
         <>
 
+
+
+
             <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, alignSelf: "center", marginTop: "10%" }}>My Gigs</Text>
 
             <View style={{ ...Platform.select({ ios: { shadowOffset: { width: 0, height: 0 }, shadowOpacity: .14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 8, backgroundColor: "#FFF", alignSelf: "center", marginTop: "5%" }}>
                 <View style={{ flexDirection: 'row', width: '100%', backgroundColor: "#FFF", alignSelf: "center", justifyContent: "center" }}>
+                    
 
                     <Pressable onPress={() => setSelectedFilter("Scheduled")} style={[styles.baseFilterView, selectedFilter === 'Scheduled' ? styles.activeFilterView : styles.inactiveFilterView]}>
                         <Text style={[styles.baseFilterText, selectedFilter === 'Scheduled' ? styles.activefilterText : styles.inactiveFilterText]}>Scheduled</Text>
                     </Pressable>
 
                     <Pressable onPress={() => setSelectedFilter("Pending")} style={[styles.baseFilterView, selectedFilter === 'Pending' ? styles.activeFilterView : styles.inactiveFilterView]}>
-                        <Text style={[styles.baseFilterText, selectedFilter === 'Pending' ? styles.activefilterText : styles.inactiveFilterText]}>Applied</Text>
+                        <Text style={[styles.baseFilterText, selectedFilter === 'Pending' ? styles.activefilterText : styles.inactiveFilterText]}>Requests</Text>
                     </Pressable>
 
                     {/* <Text style={{color:"#263238",fontFamily:"Poppins",fontSize:13,fontStyle:"normal",fontWeight:400,lineHeight:34,letterSpacing:0.13,marginTop:"-10.75%"}}>Past</Text> */}
@@ -291,14 +295,35 @@ function GigsApplied({ data: contents, navigation, isPast }) {
     console.log(contents)
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 220, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: "center", marginTop: "5%" }}>
+            
 
-            <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "6%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable>
+            {/* <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 202, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginTop: "%", marginLeft: "-25%" }}>{contents.description}</Text></Pressable> */}
 
             <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58, marginTop: "-13%", marginLeft: "65%" }} />
+                <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58, marginTop: "5%", marginLeft: "-40%" }} />
+                
             </Pressable>
 
-            <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}><Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078, marginTop: "0.5%", marginLeft: "65%" }}>{contents.name}</Text></Pressable>
+
+
+
+
+            <Image source={require("../../../tabler_message.png")} style={{ width: 35, height: 35, marginTop: "-10%", marginLeft:"60%" }}></Image>
+
+
+
+
+
+      
+
+
+
+
+            
+
+            <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}><Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078, marginTop: "0.5%", marginLeft: "-40%" }}>{contents.name}</Text></Pressable>
+                        <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}><Text style={{ width: 340, color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.09, marginBottom:"-15%", marginLeft: "5%" }}>{contents.description}</Text></Pressable>
+{/* 
 
             <Svg
                 width={17}
@@ -312,9 +337,9 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
                     fill="#000"
                 />
-            </Svg>
+            </Svg> */}
 
-            <Text
+            {/* <Text
                 style={{
                     color: "#263238",
                     fontFamily: "Poppins",
@@ -326,9 +351,9 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     marginTop: "-7.5%",
                     marginLeft: "-26%"
                 }}
-            >{contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
+            >{contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text> */}
 
-
+{/* 
             <Svg
                 width={19}
                 height={19}
@@ -341,9 +366,9 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
                     fill="#000"
                 />
-            </Svg>
+            </Svg> */}
 
-            <Text
+            {/* <Text
                 style={{
                     color: "#263238",
                     fontFamily: "Poppins",
@@ -355,8 +380,8 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     marginLeft: "-41%",
                     marginTop: "-7.75%"
                 }}
-            >{contents.date.toLocaleTimeString()}</Text>
-
+            >{contents.date.toLocaleTimeString()}</Text> */}
+{/* 
             <Svg
                 width={19}
                 height={19}
@@ -371,14 +396,14 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
                     fill="#000"
                 />
-            </Svg>
+            </Svg> */}
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-27.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            {/* <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-27.5%", marginTop: "-7.75%" }}>{contents.address}</Text> */}
 
-            {!isPast ? <Text style={{ color: "#D95721", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Applied</Text> :
-                <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>}
+            {/* {!isPast ? <Text style={{ color: "#D95721", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Applied</Text> :
+                <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>} */}
 
-            <View style={{ width: 343, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}>
+            <View style={{ width: 350, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(236, 54, 43, 1)", marginTop: '20%' }}>
 
                 <View>
                     <Svg
@@ -389,9 +414,9 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                         xmlns="http://www.w3.org/2000/svg"
                         style={{ paddingLeft: "85%", marginTop: "2%" }}
                     >
-                        <Circle cx={17} cy={17} r={17} fill="#fff" fillOpacity={0.13} />
+                        {/* <Circle cx={17} cy={17} r={17} fill="#fff" fillOpacity={0.13} /> */}
                     </Svg>
-                    <Svg
+                    {/* <Svg
                         width={23}
                         height={23}
                         viewBox="0 0 23 23"
@@ -408,11 +433,11 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                                 <Path fill="#fff" d="M0 0H23V23H0z" />
                             </ClipPath>
                         </Defs>
-                    </Svg>
+                    </Svg> */}
                 </View>
 
 
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, marginTop: "-8.5%", paddingLeft: "50%" }}>Chat</Text>
+                <Text style={{marginLeft:"-5%",color: "rgba(255, 255, 255, 1)",fontWeight:400,fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, marginTop: "-8.5%", paddingLeft: "50%" }}>Hire Now</Text>
 
             </View>
 

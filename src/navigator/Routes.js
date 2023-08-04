@@ -24,7 +24,9 @@ import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
 import NewStudentHomeScreen from '../screens/student/NewStudentHomeScreen'
 import ClientMyGigs from '../screens/client/MyGigs';
 import ClientHomeStack from '../screens/client/ClientHomeStack';
-
+import CloseAccount from '../screens/CloseAccount';
+import RequestCancellation from '../screens/RequestCancellation'
+import RateScreen from '../screens/RateScreen'
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
 const TopTobs = createMaterialTopTabNavigator();
@@ -149,6 +151,13 @@ export default function Routes() {
                             }} />
                             <Tab.Screen name="Inbox" component={ClientInboxStack} />
                             <Tab.Screen name="Settings" component={SettingsScreen} />
+                            <Tab.Screen name="Close Account" component={CloseAccount} />
+                            <Tab.Screen name="Request Cancellation" component={RequestCancellation} />
+                            <Tab.Screen name="Rate Screen" component={RateScreen} />
+
+
+
+
                         </Tab.Navigator>
                     )
                 )}
