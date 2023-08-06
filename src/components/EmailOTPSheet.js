@@ -1,6 +1,6 @@
 import { Dimensions, Text, View } from "react-native";
 import OTPInputView from '@twotalltotems/react-native-otp-input'
-import { useState } from "react";
+import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { SharedStyles } from "../screens/SharedStyles";
 import { useSelector } from "react-redux";
@@ -15,6 +15,7 @@ import OtpInputs from "react-native-otp-inputs";
 export default function EmailOTPSheet({ navigation }) {
     const token = useSelector(state => state.auth.token)
     const studentAuthData = useSelector(state => state.otpData)
+    const sheetRef = useRef(null)
 
     const [otp, setOtp] = useState('')
     const [error, setError] = useState('')
@@ -35,7 +36,7 @@ export default function EmailOTPSheet({ navigation }) {
     }
 
     return (
-        <BottomSheet snapPoints={["65%", "85%"]} index={0}>
+        <BottomSheet snapPoints={["65%", "85%"]} index={0} ref={sheetRef}>
             <View style={{ width: '100%', height: '80%', borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: '1%' }}>
                 <View style={{ width: '40%', height: Dimensions.get("screen").width * .4, borderRadius: 191, backgroundColor: "rgba(0, 0, 0, 0.05)", justifyContent: "center", alignItems: "center" }}>
                     <View>
