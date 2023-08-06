@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { apiPostRequest, enterPhone } from '../../../redux/reducers/otpDataReducer'
 import OTPSheet from '../../../components/OTPSheet';
 import { endpoints } from '../../../api_services/endpoints';
+import React from 'react';
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false)

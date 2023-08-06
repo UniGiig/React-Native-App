@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Platform, View, Text, Image, ScrollView, TouchableOpacity, Pressable, Animated, Dimensions } from "react-native";
+import { Platform, View, Text, Image, ScrollView, TouchableOpacity, Pressable, Animated, Dimensions, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Path } from "react-native-svg";
 import { useDispatch } from "react-redux";
@@ -27,7 +27,7 @@ export default function StudentSignUp2({ navigation, route }) {
 
     return (
         <>
-            <View style={{ alignItems: "center", position: "absolute", top: 75, left: 0, right: 0, marginLeft: "auto", marginRight: "auto" }}>
+            <View style={{ alignItems: "center", marginTop: "5%" }}>
                 <View style={{ flexDirection: "row", marginBottom: 25, marginLeft: 50, marginRight: 50 }}>
                     <View style={{ width: (Dimensions.get("window").width - 120) / 2, height: 5, borderRadius: 11, backgroundColor: "#EC3229", marginRight: 20 }}></View>
                     <View style={{ width: (Dimensions.get("window").width - 120) / 2, height: 5, borderRadius: 11, backgroundColor: "#EC3229" }}></View>
@@ -38,105 +38,35 @@ export default function StudentSignUp2({ navigation, route }) {
                     <ScrollView style={{ height: 510 }} showsVerticalScrollIndicator={false} onScroll={(event) => { setOffset(event.nativeEvent.contentOffset.y * 1.05) }} scrollEventThrottle={16}>
                         <View style={{ flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", marginLeft: 30, marginTop: 10, columnGap: 20, rowGap: 20, marginBottom: 10 }}>
                             {
-                                categories.map((categoryInfo, index) => {
-                                    if (categoryInfo.wide) {
-                                        return (
-                                            <Pressable onPress={(e) => {
-                                                value = selected.includes(categoryInfo.title)
-                                                item_delete = selected.slice()
-                                                item_delete.splice(selected.indexOf(selected.title), 1)
-                                                setSelected(!value ? [...selected, categoryInfo.title] : item_delete)
-                                            }} key={categoryInfo.id}>
-                                                <View style={{ width: (Dimensions.get("window").width - 95), height: 105, borderRadius: 9, backgroundColor: selected.includes(categoryInfo.title) ? "#EE4C37" : "#fff", ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), justifyContent: "center", alignItems: "center", }}>
-                                                    <View style={{ flex: 1, flexDirection: "row" }}>
-                                                        <Image source={categoryInfo.source} style={{ alignSelf: "center", width: 60, height: 60 }}></Image>
-                                                        <Text style={{ marginLeft: 15, alignSelf: "center", color: selected.includes(categoryInfo.title) ? "#fff" : "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 16 }}>{categoryInfo.title}</Text>
-                                                    </View>
-                                                </View>
-                                            </Pressable>
-                                        )
-                                    } else {
-                                        return (
-                                            <Pressable onPress={(e) => {
-                                                value = selected.includes(categoryInfo.title)
-                                                item_delete = selected.slice()
-                                                item_delete.splice(selected.indexOf(categoryInfo.title), 1)
-                                                setSelected(!value ? [...selected, categoryInfo.title] : item_delete)
-                                            }}
-                                                key={categoryInfo.id}>
-                                                <View style={{ width: (Dimensions.get("window").width - 115) / 2, height: 105, borderRadius: 9, backgroundColor: selected.includes(categoryInfo.title) ? "#EE4C37" : "#fff", ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }) }}>
-                                                    <View style={{ flex: 1 }}>
-                                                        <Text style={{ color: "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 18, height: "10%" }}></Text>
-                                                        <Image source={categoryInfo.source} style={{ flex: 1, aspectRatio: 1, alignSelf: "center" }}></Image>
-                                                        <Text style={{ color: "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 18, height: "7%" }}></Text>
-                                                        <Text style={{ color: selected.includes(categoryInfo.title) ? "#fff" : "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 16, height: "25%" }}>{categoryInfo.title}</Text>
-                                                    </View>
-                                                </View>
-                                            </Pressable>
-                                        )
-                                    }
-                                })
-                            }
-
-                            {categories.map((categoryInfo, index) => {
-                                return (
+                                categories.map((categoryInfo, index) => (
                                     <Pressable onPress={(e) => {
                                         value = selected.includes(categoryInfo.title)
                                         item_delete = selected.slice()
-                                        item_delete.splice(selected.indexOf(selected.title), 1)
+                                        item_delete.splice(selected.indexOf(categoryInfo.title), 1)
                                         setSelected(!value ? [...selected, categoryInfo.title] : item_delete)
-                                    }} key={categoryInfo.id}>
-                                        <View style={[
-                                            {
-                                                width: categoryInfo.wide ? (
-                                                    Dimensions.get("window").width - 95
-                                                ) : (Dimensions.get("window").width - 115) / 2,
-                                                height: 105,
-                                                borderRadius: 9,
-                                                backgroundColor: selected.includes(categoryInfo.title) ? "#EE4C37" : "#fff",
-                                                ...Platform.select({
-                                                    ios: {
-                                                        shadowColor: "#000",
-                                                        shadowOffset: {
-                                                            width: 0,
-                                                            height: 0
-
-                                                        },
-                                                        shadowOpacity: 0.14,
-                                                        shadowRadius: 5
-                                                    },
-                                                    android: {
-                                                        elevation: 5
-                                                    }
-                                                })
-                                            }, categoryInfo.wide && {
-                                                justifyContent: "center",
-                                                alignItems: "center"
-                                            }
-                                        ]
-                                            }>
-                                            {categoryInfo.wide ? (
-                                                <View style={{ width: (Dimensions.get("window").width - 95), height: 105, borderRadius: 9, backgroundColor: selected.includes(categoryInfo.title) ? "#EE4C37" : "#fff", ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), }}>
-                                                    <View style={{ flex: 1, flexDirection: "row" }}>
-                                                        <Image source={categoryInfo.source} style={{ alignSelf: "center", width: 60, height: 60 }}></Image>
-                                                        <Text style={{ marginLeft: 15, alignSelf: "center", color: selected.includes(categoryInfo.title) ? "#fff" : "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 16 }}>{categoryInfo.title}</Text>
-                                                    </View>
-                                                </View>
-                                            ) : (
-                                                <View>
-                                                    <View style={{ flex: 1 }}>
-                                                        <Text style={{ color: "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 18, height: "10%" }}></Text>
-                                                        <Image source={categoryInfo.source} style={{ flex: 1, aspectRatio: 1, alignSelf: "center" }}></Image>
-                                                        <Text style={{ color: "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 18, height: "7%" }}></Text>
-                                                        <Text style={{ color: selected.includes(categoryInfo.title) ? "#fff" : "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 16, height: "25%" }}>{categoryInfo.title}</Text>
-                                                    </View>
-                                                </View>
-                                            )}
+                                    }}
+                                        key={categoryInfo.id}>
+                                        <View style={[styles.commonStyles, categoryInfo.wide ? {
+                                            width: (Dimensions.get("window").width - 95),
+                                            backgroundColor: selected.includes(categoryInfo.title) ? "#EE4C37" : "#fff",
+                                            justifyContent: "center",
+                                            alignItems: "center",
+                                            alignContent: "center",
+                                        } : {
+                                            width: (Dimensions.get("window").width - 115) / 2,
+                                            backgroundColor: selected.includes(categoryInfo.title) ? "#EE4C37" : "#fff",
+                                        }]}>
+                                            <View style={[{ flex: 1 }, categoryInfo.wide && {flexDirection: 'row'}]}>
+                                                <Text style={{ height: "10%" }} />
+                                                <Image source={categoryInfo.source} style={{ aspectRatio: 1, alignSelf: "center" }} />
+                                                <Text style={{ height: "7%" }} />
+                                                <Text style={{ color: selected.includes(categoryInfo.title) ? "#fff" : "#000", textAlign: "center", fontFamily: "MazzardBold1", fontSize: 16, alignSelf: "center" }}>{categoryInfo.title}</Text>
+                                            </View>
                                         </View>
                                     </Pressable>
                                 )
-                            })}
-
+                                )
+                            }
 
                         </View>
                     </ScrollView>
@@ -163,3 +93,24 @@ export default function StudentSignUp2({ navigation, route }) {
         </>
     );
 }
+
+const styles = StyleSheet.create({
+    commonStyles: {
+        height: 105,
+        borderRadius: 9,
+        ...Platform.select({
+            ios: {
+                shadowColor: "#000",
+                shadowOffset: {
+                    width: 0,
+                    height: 0
+                },
+                shadowOpacity: 0.14,
+                shadowRadius: 5
+            },
+            android: {
+                elevation: 5
+            }
+        })
+    }
+})

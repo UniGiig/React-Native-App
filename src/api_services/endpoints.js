@@ -1,3 +1,4 @@
+// @ts-check
 export const endpoints = {
     clientAuth: '/user/client/signup',
     verifyOtp: '/user/otp/verify',
@@ -23,7 +24,8 @@ export const endpoints = {
     auth: {
         student: {
             studentSetup: '/user/student/setup',
-            studentSetupOtp: '/user/student/setup/otp'
+            studentSetupOtp: '/user/student/setup/otp',
+            studentSetupFinish: '/user/student/setup/finish'
         }
     },
     shared: {

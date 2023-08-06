@@ -209,7 +209,7 @@ const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success: finis
 export const boringApiPostRequest = ({ 
     endPoint, 
     data, 
-    failure=()=>{}, 
+    failure=e=>{}, 
     success=({})=>{},
     token
 }) => {

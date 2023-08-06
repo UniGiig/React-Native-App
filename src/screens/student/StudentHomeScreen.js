@@ -7,6 +7,7 @@ import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import constants from "../../constants/constants";
 
 export default function HomeScreen({ navigation, route }) {
     const userDataSelector = createSelector([
@@ -87,7 +88,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
 
                 <GooglePlacesAutocomplete
                     enablePoweredByContainer={false}
-                    query={{ key: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0", language: "en" }} // that is Aarav's API token
+                    query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
                     onPress={(data, detail) => {
                         // setAddress(data.description)
                         console.log(data)

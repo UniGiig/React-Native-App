@@ -33,7 +33,7 @@ export default function ReviewPostScreen({ navigation, route }) {
             <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}}source={require('../../../../assets/Ellipse11392-removebg-preview.png')}  />
 
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: "10%", paddingTop: "10%" }}>{postData.title}</Text>
-                <Text style={{ paddingTop: "10%", paddingBottom:"10%", fontSize: 13 }}>{postData.description}</Text>
+                <Text style={{ paddingBottom:"10%", fontSize: 13 }}>{postData.description}</Text>
 
                 <View style={{ alignSelf: "flex-start", justifyContent: "space-between" }}>
 

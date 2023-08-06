@@ -1,3 +1,4 @@
+// @ts-check
 import { createSlice } from "@reduxjs/toolkit";
 import apis from "../../api_services/apis";
 import constants from "../../constants/constants";
@@ -28,6 +29,20 @@ export const { enterPhone, enterEmail } = otpDataSlice.actions
 
 export default otpDataSlice.reducer
 
+/**
+ * 
+ * @param {{
+ * endPoint: String
+ * data: any
+ * failure: any
+ * action: {
+ * type: String
+ * payload: any
+ * } | function
+ * success: any
+ * }} param0 
+ * @returns 
+ */
 export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{} }) => (dispatch, getState) => {
     apis.postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
         (res)=>{

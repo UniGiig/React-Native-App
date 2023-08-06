@@ -53,12 +53,12 @@ export const categories = [
     {
         id: 11,
         title: "Technology Help",
-        image: require("./assets/001-computer1.png"),
+        source: require("./assets/001-computer1.png"),
     },
     {
         id: 12,
         title: "Other",
-        image: require("./assets/icon.png"),
+        source: require("./assets/001-dancer.png"),
         wide: true
     }
 ]
