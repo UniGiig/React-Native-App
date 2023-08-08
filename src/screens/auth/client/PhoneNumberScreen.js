@@ -7,6 +7,7 @@ import { apiPostRequest, enterPhone } from '../../../redux/reducers/otpDataReduc
 import OTPSheet from '../../../components/OTPSheet';
 import { endpoints } from '../../../api_services/endpoints';
 import React from 'react';
+import { BlurView } from 'expo-blur';
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false)
@@ -16,7 +17,7 @@ export default function PhoneNumberScreen({ navigation }) {
 
     return (
         <>
-            <ScrollView keyboardShouldPersistTaps='handled' style={{ flex: 1 }}>
+            <ScrollView keyboardShouldPersistTaps='handled'>
                 <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', marginLeft: "auto", marginRight: "auto", flex: 1 }}>
                     <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginBottom: 50 }}></Image>
                     <Svg

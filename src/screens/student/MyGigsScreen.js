@@ -2,8 +2,9 @@ import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, Scro
 import React, { useEffect, useState } from 'react';
 import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop, ClipPath } from "react-native-svg"
 import apis from "../../api_services/apis";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
+import { chat, validateUserSetup } from "../../utils/handleSetup";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
@@ -107,6 +108,9 @@ export default function MyGigs({ navigation, route }) {
 
 function GigsScheduled({ data: contents, navigation }) {
     console.log(contents)
+
+    const dispatch = useDispatch()
+    const authData = useSelector(state => state.auth)
     return (
         <View style={styles.container}>
 
@@ -221,7 +225,7 @@ function GigsScheduled({ data: contents, navigation }) {
 
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
-                <Pressable onPress={(e) => { navigation.navigate("ViewJobClient") }}>
+                <Pressable onPress={(e) => { validateUserSetup(chat(contents._id, undefined, contents.title), navigation, authData, dispatch) }}>
                     <Svg
                         width={34}
                         height={34}

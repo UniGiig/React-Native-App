@@ -98,9 +98,9 @@ export default function SetupScreen({ navigation, route }) {
                 <TextInput style={styles.textInput} placeholder="Legal First Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={firstName} onChangeText={setFirstName} autoComplete='given-name' autoFocus={true} />
                 <TextInput style={styles.textInput} placeholder="Legal Last Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={lastName} onChangeText={setLastName} autoComplete='family-name' />
 
-                <TextInput style={styles.textInput} placeholder="Zipcode" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={zipcode} onChangeText={setZipcode} autoComplete='postal-code' />
+                <TextInput style={styles.textInput} placeholder="Zipcode" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={zipcode} onChangeText={setZipcode} autoComplete='postal-code' inputMode='numeric' />
 
-                <TextInput style={styles.textInput} placeholder="Phone Number" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={phone} onChangeText={setPhone}  autoComplete='tel' />
+                <TextInput style={styles.textInput} placeholder="Phone Number" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={phone} onChangeText={setPhone}  autoComplete='tel' inputMode='tel' />
 
                 {error && <Text>{error}</Text>}
 
@@ -135,7 +135,7 @@ export default function SetupScreen({ navigation, route }) {
                                 </View>
                             </View>
                             <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, lineHeight: 27, paddingTop: 30 }}>Please enter the 6 digit code sent to{"\n"}{phone}</Text>
-                            <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                            <View style={{ flexDirection: "row", paddingTop: 30, width: '80%' }}>
                                 <OtpInputView
                                     onCodeChanged={setOtp}
                                     bottomSheet={sheetRef}

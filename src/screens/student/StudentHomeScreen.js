@@ -101,8 +101,9 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     }}
                     placeholder={"Address"} // text input placeholder attribute goes here
                     textInputProps={{
-                        // value: rawAddress,
-                        defaultValue: rawAddress
+                        value: rawAddress,
+                        defaultValue: rawAddress,
+                        onChangeText: setRawAddress
                     }}
                 />
             </View>

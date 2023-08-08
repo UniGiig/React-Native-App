@@ -44,7 +44,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         <Text style={{ fontSize: 20, fontWeight: "semibold" }}>{(data.dateTimeFlexible === true) && '     Negotiable'}</Text>
                     </View>
 
-                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: {subtractDateAndFormat(new Date(data.dateTime), new Date())}</Text>
+                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>Duration: {subtractDateAndFormat(new Date(data.endDateTime), new Date(data.dateTime))}</Text>
 
                     <View style={{ flexDirection: "column", fontSize: 20, fontWeight: 400, lineHeight: 34, letterSpacing: 0.13 }}>
                         <Text style={{ fontSize: 20, paddingBottom: "10%" }}><AntDesign name="calendar" size={24} color="black" /> {(new Date(data.dateTime)).toLocaleDateString()}</Text>

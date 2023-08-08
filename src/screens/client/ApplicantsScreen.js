@@ -130,7 +130,7 @@ function Job({ item, navigation, token }) {
             <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "-20%", marginTop: "-13%" }}>{item.name}</Text>
 
             <Pressable onPress={() => navigation.navigate("Inbox Stack", {
-                screen: "Chat Screen",
+                screen: "Chat",
                 params: {
                     gigId: item.gigId,
                     userId: item.userId,

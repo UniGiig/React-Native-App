@@ -8,7 +8,7 @@ import { apiPostRequest } from "../redux/reducers/otpDataReducer";
 import { endpoints } from "../api_services/endpoints";
 import { login } from "../redux/reducers/authReducer";
 import OtpInputs from "react-native-otp-inputs";
-import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import BottomSheet, { BottomSheetView, BottomSheetBackground } from "@gorhom/bottom-sheet";
 import TouchableOpacity from "./TouchableOpacity";
 
 export default function OTPSheet({ number, navigation }) {
@@ -52,7 +52,7 @@ export default function OTPSheet({ number, navigation }) {
     return (
         <>
             <Text>a</Text>
-            <BottomSheet ref={sheetRef} snapPoints={snapPoints}>
+            <BottomSheet ref={sheetRef} snapPoints={snapPoints} backgroundStyle={{ borderRadius: 80 }} >
                 <BottomSheetView>
                     <View style={{ width: Dimensions.get("window").widths, height: 650, borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: 40 }}>
                         <View style={{ width: 191, height: 191, borderRadius: 191, backgroundColor: "rgba(0, 0, 0, 0.05)", justifyContent: "center", alignItems: "center" }}>

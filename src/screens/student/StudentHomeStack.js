@@ -16,7 +16,9 @@ export default function StudentHomeStack() {
             <Stack.Screen name="Set Up 2" component={Setup2Screen} />
             <Stack.Screen name="Apply" component={ApplyScreen} />
             <Stack.Screen name="Review" component={ReviewScreen} />
-            <Stack.Screen name="ViewGigStudent" component={ViewGigStudent} />
+            <Stack.Screen name="ViewGigStudent" component={ViewGigStudent} options={{
+                title: "View Job"
+            }} />
         </Stack.Navigator>
     )
 }
