@@ -32,7 +32,8 @@ export default function Job({ data, userData, navigation }) {
                 screen: "Chat",
                 params: {
                     gigId: data._id,
-                    userId: userData._id
+                    userId: userData._id,
+                    gigTitle: data.title
                 },
                 initial: false,
             }
@@ -41,8 +42,8 @@ export default function Job({ data, userData, navigation }) {
 
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 230, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '8%' }}>
-            <Pressable onPress={(e) => {navigation.navigate("ViewGigStudent")}}>
-                <Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "5%" }}>{data.title}</Text>
+            <Pressable onPress={(e) => {navigation.navigate("ViewGigStudent")}} style={{width: "90%"}}>
+                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, alignSelf: 'flex-start', marginTop: "5%" }}>{data.title}</Text>
             </Pressable>
             <Svg
                 width={67}

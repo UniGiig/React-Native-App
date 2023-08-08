@@ -86,7 +86,11 @@ function Job({ item, navigation, token }) {
         // console.log(item.gigId)
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
-            applicantId: item.userId.id
+            applicantId: item.userId.id,
+            applicantInfo: {
+                name: item.name,
+                profilePic: item.userId.profilePic,
+            }
         })
     }
 
@@ -129,7 +133,8 @@ function Job({ item, navigation, token }) {
                 screen: "Chat Screen",
                 params: {
                     gigId: item.gigId,
-                    userId: item.userId
+                    userId: item.userId,
+                    userName: item.name
                 }
             })}>
                 <Svg

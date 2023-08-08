@@ -13,7 +13,6 @@ import { AntDesign, Entypo } from '@expo/vector-icons';
 import { fontSize } from '../../../constants/responsive';
 import { verticalScale } from '../../../constants/responsive';
 import { useDispatch, useSelector } from 'react-redux';
-import { addComment } from '../../../redux/reducers/postScreenReducer';
 import { boringApiPostRequest } from '../../../api_services/apis';
 import { endpoints } from '../../../api_services/endpoints';
 import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
@@ -26,7 +25,6 @@ export default function ReviewPostScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
     const dispatch = useDispatch();
 
-    const [comment, setComment] = useState('')
     return (
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
@@ -56,7 +54,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>}
 
                 </View>
-                {/* <TextInput placeholder="Comments" value={comment} onChangeText={setComment} style={{ marginBottom: 15, fontSize: fontSize(15), height: verticalScale(100), width: undefined, alignSelf: 'stretch', borderRadius: 10, borderWidth: 1, borderColor: "gray", paddingLeft: 10 }} /> */}
 
                 <Pressable
                     style={{
@@ -71,7 +68,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                         marginTop: 15,
                     }}
                     onPress={() => {
-                        // dispatch(addComment(comment))
                         dispatch(apiPostRequest({
                             endPoint: endpoints.postGig,
                             data: {
@@ -87,8 +83,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                                 isShowMobileNo: postData.showNumber,
                                 isShowLocation: postData.showAddress,
 
-                                comment: postData.comment,
-
                                 dateTime: postData.startDate,
                                 endDateTime: postData.endDate,
                                 isDateTimeFlexible: postData.dateTimeFlexible,
@@ -96,7 +90,9 @@ export default function ReviewPostScreen({ navigation, route }) {
                             token: token,
                             action: foundGig(),
                             success: () => {
-                                navigation.navigate("Home Stack")
+                                navigation.navigate("Home Stack", {
+                                    screen: 'Client Home Screen'
+                                })
                                 Alert.alert("Your gig is successfully posted")
                             },
                             failure: Alert.alert

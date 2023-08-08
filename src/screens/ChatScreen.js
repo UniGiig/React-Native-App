@@ -10,6 +10,8 @@ import { useSelector } from "react-redux";
 
 export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
+    const userName = route?.params?.userName || "Cody Fisher";
+    const gigTitle = route?.params?.gigTitle || "Category Gig";
     const currentUserId = useSelector(state => state.auth.tokenData._id)
     // On client side where the paht is defiend by the student we will have to specify a custom path
     const userId = route?.params?.userId || currentUserId;
@@ -20,11 +22,6 @@ export default function ChatScreen({ navigation, route }) {
     const [collectionRef, setCollectionRef] = useState(baseDoc?.collection("chats"))
 
     const [messages, setMessages] = useState([])
-
-    const [gigData, setGigData] = useState({
-        name: "Cody Fisher",
-        category: "Category"
-    })
 
     useEffect(() => {
         console.log('effect 1')
@@ -82,16 +79,11 @@ export default function ChatScreen({ navigation, route }) {
             
         <View style={{flex: 1}}>
             <View style={{width: "100%", height: 75, flexDirection: "row", justifyContent: "flex-start", alignItems: "center"}}>
-                <Pressable onPress={() => alert("go back")}>
-                    <Svg style={{marginLeft: 25}} width={8} height={13} viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <Path fillRule="evenodd" clipRule="evenodd" d="M7.707 11.994a1.104 1.104 0 01-1.414 0l-6-5.25a.8.8 0 010-1.238l6-5.25a1.104 1.104 0 011.414 0 .8.8 0 010 1.238L2.414 6.125l5.293 4.631a.8.8 0 010 1.238z" fill="#000" />
-                    </Svg>
-                </Pressable>
-                <Image source={{uri: "https://b5bb-98-42-210-112.ngrok-free.app/photo.png"}} style={{width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30}}></Image>
+                <Image source={{uri: "https://b5bb-98-42-210-112.ngrok-free.app/photo.png"}} style={{width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30}} />
                 <View style={{marginLeft: 20}}>
-                    <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500}}>Cody Fisher</Text>
+                    <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500}}>{userName}</Text>
                     {/* <Text>{userId}</Text> */}
-                    <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 13, fontWeight: 500}}>{gigData.category} Gig</Text>
+                    <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 13, fontWeight: 500}}>{gigTitle}</Text>
                     <View style={{flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 3}}>
                         <View style={{width: 7.302, height: 7.302, borderRadius: 7.302, backgroundColor: "#7d7d7d"}}></View>
                         <Text style={{color: "#6E5541", fontFamily: "Sk-Modernist", fontSize: 12, fontWeight: 400, marginLeft: 5}}>Offline</Text>

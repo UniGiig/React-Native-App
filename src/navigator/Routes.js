@@ -184,15 +184,12 @@ function iconSetup(route, focused, color, size) {
             Component = FontAwesome5
             icon = "inbox"
             break;
-        case "Settings":
-            Component = Ionicons
-            icon = "settings"
-            break;
         case "Post":
         case "Post Stack":
             Component = AntDesign
             icon = "pluscircle"
             break;
+        case "Settings":
         default:
             Component = Ionicons
             icon = "settings"

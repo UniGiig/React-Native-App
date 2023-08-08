@@ -11,8 +11,7 @@ const initialState = {
     priceNegotiable: false,
     showNumber: false,
     showAddress: false,
-    category: "",
-    comments: ""
+    category: ""
 }
 
 export const postScreenSlice = createSlice({
@@ -35,13 +34,10 @@ export const postScreenSlice = createSlice({
             state.priceNegotiable = action.payload.priceNegotiable ? true : false
             state.showNumber = action.payload.showNumber ? true : false
             state.showAddress = action.payload.showAddress ? true : false
-        },
-        addComment: (state, action) => {
-            state.comments = action.payload
         }
     }
 })
 
-export const { setCategory, updateGigInfo, addComment } = postScreenSlice.actions;
+export const { setCategory, updateGigInfo } = postScreenSlice.actions;
 
 export default postScreenSlice.reducer;

@@ -1,4 +1,4 @@
-import { Dimensions, Text, View } from "react-native";
+import { Dimensions, Text, View, Keyboard } from "react-native";
 import OTPInputView from '@twotalltotems/react-native-otp-input'
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
@@ -35,9 +35,17 @@ export default function EmailOTPSheet({ navigation }) {
         })
     }
 
+    Keyboard.addListener("keyboardDidShow", () => {
+        sheetRef.current?.snapToIndex(1);
+    });
+
+    Keyboard.addListener("keyboardDidHide", () => {
+        sheetRef.current?.snapToIndex(0);
+    });
+
     return (
-        <BottomSheet snapPoints={["65%", "85%"]} index={0} ref={sheetRef}>
-            <View style={{ width: '100%', height: '80%', borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: '1%' }}>
+        <BottomSheet snapPoints={["65%", "83%"]} index={0} ref={sheetRef}>
+            <View style={{ width: '100%', borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: '1%' }}>
                 <View style={{ width: '40%', height: Dimensions.get("screen").width * .4, borderRadius: 191, backgroundColor: "rgba(0, 0, 0, 0.05)", justifyContent: "center", alignItems: "center" }}>
                     <View>
                         <Svg width={100} height={80} viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">

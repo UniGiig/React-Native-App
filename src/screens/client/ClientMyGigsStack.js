@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack"
 import ViewGigClient from './ViewGigClient'
 import ProfileScreen from './ProfileScreen'
 import MyGigs from "./MyGigs"
+import ApplicantsScreen from './ApplicantsScreen'
 
 const Stack = createNativeStackNavigator()
 
@@ -11,6 +12,7 @@ export default function ClientMyGigsStack() {
             <Stack.Screen name="MyGigs" component={MyGigs} />
             <Stack.Screen name="ViewGigClient" component={ViewGigClient} />
             <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+            <Stack.Screen name="Applicants" component={ApplicantsScreen} />
         </Stack.Navigator>
     )
 }

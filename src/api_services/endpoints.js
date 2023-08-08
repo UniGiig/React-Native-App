@@ -13,10 +13,11 @@ export const endpoints = {
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
-
+        applied: '/studentGig/student/mine'
     },
     client: {
         myGigs: "/gig/mine",
+        modifiedMyGigs: "/studentGig/client/mine",
         applicants: "/studentGig/applicants?gigId=",
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire"

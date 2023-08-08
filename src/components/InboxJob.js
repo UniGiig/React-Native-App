@@ -1,14 +1,15 @@
-import { Image, Text } from "react-native"
-import { Pressable, View } from "react-native"
+import { Image, Text, StyleSheet, Pressable, View} from "react-native"
 import TouchableOpacity from "./TouchableOpacity"
-import { StyleSheet } from "react-native"
 
 export default function Job({ data, navigation, userId }) {
     return (
         <Pressable style={{ width: "70%", borderRadius: 10, backgroundColor: "#FFF", flexDirection: "row", marginVertical: 5, padding: 3 }} onPress={() => {
                 navigation.navigate("Chat", {
                     gigId: data._id,
-                    userId
+                    userId,
+                    // TODO: Make these lines accurate
+                    userName: data.name,
+                    gigTitle: data.category
                 })
             }}>
             <View style={{alignSelf: "flex-start", marginTop: "2%", marginLeft: "2%",}}>
@@ -37,6 +38,7 @@ export default function Job({ data, navigation, userId }) {
                         borderRadius: 6,
                         overflow: "hidden",
                     }}
+                    onPress={() => navigation.navigate("Apply Screen", data._id)}
                 >
                     <Text style={styles.applyText}>Apply</Text>
                 </TouchableOpacity>

@@ -55,26 +55,7 @@ export default function InboxScreen({ navigation }) {
 
     return (
         <>
-            <View style={{ flexDirection: "row", marginTop: "8%", alignContent: "space-between", justifyContent: "space-between" }}>
-                <Text style={{ color: "#263238", fontFamily: "Mazzard", fontSize: 22, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22, marginLeft: "8%" }}>Inbox</Text>
-
-                <View style={{ flexDirection: "row" }}>
-                    <Svg
-                        width={27}
-                        height={27}
-                        viewBox="0 0 27 27"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <Path
-                            d="M20.285 18.694l4.818 4.817-1.592 1.592-4.817-4.818a10.08 10.08 0 01-6.319 2.215C6.786 22.5 2.25 17.964 2.25 12.375S6.786 2.25 12.375 2.25 22.5 6.786 22.5 12.375a10.08 10.08 0 01-2.215 6.32zm-2.257-.835a7.85 7.85 0 002.222-5.484A7.874 7.874 0 0012.375 4.5 7.874 7.874 0 004.5 12.375a7.874 7.874 0 007.875 7.875 7.85 7.85 0 005.484-2.222l.17-.169z"
-                            fill="#000"
-                        />
-                    </Svg>
-
-                    <Image source={require("../../../assets/filter.png")} style={{ width: 22, height: 22 }}></Image>
-                </View>
-            </View>
+            <Text style={{ color: "#263238", marginTop: "8%", fontFamily: "Mazzard", fontSize: 22, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22, marginLeft: "8%" }}>Inbox</Text>
 
             <View>
                 <TextInput

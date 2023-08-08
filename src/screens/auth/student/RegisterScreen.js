@@ -51,7 +51,7 @@ export default function RegisterScreen({ navigation }) {
                     pattern='[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu'
                     onValidation={setIsEmailValid}
                 />
-                {!isEmailValid && <Text>Invalid Email</Text>}
+                {/* {!isEmailValid && <Text>Invalid Email</Text>} */}
                 <RegexInput
                     style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20 }}
                     secureTextEntry={true}
@@ -83,10 +83,12 @@ export default function RegisterScreen({ navigation }) {
                     </Text>
                 </View>
                 <Pressable onPress={() => {
-                    if (!(isPasswordValid && isEmailValid)) {
+                    if (!isPasswordValid) {
                         return
-                    }
-                    if (!isChecked) {
+                    } else if (!isEmailValid) {
+                        setError("Invalid Email")
+                        return
+                    } else if (!isChecked) {
                         return Alert.alert("Must accept terms and conditions")
                     }
                     console.log(email);

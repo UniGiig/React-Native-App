@@ -73,7 +73,7 @@ export default function SetupScreen({ navigation, route }) {
                 lastName,
                 countryCode: '1',
                 mobileNo: String(phone),
-                zipcode: Number(zipcode)
+                zipcode: String(zipcode)
             },
             success: () => {
                 sheetRef.current?.snapToIndex(0);
