@@ -21,6 +21,7 @@ export default function HomeScreen({ navigation, route }) {
     }))
 
     route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
+    route.params.message = null;
 
     const [sortBestMatches, setSortBestMatches] = useState(false);
     const token = useSelector(state => state.auth.token)

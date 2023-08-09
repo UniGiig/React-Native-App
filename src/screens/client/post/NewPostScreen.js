@@ -95,7 +95,7 @@ export default function PostScreen({ navigation, route }) {
                             mode="time"
                             value={date}
                             // Can be simplified a bit, but this works and is a clean
-                            onChange={(event, time) => setEndDate(new Date(new Date(date.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                            onChange={(event, time) => setDate(new Date(new Date(date.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
                         />
                     </View>
                     <View style={{ flexDirection: "row" }}>

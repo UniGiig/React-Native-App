@@ -35,21 +35,21 @@ export default function ReviewPostScreen({ navigation, route }) {
 
                 <View style={{ alignSelf: "flex-start", justifyContent: "space-between" }}>
 
-                    <View style={{ flexDirection: "row", fontSize: 20, paddingTop: "1%",paddingBottom:"3%" }}>
-                        <Text style={{ fontSize: 20,  fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
-                        <Text style={{ fontSize: 20, fontWeight: "semibold" }}>{(postData.priceNegotiable === true) && '     Negotiable'}</Text>
+                    <View style={{ flexDirection: "row", paddingTop: "1%",paddingBottom:"3%" }}>
+                        <Text style={{ fontSize: 18,  fontWeight: 700, letterSpacing: 0.16, color: 'rgba(242,101,72,1)' }}>${postData.price}/hr</Text>
+                        <Text style={{ fontSize: 18, fontWeight: "semibold" }}>{(postData.priceNegotiable === true) && '     Negotiable'}</Text>
                     </View>
 
-                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>
+                    <Text style={{ fontSize: 18, paddingBottom: "3%" }}>
                         Duration: {subtractDateAndFormat(new Date(postData.endDate), new Date(postData.startDate))}
                     </Text>
-                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>
+                    <Text style={{ fontSize: 18, paddingBottom: "3%" }}>
                         <AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </Text>
-                    <Text style={{ fontSize: 20, paddingBottom: "3%" }}>
+                    <Text style={{ fontSize: 18, paddingBottom: "3%" }}>
                         <AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)}
                     </Text>
-                    {postData.showAddress && <Text style={{ fontSize: 20, paddingBottom: "2%" }}>
+                    {postData.showAddress && <Text style={{ fontSize: 18, paddingBottom: "2%" }}>
                         <Entypo name="map" size={20} color="black" /> {postData.address}
                     </Text>}
 

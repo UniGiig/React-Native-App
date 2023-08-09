@@ -71,6 +71,7 @@ export default function LoginScreen({ routes, navigation }) {
                 autoComplete='email'
                 pattern='[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu'
                 onValidation={setIsValid}
+                autoCapitalize="none"
             />
             <TextInput
                 style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20 }}

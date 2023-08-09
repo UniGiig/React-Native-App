@@ -19,6 +19,7 @@ export default function MyGigs({ navigation, route }) {
                 setData(data.data.map((item) => ({
                     ...item,
                     ...item.gigId,
+                    userId: item.userId,
                     date: new Date(item.gigId?.dateTime),
                     description: item.gigId?.title,
                     posted: new Date(item.gigId.createdAt),
@@ -116,7 +117,9 @@ export default function MyGigs({ navigation, route }) {
 }
 
 function GigsScheduled({ data: contents, navigation }) {
+    console.log('scheduled')
     console.log(contents)
+    console.log(contents.userId);
 
     const authData = useSelector(state => state.auth)
     const dispatch = useDispatch()
@@ -303,6 +306,7 @@ function GigsScheduled({ data: contents, navigation }) {
 }
 
 function GigsRequest({ data: item, navigation }) {
+    console.log('request')
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 202, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
             <Text style={{ width: 252, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.description}</Text>
@@ -391,6 +395,7 @@ function GigsRequest({ data: item, navigation }) {
 }
 
 function GigsPast({ data: contents, navigation }) {
+    console.log('past')
     console.log(contents)
     return (
         <View style={styles.container}>

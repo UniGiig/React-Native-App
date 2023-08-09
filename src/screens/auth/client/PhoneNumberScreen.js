@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, Image, TextInput, Pressable, KeyboardAvoidingView, ScrollView } from 'react-native';
+import { View, Text, Image, TextInput, Pressable, KeyboardAvoidingView, ScrollView, Keyboard } from 'react-native';
 import Svg, { Path } from "react-native-svg";
 import { LinearGradient } from 'expo-linear-gradient';
 import { useDispatch } from 'react-redux';
@@ -61,7 +61,10 @@ export default function PhoneNumberScreen({ navigation }) {
                                 mobileNo: phoneNumber
                             },
                             failure: setError,
-                            success: () => setOtpScreen(true),
+                            success: () => {
+                                setOtpScreen(true);
+                                Keyboard.dismiss();
+                            },
                             action: enterPhone(data)
                         }))
                     }}>

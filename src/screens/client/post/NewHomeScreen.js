@@ -1,11 +1,10 @@
-import { Text, View, FlatList, Image, StyleSheet, TouchableOpacity, Pressable } from "react-native";
+import { Text, View, FlatList, Image, StyleSheet, Pressable } from "react-native";
 
-import { Entypo, MaterialIcons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useEffect, useCallback, useState } from "react";
 import { setCategory } from "../../../redux/reducers/postScreenReducer";
 import { useDispatch, useSelector } from "react-redux";
-import { useMemo } from "react";
 import { categories } from "../../../../staticData";
 import apis from "../../../api_services/apis";
 import { endpoints } from "../../../api_services/endpoints";
@@ -130,7 +129,7 @@ export default function HomeScreen({ navigation }) {
             >
             <Image resizeMode="contain" source={item.source} />
             {/* <Image resizeMode="contain" source={require(item.source)}  /> */}
-            <Text style={styles.textStyle}>{item.title}</Text>
+            <Text style={[styles.textStyle, item.isSelected && styles.selectedTextStyle]}>{item.title}</Text>
         </Pressable>
     }, [])
 
@@ -228,5 +227,7 @@ const styles = StyleSheet.create({
     }, textStyle: {
         fontSize: 15, 
         color: "black"
+    }, selectedTextStyle: {
+        color: "#FFF"
     }
 })

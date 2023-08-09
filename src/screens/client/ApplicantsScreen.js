@@ -57,7 +57,7 @@ export default function ApplicantsScreen({ navigation, route }) {
             </View>
 
             <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, marginLeft: "31%", marginTop: "-8%" }}>Help Me to Arrange...</Text>
-            <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, marginLeft: "29%", marginTop: "4%" }}>5 students are interested</Text>
+            <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, marginLeft: "29%", marginTop: "4%" }}>{data.length} students are interested</Text>
 
             <FlatList
                 renderItem={({ item }) => <Job item={item} navigation={navigation} token={token} />}
