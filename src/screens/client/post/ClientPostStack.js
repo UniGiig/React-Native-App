@@ -10,9 +10,7 @@ export default function ClientPostStack() {
     return (
         <Stack.Navigator initialRouteName="Home">
             <Stack.Screen name='Home' component={ClientHomeScreen} />
-            <Stack.Screen name='Post Screen' component={PostScreen} options={{
-                title: "Post a Gig"
-            }} />
+            <Stack.Screen name='Post Screen' component={PostScreen} />
             <Stack.Screen name='Review Post' component={ReviewPostScreen} />
             <Stack.Screen name='Applicants Screen' component={ApplicantsScreen} />
         </Stack.Navigator>

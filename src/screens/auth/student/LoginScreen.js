@@ -12,6 +12,7 @@ import constants from '../../../constants/constants';
 import { useDispatch } from 'react-redux';
 import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
 import { login } from '../../../redux/reducers/authReducer';
+import { colors } from '../../../constants/colors';
 
 // TODO: Find a good method to sign in students, that enables us to authenticate them
 export default function LoginScreen({ routes, navigation }) {
@@ -46,7 +47,8 @@ export default function LoginScreen({ routes, navigation }) {
     };
 
     return (
-        <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }} >
+        <View style={{flex:1,backgroundColor:colors.WHITE}}>
+        <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', position: "absolute", alignSelf: "center",backgroundColor:colors.WHITE}}>
             <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginVertical: 40 }}></Image>
             <Svg
                 width={154}
@@ -71,7 +73,6 @@ export default function LoginScreen({ routes, navigation }) {
                 autoComplete='email'
                 pattern='[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu'
                 onValidation={setIsValid}
-                autoCapitalize="none"
             />
             <TextInput
                 style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20 }}
@@ -161,6 +162,7 @@ export default function LoginScreen({ routes, navigation }) {
                 <Pressable onPress={()=>navigation.navigate('Register')} style={{width: 80, marginLeft: 248-70, height: 20}}></Pressable>
             </Svg>
         </KeyboardAvoidingView>
+        </View>
     );
 }
 

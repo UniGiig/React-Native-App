@@ -44,6 +44,7 @@ export default function RegisterScreen({ navigation }) {
                 <RegexInput
                     style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20, marginBottom: 25 }}
                     placeholder="Enter edu email here"
+                    // placeholderTextColor={"#000"}
                     value={email}
                     onChangeText={setEmail}
                     inputMode='email'
@@ -51,7 +52,7 @@ export default function RegisterScreen({ navigation }) {
                     pattern='[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu'
                     onValidation={setIsEmailValid}
                 />
-                {/* {!isEmailValid && <Text>Invalid Email</Text>} */}
+                {!isEmailValid && <Text>Invalid Email</Text>}
                 <RegexInput
                     style={{ borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.24)", width: 319, height: 58.748, paddingLeft: 20 }}
                     secureTextEntry={true}
@@ -76,19 +77,15 @@ export default function RegisterScreen({ navigation }) {
                     </Svg>
                     {/* This view should be deleted. This is supposed to be We should make this text. I also have more work beyond this. */}
                 </View>}
-                <View style={{ flexDirection: 'row', paddingTop: 15, width: '80%' }}>
+                <View style={{ flexDirection: 'row', paddingTop: 15 }}>
                     <Checkbox style={{ alignSelf: 'center', marginRight: 10, width: 15, height: 15 }} value={isChecked} onValueChange={setIsChecked} />
-                    <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 12, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 400, lineHeight: 18, paddingTop: 15 }}>
-                        By continuing, you confirm that you're the owner or primary user of this email address.
-                    </Text>
+                    <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 12, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 400, lineHeight: 18, paddingTop: 15 }}>By continuing, you confirm that you're the owner{"\n"}or primary user of this email address.</Text>
                 </View>
                 <Pressable onPress={() => {
-                    if (!isPasswordValid) {
+                    if (!(isPasswordValid && isEmailValid)) {
                         return
-                    } else if (!isEmailValid) {
-                        setError("Invalid Email")
-                        return
-                    } else if (!isChecked) {
+                    }
+                    if (!isChecked) {
                         return Alert.alert("Must accept terms and conditions")
                     }
                     console.log(email);
