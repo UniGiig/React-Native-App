@@ -14,7 +14,7 @@ import TouchableOpacity from "./TouchableOpacity";
 export default function OTPSheet({ number, navigation }) {
     const [otp, setOtp] = useState("");
     const sheetRef = useRef(null);
-    const snapPoints = useMemo(() => ["65%", "90%"], []);
+    const snapPoints = useMemo(() => ["75%", "90%"], []);
     const dispatch = useDispatch();
     const clientAuthData = useSelector(state => state.otpData);
     const [error, setError] = useState("");

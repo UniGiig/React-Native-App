@@ -4,10 +4,26 @@ export function subtractDateAndFormat(date1, date2) {
     const multiplier = originalMilliseconds < 0 ? -1 : 1
     const milliseconds = Math.abs(originalMilliseconds);
 
-    if (milliseconds === 0) {
-        simplified = 1
-        str = " hours"
-    } else if (milliseconds < 1000) {
+    if (milliseconds < (1000 * 60 * 50)) {
+        simplified = 1000 * 60
+        str = " minute(s)"
+    } else if (milliseconds < (1000 * 60 * 60 * 24)) {
+        simplified = 1000 * 60 * 60
+        str = " hour(s)"
+    } else {
+        simplified = 1000 * 60 * 60 * 24
+        str = " day(s)"
+    } 
+    return (multiplier * Math.round(milliseconds / simplified)) + str
+}
+
+export function subtractDateAndFormatOriginal(date1, date2) {
+    const originalMilliseconds = date1.getTime() - date2.getTime();
+    // Enable negative time without breaking functionality
+    const multiplier = originalMilliseconds < 0 ? -1 : 1
+    const milliseconds = Math.abs(originalMilliseconds);
+
+    if (milliseconds < 1000) {
         simplified = 1
         str = " millisecond(s)"
     } else if (milliseconds < (1000 * 60)) {

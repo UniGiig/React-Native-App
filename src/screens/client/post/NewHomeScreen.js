@@ -12,6 +12,9 @@ import { foundGig } from "../../../redux/reducers/authReducer";
 import Svg, { Path, G } from "react-native-svg";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../../constants/constants";
+import { colors } from '../../../constants/colors'
+import { LinearGradient } from "expo-linear-gradient";
+import { SharedStyles } from "../../SharedStyles";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
@@ -27,7 +30,8 @@ export default function HomeScreen({ navigation }) {
 
     useEffect(() => {
         (async () => {
-            const permission = await Location.getForegroundPermissionsAsync()
+            // const permission = await Location.getForegroundPermissionsAsync()
+            const permission = await Location.requestForegroundPermissionsAsync()
             if (!permission.granted) {
                 // Don't ask for permissions on screen navigation.
                 return
@@ -95,14 +99,10 @@ export default function HomeScreen({ navigation }) {
     const Footer = () => (
         <Pressable
             style={{
-                paddingTop: 10,
-                width: 300,
-                height: 50,
-                backgroundColor: 'red',
-                //alignContent:"center",
+                width: '80%',
                 alignSelf: 'center',
-                alignItems: 'center',
                 borderRadius: 60,
+                overflow: 'hidden',
                 margin: 5
             }}
             onPress={() => {
@@ -116,8 +116,10 @@ export default function HomeScreen({ navigation }) {
                 navigation.navigate('Post Screen', { address })
             }}
         >
-            <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
-        </Pressable>
+            <LinearGradient {...colors.LINEAR_GRADIENT} style={SharedStyles.linearGradientButton}>
+                <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF", fontWeight: "bold" }} >Next</Text>
+            </LinearGradient>
+       </Pressable>
     )
 
     const renderItem = useCallback(({ item, index }) => {
@@ -128,7 +130,6 @@ export default function HomeScreen({ navigation }) {
             }]}
             >
             <Image resizeMode="contain" source={item.source} />
-            {/* <Image resizeMode="contain" source={require(item.source)}  /> */}
             <Text style={[styles.textStyle, item.isSelected && styles.selectedTextStyle]}>{item.title}</Text>
         </Pressable>
     }, [])

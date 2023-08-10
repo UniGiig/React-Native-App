@@ -46,7 +46,7 @@ export default function LoginScreen({ routes, navigation }) {
     };
 
     return (
-        <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }}>
+        <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }} >
             <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginVertical: 40 }}></Image>
             <Svg
                 width={154}

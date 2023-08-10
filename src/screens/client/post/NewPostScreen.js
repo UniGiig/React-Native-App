@@ -11,7 +11,10 @@ import { setCategory, updateGigInfo } from '../../../redux/reducers/postScreenRe
 import { useDispatch } from 'react-redux';
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from '../../../constants/constants.js';
-import * as Location from "expo-location";8
+import * as Location from "expo-location";
+import { colors } from '../../../constants/colors.js';
+import { LinearGradient } from 'expo-linear-gradient';
+import { SharedStyles } from '../../SharedStyles.js';
 
 export default function PostScreen({ navigation, route }) {
     const [gigTitle, setGigTitle] = useState('');
@@ -203,19 +206,14 @@ export default function PostScreen({ navigation, route }) {
                     }
                     <Pressable
                         style={{
-                            paddingTop: 15,
-                            width: 319,
-                            height: 58,
-                            backgroundColor: '#F26647',
-                            //alignContent:"center",
-                            alignSelf: 'center',
-                            alignItems: 'center',
+                            width: '80%',
                             borderRadius: 11,
                             marginTop: "5%",
                             marginBottom: 25,
+                            overflow: "hidden",
                         }}
                         onPress={() => {
-                            if (!gigTitle || !gigPrice || !gigDescription) {
+                            if (!(gigTitle && gigPrice && gigDescription && (!showAddress || address))) {
                                 Alert.alert("One or more required fields are missing");
                                 return
                             }
@@ -235,7 +233,9 @@ export default function PostScreen({ navigation, route }) {
                             navigation.navigate('Review Post')
                         }}
                     >
-                        <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
+                        <LinearGradient {...colors.LINEAR_GRADIENT} style={SharedStyles.linearGradientButton}>
+                            <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
+                        </LinearGradient>
                     </Pressable>
                 </View>
             </ScrollView>

@@ -121,9 +121,6 @@ function GigsScheduled({ data: contents, navigation }) {
     console.log(contents)
     console.log(contents.userId);
 
-    const authData = useSelector(state => state.auth)
-    const dispatch = useDispatch()
-
     return (
         <View style={styles.container}>
 
@@ -238,7 +235,7 @@ function GigsScheduled({ data: contents, navigation }) {
 
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
-                <Pressable onPress={(e) => navigation.navigate("Inbox Stack", chat(contents._id, undefined, contents.title).data)}>
+                <Pressable onPress={(e) => navigation.navigate("Inbox Stack", chat(contents._id, contents.userId._id, contents.title, contents.userId.firstName).data)}>
                     <Svg
                         width={34}
                         height={34}

@@ -27,3 +27,4 @@ credentials
 *.icloud
 *.app
 build-*.tar.gz
+assets/app

@@ -41,6 +41,12 @@ export const SharedStyles = StyleSheet.create({
         fontSize: 25,
         fontWeight: 500,
         textAlign: 'center'
+    },
+    linearGradientButton: {
+        width: "100%",
+        alignSelf: 'center',
+        alignItems: 'center',
+        paddingVertical: 10, // Had to use 20/'6%' on another screen. Is 6% appropiate for all?
     }
 })
 

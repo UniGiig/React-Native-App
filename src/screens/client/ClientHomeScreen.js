@@ -216,7 +216,7 @@ function Job({ item, navigation }) {
                     fontSize: 13,
                     fontStyle: "normal",
                     fontWeight: 400,
-                    lineHeight: 34,
+                    paddingTop: '2%',
                     letterSpacing: 0.13,
                     paddingLeft: '10%'
                 }}>{item.location}</Text>

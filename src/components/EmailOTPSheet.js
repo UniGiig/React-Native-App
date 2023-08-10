@@ -44,7 +44,7 @@ export default function EmailOTPSheet({ navigation }) {
     });
 
     return (
-        <BottomSheet snapPoints={["65%", "83%"]} index={0} ref={sheetRef}>
+        <BottomSheet snapPoints={["70%", "83%"]} index={0} ref={sheetRef}>
             <View style={{ width: '100%', borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: '1%' }}>
                 <View style={{ width: '40%', height: Dimensions.get("screen").width * .4, borderRadius: 191, backgroundColor: "rgba(0, 0, 0, 0.05)", justifyContent: "center", alignItems: "center" }}>
                     <View>
