@@ -8,7 +8,7 @@ export default function ViewGigStudent() {
         <SafeAreaView>
 
             <ScrollView>
-                <View>
+                {/* <View>
                     <Svg
                         width={35}
                         height={35}
@@ -34,7 +34,7 @@ export default function ViewGigStudent() {
                         />
                     </Svg>
 
-                </View>
+                </View> */}
 
                 <Text style={{ color: "rgba(0,0,0,0.75)", textAlign: "center", fontFamily: "Poppins", fontSize: 21, fontStyle: "normal", fontWeight: 700, lineHeight: 31, marginTop: "-7%" }}>View Job</Text>
 
