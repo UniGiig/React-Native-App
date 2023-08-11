@@ -1,4 +1,3 @@
-// @ts-check
 export const endpoints = {
     clientAuth: '/user/client/signup',
     verifyOtp: '/user/otp/verify',
@@ -13,11 +12,10 @@ export const endpoints = {
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
-        applied: '/studentGig/student/mine'
+
     },
     client: {
         myGigs: "/gig/mine",
-        modifiedMyGigs: "/studentGig/client/mine",
         applicants: "/studentGig/applicants?gigId=",
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire"
@@ -25,8 +23,7 @@ export const endpoints = {
     auth: {
         student: {
             studentSetup: '/user/student/setup',
-            studentSetupOtp: '/user/student/setup/otp',
-            studentSetupFinish: '/user/student/setup/finish'
+            studentSetupOtp: '/user/student/setup/otp'
         }
     },
     shared: {

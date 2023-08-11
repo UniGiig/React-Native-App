@@ -57,7 +57,7 @@ export default function ApplicantsScreen({ navigation, route }) {
             </View>
 
             <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, marginLeft: "31%", marginTop: "-8%" }}>Help Me to Arrange...</Text>
-            <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, marginLeft: "29%", marginTop: "4%" }}>{data.length} students are interested</Text>
+            <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, marginLeft: "29%", marginTop: "4%" }}>5 students are interested</Text>
 
             <FlatList
                 renderItem={({ item }) => <Job item={item} navigation={navigation} token={token} />}
@@ -86,11 +86,7 @@ function Job({ item, navigation, token }) {
         // console.log(item.gigId)
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
-            applicantId: item.userId.id,
-            applicantInfo: {
-                name: item.name,
-                profilePic: item.userId.profilePic,
-            }
+            applicantId: item.userId.id
         })
     }
 
@@ -130,11 +126,10 @@ function Job({ item, navigation, token }) {
             <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "-20%", marginTop: "-13%" }}>{item.name}</Text>
 
             <Pressable onPress={() => navigation.navigate("Inbox Stack", {
-                screen: "Chat",
+                screen: "Chat Screen",
                 params: {
                     gigId: item.gigId,
-                    userId: item.userId,
-                    userName: item.name
+                    userId: item.userId
                 }
             })}>
                 <Svg
