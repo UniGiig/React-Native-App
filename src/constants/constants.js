@@ -8,6 +8,5 @@ export default {
     reducers: {
         otpData: 'otpData',
         auth: 'auth'
-    },
-    googleAPIKey: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0"
+    }
 };

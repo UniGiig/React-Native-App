@@ -1,19 +1,15 @@
 import { useState, useCallback, useEffect } from "react";
 import Svg, { G, Path, Defs, ClipPath } from "react-native-svg";
-import { View, Image, Text } from "react-native";
+import { View, Image, Text, Pressable } from "react-native";
 import TouchableOpacity from "../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
-import { Bubble, Composer, GiftedChat, Message, MessageText, Time } from "react-native-gifted-chat";
+import { Bubble, GiftedChat, Message, MessageText, Time } from "react-native-gifted-chat";
 import firestore from '@react-native-firebase/firestore';
-import { useDispatch, useSelector } from "react-redux";
-import { apply, validateUserSetup } from "../utils/handleSetup";
+import { useSelector } from "react-redux";
 
 
 export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
-    const userName = route?.params?.userName || "Cody Fisher";
-    const gigTitle = route?.params?.gigTitle || "Category Gig";
-    const authData = useSelector(state => state.auth)
     const currentUserId = useSelector(state => state.auth.tokenData._id)
     // On client side where the paht is defiend by the student we will have to specify a custom path
     const userId = route?.params?.userId || currentUserId;
@@ -25,7 +21,10 @@ export default function ChatScreen({ navigation, route }) {
 
     const [messages, setMessages] = useState([])
 
-    const dispatch = useDispatch()
+    const [gigData, setGigData] = useState({
+        name: "Cody Fisher",
+        category: "Category"
+    })
 
     useEffect(() => {
         console.log('effect 1')
@@ -46,20 +45,20 @@ export default function ChatScreen({ navigation, route }) {
         console.log('effect 2')
         console.log(collectionRef.path);
         const unsubscribe = collectionRef.orderBy('createdAt', 'desc').onSnapshot(querySnapshot => {
-            console.log('querySnapshot unsusbscribe');
-            const newMessages = querySnapshot?.docs.map(doc => ({
-                data: doc.data(),
-                _id: doc.data()._id,
-                createdAt: doc.data().createdAt.toDate(),
-                text: doc.data().text,
-                user: doc.data().user,
-            }))
-            console.log("=========")
-            console.log(newMessages)
-            setMessages(
-                [...newMessages]
-            );
-        })
+                console.log('querySnapshot unsusbscribe');
+                const newMessages = querySnapshot?.docs.map(doc => ({
+                    data: doc.data(),
+                    _id: doc.data()._id,
+                    createdAt: doc.data().createdAt.toDate(),
+                    text: doc.data().text,
+                    user: doc.data().user,
+                }))
+                console.log("=========")
+                console.log(newMessages)
+                setMessages(
+                    [...newMessages]
+                );
+            })
         return unsubscribe;
     }, [collectionRef]);
 
@@ -80,22 +79,27 @@ export default function ChatScreen({ navigation, route }) {
     }, [collectionRef]);
 
     return (
-
-        <View style={{ flex: 1 }}>
-            <View style={{ width: "100%", height: 75, flexDirection: "row", justifyContent: "flex-start", alignItems: "center" }}>
-                <Image source={{ uri: "https://b5bb-98-42-210-112.ngrok-free.app/photo.png" }} style={{ width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30 }} />
-                <View style={{ marginLeft: 20 }}>
-                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500 }}>{userName}</Text>
+            
+        <View style={{flex: 1}}>
+            <View style={{width: "100%", height: 75, flexDirection: "row", justifyContent: "flex-start", alignItems: "center"}}>
+                <Pressable onPress={() => alert("go back")}>
+                    <Svg style={{marginLeft: 25}} width={8} height={13} viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <Path fillRule="evenodd" clipRule="evenodd" d="M7.707 11.994a1.104 1.104 0 01-1.414 0l-6-5.25a.8.8 0 010-1.238l6-5.25a1.104 1.104 0 011.414 0 .8.8 0 010 1.238L2.414 6.125l5.293 4.631a.8.8 0 010 1.238z" fill="#000" />
+                    </Svg>
+                </Pressable>
+                <Image source={{uri: "https://b5bb-98-42-210-112.ngrok-free.app/photo.png"}} style={{width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30}}></Image>
+                <View style={{marginLeft: 20}}>
+                    <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500}}>Cody Fisher</Text>
                     {/* <Text>{userId}</Text> */}
-                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 15, fontWeight: 500 }}>{gigTitle.length > 23 ? gigTitle.slice(undefined, 26) + '...' : gigTitle}</Text>
-                    <View style={{ flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 3 }}>
-                        <View style={{ width: 7.302, height: 7.302, borderRadius: 7.302, backgroundColor: "#7d7d7d" }}></View>
-                        <Text style={{ color: "#6E5541", fontFamily: "Sk-Modernist", fontSize: 12, fontWeight: 400, marginLeft: 5 }}>Offline</Text>
+                    <Text style={{color: "#000", fontFamily: "PoppinsRegular", fontSize: 13, fontWeight: 500}}>{gigData.category} Gig</Text>
+                    <View style={{flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 3}}>
+                        <View style={{width: 7.302, height: 7.302, borderRadius: 7.302, backgroundColor: "#7d7d7d"}}></View>
+                        <Text style={{color: "#6E5541", fontFamily: "Sk-Modernist", fontSize: 12, fontWeight: 400, marginLeft: 5}}>Offline</Text>
                     </View>
                     {/* <Text>{gigId}</Text> */}
                 </View>
-                <View style={{ flexDirection: "row", justifyContent: "flex-end", flexGrow: 1, marginRight: '2%' }}>
-                    {!authData.isClient && <TouchableOpacity onPress={() => validateUserSetup(apply(gigId), navigation, authData, dispatch)}>
+                <View style={{ flexDirection: "row", justifyContent: "flex-end", flexGrow: 1, marginRight: '2%'}}>
+                    <TouchableOpacity onPress={() => alert("review and apply")}>
                         <LinearGradient colors={["#F26647", "#E91B1B"]} style={{ borderRadius: 35, backgroundColor: "linear-gradient(122deg, 0%, 100%)", width: 35, height: 35, justifyContent: "center", alignItems: "center" }} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
                             <Svg width={19} height={20} viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <G clipPath="url(#clip0_273_1983)">
@@ -108,7 +112,7 @@ export default function ChatScreen({ navigation, route }) {
                                 </Defs>
                             </Svg>
                         </LinearGradient>
-                    </TouchableOpacity>}
+                    </TouchableOpacity>
                     <TouchableOpacity onPress={() => alert("other info")}>
                         <View style={{ borderRadius: 35, width: 35, height: 35, marginLeft: 10, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.28)", justifyContent: "center", alignItems: "center" }}>
                             <Svg width={18} height={18} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -170,25 +174,24 @@ export default function ChatScreen({ navigation, route }) {
                             ...Platform.select({
                                 ios: {
                                     shadowColor: "#000", shadowOffset: {
-                                        width: 0, height: 0
+                                         width: 0, height: 0 
                                     }, shadowOpacity: 0.14, shadowRadius: 5
-                                }, android: {
-                                    elevation: 5
-                                }
-                            })
+                            }, android: {
+                                elevation: 5
+                            }})
                         }
                     }} />)
                 }}
                 renderMessage={props => {
                     return (
-                        <Message {...props} containerStyle={{ paddingRight: 100 }} />
+                        <Message {...props} containerStyle={{paddingRight: 100}} />
                     )
                 }}
                 renderTime={props => {
                     return (
                         <>
-                            <Time {...props} timeTextStyle={{ fontFamily: "Sk-Modernist" }} />
-                            {props.position !== "left" &&
+                            <Time {...props} timeTextStyle={{fontFamily: "Sk-Modernist"}} />
+                            {props.position !== "left" && 
                                 <Svg style={{}} width={20} height={20} viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <G fill={props.currentMessage.read ? "#F0615A" : "#6e6e6e"}>
                                         <Path d="M14.894 7.052a.811.811 0 10-1.148-1.147l-7.539 7.54-3.483-3.483a.811.811 0 00-1.147 1.147l4.056 4.056a.811.811 0 001.148 0l8.113-8.113zM18.95 7.052a.811.811 0 00-1.147-1.147l-7.543 7.543a.811.811 0 00-1.077 1.21l.507.507a.811.811 0 001.147 0l8.113-8.113z" /><Path d="M7.288 10.469l-.507-.507a.811.811 0 00-1.148 1.147l.508.507a.811.811 0 001.147-1.147z" />
@@ -216,22 +219,8 @@ export default function ChatScreen({ navigation, route }) {
                         }} />
                     )
                 }}
-
-                renderComposer={props => (
-                    <Composer {...props} textInputStyle={{
-                        borderRadius: 15,
-                        borderWidth: 1,
-                        borderStyle: "solid",
-                        borderColor: "#9c9c9c",
-                        marginLeft: 15,
-                        marginRight: 15,
-                        paddingBottom: 5,
-                        paddingTop: 10,
-                        paddingLeft: 17
-                    }} composerHeight={props.composerHeight * 1.2 || 40} />
-                )}
             />
-
+ 
         </View>
     );
 }

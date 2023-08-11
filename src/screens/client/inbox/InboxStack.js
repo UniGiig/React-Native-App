@@ -6,9 +6,9 @@ const Stack = createNativeStackNavigator()
 
 export default function InboxStack() {
     return (
-        <Stack.Navigator initialRouteName="Inbox Screen">
+        <Stack.Navigator>
             <Stack.Screen name="Inbox Screen" component={InboxScreen} />
-            <Stack.Screen name="Chat" component={ChatScreen} />
+            <Stack.Screen name="Chat Screen" component={ChatScreen} />
         </Stack.Navigator>
     )
 }

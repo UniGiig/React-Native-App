@@ -1,10 +1,44 @@
 import { useDispatch } from 'react-redux';
 import { logout } from '../redux/reducers/authReducer';
-import { Text, View, Alert, Pressable, Image, ScrollView } from "react-native";
-import { Entypo } from "@expo/vector-icons";
+
+// export default function SettingsScreen() {
+
+//     return (
+//         <>
+//             <Text>
+//                 Hello! You have succesfully logged in.
+//                 SettingsScreen
+//             </Text>
+//             <Button 
+//                 onPress={() => {
+//                     dispatch(logout())
+//                 }}
+//                 title="Log out"
+//             />
+//         </>
+//     )
+// }
+
+// const styles = StyleSheet.create({
+// })
+import { Text, View, Alert, FlatList, TouchableOpacity, Pressable, Image,StyleSheet } from "react-native";
+
+import { Entypo, MaterialIcons } from "@expo/vector-icons";
+import * as Location from "expo-location";
 import { useState } from "react";
+import { useEffect, useCallback } from "react";
+import { SafeAreaView, TextInput } from 'react-native';
 import React from 'react';
-import { Ionicons, Foundation, SimpleLineIcons, FontAwesome } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+// import UploadImage from './UploadImage';
+import { ScrollView } from "react-native-gesture-handler";
+import * as ImagePicker from 'expo-image-picker';
+import { Ionicons } from '@expo/vector-icons';
+import { FontAwesome } from '@expo/vector-icons';
+import { AntDesign } from '@expo/vector-icons';
+import { SimpleLineIcons } from '@expo/vector-icons';
+import { Foundation } from '@expo/vector-icons';
+import { fontSize, moderateScale, verticalScale } from '../constants/responsive';
 
 export default function HiremeScreen({ navigation }) {
     const [description, setDescription] = useState('')
@@ -28,90 +62,130 @@ export default function HiremeScreen({ navigation }) {
                     style: 'cancel'
                 },
             ], {
-                cancelable: true,
-            }
+            cancelable: false,
+        }
         );
 
 
-    const data = [
-        {
-            name: "Account Info",
-            destination: "",
-            iconUrl: <Ionicons name="person" size={24} color="red" />
-        },
-        {
-            name: "Saved Gigs",
-            destination: "",
-            iconUrl: <FontAwesome name="flag" size={24} color="red" />
-        },
-        {
-            name: "Notification Preferences",
-            destination: "",
-            iconUrl: <FontAwesome name="bell" size={24} color="red" />
-        },
-        {
-            name: "Login & Security",
-            destination: "",
-            iconUrl: <Entypo name="lock" size={24} color="red" />
-        },
-        {
-            name: "Data & Privacy",
-            destination: "",
-            iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />
-        },
-        {
-            name: "Support",
-            destination: "",
-            iconUrl: <Foundation name="lightbulb" size={24} color="red" />
-        },
-        {
-            name: "Close your account",
-            destination: "Close Account",
-            iconUrl: <FontAwesome name="flag" size={24} color="red" />
-        }
-    ]
+
+const renderItem = useCallback((imagesource,text)=>{
+    return   <View style={styles.menuItemContainer}>
+      <View style={{ flexDirection: "row" }}>
+        <Ionicons name={imagesource} size={24} color="red" />
+        <Text style={styles.menuItemText}>{text}</Text>
+      </View>
+      <SimpleLineIcons name="arrow-right" size={15} color="black" />
+    </View>
+},[])
+
+
+
+
+
+
+
+
 
     return (
-        <ScrollView style={{ alignSelf: 'center' }}>
-            <View style={{ width: 388, height: 307, backgroundColor: "rgba(233, 27, 27, 1)", borderRadius: 15 }}>
-                <Text style={{ color: "white", fontSize: 21, fontWeight: '600', alignSelf: "center", marginTop: 30, marginBottom: 30 }}>Account</Text>
-                <Image style={{ alignSelf: "center", marginTop: "10%%", width: 100, height: 100 }} source={require('../../assets/Ellipse11392-removebg-preview.png')} />
-                <Text style={{ color: "white", fontSize: 17, fontWeight: '700', marginTop: 30, alignSelf: "center" }}>William Jones </Text>
-            </View>
+      
+        <ScrollView style={styles.container}>
+      <View style={styles.headerContainer}>
+        <Text style={styles.headerText}>Account</Text>
+        <Image
+          style={styles.profileImage}
+          source={require('../../assets/Ellipse11392-removebg-preview.png')}
+        />
+        <Text style={styles.profileName}>William Jones</Text>
+      </View>
 
-            {data.map(item => (
-                <View style={{ flexDirection: "row", marginTop: 30, marginLeft: 20, justifyContent: 'space-between' }}>
-                    <View style={{flexDirection: 'row'}}>
-                        {item.iconUrl}
-                        <Text style={{ fontSize: 15, fontWeight: 500, textAlign: 'left', paddingLeft: '18%' }}>{item.name}</Text>
-                    </View>
-                    <Pressable onPress={() => navigation.navigate(item.destination)}>
-                        <SimpleLineIcons name="arrow-right" size={24} color="black" />
-                    </Pressable>
-                </View>
-            ))}
+   
 
-            <Pressable
-                style={{
-                    paddingTop: 10,
-                    width: 300,
-                    height: 50,
-                    //alignContent:"center",
-                    alignSelf: 'center',
-                    alignItems: 'center',
-                    borderRadius: 11,
-                    borderWidth: 1,
-                    marginTop: 15,
-                    borderColor: "black",
-                    backgroundColor: "white",
-                }}
-                onPress={showAlert}
-            >
+      {renderItem("person","Account Info")}
+      {renderItem("flag","Save gigs")}
+      {renderItem("bell","Notifications Preferences")}
+      {renderItem("lock","Login & Security ")}
+      {renderItem("lock","Data & Privacy")}
+       {renderItem("lightbulb","Support")}
+       {renderItem("flag","Close Your Account")}
 
-                <Text style={{ fontSize: 25, alignItems: "center" }}>Log Out</Text>
-            </Pressable>
-        </ScrollView>
+
+
+      <Pressable style={styles.logoutButton} onPress={showAlert}>
+        <Text style={styles.logoutButtonText}>Log Out</Text>
+      </Pressable>
+    </ScrollView>
 
 
     );
-}
+    }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingBottom: verticalScale(20),
+  },
+  headerContainer: {
+    width: '100%',
+    height: verticalScale(240),
+    backgroundColor: "rgba(233, 27, 27, 1)",
+    borderBottomEndRadius: moderateScale(15),
+    borderBottomStartRadius: moderateScale(15),
+  },
+  headerText: {
+    color: "white",
+    fontSize: fontSize(15),
+    fontWeight: "300",
+    alignSelf: "center",
+    marginTop: verticalScale(30),
+  },
+  profileImage: {
+    alignSelf: "center",
+    marginTop: verticalScale(30),
+    width: 100,
+    height: 100,
+  },
+  profileName: {
+    color: "white",
+    fontSize: fontSize(15),
+    fontWeight: "300",
+    marginTop: verticalScale(20),
+    alignSelf: "center",
+  },
+  menuItemContainer: {
+    flexDirection: "row",
+    marginTop: verticalScale(20),
+    justifyContent: 'space-between',
+    width: '100%',
+    alignItems: "center",
+    paddingHorizontal: moderateScale(20),
+  },
+  menuItemText: {
+    fontSize: fontSize(13),
+    fontWeight: "400",
+    marginLeft: moderateScale(10),
+  },
+  arrowIcon: {
+    name: "arrow-right",
+    size: 15,
+    color: "black",
+  },
+  logoutButton: {
+    marginTop: verticalScale(30),
+    justifyContent: 'center',
+    width: '90%',
+    height: moderateScale(50),
+    alignItems: "center",
+    alignSelf: 'center',
+    alignItems: 'center',
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: "black",
+    backgroundColor: "white",
+  },
+  logoutButtonText: {
+    fontSize: 25,
+    alignItems: "center",
+  },
+});
+
+

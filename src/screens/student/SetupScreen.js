@@ -1,5 +1,5 @@
 import { useState, useRef, useMemo } from 'react';
-import { View, Text, Image, TextInput, TouchableOpacity, Pressable, Dimensions, Keyboard, StyleSheet, ScrollView } from "react-native";
+import { View, Text, Image, TextInput, TouchableOpacity, Pressable, Dimensions, Keyboard, StyleSheet } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Path } from "react-native-svg";
@@ -20,8 +20,6 @@ export default function SetupScreen({ navigation, route }) {
     const [zipcode, setZipcode] = useState()
     const [phone, setPhone] = useState()
     const token = useSelector(state => state.auth.token)
-    const [error, setError] = useState(false)
-    const [otpError, setOtpError] = useState(false)
 
     async function submitOTP(e) {
         boringApiPostRequest({
@@ -33,9 +31,8 @@ export default function SetupScreen({ navigation, route }) {
                 otp
             },
             success: () => {
-                navigation.navigate("Set Up 2", route.params)
-            },
-            failure: setOtpError
+                navigation.navigate(route.params.route, route.params.data)
+            }
         })
     }
 
@@ -73,19 +70,18 @@ export default function SetupScreen({ navigation, route }) {
                 lastName,
                 countryCode: '1',
                 mobileNo: String(phone),
-                zipcode: String(zipcode)
+                zipcode: Number(zipcode)
             },
             success: () => {
                 sheetRef.current?.snapToIndex(0);
                 setBlurDisplay(999999);
-            },
-            failure: setError
+            }
         })
     }
 
     return (
         <>
-            <ScrollView style={{ zIndex: 999999, marginTop: 30 }} contentContainerStyle={{alignItems: 'center'}} keyboardDismissMode='interactive' keyboardShouldPersistTaps='handled' automaticallyAdjustKeyboardInsets={true}>
+            <View style={{ zIndex: 999999, marginTop: 30, alignItems: 'center' }}>
 
                 <Text style={{ color: "#263238", fontSize: 25, fontWeight: 600, lineHeight: 34, letterSpacing: 0.25, paddingTop: 25 }}>Setup Profile</Text>
                 <Text style={{ color: "rgba(26,28,31,0.58)", fontSize: 13, fontWeight: 400, lineHeight: 27 }}>This information needs to be accurate</Text>
@@ -95,34 +91,37 @@ export default function SetupScreen({ navigation, route }) {
                     <Image style={{ position: "relative", alignSelf: "center", bottom: 20, right: -20 }} source={require('../../../assets/flat-color-icons_plus.png')} />
                 </View>
 
-                <TextInput style={styles.textInput} placeholder="Legal First Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={firstName} onChangeText={setFirstName} autoComplete='given-name' autoFocus={true} />
-                <TextInput style={styles.textInput} placeholder="Legal Last Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={lastName} onChangeText={setLastName} autoComplete='family-name' />
+                <TextInput style={styles.textInput} placeholder="Legal First Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={firstName} onChangeText={setFirstName}></TextInput>
+                <TextInput style={styles.textInput} placeholder="Legal Last Name" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={lastName} onChangeText={setLastName}></TextInput>
 
-                <TextInput style={styles.textInput} placeholder="Zipcode" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={zipcode} onChangeText={setZipcode} autoComplete='postal-code' inputMode='numeric' />
+                <TextInput style={styles.textInput} placeholder="Zipcode" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={zipcode} onChangeText={setZipcode}></TextInput>
 
-                <TextInput style={styles.textInput} placeholder="Phone Number" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} value={phone} onChangeText={setPhone}  autoComplete='tel' inputMode='tel' />
-
-                {error && <Text>{error}</Text>}
+                <TextInput style={styles.textInput} placeholder="Phone Number" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} value={phone} onChangeText={setPhone} ></TextInput>
 
                 <Pressable
                     style={{
+
                         paddingTop: 15,
                         width: 319,
                         height: 58,
                         backgroundColor: '#F26647',
+                        //alignContent:"center",
                         alignSelf: 'center',
                         alignItems: 'center',
                         borderRadius: 11,
                         marginTop: 15,
                         marginBottom: 25
+
+
                     }}
 
                     onPress={handleNext}
+
                 >
 
                     <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
                 </Pressable>
-            </ScrollView>
+            </View>
             <BlurView intensity={5} style={{ position: "absolute", top: 0, left: 0, bottom: 0, right: 0, zIndex: blurDisplay, backgroundColor: bottomSheetOpen ? "rgba(0, 0, 0, 0.6)" : "rgba(0, 0, 0, 0)" }}>
                 <BottomSheet ref={sheetRef} snapPoints={snapPoints} index={-1} onChange={onBottomSheetChange}>
                     <BottomSheetView>
@@ -135,7 +134,7 @@ export default function SetupScreen({ navigation, route }) {
                                 </View>
                             </View>
                             <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, lineHeight: 27, paddingTop: 30 }}>Please enter the 6 digit code sent to{"\n"}{phone}</Text>
-                            <View style={{ flexDirection: "row", paddingTop: 30, width: '80%' }}>
+                            <View style={{ flexDirection: "row", paddingTop: 30 }}>
                                 <OtpInputView
                                     onCodeChanged={setOtp}
                                     bottomSheet={sheetRef}
@@ -171,7 +170,6 @@ const styles = StyleSheet.create({
         borderColor: "rgba(0, 0, 0, 0.22)",
         marginTop: 15,
         paddingLeft: 15,
-        paddingTop: 10,
-        paddingBottom: 20,
+        paddingTop: 15
     }
 })

@@ -1,5 +1,5 @@
 import { Text, TextInput, View, Platform, StyleSheet, FlatList, Alert } from "react-native";
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Svg, { Path, G } from "react-native-svg"
 import Job from "../../components/Job";
 import apis from "../../api_services/apis";
@@ -7,7 +7,7 @@ import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
-import constants from "../../constants/constants";
+import { fontSize, moderateScale, verticalScale, windowWidth } from "../../constants/responsive";
 
 export default function HomeScreen({ navigation, route }) {
     const userDataSelector = createSelector([
@@ -21,9 +21,6 @@ export default function HomeScreen({ navigation, route }) {
     }))
 
     route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
-    if (route?.params?.message) {
-        route.params.message = null
-    }
 
     const [sortBestMatches, setSortBestMatches] = useState(false);
     const token = useSelector(state => state.auth.token)
@@ -53,15 +50,19 @@ export default function HomeScreen({ navigation, route }) {
         loadData(() => { })
     }, [token])
 
+    const renderItem = useCallback(({item,index})=>{
+        return  <Job data={item} userData={userData} navigation={navigation} />
+    },[])
+    function onRefresh(){
+        setRefreshing(true)
+        loadData(() => setRefreshing(false))
+    }
     return (
         <FlatList
             data={DATA}
-            renderItem={({ item }) => <Job data={item} userData={userData} navigation={navigation} />}
+            renderItem={renderItem}
             ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} />}
-            onRefresh={() => {
-                setRefreshing(true)
-                loadData(() => setRefreshing(false))
-            }}
+            onRefresh={onRefresh}
             refreshing={refreshing}
         />
     )
@@ -70,7 +71,7 @@ export default function HomeScreen({ navigation, route }) {
 export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress }) {
     return (
         <>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={{ alignItems: "center", flexDirection: 'row', width: undefined, alignSelf: "stretch" }}>
 
                 <Svg
                     width={24}
@@ -89,9 +90,9 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     </G>
                 </Svg>
 
-                <GooglePlacesAutocomplete
+                {/* <GooglePlacesAutocomplete
                     enablePoweredByContainer={false}
-                    query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                    query={{ key: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0", language: "en" }} // that is Aarav's API token
                     onPress={(data, detail) => {
                         // setAddress(data.description)
                         console.log(data)
@@ -104,40 +105,47 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     }}
                     placeholder={"Address"} // text input placeholder attribute goes here
                     textInputProps={{
-                        value: rawAddress,
-                        defaultValue: rawAddress,
-                        onChangeText: setRawAddress
+                        // value: rawAddress,
+                        defaultValue: rawAddress
                     }}
-                />
+                /> */}
+                <Text style={{ fontSize: fontSize(13), fontWeight: 300 }}>{"Fetching ..."}</Text>
+
             </View>
 
-            <View style={{ flexDirection: "row", padding:"3%", alignSelf:'center' }}>
-                <TextInput
-                    style={{
-                        width: "80%",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        letterSpacing: -0.08,
-                        borderWidth: 1,
-                        borderColor: "black",
-                        borderRadius: 12,
-                        padding: '5%',
-                    }} placeholder="Search Services" />
-                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "2.75%" }}>
-                    <Svg
-                        width={25}
-                        height={25}
-                        viewBox="0 0 25 25"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={{ right: "-25%", top: "21%" }}
-                    >
-                        <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
-                            <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
-                            <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
-                        </G>
-                    </Svg>
+            <View style={{ width: windowWidth, flexDirection: "row", justifyContent: 'center', }}>
+                <View style={{
+                    flexDirection: "row", alignItems: "center", width: "90%", borderWidth: 1,
+                    borderColor: "rgba(0, 0, 0, 0.28)",
+                    borderRadius: 12,
+                }}>
+                    <TextInput
+                        style={{
+                            flex: 1,
+                            alignSelf: 'stretch',
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            height: verticalScale(45),
+                            fontWeight: "400",
+                            // letterSpacing: -0.08,
+
+                            padding: '5%',
+                        }} placeholder="Search Services" />
+                    <View style={{ marginRight: moderateScale(7), width: moderateScale(45), height: verticalScale(38), borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)" }}>
+                        <Svg
+                            width={25}
+                            height={25}
+                            viewBox="0 0 25 25"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            style={{ right: "-25%", top: "21%" }}
+                        >
+                            <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
+                                <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
+                                <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
+                            </G>
+                        </Svg>
+                    </View>
                 </View>
             </View>
 
@@ -154,7 +162,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                 }}
             >Jobs You May Like</Text>
 
-            <View style={{ flexDirection: "row", justifyContent: 'space-evenly',top:"2%" }}>
+            <View style={{ flexDirection: "row", justifyContent: 'space-evenly', top: "2%" }}>
                 <Text
                     style={[styles.baseSelector, sortBestMatches ? styles.inactiveSelector : styles.activeSelector]}
                     onPress={() => setSortBestMatches(false)}

@@ -11,7 +11,8 @@ const initialState = {
     priceNegotiable: false,
     showNumber: false,
     showAddress: false,
-    category: ""
+    category: "",
+    comments: ""
 }
 
 export const postScreenSlice = createSlice({
@@ -29,15 +30,17 @@ export const postScreenSlice = createSlice({
             state.endDate = JSON.parse(action.payload.endDate)
             state.recurring = action.payload.recurring
             state.price = Number(action.payload.price)
-            state.address = action.payload.address || ""
             // Boolean fixing
             state.priceNegotiable = action.payload.priceNegotiable ? true : false
             state.showNumber = action.payload.showNumber ? true : false
             state.showAddress = action.payload.showAddress ? true : false
+        },
+        addComment: (state, action) => {
+            state.comments = action.payload
         }
     }
 })
 
-export const { setCategory, updateGigInfo } = postScreenSlice.actions;
+export const { setCategory, updateGigInfo, addComment } = postScreenSlice.actions;
 
 export default postScreenSlice.reducer;
