@@ -19,7 +19,12 @@ export default function InboxScreen({ navigation }) {
             return
         }
 
-        const docs = await firestore().collection("chats").where("gigId", "array-contains-any", ["64a72bc70c5bca4d2f99db7d"]).get()
+        const gigs = await apis.getApiCallPromise(endpoints.client.myGigs, '', token)
+        console.log(gigs.data.map(item => item._id));
+
+        // TODO: Get list of all of the client's gigs
+        const docs = await firestore().collection("chats").where("gigId", "in", gigs.data.map(item => item._id)).get()
+        console.log(docs.size);
         const newTmp = docs.docs.map(async doc => {
             const chatNum = (await doc.ref.collection("chats").count().get()).data().count
             console.log(chatNum);
@@ -28,6 +33,7 @@ export default function InboxScreen({ navigation }) {
                 const gig = await apis.getApiCallPromise(endpoints.gigInfo, doc.data().gigId, token)
                 item = {
                     _id: doc.get("gigId"),
+                    id: doc.id,
                     name: gig.data[0]?.userData?.name ?? 'name',
                     duration: '3 hours',
                     category: gig.data[0].category,
@@ -49,7 +55,7 @@ export default function InboxScreen({ navigation }) {
 
     useEffect(() => {
         updateFirestore()
-    }, [])
+    }, [token])
 
     const refresh = () => {
         setRefreshing(true)
@@ -102,9 +108,9 @@ export default function InboxScreen({ navigation }) {
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={userId} />}
+                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId} />}
                 style={{marginTop: "10%"}}
-                keyExtractor={item => item._id}
+                keyExtractor={item => item.id}
                 contentContainerStyle={{
                     alignItems: "center",
                 }}

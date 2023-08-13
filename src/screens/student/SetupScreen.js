@@ -65,6 +65,7 @@ export default function SetupScreen({ navigation, route }) {
     }
 
     async function handleNext(e) {
+        Keyboard.dismiss();
         boringApiPostRequest({
             endPoint: endpoints.auth.student.studentSetup,
             token,
@@ -76,6 +77,7 @@ export default function SetupScreen({ navigation, route }) {
                 zipcode: String(zipcode)
             },
             success: () => {
+                setBottomSheetOpen(true)
                 sheetRef.current?.snapToIndex(0);
                 setBlurDisplay(999999);
             },
@@ -123,7 +125,7 @@ export default function SetupScreen({ navigation, route }) {
                     <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
                 </Pressable>
             </ScrollView>
-            <BlurView intensity={5} style={{ position: "absolute", top: 0, left: 0, bottom: 0, right: 0, zIndex: blurDisplay, backgroundColor: bottomSheetOpen ? "rgba(0, 0, 0, 0.6)" : "rgba(0, 0, 0, 0)" }}>
+            {bottomSheetOpen && <BlurView intensity={5} style={{ position: "absolute", top: 0, left: 0, bottom: 0, right: 0, zIndex: blurDisplay, backgroundColor: bottomSheetOpen ? "rgba(0, 0, 0, 0.6)" : "rgba(0, 0, 0, 0)" }}>
                 <BottomSheet ref={sheetRef} snapPoints={snapPoints} index={-1} onChange={onBottomSheetChange}>
                     <BottomSheetView>
                         <View style={{ width: Dimensions.get("window").widths, height: 650, borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: 75 }}>
@@ -155,8 +157,7 @@ export default function SetupScreen({ navigation, route }) {
                         </View>
                     </BottomSheetView>
                 </BottomSheet>
-            </BlurView>
-
+            </BlurView>}
         </>
     );
 }

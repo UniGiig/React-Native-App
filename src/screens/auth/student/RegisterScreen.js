@@ -77,7 +77,7 @@ export default function RegisterScreen({ navigation }) {
                     {/* This view should be deleted. This is supposed to be We should make this text. I also have more work beyond this. */}
                 </View>}
                 <View style={{ flexDirection: 'row', paddingTop: 15, width: '80%' }}>
-                    <Checkbox style={{ alignSelf: 'center', marginRight: 10, width: 15, height: 15 }} value={isChecked} onValueChange={setIsChecked} />
+                    <Checkbox style={{ alignSelf: 'center', marginRight: 10, width: 15, height: 15 }} value={isChecked} onValueChange={setIsChecked} hitSlop={10} />
                     <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 12, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 400, lineHeight: 18, paddingTop: 15 }}>
                         By continuing, you confirm that you're the owner or primary user of this email address.
                     </Text>

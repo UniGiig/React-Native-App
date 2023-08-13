@@ -89,7 +89,7 @@ export default function MyGigs({ navigation, route }) {
                 </View>
             </View>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, textDecorationLine: "underline", alignSelf: "center", marginTop: "4%" }}>Total Gigs (2)</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, textDecorationLine: "underline", alignSelf: "center", marginTop: "4%" }}>Total Gigs ({filteredData.length})</Text>
 
             <FlatList
                 data={filteredData}

@@ -1,19 +1,13 @@
-import { StyleSheet, Text, TextInput, View, Image, Pressable, Alert, KeyboardAvoidingView } from 'react-native';
-import Button from '../../../components/Button';
-import { SetStateContext, StateContext } from '../../../../StateContext';
-import { useContext, useState } from 'react';
+import { StyleSheet, Text, TextInput, View, Image, Pressable, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Defs, Stop, LinearGradient as SvgLinearGradient } from "react-native-svg";
-import apis from '../../../api_services/apis';
-import { Platform } from "react-native";
 import { endpoints } from '../../../api_services/endpoints';
 import RegexInput from '../../../components/Input';
-import constants from '../../../constants/constants';
 import { useDispatch } from 'react-redux';
 import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
 import { login } from '../../../redux/reducers/authReducer';
 
-// TODO: Find a good method to sign in students, that enables us to authenticate them
 export default function LoginScreen({ routes, navigation }) {
     // If we were provided an email in the params, use it
     const [email, setEmail] = useState((routes?.params?.email) ? routes.params.email : '')
@@ -46,6 +40,7 @@ export default function LoginScreen({ routes, navigation }) {
     };
 
     return (
+        <Pressable onPress={Keyboard.dismiss}>
         <KeyboardAvoidingView behavior="padding" enabled style={{ alignItems: 'center', position: "absolute", alignSelf: "center" }} >
             <Image source={require("../../../../assets/app_logo_small.png")} style={{ width: 131, height: 145, marginVertical: 40 }}></Image>
             <Svg
@@ -161,6 +156,7 @@ export default function LoginScreen({ routes, navigation }) {
                 <Pressable onPress={()=>navigation.navigate('Register')} style={{width: 80, marginLeft: 248-70, height: 20}}></Pressable>
             </Svg>
         </KeyboardAvoidingView>
+        </Pressable>
     );
 }
 
