@@ -35,7 +35,7 @@ export default function PhoneNumberScreen({ navigation }) {
             mobileNo: phoneNumber
         },
         failure: (error)=>{
-         alert(JSON.stringify(error))
+        
            Toast.show(error.split(":")[1].toString(), {
             duration: Toast.durations.LONG,
           });
