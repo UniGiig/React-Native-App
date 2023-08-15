@@ -15,5 +15,6 @@ export const colors ={
         locations: undefined
     },
     BLACK:"#000",
-    RED: "#F00"
+    RED: "#F00",
+    WHITE:"#FFFFFF"
 }
