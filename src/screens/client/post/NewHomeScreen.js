@@ -15,6 +15,7 @@ import constants from "../../../constants/constants";
 import { colors } from '../../../constants/colors'
 import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
+import { fontSize } from "../../../constants/responsive";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
@@ -99,9 +100,9 @@ export default function HomeScreen({ navigation }) {
     const Footer = () => (
         <Pressable
             style={{
-                width: '80%',
+                width: '90%',
                 alignSelf: 'center',
-                borderRadius: 60,
+                borderRadius: 50,
                 overflow: 'hidden',
                 margin: 5
             }}
@@ -137,10 +138,11 @@ export default function HomeScreen({ navigation }) {
 
     return (
         <View style={{ flex: 1, paddingHorizontal: 10 }}>
-
-            <MaterialIcons name="house" size={30} color="black" />
+<View style={{flexDirection:"row",alignItems:"center"}}>
+            <MaterialIcons name="house" size={25} color="black" />
 
             <Text >You are in</Text>
+            </View>
             <View style={{ flexDirection: "row" }}>
                 {/* <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
                     <Entypo name="location-pin" size={20} color="black" />
@@ -181,7 +183,7 @@ export default function HomeScreen({ navigation }) {
                     />
                 </View>
             </View>
-            <Text style={{ fontSize: 25, fontWeight: "bold" }}>
+            <Text style={{ fontSize: fontSize(20), fontWeight: "bold" }}>
                 25 students are available nearby!
             </Text>
 
@@ -194,7 +196,7 @@ export default function HomeScreen({ navigation }) {
                 contentContainerStyle={{ alignItems: 'center' }}
                 renderItem={renderItem}
                 keyExtractor={item => item.id}
-                // ListFooterComponent={<Footer />}
+                // ListFooterComponent={<Footer/>}
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true)
