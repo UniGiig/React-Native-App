@@ -1,4 +1,4 @@
-import { Text, View, Image, FlatList, TextInput, StyleSheet } from "react-native";
+import { Text, View, Image, FlatList, TextInput, StyleSheet, Pressable } from "react-native";
 import React, { useEffect, useState } from 'react';
 import Svg, { Path, G, Circle, Defs } from "react-native-svg"
 import apis from "../../../../api_services/apis";
@@ -242,7 +242,7 @@ function Job({ item, navigation }) {
                 <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '10%' }}>Expires in {subtractDateAndFormat(item.expiry, new Date())}</Text>
             </View>
             <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.11, alignSelf: 'flex-end', paddingRight: '2%' }}>Posted {subtractDateAndFormat(new Date(), item.posted)} ago</Text>
-            <View style={{ width: '100%', paddingVertical: '2%', borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+            <Pressable onPress={() => navigation.navigate("Applicants Screen", { gigId: item._id })} style={{ width: '100%', paddingVertical: '2%', borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                 <Svg
                     width={31}
                     height={31}
@@ -255,8 +255,8 @@ function Job({ item, navigation }) {
                         <Path d="M15.595 17.48a8.345 8.345 0 00-6.123 2.325l-.215.242v5.45a1.352 1.352 0 001.378 1.327h9.894a1.353 1.353 0 001.378-1.327v-5.433l-.207-.259a8.249 8.249 0 00-6.105-2.325z" />
                     </G>
                 </Svg>
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15 }} onPress={() => navigation.navigate("Applicants Screen", { gigId: item._id })}>View Applicants ({item.appliedUsers})</Text>
-            </View>
+                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15 }} >View Applicants ({item.appliedUsers})</Text>
+            </Pressable>
         </View>
     )
 }

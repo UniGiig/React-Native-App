@@ -6,29 +6,41 @@ import { endpoints } from "../../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { Image } from "react-native";
 import constants from "../../../constants/constants";
+import useSelect from "./seelctor";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
     const gigId = route.params.gigId
+const list = useSelect()
+const [data, setData] = useState([]);
+function  filterData(){
+    
+   const data= list.filter((item)=>item._id === gigId)
+  setData([... data])
+  console.log(JSON.stringify(data))
 
+}
     useEffect(() => {
-        apis.getApiCall(endpoints.client.applicants, gigId, token, data => {
-            const modifiedData = data.data.map(item => {
-                return {
-                    ...item,
-                    name: item.userId.firstName,
-                    aboutMe: item.userId.aboutYourSelf,
-                    profilePicture: item?.userId?.profilePicture ? {uri: item.userId.profilePicture} : constants.defaultProfilePic,
-                }
-            })
 
-            setData(modifiedData)
-        }, e => {
+         filterData()
+//         apis.getApiCall(endpoints.client.applicants, gigId, token, data => {
+//             alert(JSON.stringify(data.data))
+//             const modifiedData = data.data.map(item => {
+//                 return {
+//                     ...item,
+//                     name: item.userId.firstName,
+//                     aboutMe: item.userId.aboutYourSelf,
+//                     profilePicture: item?.userId?.profilePicture ? {uri: item.userId.profilePicture} : constants.defaultProfilePic,
+//                 }
+//             })
+// console.log(JSON.stringify(modifiedData))
+//             setData(modifiedData)
+//         }, e => {
 
-        })
+//         })
     }, [gigId])
 
-    const [data, setData] = useState([]);
+
 
     return (
         <>
