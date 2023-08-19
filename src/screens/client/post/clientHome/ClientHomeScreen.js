@@ -1,44 +1,48 @@
 import { Text, View, Image, FlatList, TextInput, StyleSheet } from "react-native";
 import React, { useEffect, useState } from 'react';
 import Svg, { Path, G, Circle, Defs } from "react-native-svg"
-import apis from "../../api_services/apis";
-import { endpoints } from "../../api_services/endpoints";
-import { useSelector } from "react-redux";
-import { subtractDateAndFormat } from "../../utils/date";
-
+import apis from "../../../../api_services/apis";
+import { endpoints } from "../../../../api_services/endpoints";
+import { useDispatch, useSelector } from "react-redux";
+import { subtractDateAndFormat } from "../../../../utils/date";
+import { getData } from "../../../../redux/action/clientAction";
+import useSelect from './selector'
 export default function ClientHomeScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
-
+const dispatch = useDispatch()
     const [data, setData] = useState()
     const [refreshing, setRefreshing] = useState(false)
+    const  list = useSelect();
 
     useEffect(() => {
+        alert(list)
         const unsubscribe = navigation.addListener('focus', () => {
-            updateData()
+            dispatch(getData(token)); 
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
         return unsubscribe;
     }, [navigation]);
 
-    const updateData = finish => {
-        const cb = finish ?? function () { }
-        apis.getApiCall(endpoints.client.myGigs, '', token, data => {
-            console.log(data.data);
-            const modifiedData = data.data.map(item => ({
-                ...item,
-                location: item.address,
-                posted: new Date(item.createdAt),
-                // Simulate 5 day expiry
-                expiry: new Date((new Date(item.createdAt)).getTime() + 1000 * 60 * 60 * 24 * 15),
-            })).filter((item) => item.status === "pending").sort((a, b) => b.posted - a.posted)
-            setData(modifiedData)
-            cb()
-        }, () => { })
-    }
+    // const updateData = finish => {
+    //     const cb = finish ?? function () { }
+    //     apis.getApiCall(endpoints.client.myGigs, '', token, data => {
+    //         console.log(JSON.stringify(data.data));
+    //         const modifiedData = data.data.map(item => ({
+    //             ...item,
+    //             location: item.address,
+    //             posted: new Date(item.createdAt),
+    //             // Simulate 5 day expiry
+    //             expiry: new Date((new Date(item.createdAt)).getTime() + 1000 * 60 * 60 * 24 * 15),
+    //         })).filter((item) => item.status === "pending").sort((a, b) => b.posted - a.posted)
+    //         setData(modifiedData)
+    //         cb()
+    //     }, () => { })
+    // }
 
     useEffect(() => {
-        updateData()
+        //updateData()
+        dispatch(getData(token));
     }, [])
 
     return (
@@ -57,7 +61,7 @@ export default function ClientHomeScreen({ navigation }) {
                 </G>
             </Svg>
 
-            <Image source={require("../../../assets/Ellipse-11043.png")} style={{ width: 41, height: 41, borderRadius: 41, marginTop: "-8%", marginLeft: "80%" }}></Image>
+            <Image source={require("../../../../../assets/Ellipse-11043.png")} style={{ width: 41, height: 41, borderRadius: 41, marginTop: "-8%", marginLeft: "80%" }}></Image>
 
             <Text
                 style={{
@@ -146,12 +150,12 @@ export default function ClientHomeScreen({ navigation }) {
             </View>
 
             <FlatList
-                data={data}
+                data={list}
                 renderItem={({ item }) => <Job item={item} navigation={navigation} />}
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true)
-                    updateData(() => setRefreshing(false))
+                  //  updateData(() => setRefreshing(false))
                 }}
             />
         </>

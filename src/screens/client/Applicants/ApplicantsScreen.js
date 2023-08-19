@@ -1,11 +1,11 @@
 import { Text, View, FlatList, Pressable, } from "react-native";
 import { useEffect, useState } from 'react';
 import Svg, { Path, G, Rect, Circle, Defs, Ellipse, LinearGradient, Stop } from "react-native-svg"
-import apis, { boringApiPostRequest } from "../../api_services/apis";
-import { endpoints } from "../../api_services/endpoints";
+import apis, { boringApiPostRequest } from "../../../api_services/apis";
+import { endpoints } from "../../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { Image } from "react-native";
-import constants from "../../constants/constants";
+import constants from "../../../constants/constants";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);

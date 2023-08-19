@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack"
 import ClientHomeScreen from "./NewHomeScreen"
-import ApplicantsScreen from "../ApplicantsScreen"
+import ApplicantsScreen from "../Applicants/ApplicantsScreen"
 import PostScreen from "./NewPostScreen"
 import ReviewPostScreen from "./ReviewPost"
 
