@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
 import { subtractDateAndFormat } from "../../utils/date";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
+import constants from "../../constants/constants";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
@@ -24,6 +25,7 @@ export default function MyGigs({ navigation, route }) {
                     description: item.gigId?.title,
                     posted: new Date(item.gigId.createdAt),
                     expiry: new Date(new Date(item.gigId.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15),
+                    profilePic: item?.userId?.profilePicture ? { uri: item.userId.profilePicture } : constants.defaultProfilePic,
                 })))
                 finish()
             }, error => {
@@ -126,7 +128,7 @@ function GigsScheduled({ data: contents, navigation }) {
 
             <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("ViewGigClient") }}>
+                    <Pressable onPress={(e) => { navigation.navigate("ViewGigClient", { gigId: contents._id }) }}>
                         <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
                             {contents.description}
                         </Text>
@@ -162,7 +164,6 @@ function GigsScheduled({ data: contents, navigation }) {
                     viewBox="0 0 17 17"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                // style={{ marginLeft: "-79%", marginTop: "5%" }}
                 >
                     <Path
                         d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
@@ -187,52 +188,68 @@ function GigsScheduled({ data: contents, navigation }) {
 
             </View>
 
-            <Svg
-                width={19}
-                height={19}
-                viewBox="0 0 19 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginTop: "2%", marginLeft: "-78.5%" }}
-            >
-                <Path
-                    d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                    fill="#000"
-                />
-            </Svg>
+            <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '9%' }}>
+                <Svg
+                    width={19}
+                    height={19}
+                    viewBox="0 0 19 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <Path
+                        d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                        fill="#000"
+                    />
+                </Svg>
 
-            <Text
-                style={{
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        paddingLeft: 10
+                    }}
+                >{contents.date.toLocaleTimeString()}</Text>
+            </View>
+
+            <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '9%' }}>
+                <Svg
+                    width={19}
+                    height={19}
+                    viewBox="0 0 19 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style={{
+                        alignSelf: 'flex-start',
+                        paddingTop: 30
+                    }}
+                >
+                    <Path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
+                        fill="#000"
+                    />
+                </Svg>
+
+                <Text style={{
                     color: "#263238",
                     fontFamily: "Poppins",
                     fontSize: 13,
                     fontStyle: "normal",
                     fontWeight: 400,
-                    lineHeight: 34,
+                    lineHeight: 27,
                     letterSpacing: 0.13,
-                    marginLeft: "-47%",
-                    marginTop: "-7.75%"
-                }}
-            >{contents.date.toLocaleTimeString()}</Text>
+                    paddingLeft: 10,
+                    width: '93%'
+                }}>{contents.address}</Text>
 
-            <Svg
-                width={19}
-                height={19}
-                viewBox="0 0 19 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-78%", marginTop: "2%" }}
-            >
-                <Path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
-                    fill="#000"
-                />
-            </Svg>
-
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-24.75%", marginTop: "-7.75%" }}>{contents.address}</Text>
-
+            </View>
+            
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
                 <Pressable onPress={(e) => navigation.navigate("Inbox Stack", chat(contents._id, contents.userId._id, contents.title, contents.userId.firstName).data)}>
@@ -305,8 +322,8 @@ function GigsScheduled({ data: contents, navigation }) {
 function GigsRequest({ data: item, navigation }) {
     console.log('request')
     return (
-        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 202, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <Text style={{ width: 252, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.description}</Text>
+        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
+            <Text style={{ width: '80%', color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.description}</Text>
             <View>
                 <Svg
                     width={60}
@@ -320,7 +337,6 @@ function GigsRequest({ data: item, navigation }) {
                         <Circle cx={28} cy={28} r={16} fill="#fff" />
                         <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
                     </G>
-                    <Defs></Defs>
                 </Svg>
                 <Svg
                     width={16}
@@ -340,22 +356,37 @@ function GigsRequest({ data: item, navigation }) {
                     </G>
                 </Svg>
             </View>
-            <Svg
-                width={19}
-                height={19}
-                viewBox="0 0 19 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-84%", marginTop: "4%" }}
-            >
-                <Path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
-                    fill="#000"
-                />
-            </Svg>
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-50%", marginTop: "-7.5%" }}>{item.address}</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'center', marginTop: '5%', marginLeft: '4%' }}>
+                <Svg
+                    width={19}
+                    height={19}
+                    viewBox="0 0 19 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style={{
+                        alignSelf: 'flex-start',
+                        paddingTop: '10%'
+                    }}
+                >
+                    <Path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
+                        fill="#000"
+                    />
+                </Svg>
+                <Text style={{
+                    color: "#263238",
+                    fontFamily: "Poppins",
+                    fontSize: 13,
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: 24,
+                    letterSpacing: 0.13,
+                    paddingLeft: '9%',
+                    width: '92%'
+                }}>{item.address}</Text>
+            </View>
             <Svg
                 width={17}
                 height={17}

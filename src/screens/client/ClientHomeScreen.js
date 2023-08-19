@@ -31,7 +31,7 @@ export default function ClientHomeScreen({ navigation }) {
                 posted: new Date(item.createdAt),
                 // Simulate 5 day expiry
                 expiry: new Date((new Date(item.createdAt)).getTime() + 1000 * 60 * 60 * 24 * 15),
-            })).filter((item) => item.status === "pending")
+            })).filter((item) => item.status === "pending").sort((a, b) => b.posted - a.posted)
             setData(modifiedData)
             cb()
         }, () => { })
@@ -218,7 +218,8 @@ function Job({ item, navigation }) {
                     fontWeight: 400,
                     paddingTop: '2%',
                     letterSpacing: 0.13,
-                    paddingLeft: '10%'
+                    paddingLeft: '10%',
+                    width: '90%'
                 }}>{item.location}</Text>
             </View>
             <View style={styles.iconLabelGroup}>

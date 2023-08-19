@@ -32,7 +32,7 @@ export default function ReviewHireScreen({ navigation, route }) {
     return (
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: '4%' }} >
-                <Image style={{ alignSelf: "center", width: 138, height: 138 }} source={require('../../../assets/Ellipse11392-removebg-preview.png')} />
+                <Image style={{ alignSelf: "center", width: 138, height: 138 }} source={applicantInfo.profilePic} />
 
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingTop: "8%" }}>{applicantInfo.name}</Text>
                 <Text style={{ paddingTop: "8%", fontSize: 20, fontWeight: "500" }}>{data.title}</Text>

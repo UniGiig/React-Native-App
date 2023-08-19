@@ -28,3 +28,6 @@ credentials
 *.app
 build-*.tar.gz
 assets/app
+
+.idea/
+.env

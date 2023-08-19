@@ -4,6 +4,8 @@ import Svg, { Path, G, Rect, Circle, Defs, Ellipse, LinearGradient, Stop } from 
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
+import { Image } from "react-native";
+import constants from "../../constants/constants";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -16,6 +18,7 @@ export default function ApplicantsScreen({ navigation, route }) {
                     ...item,
                     name: item.userId.firstName,
                     aboutMe: item.userId.aboutYourSelf,
+                    profilePicture: item?.userId?.profilePicture ? {uri: item.userId.profilePicture} : constants.defaultProfilePic,
                 }
             })
 
@@ -29,35 +32,8 @@ export default function ApplicantsScreen({ navigation, route }) {
 
     return (
         <>
-            <View>
-                <Svg
-                    width={35}
-                    height={35}
-                    viewBox="0 0 35 35"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "8%", marginTop: "10%" }}
-                >
-                    <Rect x={0.5} y={0.5} width={34} height={34} rx={17} stroke="#000" />
-                </Svg>
-                <Svg
-                    width={22}
-                    height={21}
-                    viewBox="0 0 22 21"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ position: "absolute", left: "9.3%", top: "63%" }}
-                >
-                    <Path
-                        d="M14.123 5.25l-5.25 5.25 5.25 5.25"
-                        stroke="#000"
-                        strokeWidth={2}
-                    />
-                </Svg>
-            </View>
-
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, marginLeft: "31%", marginTop: "-8%" }}>Help Me to Arrange...</Text>
-            <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, marginLeft: "29%", marginTop: "4%" }}>{data.length} students are interested</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, alignSelf: 'center' }}>Help Me to Arrange...</Text>
+            <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, alignSelf: 'center', marginTop: "4%" }}>{data.length} students are interested</Text>
 
             <FlatList
                 renderItem={({ item }) => <Job item={item} navigation={navigation} token={token} />}
@@ -70,72 +46,39 @@ export default function ApplicantsScreen({ navigation, route }) {
 
 function Job({ item, navigation, token }) {
     const hireStudent = () => {
-        // boringApiPostRequest({
-        //     endPoint: endpoints.client.hireStudent,
-        //     data: {
-        //         gigId: item.gigId,
-        //         applicantId: item.userId.id
-        //     },
-        //     failure: e => {},
-        //     success: () => {
-        //         console.log(item._id)
-                
-        //     },
-        //     token
-        // })
-        // console.log(item.gigId)
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
             applicantId: item.userId.id,
             applicantInfo: {
                 name: item.name,
-                profilePic: item.userId.profilePic,
+                profilePic: item.profilePicture,
             }
         })
     }
 
     return (
-        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 261, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-
-            <Svg
-                width={67}
-                height={68}
-                viewBox="0 0 68 68"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-67%", marginTop: "3%" }}
-            >
-                <Ellipse
-                    cx={34}
-                    cy={34}
-                    rx={33.5}
-                    ry={34}
-                    fill="url(#paint0_linear_379_1906)"
+        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', alignSelf: 'flex-start', marginTop: '5%'}}>
+                <Image 
+                    style={{
+                        alignSelf: "flex-start",
+                        marginLeft: '8%',
+                    }}
+                    width={67}
+                    height={68}
+                    source={item.profilePicture}
                 />
-                <Defs>
-                    <LinearGradient
-                        id="paint0_linear_379_1906"
-                        x1={0.5}
-                        y1={16.7836}
-                        x2={67.5185}
-                        y2={18.1927}
-                        gradientUnits="userSpaceOnUse"
-                    >
-                        <Stop stopColor="#F26647" />
-                        <Stop offset={1} stopColor="#E91B1B" />
-                    </LinearGradient>
-                </Defs>
-            </Svg>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "-20%", marginTop: "-13%" }}>{item.name}</Text>
-
+                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "8%"}}>{item.name}</Text>
+            </View>
             <Pressable onPress={() => navigation.navigate("Inbox Stack", {
                 screen: "Chat",
                 params: {
                     gigId: item.gigId,
                     userId: item.userId,
                     userName: item.name
-                }
+                },
+                initial: false
             })}>
                 <Svg
                     width={70}

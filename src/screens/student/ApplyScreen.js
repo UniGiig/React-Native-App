@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Text, View, Pressable, Image, ScrollView } from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
@@ -19,7 +18,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
         updateData()
     }, [data])
 
-
     return (
         <ScrollView>
             <View style={{ marginLeft: 20, marginRight: 20 }}>
@@ -37,9 +35,8 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                     </View >
                     <View style={{ flexDirection: "row", marginRight: 20, fontSize: 16, marginTop: 20, justifyContent: "space-between", marginLeft: 10 }}>
                         <Text style={{ color: 'red', fontSize: 16, fontWeight: 700 }}>${item.price}/hr</Text>
-                        {/* <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(), new Date(item.dateTime))}</Text> */}
                         <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime))}</Text>
-                        <Text style={{ fontSize: 16, fontWeight: 700 }}>{item.userData?.firstName || "Name"}</Text>
+                        <Text style={{ fontSize: 16, fontWeight: 700 }}>{item.userData?.firstName || item.userId?.firstName  || "Name"}</Text>
                     </View>
 
 

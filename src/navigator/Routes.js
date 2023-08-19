@@ -4,7 +4,6 @@ import { useReduxDevToolsExtension } from "@react-navigation/devtools"
 import { useCallback, useEffect, useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import ClientInboxStack from '../screens/client/inbox/InboxStack';
-import SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
@@ -24,10 +23,11 @@ import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
 import ClientMyGigsStack from '../screens/client/ClientMyGigsStack';
 import ClientHomeStack from '../screens/client/ClientHomeStack';
 import StudentMyGigsScreen from '../screens/student/MyGigsScreen';
+import SettingsStack from '../screens/settings/SettingsStack';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
-const TopTobs = createMaterialTopTabNavigator();
+const TopTabs = createMaterialTopTabNavigator();
 
 SplashScreen.preventAutoHideAsync()
 
@@ -132,7 +132,10 @@ export default function Routes() {
                                 title: "Inbox",
                                 headerShown: false
                             }}/>
-                            <Tab.Screen name="Settings" component={SettingsScreen} />
+                            <Tab.Screen name="Settings Stack" component={SettingsStack} options={{
+                                title: "Settings",
+                                headerShown: false
+                            }} />
                         </Tab.Navigator>
                     ) : (
                         <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
@@ -158,7 +161,10 @@ export default function Routes() {
                                 title: "Inbox",
                                 headerShown: false
                             }} />
-                            <Tab.Screen name="Settings" component={SettingsScreen} />
+                            <Tab.Screen name="Settings Stack" component={SettingsStack} options={{
+                                title: "Settings",
+                                headerShown: false
+                            }} />
                         </Tab.Navigator>
                     )
                 }
@@ -168,6 +174,7 @@ export default function Routes() {
 }
 
 function iconSetup(route, focused, color, size) {
+    let Component, icon;
     switch (route.name) {
         case "Home":
         case "Home Stack":

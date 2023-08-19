@@ -24,16 +24,16 @@ export const postScreenSlice = createSlice({
         updateGigInfo: (state, action) => {
             state.title = action.payload.title
             state.description = action.payload.description
-            state.dateTimeFlexible = action.payload.dateTimeFlexible ? true : false
+            state.dateTimeFlexible = !!action.payload.dateTimeFlexible
             state.startDate = JSON.parse(action.payload.startDate)
             state.endDate = JSON.parse(action.payload.endDate)
             state.recurring = action.payload.recurring
             state.price = Number(action.payload.price)
             state.address = action.payload.address || ""
             // Boolean fixing
-            state.priceNegotiable = action.payload.priceNegotiable ? true : false
-            state.showNumber = action.payload.showNumber ? true : false
-            state.showAddress = action.payload.showAddress ? true : false
+            state.priceNegotiable = !!action.payload.priceNegotiable
+            state.showNumber = !!action.payload.showNumber
+            state.showAddress = !!action.payload.showAddress
         }
     }
 })

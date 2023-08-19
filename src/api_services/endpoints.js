@@ -13,14 +13,15 @@ export const endpoints = {
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
-        applied: '/studentGig/student/mine'
+        applied: '/studentGig/student/mine',
     },
     client: {
         myGigs: "/gig/mine",
         modifiedMyGigs: "/studentGig/client/mine",
         applicants: "/studentGig/applicants?gigId=",
         // badApplicants: "/studentGig/mine",
-        hireStudent: "/gig/hire"
+        hireStudent: "/gig/hire",
+        applicantInfo: (gigId, studentId) => `/studentGig/applicant?gigId=${gigId}&studentId=${studentId}`,
     },
     auth: {
         student: {
@@ -30,7 +31,8 @@ export const endpoints = {
         }
     },
     shared: {
-
+        uploadProfilePic: '/user/profilePic',
+        profileInfo: '/user/profileInfo',
     }
 }
 

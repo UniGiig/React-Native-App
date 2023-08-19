@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../constants/constants";
+import { subtractDateAndFormat } from "../../utils/date";
 
 export default function HomeScreen({ navigation, route }) {
     const userDataSelector = createSelector([
@@ -39,7 +40,7 @@ export default function HomeScreen({ navigation, route }) {
                 return {
                     ...item,
                     date: new Date(item.dateTime),
-                    duration: "02 hours"
+                    duration: subtractDateAndFormat(new Date(item.dateTime), new Date(item.endDateTime)),
                 }
             }).reverse()
             setData(newData)

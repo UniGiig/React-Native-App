@@ -99,7 +99,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                         }))
                     }}
                 >
-                    <Text style={{ fontSize: 25, alignItems: "center" }}>Post</Text>
+                    <Text style={{ fontSize: 25, alignItems: "center", color: "white" }}>Post</Text>
                 </Pressable>
             </View>
         </ScrollView>

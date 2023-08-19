@@ -47,7 +47,8 @@
             [
                 "expo-image-picker",
                 {
-                    "photosPermission": "Upload your profile picture, and add pictures of your gigs."
+                    "photosPermission": "Upload your profile picture, and add pictures of your gigs.",
+                    "cameraPermission": "Upload your profile picture, and add pictures of your gigs."
                 }
             ],
             [

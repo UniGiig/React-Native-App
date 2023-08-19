@@ -1,11 +1,13 @@
-import { Text, TextInput, View, Image, ScrollView, FlatList, TouchableOpacity, Pressable } from "react-native";
+import { Text, TextInput, View, FlatList } from "react-native";
 import { useEffect, useState } from 'react';
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
 import firestore from '@react-native-firebase/firestore';
-import apis from "../../api_services/apis"
+import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import Job from "../../components/InboxJob";
+import { subtractDateAndFormat } from "../../utils/date";
+import constants from "../../constants/constants";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
@@ -19,15 +21,19 @@ export default function InboxScreen({ navigation }) {
         const newTmp = docs.docs.map(async doc => {
             const chatNum = (await doc.ref.collection("chats").count().get()).data().count
             console.log(chatNum);
+            let item;
             if (chatNum > 0) {
-                const latestMessage = await doc.ref.collection("chats").orderBy("createdAt", "asc").limit(1).get()
+                const latestMessage = (await doc.ref.collection("chats").orderBy("createdAt", "desc").limit(1).get()).docs[0]
                 const gig = await apis.getApiCallPromise(endpoints.gigInfo, doc.data().gigId, token)
+                const messagePostDate = latestMessage.get("createdAt").toDate()
                 item = {
                     _id: doc.get("gigId"),
-                    name: gig.data[0]?.userData?.name ?? 'name',
-                    duration: '3 hours',
-                    category: gig.data[0].category,
-                    description: latestMessage.docs[0].get("text")
+                    name: gig?.data[0]?.userId?.firstName ?? 'name',
+                    img: gig?.data[0]?.userId?.profilePicture ? {uri: gig?.data[0]?.userId?.profilePic} : constants.defaultProfilePic,
+                    durationDate: messagePostDate.getTime(),
+                    duration: subtractDateAndFormat(new Date(), messagePostDate),
+                    category: gig.data[0].title,
+                    description: latestMessage.get("text")
                 }
             } else {
                 item = false
@@ -37,7 +43,7 @@ export default function InboxScreen({ navigation }) {
         const countTmp = await Promise.all(newTmp)
         console.log(countTmp)
 
-        const newData = countTmp.filter(a=>(a ? true : false))
+        const newData = countTmp.filter(a=>(!!a)).sort((a, b)=>b.durationDate - a.durationDate)
         console.log(newData)
 
         setData(newData)

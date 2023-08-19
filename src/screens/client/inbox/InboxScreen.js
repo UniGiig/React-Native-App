@@ -6,6 +6,8 @@ import firestore from '@react-native-firebase/firestore';
 import apis from "../../../api_services/apis"
 import { endpoints } from "../../../api_services/endpoints";
 import Job from "../../../components/InboxJob";
+import { subtractDateAndFormat } from "../../../utils/date";
+import constants from "../../../constants/constants";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
@@ -30,13 +32,23 @@ export default function InboxScreen({ navigation }) {
             console.log(chatNum);
             if (chatNum > 0) {
                 const latestMessage = await doc.ref.collection("chats").orderBy("createdAt", "desc").limit(1).get()
-                const gig = await apis.getApiCallPromise(endpoints.gigInfo, doc.data().gigId, token)
+                let gig;
+                try {
+                    gig = (await apis.getApiCallPromise(endpoints.client.applicantInfo(doc.get("gigId"), doc.get("userId")), '', token)).data
+                } catch (error) {
+                    gig = {}
+                }
+                const messagePostDate = latestMessage.docs[0].get("createdAt").toDate()
+                console.log('gig');
+                console.log(gig);
                 item = {
                     _id: doc.get("gigId"),
                     id: doc.id,
-                    name: gig.data[0]?.userData?.name ?? 'name',
-                    duration: '3 hours',
-                    category: gig.data[0].category,
+                    name: gig?.userId?.firstName ?? "Error: This user has no name",
+                    img: gig?.userId?.profilePicture ? {uri: gig.userId.profilePicture} : constants.defaultProfilePic,
+                    durationDate: messagePostDate.getTime(),
+                    duration: subtractDateAndFormat(new Date(), messagePostDate),
+                    category: gig?.gigId?.title,
                     description: latestMessage.docs[0].get("text")
                 }
             } else {
@@ -45,9 +57,11 @@ export default function InboxScreen({ navigation }) {
             return item
         })
         const countTmp = await Promise.all(newTmp)
+        console.log('counttmp');
         console.log(countTmp)
 
-        const newData = countTmp.filter(a=>(a ? true : false))
+        const newData = countTmp.filter(a=>!!a).sort((a, b)=>b.durationDate - a.durationDate)
+        console.log('newdata');
         console.log(newData)
 
         setData(newData)
