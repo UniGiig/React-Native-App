@@ -6,10 +6,7 @@ export default function Job({ data, navigation, userId }) {
         <Pressable style={{ width: "70%", borderRadius: 10, backgroundColor: "#FFF", flexDirection: "row", marginVertical: 5, padding: 3 }} onPress={() => {
                 navigation.navigate("Chat", {
                     gigId: data._id,
-                    userId,
-                    // TODO: Make these lines accurate
-                    userName: data.name,
-                    gigTitle: data.category
+                    userId
                 })
             }}>
             <View style={{alignSelf: "flex-start", marginTop: "2%", marginLeft: "2%",}}>

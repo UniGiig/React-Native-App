@@ -10,13 +10,31 @@ import { apply, validateUserSetup } from "../utils/handleSetup";
 
 
 export default function ChatScreen({ navigation, route }) {
+    console.log(route.params);
     const gigId = route?.params?.gigId;
-    const userName = route?.params?.userName || "Cody Fisher";
-    const gigTitle = route?.params?.gigTitle || "Category Gig";
+    // const userName = route?.params?.userName || "Cody Fisher";
+    // const gigTitle = route?.params?.gigTitle || "Category Gig";
     const authData = useSelector(state => state.auth)
     const currentUserId = useSelector(state => state.auth.tokenData._id)
-    // On client side where the paht is defiend by the student we will have to specify a custom path
-    const userId = route?.params?.userId || currentUserId;
+
+    const gigTitleClient = useSelector(state => state.clientData.items?.[gigId]?.title)
+    const userNames = useSelector(state => state.clientData.applicants?.[gigId])
+
+    let userId;
+    let userName;
+    let gigTitle;
+    if (authData.isClient) {
+        userId = route?.params?.userId;
+        console.log('x');
+        console.log(userNames);
+        console.log(userId);
+        userName = userNames?.find(user => user._id == userId)?.firstName || "Cody Fisher"
+        gigTitle = gigTitleClient || "Category Gig"
+    } else {
+        userId = currentUserId;
+        userName = route?.params?.userName || "Cody Fisher";
+        gigTitle = route?.params?.gigTitle || "Category Gig";
+    }
 
     const baseChatId = (gigId && userId) ? `${gigId}|${userId}` : null;
     const baseDoc = baseChatId && firestore().collection('chats').doc(baseChatId)

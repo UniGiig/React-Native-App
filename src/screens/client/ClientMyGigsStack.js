@@ -11,7 +11,7 @@ export default function ClientMyGigsStack() {
         <Stack.Navigator>
             <Stack.Screen name="MyGigs" component={MyGigs} />
             <Stack.Screen name="ViewGigClient" component={ViewGigClient} />
-            <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+            <Stack.Screen name="Profile Screen" component={ProfileScreen} />
             <Stack.Screen name="Applicants" component={ApplicantsScreen} />
         </Stack.Navigator>
     )

@@ -8,10 +8,6 @@ import { logout } from '../../../redux/reducers/authReducer';
 
 // TODO: Create a good method for signing in the client and evaluate usefullness of Firebase auth API vs. other options
 export default function AuthScreen({navigation}) {
-    // // If a user decides to ever "go back", completely reset the auth state.
-    // const dispatch = useDispatch()
-    // dispatch(logout())
-
     return (
         <KeyboardAvoidingView behavior="padding" enabled style={styles.view}>
             <StatusBar style="auto" />

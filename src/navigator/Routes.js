@@ -22,7 +22,7 @@ import ClientSignUp1Screen from '../screens/auth/client/SignUp2Screen';
 import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
 import ClientMyGigsStack from '../screens/client/ClientMyGigsStack';
 import ClientHomeStack from '../screens/client/ClientHomeStack';
-import StudentMyGigsScreen from '../screens/student/MyGigsScreen';
+import StudentMyGigsStack from '../screens/student/MyGigsStack';
 import SettingsStack from '../screens/settings/SettingsStack';
 
 const Tab = createBottomTabNavigator();
@@ -127,7 +127,10 @@ export default function Routes() {
                                 title: "Home",
                                 headerShown: false
                             }} /> 
-                            <Tab.Screen name="Gigs" component={StudentMyGigsScreen} />
+                            <Tab.Screen name="Gigs Stack" component={StudentMyGigsStack}  options={{
+                                title: "Gigs",
+                                headerShown: false
+                            }}  />
                             <Tab.Screen name="Inbox Stack" component={StudentInboxStack} options={{
                                 title: "Inbox",
                                 headerShown: false
@@ -182,6 +185,7 @@ function iconSetup(route, focused, color, size) {
             icon = "home"
             break;
         case "Gigs":
+        case "Gigs Stack":
         case "My Gigs Stack":
             Component = FontAwesome5
             icon = "tasks"

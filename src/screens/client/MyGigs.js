@@ -4,39 +4,59 @@ import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient
 import apis from "../../api_services/apis";
 import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
-import { subtractDateAndFormat } from "../../utils/date";
+import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../utils/date";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
+import { updateApplicants, updateApplicantsIfNecessary, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
-    const token = useSelector(state => state.auth.token)
+    // const token = useSelector(state => state.auth.token)
     const [refreshing, setRefreshing] = useState(false)
+    const list = useSelector(state => state.clientData.items)
+    const applicants = useSelector(state => state.clientData.applicants)
+    const dispatch = useDispatch()
+
+    // const tmpData = [];
+
+    /*for (const item of Object.values(list)) {
+        console.log('x');
+        console.log(item);
+        console.log(applicants?.[item._id]?.[0]);
+        tmpData.push({
+            ...item,
+            userId: applicants?.[item._id]?.[0],
+            date: new Date(item.dateTime),
+            description: item.title,
+            posted: new Date(item.createdAt),
+            expiry: new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15),
+            profilePic: (applicants?.[item?._id]?.[0]?.profilePicture) ? { uri: applicants[item._id][0]?.profilePicture } : constants.defaultProfilePic,
+            duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
+            name: applicants?.[item._id]?.[0]?.firstName + " " + applicants?.[item._id]?.[0]?.lastName,
+        })
+    }*/
+    const tmpData = Object.values(list).map(item => ({
+        ...item,
+        userId: applicants?.[item._id]?.[0],
+        date: new Date(item.dateTime),
+        description: item.title,
+        posted: new Date(item.createdAt),
+        expiry: new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15),
+        profilePic: (applicants?.[item?._id]?.[0]?.profilePicture) ? { uri: applicants[item._id][0]?.profilePicture } : constants.defaultProfilePic,
+        duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
+        name: applicants?.[item._id]?.[0]?.firstName + " " + applicants?.[item._id]?.[0]?.lastName,
+    }))
+    const filteredData = tmpData.filter(item => item.status === selectedFilter.toLowerCase())
 
     const callApi = cb => {
-        const finish = cb || (() => {})
-        apis.getApiCall(endpoints.client.modifiedMyGigs, "",
-            token, data => {
-                setData(data.data.map((item) => ({
-                    ...item,
-                    ...item.gigId,
-                    userId: item.userId,
-                    date: new Date(item.gigId?.dateTime),
-                    description: item.gigId?.title,
-                    posted: new Date(item.gigId.createdAt),
-                    expiry: new Date(new Date(item.gigId.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15),
-                    profilePic: item?.userId?.profilePicture ? { uri: item.userId.profilePicture } : constants.defaultProfilePic,
-                })))
-                finish()
-            }, error => {
-                console.log(error);
-                finish()
-            })
+        const finish = cb || (() => { })
+        dispatch(updateGigsIfNecessary)
+        dispatch(updateApplicantsIfNecessary)
+        finish()
     }
 
     useEffect(() => {
         callApi()
-        setData(contents)
     }, [])
 
     const contents = [
@@ -67,10 +87,6 @@ export default function MyGigs({ navigation, route }) {
             address: "45 street XYZ, London"
         }
     ]
-
-    const [data, setData] = useState(contents)
-    const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
-    // const filteredData = data
 
     return (
         <>
@@ -120,7 +136,7 @@ export default function MyGigs({ navigation, route }) {
 
 function GigsScheduled({ data: contents, navigation }) {
     console.log('scheduled')
-    console.log(contents)
+    // console.log(contents)
     console.log(contents.userId);
 
     return (
@@ -135,7 +151,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     </Pressable>
 
                     <View style={{ flexDirection: 'row' }}>
-                        <Text style={{ fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(238, 65, 49, 1)" }}>
+                        <Text style={{ fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(238, 65, 49, 1)" }}>
                             ${contents.price}/hr
                         </Text>
 
@@ -144,16 +160,16 @@ function GigsScheduled({ data: contents, navigation }) {
                         </Text>
                     </View>
                 </View>
-                <View style={{ marginTop: '3%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                        <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
-                    </Pressable>
-                    <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
-                            {contents.name}
-                        </Text>
-                    </Pressable>
-                </View>
+                <Pressable style={{ marginTop: '3%', width: '30%', alignItems: 'center' }} onPress={(e) => {
+                    navigation.navigate("Profile Screen", {
+                        userId: contents.userId._id
+                    })
+                }}>
+                    <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
+                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 20, letterSpacing: -0.078, textAlign: 'center' }}>
+                        {contents.name}
+                    </Text>
+                </Pressable>
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '9%' }}>
@@ -249,7 +265,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 }}>{contents.address}</Text>
 
             </View>
-            
+
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
                 <Pressable onPress={(e) => navigation.navigate("Inbox Stack", chat(contents._id, contents.userId._id, contents.title, contents.userId.firstName).data)}>
@@ -323,8 +339,19 @@ function GigsRequest({ data: item, navigation }) {
     console.log('request')
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <Text style={{ width: '80%', color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.description}</Text>
-            <View>
+            <Text style={{
+                color: "#000",
+                fontFamily: "Poppins",
+                fontSize: 15,
+                fontStyle: "normal",
+                fontWeight: 700,
+                lineHeight: 24,
+                letterSpacing: -0.09,
+                marginTop: "4.5%",
+                alignSelf: 'flex-start',
+                paddingLeft: '5.5%'
+            }}>{item.description}</Text>
+            {/* <View>
                 <Svg
                     width={60}
                     height={60}
@@ -355,7 +382,7 @@ function GigsRequest({ data: item, navigation }) {
                         <Path d="M8 3.453c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 9.297c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 15.14c.414 0 .75-.356.75-.796 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797z" />
                     </G>
                 </Svg>
-            </View>
+            </View> */}
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'center', marginTop: '5%', marginLeft: '4%' }}>
                 <Svg
                     width={19}
@@ -383,24 +410,37 @@ function GigsRequest({ data: item, navigation }) {
                     fontWeight: 400,
                     lineHeight: 24,
                     letterSpacing: 0.13,
-                    paddingLeft: '9%',
+                    paddingLeft: '5%',
                     width: '92%'
                 }}>{item.address}</Text>
             </View>
-            <Svg
-                width={17}
-                height={17}
-                viewBox="0 0 17 17"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-84%", marginTop: "2%" }}
-            >
-                <Path
-                    d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                    fill="#000"
-                />
-            </Svg>
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-23.5%", marginTop: "-7.5%" }}>Expires in {subtractDateAndFormat(item.expiry, new Date())}</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'center', marginLeft: '4%' }}>
+                <Svg
+                    width={17}
+                    height={17}
+                    viewBox="0 0 17 17"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <Path
+                        d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                        fill="#000"
+                    />
+                </Svg>
+                <Text style={{
+                    color: "#263238",
+                    fontFamily: "Poppins",
+                    fontSize: 13,
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: 34,
+                    letterSpacing: 0.13,
+                    width: '92%',
+                    paddingLeft: '5%'
+                }}>
+                    {subtractDateAndFormatNoNegative(item.expiry, new Date()) ? "Expires in" + subtractDateAndFormatNoNegative(item.expiry, new Date()) : "Expired"}
+                </Text>
+            </View>
             <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.11, marginLeft: "50%", marginBottom: "9.5%" }}>Posted {subtractDateAndFormat(new Date(), item.posted)} ago</Text>
             <View style={{ width: 342, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", marginTop: '-8.5%' }}>
                 <Svg
@@ -416,7 +456,7 @@ function GigsRequest({ data: item, navigation }) {
                         <Path d="M15.595 17.48a8.345 8.345 0 00-6.123 2.325l-.215.242v5.45a1.352 1.352 0 001.378 1.327h9.894a1.353 1.353 0 001.378-1.327v-5.433l-.207-.259a8.249 8.249 0 00-6.105-2.325z" />
                     </G>
                 </Svg>
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, marginLeft: "36%", marginTop: "-9.5%" }} onPress={() => navigation.navigate("Applicants", {gigId: item._id})}>View Applicants ({item.appliedUsers})</Text>
+                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, marginLeft: "36%", marginTop: "-9.5%" }} onPress={() => navigation.navigate("Applicants", { gigId: item._id })}>View Applicants ({item.appliedUsers})</Text>
             </View>
         </View>
     )
@@ -465,7 +505,7 @@ function GigsPast({ data: contents, navigation }) {
                         </Text>
                     </View>
                 </View>
-                <Pressable style={{ marginTop: '3%' }} onPress={() => navigation.navigate("ProfileScreen")}>
+                <Pressable style={{ marginTop: '3%' }} onPress={() => navigation.navigate("Profile Screen")}>
                     <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
 
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
@@ -523,7 +563,7 @@ function GigsPast({ data: contents, navigation }) {
 
             <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>
 
-            <Pressable 
+            <Pressable
                 style={{ width: '100%', paddingBottom: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}
                 onPress={() => navigation.navigate("Inbox Stack", {
                     screen: "Chat",
@@ -533,7 +573,7 @@ function GigsPast({ data: contents, navigation }) {
                     },
                     initial: false,
                 })}
-                >
+            >
 
                 <View>
                     <Svg

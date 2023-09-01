@@ -64,7 +64,7 @@ export default function AccountInfoScreen({ navigation }) {
             }} value={userData.aboutMe} />
 
             <Text style={styles.textStyle}>Email Address</Text>
-            <TextInput style={styles.textInput} placeholder="william53@gmail.com" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={email => {
+            <TextInput style={styles.textInput} placeholder="jsmith@example.com" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={email => {
                 setUserData({
                     ...userData,
                     email

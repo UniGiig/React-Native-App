@@ -129,7 +129,7 @@ function GigsScheduled({ data: contents, navigation }) {
 
             <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("ViewGigClient", { gigId: contents._id }) }}>
+                    <Pressable onPress={(e) => { navigation.navigate("View Gig", contents._id ) }}>
                         <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
                             {contents.description}
                         </Text>
@@ -145,16 +145,12 @@ function GigsScheduled({ data: contents, navigation }) {
                         </Text>
                     </View>
                 </View>
-                <View style={{ marginTop: '3%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                        <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
-                    </Pressable>
-                    <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
-                            {contents.name}
-                        </Text>
-                    </Pressable>
-                </View>
+                <Pressable onPress={(e) => { navigation.navigate("Profile Screen") }} style={{ marginTop: '3%' }}>
+                    <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
+                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
+                        {contents.name}
+                    </Text>
+                </Pressable>
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '9%' }}>
@@ -218,13 +214,14 @@ function GigsScheduled({ data: contents, navigation }) {
                 }}
             >{contents.date.toLocaleTimeString()}</Text>
 
+            <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '8%' }}>
+
             <Svg
                 width={19}
                 height={19}
                 viewBox="0 0 19 19"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-78%", marginTop: "2%" }}
             >
                 <Path
                     fillRule="evenodd"
@@ -234,7 +231,9 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-24.75%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '2%' }}>{contents.address}</Text>
+
+            </View>
 
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
@@ -347,7 +346,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                         </Text>
                     </View>
                 </View>
-                <Pressable style={{ marginTop: '3%', width: '30%', alignItems: 'center' }} onPress={() => navigation.navigate("ProfileScreen")}>
+                <Pressable style={{ marginTop: '3%', width: '30%', alignItems: 'center' }} onPress={() => navigation.navigate("Profile Screen")}>
                     <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
 
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>

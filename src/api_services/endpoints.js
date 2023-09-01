@@ -14,14 +14,18 @@ export const endpoints = {
     applyGig: "/studentGig/apply",
     student: {
         applied: '/studentGig/student/mine',
+        ratings: {
+            getAll: '/review?userId=',
+        }
     },
     client: {
         myGigs: "/gig/mine",
+        myGigsPage: (pageNo, limit) => `/gig/mine?pageNo=${pageNo}&limit=${limit}`,
         modifiedMyGigs: "/studentGig/client/mine",
         applicants: "/studentGig/applicants?gigId=",
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire",
-        applicantInfo: (gigId, studentId) => `/studentGig/applicant?gigId=${gigId}&studentId=${studentId}`,
+        applicantInfo: (/** @type {string} */ gigId, /** @type {string} */ studentId) => `/studentGig/applicant?gigId=${gigId}&studentId=${studentId}`,
     },
     auth: {
         student: {

@@ -25,6 +25,7 @@ export default function LoginScreen({ routes, navigation }) {
 
     const handleSubmit = e => {
         if (!isValid) {
+            setError(errors.credentials)
             return
         }
         dispatch(apiPostRequest({
@@ -77,7 +78,6 @@ export default function LoginScreen({ routes, navigation }) {
                 inputMode='text'
                 autoComplete='current-password'
             />
-            {!isValid && <Text>Invalid email. Email must be an edu email.</Text>}
             {error && <View style={{ flexDirection: "row", marginTop: 15 }}>
                 <Svg
                     width={22}

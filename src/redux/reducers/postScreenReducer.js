@@ -34,10 +34,11 @@ export const postScreenSlice = createSlice({
             state.priceNegotiable = !!action.payload.priceNegotiable
             state.showNumber = !!action.payload.showNumber
             state.showAddress = !!action.payload.showAddress
-        }
+        },
+        clearSlice: () => initialState
     }
 })
 
-export const { setCategory, updateGigInfo } = postScreenSlice.actions;
+export const { setCategory, updateGigInfo, clearSlice } = postScreenSlice.actions;
 
 export default postScreenSlice.reducer;

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { Animated, Pressable, Easing } from 'react-native';
 
-export default function TouchableOpacity({ children, onPress, ...props }) {
+export default function TouchableOpacityOld({ children, onPress, ...props }) {
     const fadeAnim = useRef(new Animated.Value(1)).current;
 
     const fadeIn = () => {
@@ -32,5 +32,18 @@ export default function TouchableOpacity({ children, onPress, ...props }) {
                 {children}
             </Pressable>
         </Animated.View>
+    )
+}
+
+export function TouchableOpacity({ children, style={}, ...props }) {
+    return (
+        <Pressable {...props} style={[
+            ...Array.from(style),
+            ({ pressed }) => ({
+                opacity: pressed && 0.2
+            })
+        ]}>
+            {children}
+        </Pressable>
     )
 }

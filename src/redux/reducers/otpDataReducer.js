@@ -21,29 +21,42 @@ export const otpDataSlice = createSlice({
         },
         enterEmail: (state, action) => {
             state.email = action.payload.toString().toLowerCase()
-        }
+        },
+        clearSlice: () => initialState
     }
 })
 
-export const { enterPhone, enterEmail } = otpDataSlice.actions
+export const { enterPhone, enterEmail, clearSlice } = otpDataSlice.actions
 
 export default otpDataSlice.reducer
 
 /**
+ * Success callback for the api call
  * 
- * @param {{
- * endPoint: String
- * data: any
- * failure: any
- * action: {
- * type: String
- * payload: any
- * } | function
- * success: any
- * }} param0 
- * @returns 
+ * @callback successCallback
+ * @param {Object} data
  */
-export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{} }) => (dispatch, getState) => {
+
+/**
+ * Failure callback for the api call
+ * 
+ * @callback failureCallback
+ * @param {String} formattedMessage
+ */
+
+/**
+ * Send an API Post request and then dispatch the action
+ * 
+ * @param {Object} param0
+ * @param {String} param0.endPoint
+ * @param {*} param0.data
+ * @param {failureCallback=} param0.failure
+ * @param {!(Object | Function)} param0.action The action to call -> if it's a function, it will be called with the data as a parameter
+ * @param {successCallback=} param0.success
+ * @param {Boolean=} param0.overrideFunc If true, the action will be called even if it's a function
+ * @returns {(dispatch: Function, getState: Function) => void} The thunk to dispatch
+ */
+export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{}, overrideFunc }) => (dispatch, getState) => {
     apis.postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
         (res)=>{
             console.log('good');
@@ -57,7 +70,7 @@ export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success
                 console.log('b');
                 const isFunc = ((typeof action) === 'function')
                 console.log(isFunc)
-                const updatedAction = isFunc ? action(res.data) : action
+                const updatedAction = isFunc && !overrideFunc ? action(res.data) : action
                 console.log(updatedAction);
 
                 updatedAction && dispatch(updatedAction)

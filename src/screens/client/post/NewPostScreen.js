@@ -1,34 +1,30 @@
+// /@ts-check
 import { useEffect, useState } from 'react';
-import { View, Text, TextInput, time, Pressable, Switch, StyleSheet, Image, Alert, KeyboardAvoidingView } from 'react-native';
+import { View, Text, TextInput, Pressable, Switch, StyleSheet, Image, Alert, KeyboardAvoidingView } from 'react-native';
 import { ScrollView } from 'react-native';
 import Svg, { G, Path } from "react-native-svg";
 import DateTimePicker from '@react-native-community/datetimepicker';
-import apis, { boringApiPostRequest } from '../../../api_services/apis.js';
-import { endpoints } from '../../../api_services/endpoints.js'
-import { fontSize, verticalScale, windowWidth ,moderateScale} from '../../../constants/responsive.js';
+import { fontSize, verticalScale, windowWidth, moderateScale } from '../../../constants/responsive.js';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { setCategory, updateGigInfo } from '../../../redux/reducers/postScreenReducer.js';
+import { updateGigInfo } from '../../../redux/reducers/postScreenReducer.js';
 import { useDispatch } from 'react-redux';
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from '../../../constants/constants.js';
 import * as Location from "expo-location";
 import { colors } from '../../../constants/colors.js';
-import { LinearGradient } from 'expo-linear-gradient';
-import { SharedStyles } from '../../SharedStyles.js';
 import Checkbox from 'expo-checkbox';
-import { router } from 'expo-router';
+
 export default function PostScreen({ navigation, route }) {
-    const [gigtitle, SetGigTitle] = useState('');
-    const [gigdescription, Setgigdescription] = useState('');
-    const [gigservice, Setgigservice] = useState('');
-    const [gigprice, SetgigPrice] = useState(0);
-    const [date, setDate] = useState(new Date())
+    const [gigTitle, setGigTitle] = useState('');
+    const [gigDescription, setGigDescription] = useState('');
+    const [gigService, setGigService] = useState('');
+    const [gigPrice, setGigPrice] = useState(0);
+    const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
     const [flexDate, setFlexDate] = useState(true)
     const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
     const [showNumber, setShowNumber] = useState(false)
     const [showAddress, setShowAddress] = useState(false)
-    const [enddate, setEndDate] = useState(new Date())
-    const [endtime, setEndTime] = useState(new Date())
+    const [endDate, setEndDate] = useState(new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
     const [address, setAddress] = useState(route?.params?.address || '')
 
     const [changes, setChanges] = useState(0)
@@ -70,91 +66,59 @@ export default function PostScreen({ navigation, route }) {
                 console.log('end api2')
 
                 console.log(response[0])
-                setAddress(response[0].name + ', ' + response[0].street + ', ' + response[0].city)
+                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
             }
         })()
     }, [location?.coords?.latitude, location?.coords?.longitude])
 
-
     return (
         <>
-
-
-            <ScrollView style={{ flex: 1, width: windowWidth, paddingHorizontal: moderateScale(30), backgroundColor: 'white' }}>
+            <ScrollView keyboardDismissMode='interactive' keyboardShouldPersistTaps='handled' automaticallyAdjustKeyboardInsets={true} style={{ flex: 1, width: windowWidth, paddingHorizontal: moderateScale(30), backgroundColor: 'white' }}>
 
                 <View style={{ flex: 1 }}>
                     {/* <Text style={{ color: "#263238", fontSize: 18, fontStyle: "normal", fontWeight: 600, lineHeight: 34, letterSpacing: 0.18 }}>Post a Gig</Text> */}
-                    <TextInput style={{ fontSize: fontSize(10), width: '100%', height: verticalScale(40), flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetGigTitle}></TextInput>
-                    <TextInput style={{ fontSize: fontSize(10), width: '100%', height: verticalScale(76), flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={Setgigdescription}></TextInput>
+                    <TextInput style={{ fontSize: fontSize(10), width: '100%', height: verticalScale(40), borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Gig Title" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={setGigTitle}></TextInput>
+                    <TextInput style={{ fontSize: fontSize(10), width: '100%', height: verticalScale(76), borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Gig Description" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={setGigDescription}></TextInput>
                     <View style={{ flexDirection: "row", width: "100%", justifyContent: "space-between", marginVertical: verticalScale(10) }}>
                         <Text style={{ color: '#000000', fontSize: 13, fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13 }}>Flexible with Date and Time </Text>
                         <Switch
-
                             value={flexDate}
                             onValueChange={() => setFlexDate(!flexDate)}
-
                         />
                     </View>
 
-                    {/* <Image source={require('../../Group1171276720.png')} style={{width:47,height:27,flexShrink:0}}  /> */}
                     <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: verticalScale(10) }}>
-                        <Text style={{ fontSize: fontSize(12), fontWeight: 200 }}>Start Time</Text>
-                        {/* <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Poppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Date/Time <AntDesign name="calendar" size={24} color="#F26647" /></Text>
-                 <Text style={{color:"rgba(0,0,0,0.45",fontSize:13,fontFamily:"Pxoppins",fontStyle:"normal",fontWeight:500,lineHeight:34,letterSpacing:0.13}}>Choose Time <AntDesign name="calendar" size={24} color="#F26647" /></Text> */}
+                        <Text style={{ fontSize: fontSize(12), fontWeight: '300', alignSelf: 'center' }}>Start Time</Text>
 
-                        {Platform.OS == 'android' ?
-                            (<>
-                                <DateTimePicker
-                                minimumDate={new Date()}
-                                    mode="date"
-                                    value={date}
-                                    onChange={(event, date) => setDate(date)}
-                                />
-                                <DateTimePicker
-                                
-                                    mode="time"
-                                    value={time}
-                                    onChange={(event, time) => setTime(time)}
-                                />
-                            </>)
-                            : (
-                                <DateTimePicker
-                                minimumDate={new Date()}
-                                    mode="datetime"
-                                    value={date}
-                                    onChange={(event, date) => setDate(date)}
-                                />
-                            )
-                        }
+                        <DateTimePicker
+                            minimumDate={new Date()}
+                            mode="date"
+                            value={date}
+                            onChange={(event, newDate) => setDate(newDate)}
+                        />
+                        <DateTimePicker
+                            minimumDate={new Date()}
+                            mode="time"
+                            value={date}
+                            // Can be simplified a bit, but this works and is a clean
+                            onChange={(event, time) => setDate(new Date(new Date(date.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                        />
                     </View>
                     <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: verticalScale(10) }}>
-                    <Text style={{ fontSize: fontSize(12), fontWeight: 200 }}>End Time</Text>
-                        {Platform.OS == 'android' ?
-                            (<>
-                                <DateTimePicker
-  minimumDate={new Date(date)}
-                                    mode="date"
-                                    value={enddate}
-                                    onChange={(event, enddate) => setEndDate(enddate)}
-                                />
-                                <DateTimePicker
-                                    mode="time"
-                                    value={time}
-                                    onChange={(event, endtime) => setEndTime(endtime)}
-                                />
-                            </>)
-                            : (<>
-                                <DateTimePicker
-  minimumDate={new Date(date)}
-                                    mode="datetime"
-                                    value={date}
-                                    onChange={(event, enddate) => setEndDate(enddate)}
-                                />
-                            </>)
-                        }
-
-
-
+                        <Text style={{ fontSize: fontSize(12), fontWeight: '300', alignSelf: 'center' }}>End Time</Text>
+                        <DateTimePicker
+                            minimumDate={date}
+                            mode="date"
+                            value={endDate}
+                            onChange={(event, newEndDate) => setEndDate(newEndDate)}
+                        />
+                        <DateTimePicker
+                            minimumDate={date}
+                            mode="time"
+                            value={endDate}
+                            // Can be simplified a bit, but this works and is a clean
+                            onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                        />
                     </View>
 
                     <DropDownPicker
@@ -168,10 +132,9 @@ export default function PostScreen({ navigation, route }) {
                         style={{ width: "100%%", height: 45, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, alignSelf: 'center' }}
                         containerStyle={{ width: "100%" }}
                     />
-                    <TextInput style={{ width: 332, height: 53, flexShrink: 0, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingTop: 15 }} placeholder="Price $" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={SetgigPrice}></TextInput>
+                    <TextInput style={{ width: 332, height: 53, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 15, paddingLeft: 15, paddingVertical: 5 }} placeholder="Hourly Price" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={setGigPrice} inputMode='decimal' />
                     <View style={{ width: '50%', flexDirection: "row", justifyContent: "flex-start", marginTop: verticalScale(20), alignItems: "center" }}>
                         <Text style={{ color: "#000", fontSize: fontSize(12), fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13 }}>Price Negotiable </Text>
-
                         <Checkbox
 
                             value={isPriceNegotiable}
@@ -181,29 +144,25 @@ export default function PostScreen({ navigation, route }) {
                     </View>
 
                     <View style={styles.switches}>
-                        <Text style={{ color: "#000", fontSize: fontSize(12), fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13, }}>Show my number </Text>
+                        <Text style={{ color: "#000", fontSize: fontSize(12), fontStyle: "normal", fontWeight: '500', lineHeight: 34, letterSpacing: 0.13, }}>Show my number </Text>
                         <Switch
                             value={showNumber}
                             onValueChange={() => setShowNumber(!showNumber)}
-                        // style={{alignSelf: 'flex-end'}}
                         />
                     </View>
 
 
                     <View style={styles.switches}>
-                        <Text style={{ color: "#000", fontSize: fontSize(12), fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13 }}>Show Gig Address </Text>
-
-
-
+                        <Text style={{ color: "#000", fontSize: fontSize(12), fontStyle: "normal", fontWeight: '500', lineHeight: 34, letterSpacing: 0.13 }}>Show Gig Address </Text>
 
                         <Switch
                             value={showAddress}
-                            xP onValueChange={() => setShowAddress(!showAddress)}
+                            onValueChange={() => setShowAddress(!showAddress)}
                         />
                     </View>
 
                     {showAddress &&
-                        <View style={{ paddingTop:verticalScale(3),borderWidth:1,borderRadius:moderateScale(10),borderColor:colors.BLACK,alignItems:'center',justifyContent: "center", width: undefined,alignSelf:'stretch',marginTop:verticalScale(20), flexDirection: 'row'}}>
+                        <View style={{ paddingTop: verticalScale(3), borderWidth: 1, borderRadius: moderateScale(10), borderColor: colors.BLACK, alignItems: 'center', justifyContent: "center", width: undefined, alignSelf: 'stretch', marginTop: verticalScale(20), flexDirection: 'row' }}>
                             <GooglePlacesAutocomplete
                                 enablePoweredByContainer={true}
                                 query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
@@ -211,7 +170,7 @@ export default function PostScreen({ navigation, route }) {
                                     setAddress(data.description)
                                     console.log(data)
                                 }}
-                                
+
                                 placeholder={"Address"} // text input placeholder attribute goes here
                                 textInputProps={{
                                     value: address,
@@ -220,7 +179,7 @@ export default function PostScreen({ navigation, route }) {
                                         console.log(newAddress)
                                         console.log(address)
                                         changes > 0 && setAddress(newAddress)
-                                        setChanges(c => c+1)
+                                        setChanges(c => c + 1)
                                     }
                                 }}
                             />
@@ -253,19 +212,12 @@ export default function PostScreen({ navigation, route }) {
                             </Svg>
                         </View>
                     }
-                    {/* <View style={{lexDirection:"row",justifyContent:"center"}}>
-            <Image style={{alignSelf:"center",marginTop:50}}source={require('../../bxs_user.png')}  />
-            <Image style={{position:"relative",alignSelf:"center",bottom:20,right:-20}}source={require('../../flat-color-icons_plus.png')}  />
-
-            </View> */}
                     <Pressable
                         style={{
-
                             paddingTop: 15,
-                            width: 319,
+                            width: '80%',
                             height: 58,
                             backgroundColor: '#F26647',
-                            //alignContent:"center",
                             alignSelf: 'center',
                             alignItems: 'center',
                             borderRadius: 11,
@@ -273,40 +225,28 @@ export default function PostScreen({ navigation, route }) {
                             marginBottom: 25,
                         }}
                         onPress={() => {
-
-
-                            if (!gigtitle || !gigprice || !gigdescription) {
+                            if (!(gigTitle && gigPrice && gigDescription && (!showAddress || address))) {
                                 Alert.alert("One or more required fields are missing");
-
-                            }
-                            else {
-                                navigation.navigate('Review Post')
+                                return
                             }
                             dispatch(updateGigInfo({
-                                title: gigtitle,
-                                description: gigdescription,
+                                title: gigTitle,
+                                description: gigDescription,
                                 dateTimeFlexible: flexDate,
                                 startDate: JSON.stringify(date),
-                                endDate: JSON.stringify(enddate),
-                                recurring: "",
-                                price: gigprice,
+                                endDate: JSON.stringify(endDate),
+                                recurring: value,
+                                price: gigPrice,
                                 priceNegotiable: isPriceNegotiable,
                                 showNumber: showNumber,
                                 showAddress: showAddress,
+                                address
                             }))
-
-
-                            // navigation.navigate('Review Post')
-
-
-
-                            // navigation.navigate('Review Post')
+                            navigation.navigate('Review Post')
                         }}
-
                     >
-                        <Text style={{ fontSize: 25, alignItems: "center" }} >Next</Text>
+                        <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF" }} >Next</Text>
                     </Pressable>
-
                 </View>
             </ScrollView>
         </>

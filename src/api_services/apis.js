@@ -64,14 +64,14 @@ const postApiCall = (
  * @param endPoint
  * @param paramsData
  * @param successCallback
- * @param errorCallBack
+ * @param {function} [errorCallBack]
  */
 const getApiCall = (
     endPoint,
     paramsData,
     token,
     successCallback,
-    errorCallBack
+    errorCallBack = () => {}
 ) => {
         console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint + paramsData);
         networkBuilder.axiosInstance

@@ -14,27 +14,27 @@ import { useDispatch, useSelector } from 'react-redux';
 import apis, { boringApiPostRequest } from '../../api_services/apis';
 import { endpoints } from '../../api_services/endpoints';
 import { subtractDateAndFormat } from '../../utils/date';
+import constants from '../../constants/constants';
 
 
 export default function ReviewHireScreen({ navigation, route }) {
-    const { gigId, applicantId, applicantInfo } = route.params
+    const { gigId, applicantId } = route.params
     const token = useSelector(state => state.auth.token);
-
-    const [data, setData] = useState({})
     const [error, setError] = useState(false)
 
-    useEffect(() => {
-        apis.getApiCall(endpoints.gigInfo, gigId, token, data => {
-            setData(data?.data[0] || [])
-        }, setError)
-    }, [gigId])
+    const allApplicants = useSelector(state => state.clientData.applicants[gigId])
+    const gigInfo = useSelector(state => state.clientData.items[gigId])
+
+    const applicantInfo = allApplicants.find(applicant => applicant._id === applicantId)
+
+    const data = gigInfo
 
     return (
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: '4%' }} >
-                <Image style={{ alignSelf: "center", width: 138, height: 138 }} source={applicantInfo.profilePic} />
+                <Image style={{ alignSelf: "center", width: 138, height: 138 }} source={applicantInfo.profilePicture ? {uri: applicantInfo.profilePicture} : constants.defaultProfilePic} />
 
-                <Text style={{ fontSize: 17, fontWeight: 'bold', paddingTop: "8%" }}>{applicantInfo.name}</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', paddingTop: "8%" }}>{applicantInfo.firstName}</Text>
                 <Text style={{ paddingTop: "8%", fontSize: 20, fontWeight: "500" }}>{data.title}</Text>
 
                 <View style={{ alignSelf: "flex-start", fontSize: 20, justifyContent: "space-between", marginVertical: '2%' }}>

@@ -1,5 +1,5 @@
 import { Text, TextInput, View, Platform, StyleSheet, FlatList, Alert } from "react-native";
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Svg, { Path, G } from "react-native-svg"
 import Job from "../../components/Job";
 import apis from "../../api_services/apis";
@@ -9,6 +9,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../constants/constants";
 import { subtractDateAndFormat } from "../../utils/date";
+import * as Location from "expo-location";
 
 export default function HomeScreen({ navigation, route }) {
     const userDataSelector = createSelector([
@@ -35,30 +36,71 @@ export default function HomeScreen({ navigation, route }) {
     const loadData = async cb => {
         apis.getApiCall(endpoints.studentHomePageData, '', token, data => {
             console.log(data.data)
-            const newData = data.data.map(item => {
-
-                return {
-                    ...item,
-                    date: new Date(item.dateTime),
-                    duration: subtractDateAndFormat(new Date(item.dateTime), new Date(item.endDateTime)),
-                }
-            }).reverse()
+            const newData = data.data.map(item => ({
+                ...item,
+                date: new Date(item.dateTime),
+                duration: subtractDateAndFormat(new Date(item.dateTime), new Date(item.endDateTime)),
+            })).reverse()
             setData(newData)
             cb()
         }, cb)
     }
 
+    const [location, setLocation] = useState(null);
     const [address, setAddress] = useState("")
 
     useEffect(() => {
-        loadData(() => { })
+        loadData(e=>e)
     }, [token])
+
+    useEffect(() => {
+        (async () => {
+            // const permission = await Location.getForegroundPermissionsAsync()
+            const permission = await Location.requestForegroundPermissionsAsync()
+            if (!permission.granted) {
+                // Don't ask for permissions on screen navigation.
+                return
+            }
+            const location = await Location.getCurrentPositionAsync({});
+            setLocation(location)
+        })()
+    }, [])
+
+    useEffect(() => {
+        (async () => {
+            if (location?.coords) {
+                const { coords } = location
+                console.log(location);
+
+                // It's free, but it's slow
+                const response = await Location.reverseGeocodeAsync(coords)
+                console.log(response);
+                console.log('end api2')
+
+                console.log(response[0])
+                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
+            }
+        })()
+    }, [location?.coords?.latitude, location?.coords?.longitude])
+
+    const getCurrentLocation = async () => {
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== "granted") {
+            setErrorMsg("Permission to access location was denied");
+            return;
+        }
+
+        let location = await Location.getCurrentPositionAsync({});
+        setLocation(location);
+        console.log("1");
+        console.log(JSON.stringify(location))
+    }
 
     return (
         <FlatList
             data={DATA}
             renderItem={({ item }) => <Job data={item} userData={userData} navigation={navigation} />}
-            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} />}
+            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} getCurrentLocation={getCurrentLocation} />}
             onRefresh={() => {
                 setRefreshing(true)
                 loadData(() => setRefreshing(false))
@@ -68,7 +110,7 @@ export default function HomeScreen({ navigation, route }) {
     )
 }
 
-export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress }) {
+export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress, getCurrentLocation }) {
     return (
         <>
             <View style={{ flexDirection: 'row' }}>
@@ -83,6 +125,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                         padding: "2%",
                         margin: "3%"
                     }}
+                    onPress={getCurrentLocation}
                 >
                     <G fill="#000" fillOpacity={0.73}>
                         <Path d="M12 20.25c-4.55 0-8.25-3.7-8.25-8.25S7.45 3.75 12 3.75s8.25 3.7 8.25 8.25-3.7 8.25-8.25 8.25zm0-15c-3.72 0-6.75 3.03-6.75 6.75s3.03 6.75 6.75 6.75 6.75-3.03 6.75-6.75S15.72 5.25 12 5.25z" />

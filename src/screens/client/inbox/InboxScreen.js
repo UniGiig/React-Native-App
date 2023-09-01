@@ -15,17 +15,19 @@ export default function InboxScreen({ navigation }) {
     const [data, setData] = useState([])
     const [refreshing, setRefreshing] = useState(false)
 
+    const reduxGigs = useSelector(state => state.clientData.items)
+
     const updateFirestore = async () => {
         if (!token) {
             // Save some firebase money when we anyways can't use the data
             return
         }
 
-        const gigs = await apis.getApiCallPromise(endpoints.client.myGigs, '', token)
-        console.log(gigs.data.map(item => item._id));
+        // const gigs = await apis.getApiCallPromise(endpoints.client.myGigs, '', token)
+        console.log(Object.keys(reduxGigs));
 
         // TODO: Get list of all of the client's gigs
-        const docs = await firestore().collection("chats").where("gigId", "in", gigs.data.map(item => item._id)).get()
+        const docs = await firestore().collection("chats").where("gigId", "in", Object.keys(reduxGigs)).get()
         console.log(docs.size);
         const newTmp = docs.docs.map(async doc => {
             const chatNum = (await doc.ref.collection("chats").count().get()).data().count
