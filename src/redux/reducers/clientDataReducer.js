@@ -40,6 +40,7 @@ const initialState = {
     gigsRefreshDate: JSON.stringify(new Date()),
     applicants: {},
     applicantsRefreshDate: JSON.stringify(new Date()),
+    pastGigs:[]
 }
 
 export const clientDataSlice = createSlice({
@@ -85,17 +86,18 @@ export const updateGigsIfNecessary = (dispatch, getState) => {
     const { clientData } = getState()
     if (Object.keys(clientData.items).length == 0 || new Date() - new Date(clientData.gigsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateGigs)
-    }
+}
 }
 
 export const updateGigs = (dispatch, getState) => {
     const token = getState().auth.token
 
     apis.getApiCall(endpoints.client.myGigs, '', token, data => {
-        if (data.data.length > 0) {
+         console.log(JSON.stringify(data.data.data))
+        if (data.data.data.length > 0) {
             dispatch(foundGig())
         }
-        dispatch(addGigs(data.data))
+        dispatch(addGigs(data.data.data))
     })
 }
 

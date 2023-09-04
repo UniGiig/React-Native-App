@@ -8,6 +8,11 @@ export const endpoints = {
     studentSignupFinish: '/user/student/signup/finish',
     studentLogin: '/user/student/login',
     studentHomePageData: "/gig/",
+    studentSchedule:"",
+    studentPast:"/gig/past",
+    studentRequest:"",
+    studentApplied:"",
+
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
     userSetup: "/user/student/isSetup",

@@ -14,6 +14,9 @@ export default function InboxScreen({ navigation }) {
 
     const [data, setData] = useState([])
     const [refreshing, setRefreshing] = useState(false)
+    const userId = useSelector(state => state.auth.tokenData._id);
+    const userIds = useSelector(state => state.auth);
+    console.log(JSON.stringify(userIds))
 
     const reduxGigs = useSelector(state => state.clientData.items)
 
@@ -24,11 +27,11 @@ export default function InboxScreen({ navigation }) {
         }
 
         // const gigs = await apis.getApiCallPromise(endpoints.client.myGigs, '', token)
-        console.log(Object.keys(reduxGigs));
+        alert(Object.keys(reduxGigs));
 
         // TODO: Get list of all of the client's gigs
-        const docs = await firestore().collection("chats").where("gigId", "in", Object.keys(reduxGigs)).get()
-        console.log(docs.size);
+        const docs = await firestore().collection("chats").where("use", "in", Object.keys(reduxGigs)).get()
+        alert(docs.size);
         const newTmp = docs.docs.map(async doc => {
             const chatNum = (await doc.ref.collection("chats").count().get()).data().count
             console.log(chatNum);
@@ -70,6 +73,7 @@ export default function InboxScreen({ navigation }) {
     }
 
     useEffect(() => {
+        // alert("dfdsjkl;")
         updateFirestore()
     }, [token])
 

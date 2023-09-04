@@ -16,46 +16,40 @@ export default function InboxScreen({ navigation }) {
     const [data, setData] = useState([])
     const [refreshing, setRefreshing] = useState(false)
 
-    const updateFirestore = async () => {
-        const docs = await firestore().collection("chats").where("userId", "==", userId).get()
-        const newTmp = docs.docs.map(async doc => {
-            const chatNum = (await doc.ref.collection("chats").count().get()).data().count
-            console.log(chatNum);
-            let item;
-            if (chatNum > 0) {
-                const latestMessage = (await doc.ref.collection("chats").orderBy("createdAt", "desc").limit(1).get()).docs[0]
-                const gig = await apis.getApiCallPromise(endpoints.gigInfo, doc.data().gigId, token)
-                const messagePostDate = latestMessage.get("createdAt").toDate()
-                item = {
-                    _id: doc.get("gigId"),
-                    name: gig?.data[0]?.userId?.firstName ?? 'name',
-                    img: gig?.data[0]?.userId?.profilePicture ? {uri: gig?.data[0]?.userId?.profilePic} : constants.defaultProfilePic,
-                    durationDate: messagePostDate.getTime(),
-                    duration: subtractDateAndFormat(new Date(), messagePostDate),
-                    category: gig.data[0].title,
-                    description: latestMessage.get("text")
-                }
-            } else {
-                item = false
-            }
-            return item
-        })
-        const countTmp = await Promise.all(newTmp)
-        console.log(countTmp)
+     async function getChatList(){
+        let temp=[]
+        // const docRef = firestore().collection('chatSession').doc(userId).get().then((documentSnapshot) => {
+        //     alert('Document data:'+ documentSnapshot.data());
+        //     // if (documentSnapshot.exists) {
+        //     //   const data = documentSnapshot.data();
+        //     //   console.log('Document data:', data);
+        //     // } else {
+        //     //   console.log('Document does not exist');
+        //     // }
+        //   })
+        //   .catch((error) => {
+        //     console.error('Error getting document:', error);
+        //   });
+        console.log(typeof(userId),userId)
+      const docRef = await firestore().collection('chatSession').where('userId', '==', userId).get()
+      docRef.forEach(function(doc) {
+                // doc.data() is never undefined for query doc snapshots
+                
+                temp.push( doc.data())
+            })
+            console.log("------")
+            setData([... temp])
 
-        const newData = countTmp.filter(a=>(!!a)).sort((a, b)=>b.durationDate - a.durationDate)
-        console.log(newData)
-
-        setData(newData)
-    }
-
+    
+        }
     useEffect(() => {
-        updateFirestore()
+        // alert("dfmlkdsmkl")
+        getChatList()
     }, [])
 
     const refresh = () => {
         setRefreshing(true)
-        updateFirestore()
+        getChatList()
         setRefreshing(false)
     }
 

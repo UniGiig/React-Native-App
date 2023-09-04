@@ -1,5 +1,5 @@
 import { Text, TextInput, View, StyleSheet, Pressable, Image, SafeAreaView, ScrollView, Touchable, FlatList } from "react-native";
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Svg, { Path, G, Rect, Circle, Defs, Pattern, Use, Ellipse, LinearGradient, Stop, ClipPath } from "react-native-svg"
 import apis from "../../api_services/apis";
 import { useDispatch, useSelector } from "react-redux";
@@ -8,7 +8,7 @@ import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../ut
 import { chat, validateUserSetup } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import { updateApplicants, updateApplicantsIfNecessary, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
-
+import moment from 'moment';
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
     // const token = useSelector(state => state.auth.token)
@@ -35,6 +35,7 @@ export default function MyGigs({ navigation, route }) {
             name: applicants?.[item._id]?.[0]?.firstName + " " + applicants?.[item._id]?.[0]?.lastName,
         })
     }*/
+  
     const tmpData = Object.values(list).map(item => ({
         ...item,
         userId: applicants?.[item._id]?.[0],
@@ -46,8 +47,14 @@ export default function MyGigs({ navigation, route }) {
         duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
         name: applicants?.[item._id]?.[0]?.firstName + " " + applicants?.[item._id]?.[0]?.lastName,
     }))
-    const filteredData = tmpData.filter(item => item.status === selectedFilter.toLowerCase())
-
+    // alert(JSON.stringify(paddingData))
+    const currentDate = moment(); // Current date and time
+    const pastFilter = tmpData.filter(item => moment(item.endDateTime).isBefore(currentDate));
+    const scheduleData = tmpData.filter(item => item.status === "scheduled")
+    const paddingData = tmpData.filter(item => item.status == "pending")
+   // const pastFilter = tmpData.filter(item =>  moment().isBefore(item.createdAt))
+    console.log(JSON.stringify(scheduleData))
+ 
     const callApi = cb => {
         const finish = cb || (() => { })
         dispatch(updateGigsIfNecessary)
@@ -88,6 +95,35 @@ export default function MyGigs({ navigation, route }) {
         }
     ]
 
+    const renderCount=useMemo(()=>{
+        if (selectedFilter === 'Scheduled') {
+            return  scheduleData.length
+        } else if (selectedFilter === 'Pending') {
+            return  paddingData.length
+        } else {
+            return pastFilter.length
+        } 
+    },[selectedFilter])
+    const retunList=useMemo(()=>{
+        if (selectedFilter === 'Scheduled') {
+            return  scheduleData
+        } else if (selectedFilter === 'Pending') {
+            return  paddingData
+        } else {
+            return pastFilter
+        } 
+    },[selectedFilter])
+
+    const renderList=useCallback(({item,index})=>{
+        if (selectedFilter === 'Scheduled') {
+            return <GigsScheduled  gigStatus={selectedFilter} data={item} navigation={navigation} />
+        } else if (selectedFilter === 'Pending') {
+            return <GigsRequest gigStatus={selectedFilter} data={item} navigation={navigation} />
+        } else {
+            return <GigsPast gigStatus={selectedFilter} data={item} navigation={navigation} />
+        }
+    },[selectedFilter,scheduleData,pastFilter])
+
     return (
         <>
             <View style={{ ...Platform.select({ ios: { shadowOffset: { width: 0, height: 0 }, shadowOpacity: .14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 8, backgroundColor: "#FFF", alignSelf: "center", marginTop: '5%' }}>
@@ -107,21 +143,11 @@ export default function MyGigs({ navigation, route }) {
                 </View>
             </View>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, textDecorationLine: "underline", alignSelf: "center", marginTop: "4%" }}>Total Gigs ({filteredData.length})</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, textDecorationLine: "underline", alignSelf: "center", marginTop: "4%" }}>{"Total Gigs "}{renderCount}</Text>
 
             <FlatList
-                data={filteredData}
-                renderItem={({ item }) => {
-                    if (selectedFilter === 'Scheduled') {
-                        return <GigsScheduled data={item} navigation={navigation} />
-                    } else if (selectedFilter === 'Pending') {
-                        return <GigsRequest data={item} navigation={navigation} />
-                    } else {
-                        return <GigsPast data={item} navigation={navigation} />
-                    }
-                }
-
-                }
+                data={ retunList}
+                renderItem={renderList}
                 extraData={selectedFilter}
                 refreshing={refreshing}
                 onRefresh={() => {
@@ -463,12 +489,12 @@ function GigsRequest({ data: item, navigation }) {
 }
 
 function GigsPast({ data: contents, navigation }) {
-    console.log('past')
+    console.log('past------')
     console.log(contents)
     return (
         <View style={styles.container}>
 
-            <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
+            <View style={{ flexDirection: 'row', width: '85%', borderRadius: 1, marginTop: '3%',  justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}>
                         <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
@@ -568,12 +594,15 @@ function GigsPast({ data: contents, navigation }) {
                 onPress={() => navigation.navigate("Inbox Stack", {
                     screen: "Chat",
                     params: {
+                        clientId: contents._id,
                         gigId: contents._id,
-                        userId: contents.userId._id || contents.userId
+                        userId: contents.id 
                     },
                     initial: false,
                 })}
             >
+
+
 
                 <View>
                     <Svg
@@ -660,13 +689,14 @@ const styles = StyleSheet.create({
                 elevation: 5
             }
         }),
-        width: '80%',
+        width: '85%',
         borderRadius: 10,
+        padding:"2%",
         backgroundColor: "#FFF",
         justifyContent: 'center',
         alignItems: 'center',
         alignSelf: "center",
-        marginTop: "5%"
+        marginTop: "2%"
     },
     bottom_item_group: {
         flexDirection: 'row',

@@ -21,7 +21,9 @@ export default function ViewGigStudent({ route, navigation }) {
     const authData = useSelector(state => state.auth)
 
     useEffect(() => {
+        
         apis.getApiCall(endpoints.gigInfo, gigId, token, data => {
+           
             console.log(data.data[0])
             setData(data.data[0])
         })

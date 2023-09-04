@@ -7,15 +7,20 @@ import { Bubble, Composer, GiftedChat, Message, MessageText, Time } from "react-
 import firestore from '@react-native-firebase/firestore';
 import { useDispatch, useSelector } from "react-redux";
 import { apply, validateUserSetup } from "../utils/handleSetup";
+import moment from "moment";
 
 
 export default function ChatScreen({ navigation, route }) {
-    console.log(route.params);
+    console.log(JSON.stringify(route.params));
+    alert()
+    //   const  {gigId,gigTitle,client_id,"user_id"}
     const gigId = route?.params?.gigId;
     // const userName = route?.params?.userName || "Cody Fisher";
     // const gigTitle = route?.params?.gigTitle || "Category Gig";
     const authData = useSelector(state => state.auth)
     const currentUserId = useSelector(state => state.auth.tokenData._id)
+    const profile = useSelector(state => state.auth.profileInfo)
+
 
     const gigTitleClient = useSelector(state => state.clientData.items?.[gigId]?.title)
     const userNames = useSelector(state => state.clientData.applicants?.[gigId])
@@ -38,33 +43,95 @@ export default function ChatScreen({ navigation, route }) {
 
     const baseChatId = (gigId && userId) ? `${gigId}|${userId}` : null;
     const baseDoc = baseChatId && firestore().collection('chats').doc(baseChatId)
+    const sessionDoc = firestore().collection('chatSession').doc(baseChatId)
 
     const [collectionRef, setCollectionRef] = useState(baseDoc?.collection("chats"))
+    const [chatSessionRef, setSession] = useState(baseDoc?.collection("chatSession"))
 
     const [messages, setMessages] = useState([])
 
     const dispatch = useDispatch()
 
-    useEffect(() => {
+    useEffect(async () => {
+        // console.log('effect 1')
+        // const baseChatId = `${route.params.client_id}_${route.params.user_id}`;
+
+        //     const baseDoc = await firestore().doc('chats/' + baseChatId)
+        //     baseDoc.set({})
+        //     setCollectionRef(baseDoc.collection("chats"))
+        //     const chatSession = await firestore().doc('chatSession/' + baseChatId)
+
+
+        //     chatSession.set({
+        //         "gigId":gigId,
+        //         "lastMessage":"",
+        //         "userId":route.params.client_id,
+        //         "client_id":route.params.client_id,
+        //         [route.params.client_id]:{
+        //             profilePicture:"",
+        //         },
+        //         [route.params.client_id]:{
+        //             profilePicture:route.params.profilePicture,
+        //         }
+
+        //     })
+
+
+        //     setSession(chatSession.collection("chatSession"))
+
         console.log('effect 1')
-        if (gigId && userId) {
-            const baseChatId = `${gigId}|${userId}`;
-            const baseDoc = firestore().doc('chats/' + baseChatId)
-            baseDoc.set({
-                gigId,
-                userId
-            })
-            console.log(baseDoc.path)
-            setCollectionRef(baseDoc.collection("chats"))
+        const baseChatId = `${route.params.client_id}_${route.params.user_id}`;
+        try {
+            const baseDoc = await firestore().doc('chats/' + baseChatId)
+            baseDoc.set({})
+            setCollectionRef(baseDoc)
+        } catch (error) {
+            console.error('Firestore Error:', error);
         }
-    }, [gigId, userId])
+
+
+        try {
+
+            const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
+
+            const data = {
+                "gigId": gigId,
+                "lastMessage": "",
+                "userId": route.params.user_id,
+                "client_id": route.params.client_id,
+                "des":route.params.des,
+                "title":route.params.title,
+                "name":route.params.name,
+                [route.params.user_id]: {
+                    profilePicture: "https://unigiig.s3.us-west-1.amazonaws.com/profilePics/64c9e08fdfd0a366509359e7.png",
+                },
+                [route.params.client_id]: {
+                    profilePicture: route.params.profilePicture,
+         
+                   
+              
+                },
+                theadId:baseChatId
+                
+
+            }
+            await chatSessionDocRef.set(data)
+
+
+            setSession(chatSessionDocRef)
+            // Perform Firestore operations here
+        } catch (error) {
+            console.error('Firestore Error:', error);
+        }
+
+    }, [])
 
     // Recieve data
     useEffect(() => {
         console.log('effect 2')
-        console.log(collectionRef.path);
-        const unsubscribe = collectionRef.orderBy('createdAt', 'desc').onSnapshot(querySnapshot => {
-            console.log('querySnapshot unsusbscribe');
+        // console.log(collectionRef.path);
+        const unsubscribe = firestore().collection("chats").orderBy('createdAt', 'desc').onSnapshot(querySnapshot => {
+
             const newMessages = querySnapshot?.docs.map(doc => ({
                 data: doc.data(),
                 _id: doc.data()._id,
@@ -82,30 +149,52 @@ export default function ChatScreen({ navigation, route }) {
     }, [collectionRef]);
 
     // Send the message
-    const onSend = useCallback((messages = []) => {
+    const onSend = useCallback  ( async (messages = [])  =>  {
+        const baseChatId = `${route.params.client_id}_${route.params.user_id}`;
         setMessages(previousMessages =>
             GiftedChat.append(previousMessages, messages)
         );
 
         const { _id, createdAt, text, user } = messages[0];
-        collectionRef.add({
+        firestore().collection('chats')
+        .add({
             _id,
             createdAt,
             text,
             user,
-            read: false
+            read: false, 
+            "gigId": gigId,
+            "userId": route.params.user_id,
+            "client_id": route.params.client_id,
+            "thredID":baseChatId
+            
         });
+
+       
+        
+        firestore()
+  .collection('chatSession')
+  .doc(baseChatId)
+  .update({
+    "lastMessage": text,
+    "createdAt":new Date(),
+    "isRead":false
+})
+  .then(() => {
+    console.log('User updated!');
+  });
+  
     }, [collectionRef]);
 
     return (
 
         <View style={{ flex: 1 }}>
             <View style={{ width: "100%", height: 75, flexDirection: "row", justifyContent: "flex-start", alignItems: "center" }}>
-                <Image source={{ uri: "https://b5bb-98-42-210-112.ngrok-free.app/photo.png" }} style={{ width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30 }} />
+                <Image source={{ uri: route.params.profilePicture }} style={{ width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30 }} />
                 <View style={{ marginLeft: 20 }}>
-                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500 }}>{userName}</Text>
+                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500 }}>{route.params.name}</Text>
                     {/* <Text>{userId}</Text> */}
-                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 15, fontWeight: 500 }}>{gigTitle.length > 23 ? gigTitle.slice(undefined, 26) + '...' : gigTitle}</Text>
+                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 15, fontWeight: 500 }}>{route.params.title}</Text>
                     <View style={{ flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 3 }}>
                         <View style={{ width: 7.302, height: 7.302, borderRadius: 7.302, backgroundColor: "#7d7d7d" }}></View>
                         <Text style={{ color: "#6E5541", fontFamily: "Sk-Modernist", fontSize: 12, fontWeight: 400, marginLeft: 5 }}>Offline</Text>

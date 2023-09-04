@@ -10,7 +10,7 @@ import React from 'react';
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false)
-    const [phoneNumber, setPhoneNumber] = useState('')
+    const [phoneNumber, setPhoneNumber] = useState('1234567890')
     const [error, setError] = useState(false)
     const dispatch = useDispatch()
 
@@ -47,7 +47,8 @@ export default function PhoneNumberScreen({ navigation }) {
                                 mobileNo: phoneNumber
                             },
                             failure: setError,
-                            success: () => {
+                            success: (res) => {
+                                // alert(JSON.stringify(res))
                                 setOtpScreen(true);
                                 Keyboard.dismiss();
                             },

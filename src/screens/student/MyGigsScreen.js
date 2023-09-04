@@ -10,32 +10,35 @@ import constants from "../../constants/constants";
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
     const token = useSelector(state => state.auth.token)
+
+
     const [refreshing, setRefreshing] = useState(false)
 
     const callApi = cb => {
+  
         const finish = cb || (() => { })
-        apis.getApiCall(endpoints.student.applied, "",
+        apis.getApiCall(endpoints.studentPast, "",
             token, async data => {
                 console.log('first gig');
-                console.log(data.data[0].gigId)
+                // console.log(data.data[0].gigId)
+                console.log(JSON.stringify(data.data.data.data))
+                // const adjustedData = await Promise.all(data.data.data.data.map(async (item) => {
+                    
+            
+                //     return {
+                //         ...item,
+                //         ...item.gigId,
+                //         date: new Date(item.gigId.dateTime),
+                //         description: item.gigId.title,
+                //         profilePic: item.gigId?.userId?.profilePicture ? { uri: item.gigId.userId.profilePicture } : constants.defaultProfilePic,
+                //         name: item.gigId?.userId?.firstName
+                //     }
+                // }))
 
-                const adjustedData = await Promise.all(data.data.map(async (item) => {
-                    console.log('user');
-                    console.log(item.gigId.userId);
-                    return {
-                        ...item,
-                        ...item.gigId,
-                        date: new Date(item.gigId.dateTime),
-                        description: item.gigId.title,
-                        profilePic: item.gigId?.userId?.profilePicture ? { uri: item.gigId.userId.profilePicture } : constants.defaultProfilePic,
-                        name: item.gigId?.userId?.firstName
-                    }
-                }))
-
-                setData(adjustedData)
+                setData([...data.data.data.data])
                 finish()
             }, error => {
-                console.log(error);
+         
                 finish()
             })
     }
@@ -70,9 +73,9 @@ export default function MyGigs({ navigation, route }) {
         }
     ]
 
-    const [data, setData] = useState(contents)
-    const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
-
+    const [data, setData] = useState([])
+     const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
+// alert(JSON.stringify(data[0]["status"]))
 
     return (
         <>
@@ -96,12 +99,12 @@ export default function MyGigs({ navigation, route }) {
             <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, textDecorationLine: "underline", alignSelf: "center", marginTop: "4%" }}>Total Gigs (2)</Text>
 
             <FlatList
-                data={filteredData}
-                renderItem={({ item }) => {
+                data={data}
+                renderItem={({ item,index }) => {
                     if (selectedFilter === 'Scheduled') {
                         return <GigsScheduled data={item} navigation={navigation} />
                     } else {
-                        return <GigsApplied data={item} navigation={navigation} isPast={selectedFilter === 'Past'} />
+                        return <GigsApplied data={item} navigation={navigation} isPast={selectedFilter === 'Past'}  />
                     }
                 }
 
@@ -119,8 +122,8 @@ export default function MyGigs({ navigation, route }) {
 
 }
 
-function GigsScheduled({ data: contents, navigation }) {
-    console.log(contents)
+function GigsScheduled({ data, navigation }) {
+   
 
     const dispatch = useDispatch()
     const authData = useSelector(state => state.auth)
@@ -131,24 +134,24 @@ function GigsScheduled({ data: contents, navigation }) {
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("View Gig", contents._id ) }}>
                         <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
-                            {contents.description}
+                            {data.description}
                         </Text>
                     </Pressable>
 
                     <View style={{ flexDirection: 'row' }}>
                         <Text style={{ fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(238, 65, 49, 1)" }}>
-                            ${contents.price}/hr
+                            ${data.price}/hr
                         </Text>
 
                         <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, paddingLeft: '2%' }}>
-                            {"  "}|    {contents.duration}
+                            {"  "}|    {data.duration}
                         </Text>
                     </View>
                 </View>
                 <Pressable onPress={(e) => { navigation.navigate("Profile Screen") }} style={{ marginTop: '3%' }}>
-                    <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
+                    <Image source={data.client.profilePicture} style={{ width: 58, height: 58, borderRadius: 58 }} />
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
-                        {contents.name}
+                        {data.name}
                     </Text>
                 </Pressable>
             </View>
@@ -169,7 +172,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     />
                 </Svg>
 
-                <Text
+                {/* <Text
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
@@ -181,8 +184,8 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10
                     }}
                 >
-                    {contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                </Text>
+                 {data.dateTime.toLocaleDateString()} 
+                </Text> */}
 
             </View>
 
@@ -200,7 +203,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text
+            {/* <Text
                 style={{
                     color: "#263238",
                     fontFamily: "Poppins",
@@ -212,7 +215,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     marginLeft: "-47%",
                     marginTop: "-7.75%"
                 }}
-            >{contents.date.toLocaleTimeString()}</Text>
+            >{data.dateTime.toLocaleTimeString()}</Text> */}
 
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '8%' }}>
 
@@ -231,7 +234,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '2%' }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '2%' }}>{data.address}</Text>
 
             </View>
 
@@ -304,16 +307,17 @@ function GigsScheduled({ data: contents, navigation }) {
     )
 }
 
-function GigsApplied({ data: contents, navigation, isPast }) {
-    console.log(contents)
+function GigsApplied({ data, navigation, isPast }) {
+    const user_id_info = useSelector(state => state.auth.tokenData._id)
+    console.log(JSON.stringify(data))
     return (
         <View style={styles.container}>
 
             <View style={{ flexDirection: 'row', width: '90%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}>
-                        <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
-                            {contents.description}
+                        <Text  numberOfLines={2}style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
+                            {data.description}
                         </Text>
                     </Pressable>
 
@@ -330,7 +334,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                                 fill="#000"
                             />
                         </Svg>
-                        <Text
+                        {/* <Text
                             style={{
                                 color: "#263238",
                                 fontFamily: "Poppins",
@@ -342,15 +346,15 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                                 paddingLeft: 3,
                             }}
                         >
-                            {contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                        </Text>
+                         {data.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} 
+                        </Text> */}
                     </View>
                 </View>
                 <Pressable style={{ marginTop: '3%', width: '30%', alignItems: 'center' }} onPress={() => navigation.navigate("Profile Screen")}>
-                    <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
+                    <Image source={data.client.profilePicture} style={{ width: 58, height: 58, borderRadius: 58 }} />
 
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
-                        {contents.name}
+                        {data.name}
                     </Text>
                 </Pressable>
             </View>
@@ -370,7 +374,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     />
                 </Svg>
 
-                <Text
+                {/* <Text
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
@@ -381,7 +385,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                         letterSpacing: 0.13,
                         paddingLeft: 10
                     }}
-                >{contents.date.toLocaleTimeString()}</Text>
+                >{data.dateTime.toLocaleTimeString()}</Text> */}
             </View>
 
             <View style={styles.middle_item_group}>
@@ -400,7 +404,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     />
                 </Svg>
 
-                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: 10, width: '80%' }}>{contents.address}</Text>
+                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: 10, width: '80%' }}>{data.address}</Text>
             </View>
 
             <Pressable
@@ -408,8 +412,15 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                 onPress={() => navigation.navigate("Inbox Stack", {
                     screen: "Chat",
                     params: {
-                        gigId: contents._id,
-                        gigTitle: contents.title
+                        gigId: data._id,
+                        gigTitle: data.title,
+                        client_id:data.client._id,
+                        user_id:user_id_info,
+                        profilePicture:data.client.profilePicture,
+                        name:data.client.firstName+" "+data.client.lastName,
+                        des:data.description,
+                        title:data.title
+
                     },
                     initial: false,
                 })}

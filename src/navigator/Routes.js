@@ -72,6 +72,7 @@ export default function Routes() {
         return null;
     }
 
+    
     return (
         <View style={{flex: 1}} onLayout={onLayoutRootView}>
             <NavigationContainer 

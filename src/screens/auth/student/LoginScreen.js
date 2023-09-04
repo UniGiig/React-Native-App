@@ -10,8 +10,8 @@ import { login } from '../../../redux/reducers/authReducer';
 
 export default function LoginScreen({ routes, navigation }) {
     // If we were provided an email in the params, use it
-    const [email, setEmail] = useState((routes?.params?.email) ? routes.params.email : '')
-    const [password, setPassword] = useState('')
+    const [email, setEmail] = useState((routes?.params?.email) ? routes.params.email : 'sunil.kumar@gmail.edu')
+    const [password, setPassword] = useState('123456789')
 
     const [error, setError] = useState(null)
     const [isValid, setIsValid] = useState(false)
