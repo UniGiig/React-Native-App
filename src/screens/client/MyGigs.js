@@ -589,14 +589,16 @@ function GigsPast({ data: contents, navigation }) {
 
             <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>
 
-            <Pressable
+            {/* <Pressable
                 style={{ width: '100%', paddingBottom: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}
                 onPress={() => navigation.navigate("Inbox Stack", {
                     screen: "Chat",
                     params: {
-                        clientId: contents._id,
-                        gigId: contents._id,
-                        userId: contents.id 
+                        // clientId: contents._id,
+                        // gigId: contents._id,
+                        // userId: contents.id 
+
+                        
                     },
                     initial: false,
                 })}
@@ -638,7 +640,7 @@ function GigsPast({ data: contents, navigation }) {
 
                 <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: '400', lineHeight: 34, letterSpacing: 0.15, marginTop: "-8.5%", paddingLeft: "50%" }}>Chat</Text>
 
-            </Pressable>
+            </Pressable> */}
 
         </View>
     )

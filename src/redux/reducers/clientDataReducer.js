@@ -83,6 +83,7 @@ export const { addApplicants, addGigs, clearSlice } = clientDataSlice.actions
 export default clientDataSlice.reducer
 
 export const updateGigsIfNecessary = (dispatch, getState) => {
+    alert("updateGigsIfNecessary")
     const { clientData } = getState()
     if (Object.keys(clientData.items).length == 0 || new Date() - new Date(clientData.gigsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateGigs)
@@ -91,17 +92,19 @@ export const updateGigsIfNecessary = (dispatch, getState) => {
 
 export const updateGigs = (dispatch, getState) => {
     const token = getState().auth.token
-
+alert("updateApplicantsIfNecessary")
     apis.getApiCall(endpoints.client.myGigs, '', token, data => {
          console.log(JSON.stringify(data.data.data))
         if (data.data.data.length > 0) {
             dispatch(foundGig())
         }
+        console.log(JSON.stringify(data.data.data))
         dispatch(addGigs(data.data.data))
     })
 }
 
 export const updateApplicantsIfNecessary = (dispatch, getState) => {
+    // alert("updateApplicantsIfNecessary")
     const { clientData } = getState()
     if (Object.keys(clientData.applicants).length == 0 || new Date() - new Date(clientData.applicantsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateApplicants)
@@ -110,7 +113,7 @@ export const updateApplicantsIfNecessary = (dispatch, getState) => {
 
 export const updateApplicants = (dispatch, getState) => {
     const token = getState().auth.token
-
+alert("updateApplicants")
     let iteraterTxt = '?'
     for (const gigId of Object.keys(getState().clientData.items)) {
         iteraterTxt += `&gigs=${gigId}`
@@ -129,6 +132,7 @@ export const updateApplicants = (dispatch, getState) => {
 }
 
 export const updateApplicantsForGigIfNecessary = (gigId) => (dispatch, getState) => {
+    alert("updateApplicantsForGigIfNecessary")
     const { clientData } = getState()
     if (!clientData.applicants[gigId] || new Date() - new Date(clientData.applicantsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateApplicantsForGig(gigId))
@@ -137,7 +141,7 @@ export const updateApplicantsForGigIfNecessary = (gigId) => (dispatch, getState)
 
 export const updateApplicantsForGig = (gigId) => (dispatch, getState) => {
     const token = getState().auth.token
-
+alert("updateApplicantsForGig")
     apis.getApiCall(endpoints.client.applicants, gigId, token, data => 
         dispatch(addApplicants({
             gigId,

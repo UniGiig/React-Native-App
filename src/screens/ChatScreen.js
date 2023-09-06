@@ -12,14 +12,14 @@ import moment from "moment";
 
 export default function ChatScreen({ navigation, route }) {
     console.log(JSON.stringify(route.params));
-    alert()
+
     //   const  {gigId,gigTitle,client_id,"user_id"}
     const gigId = route?.params?.gigId;
     // const userName = route?.params?.userName || "Cody Fisher";
     // const gigTitle = route?.params?.gigTitle || "Category Gig";
     const authData = useSelector(state => state.auth)
     const currentUserId = useSelector(state => state.auth.tokenData._id)
-    const profile = useSelector(state => state.auth.profileInfo)
+    const profile = useSelector(state => state.auth)
 
 
     const gigTitleClient = useSelector(state => state.clientData.items?.[gigId]?.title)
@@ -52,139 +52,86 @@ export default function ChatScreen({ navigation, route }) {
 
     const dispatch = useDispatch()
 
-    useEffect(async () => {
-        // console.log('effect 1')
-        // const baseChatId = `${route.params.client_id}_${route.params.user_id}`;
 
-        //     const baseDoc = await firestore().doc('chats/' + baseChatId)
-        //     baseDoc.set({})
-        //     setCollectionRef(baseDoc.collection("chats"))
-        //     const chatSession = await firestore().doc('chatSession/' + baseChatId)
+    async function getChat() {
+     //    alert(JSON.stringify(route.params))
 
 
-        //     chatSession.set({
-        //         "gigId":gigId,
-        //         "lastMessage":"",
-        //         "userId":route.params.client_id,
-        //         "client_id":route.params.client_id,
-        //         [route.params.client_id]:{
-        //             profilePicture:"",
-        //         },
-        //         [route.params.client_id]:{
-        //             profilePicture:route.params.profilePicture,
-        //         }
-
-        //     })
+        let newmsg = []
+console.log("baseChatId----"+"SON.stringify(firestore()")
+      await firestore().collection("chats").where("thredID", "==", route.params.theadID).onSnapshot(docs => {
 
 
-        //     setSession(chatSession.collection("chatSession"))
+ docs.forEach((doc) => {
+ console.log("------>   "+ JSON.stringify(doc.data()))
+newmsg.push({
+                    data: doc.data(),
+                    _id: doc.data()._id,
+                    createdAt: doc.data().createdAt.toDate(),
+                    text: doc.data().text,
+                    user: doc.data().user,
+                })
+                setMessages(
+                    [...newmsg]
+                )
+            })
 
-        console.log('effect 1')
-        const baseChatId = `${route.params.client_id}_${route.params.user_id}`;
-        try {
-            const baseDoc = await firestore().doc('chats/' + baseChatId)
-            baseDoc.set({})
-            setCollectionRef(baseDoc)
-        } catch (error) {
-            console.error('Firestore Error:', error);
-        }
-
-
-        try {
-
-            const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
-
-            const data = {
-                "gigId": gigId,
-                "lastMessage": "",
-                "userId": route.params.user_id,
-                "client_id": route.params.client_id,
-                "des":route.params.des,
-                "title":route.params.title,
-                "name":route.params.name,
-                [route.params.user_id]: {
-                    profilePicture: "https://unigiig.s3.us-west-1.amazonaws.com/profilePics/64c9e08fdfd0a366509359e7.png",
-                },
-                [route.params.client_id]: {
-                    profilePicture: route.params.profilePicture,
-         
-                   
-              
-                },
-                theadId:baseChatId
-                
-
-            }
-            await chatSessionDocRef.set(data)
-
-
-            setSession(chatSessionDocRef)
-            // Perform Firestore operations here
-        } catch (error) {
-            console.error('Firestore Error:', error);
-        }
-
-    }, [])
-
-    // Recieve data
-    useEffect(() => {
-        console.log('effect 2')
-        // console.log(collectionRef.path);
-        const unsubscribe = firestore().collection("chats").orderBy('createdAt', 'desc').onSnapshot(querySnapshot => {
-
-            const newMessages = querySnapshot?.docs.map(doc => ({
-                data: doc.data(),
-                _id: doc.data()._id,
-                createdAt: doc.data().createdAt.toDate(),
-                text: doc.data().text,
-                user: doc.data().user,
-            }))
-            console.log("=========")
-            console.log(newMessages)
-            setMessages(
-                [...newMessages]
-            );
+           
         })
+
+
+
+
+    }
+  
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+          // Screen was focused
+          // Do something
+          getChat()
+        });
+    
         return unsubscribe;
-    }, [collectionRef]);
+      }, [navigation]);
 
     // Send the message
-    const onSend = useCallback  ( async (messages = [])  =>  {
-        const baseChatId = `${route.params.client_id}_${route.params.user_id}`;
+    const onSend = useCallback(async (messages = []) => {
+        
         setMessages(previousMessages =>
             GiftedChat.append(previousMessages, messages)
         );
 
         const { _id, createdAt, text, user } = messages[0];
-        firestore().collection('chats')
-        .add({
-            _id,
-            createdAt,
-            text,
-            user,
-            read: false, 
-            "gigId": gigId,
-            "userId": route.params.user_id,
-            "client_id": route.params.client_id,
-            "thredID":baseChatId
-            
-        });
-
-       
         
+
+        firestore().collection('chats')
+            .add({
+                _id,
+                createdAt,
+                text,
+                user,
+                read: false,
+                "gigId": gigId,
+                "userId": route.params.userId,
+                "client_id": route.params.cleint_id,
+                "thredID": route.params.theadID
+
+            });
+
+
         firestore()
-  .collection('chatSession')
-  .doc(baseChatId)
-  .update({
-    "lastMessage": text,
-    "createdAt":new Date(),
-    "isRead":false
-})
-  .then(() => {
-    console.log('User updated!');
-  });
-  
-    }, [collectionRef]);
+            .collection('chatSession')
+            .doc(route.params.theadID)
+            .update({
+                "lastMessage": text,
+                "createdAt": new Date(),
+                "isRead": false
+            })
+            .then(() => {
+                console.log('User updated!');
+            });
+
+    }, []);
 
     return (
 

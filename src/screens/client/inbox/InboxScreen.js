@@ -16,70 +16,42 @@ export default function InboxScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false)
     const userId = useSelector(state => state.auth.tokenData._id);
     const userIds = useSelector(state => state.auth);
-    console.log(JSON.stringify(userIds))
-
+   // console.log(JSON.stringify(userIds))
+   const userType = useSelector(state => state.auth.isClient);
     const reduxGigs = useSelector(state => state.clientData.items)
 
-    const updateFirestore = async () => {
-        if (!token) {
-            // Save some firebase money when we anyways can't use the data
-            return
+
+
+
+    async function getChatList(){
+        let temp=[]
+      
+        console.log(typeof(userId),userId)
+      const docRef = await firestore().collection('chatSession').where('client_id', '==', userId).get()
+      docRef.forEach(function(doc) {
+                // doc.data() is never undefined for query doc snapshots
+                console.log(JSON.stringify( doc.data()))
+                temp.push( doc.data())
+                setData([... temp])
+            })
+            console.log("------")
+            
+
+
         }
-
-        // const gigs = await apis.getApiCallPromise(endpoints.client.myGigs, '', token)
-        alert(Object.keys(reduxGigs));
-
-        // TODO: Get list of all of the client's gigs
-        const docs = await firestore().collection("chats").where("use", "in", Object.keys(reduxGigs)).get()
-        alert(docs.size);
-        const newTmp = docs.docs.map(async doc => {
-            const chatNum = (await doc.ref.collection("chats").count().get()).data().count
-            console.log(chatNum);
-            if (chatNum > 0) {
-                const latestMessage = await doc.ref.collection("chats").orderBy("createdAt", "desc").limit(1).get()
-                let gig;
-                try {
-                    gig = (await apis.getApiCallPromise(endpoints.client.applicantInfo(doc.get("gigId"), doc.get("userId")), '', token)).data
-                } catch (error) {
-                    gig = {}
-                }
-                const messagePostDate = latestMessage.docs[0].get("createdAt").toDate()
-                console.log('gig');
-                console.log(gig);
-                item = {
-                    _id: doc.get("gigId"),
-                    id: doc.id,
-                    name: gig?.userId?.firstName ?? "Error: This user has no name",
-                    img: gig?.userId?.profilePicture ? {uri: gig.userId.profilePicture} : constants.defaultProfilePic,
-                    durationDate: messagePostDate.getTime(),
-                    duration: subtractDateAndFormat(new Date(), messagePostDate),
-                    category: gig?.gigId?.title,
-                    description: latestMessage.docs[0].get("text")
-                }
-            } else {
-                item = false
-            }
-            return item
-        })
-        const countTmp = await Promise.all(newTmp)
-        console.log('counttmp');
-        console.log(countTmp)
-
-        const newData = countTmp.filter(a=>!!a).sort((a, b)=>b.durationDate - a.durationDate)
-        console.log('newdata');
-        console.log(newData)
-
-        setData(newData)
-    }
+    useEffect(() => {
+        // alert("dfmlkdsmkl")
+        getChatList()
+    }, [])
 
     useEffect(() => {
         // alert("dfdsjkl;")
-        updateFirestore()
+        //updateFirestore()
     }, [token])
 
     const refresh = () => {
         setRefreshing(true)
-        updateFirestore()
+        getChatList()
         setRefreshing(false)
     }
 
@@ -128,7 +100,7 @@ export default function InboxScreen({ navigation }) {
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId} />}
+                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId}  isClient={userType} />}
                 style={{marginTop: "10%"}}
                 keyExtractor={item => item.id}
                 contentContainerStyle={{

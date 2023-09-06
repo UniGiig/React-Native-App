@@ -12,24 +12,14 @@ import constants from "../../constants/constants";
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
     const userId = useSelector(state => state.auth.tokenData._id);
+    const userType = useSelector(state => state.auth.isClient);
 
     const [data, setData] = useState([])
     const [refreshing, setRefreshing] = useState(false)
 
      async function getChatList(){
         let temp=[]
-        // const docRef = firestore().collection('chatSession').doc(userId).get().then((documentSnapshot) => {
-        //     alert('Document data:'+ documentSnapshot.data());
-        //     // if (documentSnapshot.exists) {
-        //     //   const data = documentSnapshot.data();
-        //     //   console.log('Document data:', data);
-        //     // } else {
-        //     //   console.log('Document does not exist');
-        //     // }
-        //   })
-        //   .catch((error) => {
-        //     console.error('Error getting document:', error);
-        //   });
+      
         console.log(typeof(userId),userId)
       const docRef = await firestore().collection('chatSession').where('userId', '==', userId).get()
       docRef.forEach(function(doc) {
@@ -96,7 +86,7 @@ export default function InboxScreen({ navigation }) {
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={userId} />}
+                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={userId} isClient={userType} />}
                 style={{marginTop: "10%"}}
                 keyExtractor={item => item._id}
                 contentContainerStyle={{

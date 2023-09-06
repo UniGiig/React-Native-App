@@ -6,6 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
+import firestore from '@react-native-firebase/firestore';
+
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
@@ -307,6 +309,61 @@ function GigsScheduled({ data, navigation }) {
     )
 }
 
+    async function createChatThread(data,user_id_info,navigation){
+      
+        const baseChatId = `${data.client._id}_${user_id_info}`;
+        
+        const dataNode={"gigId": data._id,
+         "lastMessage": "",
+         "userId": user_id_info,
+         "client_id": data.client._id,
+         "des":data.description,
+         "title":data.title,
+         "name":data.client.firstName+" "+data.client.lastName,
+         [user_id_info]: {
+             profilePicture: "https://unigiig.s3.us-west-1.amazonaws.com/profilePics/64c9e08fdfd0a366509359e7.png",
+             name:"temp_name"
+         },
+         [data.client._id]: {
+             profilePicture: data.client.profilePicture,
+             name:data.client.firstName+" "+data.client.lastName
+  
+            
+       
+         },
+         theadId:baseChatId}
+
+        try {
+
+            const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
+
+            console.log(JSON.stringify(dataNode))
+            //console.log(JSON.stringify(data))
+
+            await chatSessionDocRef.set(dataNode)
+
+        } catch (error) {
+            console.error('Firestore Error:', error);
+        }
+        navigation.navigate("Inbox Stack", {
+            screen: "Chat",
+             params: {
+                gigId: data._id,
+                gigTitle: data.title,
+                cleint_id:data.client._id,
+                userId:user_id_info,
+                profilePicture:data.client.profilePicture,
+                name:data.client.firstName+" "+data.client.lastName,
+                des:data.description,
+                title:data.title,
+                isInBox:false,
+                theadID:baseChatId
+
+             },
+            initial: false,
+        })
+    
+}
 function GigsApplied({ data, navigation, isPast }) {
     const user_id_info = useSelector(state => state.auth.tokenData._id)
     console.log(JSON.stringify(data))
@@ -409,21 +466,7 @@ function GigsApplied({ data, navigation, isPast }) {
 
             <Pressable
                 style={{ width: '100%', paddingBottom: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}
-                onPress={() => navigation.navigate("Inbox Stack", {
-                    screen: "Chat",
-                    params: {
-                        gigId: data._id,
-                        gigTitle: data.title,
-                        client_id:data.client._id,
-                        user_id:user_id_info,
-                        profilePicture:data.client.profilePicture,
-                        name:data.client.firstName+" "+data.client.lastName,
-                        des:data.description,
-                        title:data.title
-
-                    },
-                    initial: false,
-                })}
+                onPress={() => createChatThread(data,user_id_info,navigation)}
             >
 
                 <View>
