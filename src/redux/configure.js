@@ -3,12 +3,16 @@ import authReducer from "./reducers/authReducer";
 import otpDataReducer from "./reducers/otpDataReducer";
 import logger from 'redux-logger';
 import postScreenReducer from "./reducers/postScreenReducer";
+import clientHomeReducer from "./reducers/clientHomeReducer";
+import clientDataReducer from "./reducers/clientDataReducer";
 
 export default configureStore({
     reducer: {
         auth: authReducer,
         otpData: otpDataReducer,
-        postScreen: postScreenReducer
+        postScreen: postScreenReducer,
+        clientHomeReducer: clientHomeReducer,
+        clientData: clientDataReducer
     },
     middleware: current => [...current(), logger]
 })

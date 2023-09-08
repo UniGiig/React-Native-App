@@ -1,0 +1,242 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { logout, updateProfileInfo, updateProfileInfoIfNessacary } from '../../redux/reducers/authReducer';
+import { Text, View, Alert, Pressable, Image, ScrollView, StyleSheet } from "react-native";
+import { memo, useCallback, useEffect, useState } from "react";
+import React from 'react';
+import { Ionicons, Foundation, SimpleLineIcons, FontAwesome, Entypo } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
+import { RNS3 } from 'react-native-aws3';
+import constants from '../../constants/constants';
+import apis, { boringApiPostRequest } from '../../api_services/apis';
+import { endpoints } from '../../api_services/endpoints';
+import { fontSize, moderateScale, verticalScale } from '../../constants/responsive';
+import { logoutAction } from '../../redux/action/logoutAction';
+import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
+
+export default function SettingsScreen({ navigation }) {
+    const tokenData = useSelector(state => state.auth.tokenData)
+    // const [name, setName] = useState("William Jones")
+    // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
+    const name = useSelector(state => state.auth.profileInfo?.firstName + " " + state.auth.profileInfo?.lastName)
+    const reduxProfilePic = useSelector(state => state.auth.profileInfo?.profilePicture)
+    const image = reduxProfilePic ? {uri: reduxProfilePic} : constants.defaultProfilePic
+    const [tmpState, setTmpState] = useState(0)
+
+    const pickImage = async () => {
+        // No permissions request is necessary for launching the image library
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 1,
+        });
+
+        console.log(result);
+
+        if (result.canceled) {
+            return
+        }
+
+        const modifiedImage = {
+            uri: result.assets[0].uri,
+            name: tokenData._id + ".png",
+            type: "image/png"
+        }
+
+        const response = await RNS3.put(modifiedImage, constants.aws_s3_options)
+        if (response.status !== 201) {
+            throw new Error("Failed to upload image to S3");
+        }
+        console.log(response.body);
+
+        dispatch(apiPostRequest({
+            endPoint: endpoints.shared.uploadProfilePic,
+            data: {
+                profilePicURL: response.body.postResponse.location
+            },
+            action: updateProfileInfo,
+            success: () => setTmpState(tmpState + 1),
+            overrideFunc: true
+        }))
+
+        // await apis.getApiCallPromise(endpoints.shared.uploadProfilePic, '', token)
+
+        // setImage({ uri: result.assets[0].uri })
+    };
+
+    // Get the image from the S3 bucket based on the user's id and set it as the profile picture if it exists
+    useEffect(() => {
+        // apis.postApiCall(endpoints.shared.profileInfo, {}, token, async (res) => {
+        //     console.log('profile info');
+        //     console.log(res.data);
+
+        //     setName(res.data.firstName + " " + res.data.lastName)
+
+        //     const image = res.data.profilePicture && { uri: res.data.profilePicture }
+        //     image && setImage(image)
+        // }, (err) => {
+        //     console.log(err);
+        // })
+        dispatch(updateProfileInfoIfNessacary)
+    }, [])
+
+    const dispatch = useDispatch()
+
+    const showAlert = () =>
+        Alert.alert(
+            'Are you sure you want to log out?',
+            '',
+            [
+                {
+                    text: 'Confirm',
+                    isPreferred: true,
+                    style: 'default',
+                    onPress: () => dispatch(logoutAction),
+                },
+                {
+                    text: 'Cancel',
+                    isPreferred: false,
+                    style: 'cancel'
+                },
+            ], {
+            cancelable: true,
+        }
+        );
+
+
+    const data = [
+        {
+            name: "Account Info",
+            destination: "Account Info",
+            iconUrl: <Ionicons name="person" size={24} color="red" />
+        },
+        {
+            name: "Saved Gigs",
+            destination: "",
+            iconUrl: <FontAwesome name="flag" size={24} color="red" />
+        },
+        {
+            name: "Notification Preferences",
+            destination: "",
+            iconUrl: <FontAwesome name="bell" size={24} color="red" />
+        },
+        {
+            name: "Login & Security",
+            destination: "",
+            iconUrl: <Entypo name="lock" size={24} color="red" />
+        },
+        {
+            name: "Data & Privacy",
+            destination: "",
+            iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />
+        },
+        {
+            name: "Support",
+            destination: "",
+            iconUrl: <Foundation name="lightbulb" size={24} color="red" />
+        },
+        {
+            name: "Close your account",
+            destination: "Close Account",
+            iconUrl: <FontAwesome name="flag" size={24} color="red" />
+        }
+    ]
+
+
+    const SettingsItem = memo(({ item }) => (
+        <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >
+            <View style={{ flexDirection: "row" }}>
+                {item.iconUrl}
+                <Text style={styles.menuItemText}>{item.name}</Text>
+            </View>
+            <SimpleLineIcons name="arrow-right" size={15} color="black" />
+        </Pressable>
+    ))
+
+    return (
+        <ScrollView style={styles.container}>
+            <View style={styles.headerContainer}>
+                <Pressable onPress={pickImage}>
+                    <Image key={tmpState} style={{ alignSelf: "center", marginTop: "10%%", width: moderateScale(100), height: moderateScale(100), borderRadius: moderateScale(100) / 2 }} source={image} />
+                </Pressable>
+                <Text style={{ color: "white", fontSize: 17, fontWeight: '700', marginTop: 30, alignSelf: "center" }}>{name} </Text>
+            </View>
+
+            {data.map(item => <SettingsItem item={item} key={data.indexOf(item)} />)}
+
+            <Pressable style={styles.logoutButton} onPress={showAlert}>
+                <Text style={styles.logoutButtonText}>Log Out</Text>
+            </Pressable>
+        </ScrollView>
+    );
+}
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        paddingBottom: verticalScale(20),
+    },
+    headerContainer: {
+        width: '100%',
+        height: verticalScale(180),
+        // paddingBottom: '10%',
+        backgroundColor: "rgba(233, 27, 27, 1)",
+        borderBottomEndRadius: moderateScale(15),
+        borderBottomStartRadius: moderateScale(15),
+    },
+    headerText: {
+        color: "white",
+        fontSize: fontSize(15),
+        fontWeight: "300",
+        alignSelf: "center",
+        marginTop: verticalScale(30),
+    },
+    profileImage: {
+        alignSelf: "center",
+        marginTop: verticalScale(30),
+        width: 100,
+        height: 100,
+    },
+    profileName: {
+        color: "white",
+        fontSize: fontSize(15),
+        fontWeight: "300",
+        marginTop: verticalScale(20),
+        alignSelf: "center",
+    },
+    menuItemContainer: {
+        flexDirection: "row",
+        marginTop: verticalScale(20),
+        justifyContent: 'space-between',
+        width: '100%',
+        alignItems: "center",
+        paddingHorizontal: moderateScale(20),
+    },
+    menuItemText: {
+        fontSize: fontSize(13),
+        fontWeight: "400",
+        marginLeft: moderateScale(10),
+    },
+    arrowIcon: {
+        name: "arrow-right",
+        size: 15,
+        color: "black",
+    },
+    logoutButton: {
+        marginTop: verticalScale(30),
+        justifyContent: 'center',
+        width: '90%',
+        height: moderateScale(50),
+        alignItems: "center",
+        alignSelf: 'center',
+        alignItems: 'center',
+        borderRadius: 11,
+        borderWidth: 1,
+        borderColor: "black",
+    },
+    logoutButtonText: {
+        fontSize: fontSize(15),
+        alignItems: "center",
+    },
+});

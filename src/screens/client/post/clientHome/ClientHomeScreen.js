@@ -1,20 +1,42 @@
-import { Text, View, Image, FlatList, TextInput, StyleSheet } from "react-native";
+import { Text, View, Image, FlatList, TextInput, StyleSheet, Pressable, Alert } from "react-native";
 import React, { useEffect, useState } from 'react';
 import Svg, { Path, G, Circle, Defs } from "react-native-svg"
-import apis from "../../api_services/apis";
-import { endpoints } from "../../api_services/endpoints";
-import { useSelector } from "react-redux";
-import { subtractDateAndFormat } from "../../utils/date";
-
+import apis from "../../../../api_services/apis";
+import { endpoints } from "../../../../api_services/endpoints";
+import { useDispatch, useSelector } from "react-redux";
+import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../../../utils/date";
+import { getData } from "../../../../redux/action/clientAction";
+import useSelect from './selector'
+import { addGigs, updateGigsIfNecessary } from "../../../../redux/reducers/clientDataReducer";
 export default function ClientHomeScreen({ navigation }) {
-    const token = useSelector(state => state.auth.token)
-
-    const [data, setData] = useState()
     const [refreshing, setRefreshing] = useState(false)
+    const [page, setPage] = useState(0)
+    const dispatch = useDispatch()
+    const token = useSelector(state => state.auth.token)
+    /**
+     * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
+     */
+    const list = useSelect();
+
+    const tmpData = [];
+
+    for (const item of Object.values(list)) {
+        tmpData.push({
+            ...item,
+            location: item.address,
+            posted: new Date(item.createdAt),
+            // Simulate 5 day expiry
+            expiry: new Date((new Date(item.createdAt)).getTime() + 1000 * 60 * 60 * 24 * 15),
+        })
+    }
+
+    const data = tmpData.sort((a, b) => b.posted - a.posted)
 
     useEffect(() => {
+        console.log('list');
+        console.log(list);
         const unsubscribe = navigation.addListener('focus', () => {
-            updateData()
+            // updateData()
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
@@ -22,54 +44,29 @@ export default function ClientHomeScreen({ navigation }) {
     }, [navigation]);
 
     const updateData = finish => {
-        const cb = finish ?? function () { }
-        apis.getApiCall(endpoints.client.myGigs, '', token, data => {
-            console.log(data.data);
-            const modifiedData = data.data.map(item => ({
-                ...item,
-                location: item.address,
-                posted: new Date(item.createdAt),
-                // Simulate 5 day expiry
-                expiry: new Date((new Date(item.createdAt)).getTime() + 1000 * 60 * 60 * 24 * 15),
-            })).filter((item) => item.status === "pending")
-            setData(modifiedData)
-            cb()
-        }, () => { })
+        const cb = finish || function () { }
+        dispatch(updateGigsIfNecessary);
+        cb()
+    }
+
+    const updatePage = () => {
+        console.log('OK');
+        apis.getApiCallPromise(endpoints.client.myGigsPage(page + 1, 20), '', token, res => {
+            if (res.data.length == 0) {
+                return Alert.alert('out of items')
+            }
+            console.log(res.data);
+            dispatch(addGigs(res.data))
+        })
+        setPage(page + 1)
     }
 
     useEffect(() => {
-        updateData()
+        // updateData()
     }, [])
 
     return (
         <>
-            <Svg
-                width={24}
-                height={24}
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "4%", marginTop: "5%" }}
-            >
-                <G fill="#000" fillOpacity={0.73}>
-                    <Path d="M12 20.25c-4.55 0-8.25-3.7-8.25-8.25S7.45 3.75 12 3.75s8.25 3.7 8.25 8.25-3.7 8.25-8.25 8.25zm0-15c-3.72 0-6.75 3.03-6.75 6.75s3.03 6.75 6.75 6.75 6.75-3.03 6.75-6.75S15.72 5.25 12 5.25z" />
-                    <Path d="M12 15.75c-2.07 0-3.75-1.68-3.75-3.75 0-2.07 1.68-3.75 3.75-3.75 2.07 0 3.75 1.68 3.75 3.75 0 2.07-1.68 3.75-3.75 3.75zm0-6c-1.24 0-2.25 1.01-2.25 2.25s1.01 2.25 2.25 2.25 2.25-1.01 2.25-2.25S13.24 9.75 12 9.75zM12 4.75c-.41 0-.75-.34-.75-.75V2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM4 12.75H2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75zM12 22.75c-.41 0-.75-.34-.75-.75v-2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM22 12.75h-2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75z" />
-                </G>
-            </Svg>
-
-            <Image source={require("../../../assets/Ellipse-11043.png")} style={{ width: 41, height: 41, borderRadius: 41, marginTop: "-8%", marginLeft: "80%" }}></Image>
-
-            <Text
-                style={{
-                    color: 'rgba(0,0,0,0.71)',
-                    fontSize: 15,
-                    fontStyle: "normal",
-                    fontWeight: 600,
-                    marginTop: "-7.5%",
-                    marginLeft: "12%"
-                }}
-            >124 Street, USA</Text>
-
             <View>
                 <TextInput
                     style={{
@@ -151,8 +148,11 @@ export default function ClientHomeScreen({ navigation }) {
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true)
-                    updateData(() => setRefreshing(false))
+                    // updateData()
+                    setRefreshing(false)
                 }}
+                // persistentScrollbar={true}
+                onEndReached={updatePage}
             />
         </>
     )
@@ -162,7 +162,7 @@ function Job({ item, navigation }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
             <Text style={{ width: '80%', color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.title}</Text>
-            <View>
+            {/* <View>
                 <Svg
                     width={60}
                     height={60}
@@ -175,7 +175,6 @@ function Job({ item, navigation }) {
                         <Circle cx={28} cy={28} r={16} fill="#fff" />
                         <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
                     </G>
-                    <Defs></Defs>
                 </Svg>
                 <Svg
                     width={16}
@@ -194,7 +193,7 @@ function Job({ item, navigation }) {
                         <Path d="M8 3.453c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 9.297c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 15.14c.414 0 .75-.356.75-.796 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797z" />
                     </G>
                 </Svg>
-            </View>
+            </View> */}
             <View style={styles.iconLabelGroup}>
                 <Svg
                     width={19}
@@ -218,7 +217,8 @@ function Job({ item, navigation }) {
                     fontWeight: 400,
                     paddingTop: '2%',
                     letterSpacing: 0.13,
-                    paddingLeft: '10%'
+                    paddingLeft: '10%',
+                    width: '90%'
                 }}>{item.location}</Text>
             </View>
             <View style={styles.iconLabelGroup}>
@@ -234,10 +234,10 @@ function Job({ item, navigation }) {
                         fill="#000"
                     />
                 </Svg>
-                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '10%' }}>Expires in {subtractDateAndFormat(item.expiry, new Date())}</Text>
+                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '10%' }}>{subtractDateAndFormatNoNegative(item.expiry, new Date()) ? "Expires in " + subtractDateAndFormatNoNegative(item.expiry, new Date()) : "Expired"}</Text>
             </View>
             <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.11, alignSelf: 'flex-end', paddingRight: '2%' }}>Posted {subtractDateAndFormat(new Date(), item.posted)} ago</Text>
-            <View style={{ width: '100%', paddingVertical: '2%', borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+            <Pressable onPress={() => navigation.navigate("Applicants Screen", { gigId: item._id, gigTitle: item.title })} style={{ width: '100%', paddingVertical: '2%', borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                 <Svg
                     width={31}
                     height={31}
@@ -250,8 +250,8 @@ function Job({ item, navigation }) {
                         <Path d="M15.595 17.48a8.345 8.345 0 00-6.123 2.325l-.215.242v5.45a1.352 1.352 0 001.378 1.327h9.894a1.353 1.353 0 001.378-1.327v-5.433l-.207-.259a8.249 8.249 0 00-6.105-2.325z" />
                     </G>
                 </Svg>
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15 }} onPress={() => navigation.navigate("Applicants Screen", { gigId: item._id })}>View Applicants ({item.appliedUsers})</Text>
-            </View>
+                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15 }} >View Applicants ({item.appliedUsers})</Text>
+            </Pressable>
         </View>
     )
 }

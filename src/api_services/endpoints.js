@@ -8,19 +8,29 @@ export const endpoints = {
     studentSignupFinish: '/user/student/signup/finish',
     studentLogin: '/user/student/login',
     studentHomePageData: "/gig/",
+    studentSchedule:"",
+    studentPast:"/gig/past",
+    studentRequest:"",
+    studentApplied:"",
+
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
-        applied: '/studentGig/student/mine'
+        applied: '/studentGig/student/mine',
+        ratings: {
+            getAll: '/review?userId=',
+        }
     },
     client: {
         myGigs: "/gig/mine",
+        myGigsPage: (pageNo, limit) => `/gig/mine?pageNo=${pageNo}&limit=${limit}`,
         modifiedMyGigs: "/studentGig/client/mine",
         applicants: "/studentGig/applicants?gigId=",
         // badApplicants: "/studentGig/mine",
-        hireStudent: "/gig/hire"
+        hireStudent: "/gig/hire",
+        applicantInfo: (/** @type {string} */ gigId, /** @type {string} */ studentId) => `/studentGig/applicant?gigId=${gigId}&studentId=${studentId}`,
     },
     auth: {
         student: {
@@ -30,7 +40,8 @@ export const endpoints = {
         }
     },
     shared: {
-
+        uploadProfilePic: '/user/profilePic',
+        profileInfo: '/user/profileInfo',
     }
 }
 

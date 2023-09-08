@@ -18,7 +18,7 @@ export default function Job({ data, userData, navigation }) {
                 <Pressable onPress={(e) => { navigation.navigate("ViewGigStudent", data._id) }} style={{ width: '60%' }}>
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, alignSelf: 'flex-start', marginTop: "5%" }}>{data.title}</Text>
                 </Pressable>
-                <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'flex-start', alignSelf: 'flex-end', paddingRight: '2%' }} >
+                <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'flex-start', alignSelf: 'flex-end', paddingRight: '2%', marginTop: '1%' }} >
                     <View style={{ justifyContent: 'center', alignItems: 'center', marginTop: -13 }}>
                         <Svg
                             width={67}

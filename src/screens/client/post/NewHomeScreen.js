@@ -1,29 +1,27 @@
-import { Text, View, FlatList, Image, StyleSheet, Pressable } from "react-native";
-
+import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState, useMemo } from "react";
 import { setCategory } from "../../../redux/reducers/postScreenReducer";
 import { useDispatch, useSelector } from "react-redux";
 import { categories } from "../../../../staticData";
-import apis from "../../../api_services/apis";
-import { endpoints } from "../../../api_services/endpoints";
-import { foundGig } from "../../../redux/reducers/authReducer";
 import Svg, { Path, G } from "react-native-svg";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../../constants/constants";
 import { colors } from '../../../constants/colors'
 import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
+import { fontSize } from "../../../constants/responsive";
+import { updateGigs } from "../../../redux/reducers/clientDataReducer";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
     const [errorMsg, setErrorMsg] = useState(null);
-    const [refreshing, setRefreshing] = useState(false)
-    const [data, setData] = useState(
-        categories
-    )
+    const [refreshing, setRefreshing] = useState(false);
+    const [selected, setSelected] = useState('');
+    const data = categories
     const dispatch = useDispatch();
+    const hasGig = useSelector(state => state.auth.hasGigs);
     const token = useSelector(state => state.auth.token);
 
     const [address, setAddress] = useState("");
@@ -54,7 +52,7 @@ export default function HomeScreen({ navigation }) {
                 console.log('end api2')
 
                 console.log(response[0])
-                setAddress(response[0].name + ', ' + response[0].street + ', ' + response[0].city)
+                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
             }
         })()
     }, [location?.coords?.latitude, location?.coords?.longitude])
@@ -72,46 +70,30 @@ export default function HomeScreen({ navigation }) {
         console.log(JSON.stringify(location))
     }
 
-    function checkForGigs(cb= () => {}) {
-        // const finish = cb || function () {}
-        apis.getApiCall(endpoints.client.myGigs, '', token, data => {
-            console.log(data.data);
-            if (data.data.length > 0) {
-                dispatch(foundGig())
-            }
-            cb()
-        }, cb)
+    const checkForGigs = (cb = () => { }) => {
+        !hasGig && dispatch(updateGigs)
+        cb()
     }
 
     function selectTask(index) {
-        const temp = data
-
-        for (let i = 0; i < temp.length; i++) {
-            if (i == index) {
-                temp[i].isSelected = true
-            } else {
-                temp[i].isSelected = false
-            }
-        }
-        setData([...temp])
+        setSelected(index)
     }
 
     const Footer = () => (
         <Pressable
             style={{
-                width: '80%',
+                width: '90%',
                 alignSelf: 'center',
-                borderRadius: 60,
+                borderRadius: 50,
                 overflow: 'hidden',
                 margin: 5
             }}
             onPress={() => {
-                let selectedCategory = ""
-                data.forEach(element => {
-                    if (element.isSelected) {
-                        selectedCategory = element.title
-                    }
-                })
+                const selectedCategory = data[selected]?.title
+                if (!selectedCategory) {
+                    Alert.alert("Please select a category")
+                    return
+                }
                 dispatch(setCategory(selectedCategory))
                 navigation.navigate('Post Screen', { address })
             }}
@@ -119,33 +101,25 @@ export default function HomeScreen({ navigation }) {
             <LinearGradient {...colors.LINEAR_GRADIENT} style={SharedStyles.linearGradientButton}>
                 <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF", fontWeight: "bold" }} >Next</Text>
             </LinearGradient>
-       </Pressable>
+        </Pressable>
     )
 
     const renderItem = useCallback(({ item, index }) => {
         return <Pressable
             onPress={() => selectTask(index)}
-            style={[styles.boxContainer, { backgroundColor: item.isSelected ? "#F26647" : "white" }, item.wide && {
+            style={[styles.boxContainer, { backgroundColor: selected === index ? "#F26647" : "white" }, item.wide && {
                 width: '92%'
             }]}
-            >
+        >
             <Image resizeMode="contain" source={item.source} />
-            <Text style={[styles.textStyle, item.isSelected && styles.selectedTextStyle]}>{item.title}</Text>
+            <Text style={[styles.textStyle, selected === index && styles.selectedTextStyle]}>{item.title}</Text>
         </Pressable>
-    }, [])
+    }, [selected])
 
 
     return (
         <View style={{ flex: 1, paddingHorizontal: 10 }}>
-
-            <MaterialIcons name="house" size={30} color="black" />
-
-            <Text >You are in</Text>
-            <View style={{ flexDirection: "row" }}>
-                {/* <Text style={{ fontWeight: "bold", paddingTop: 6, }}>
-                    <Entypo name="location-pin" size={20} color="black" />
-                    {errorMsg ?? address}
-                </Text> */}
+            <View style={{ flexDirection: "row", marginTop: '2%' }}>
                 <View style={{ flexDirection: 'row', width: '100%' }}>
                     <Svg
                         width={24}
@@ -181,7 +155,7 @@ export default function HomeScreen({ navigation }) {
                     />
                 </View>
             </View>
-            <Text style={{ fontSize: 25, fontWeight: "bold" }}>
+            <Text style={{ fontSize: fontSize(18), fontWeight: "bold" }}>
                 25 students are available nearby!
             </Text>
 
@@ -200,7 +174,6 @@ export default function HomeScreen({ navigation }) {
                     setRefreshing(true)
                     checkForGigs(() => setRefreshing(false))
                 }}
-                // extraData={selected + extraData}
             />
             <Footer />
         </View>
@@ -226,7 +199,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center'
     }, textStyle: {
-        fontSize: 15, 
+        fontSize: 15,
         color: "black"
     }, selectedTextStyle: {
         color: "#FFF"

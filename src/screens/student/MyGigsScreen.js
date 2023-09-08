@@ -5,34 +5,49 @@ import apis from "../../api_services/apis";
 import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
+import constants from "../../constants/constants";
+import firestore from '@react-native-firebase/firestore';
+
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
     const token = useSelector(state => state.auth.token)
+
+
     const [refreshing, setRefreshing] = useState(false)
 
     const callApi = cb => {
-        const finish = cb || (() => {})
-        apis.getApiCall(endpoints.student.applied, "",
-            token, data => {
-                console.log(data.data)
-                console.log(data.data[0].gigId)
-                setData(data.data.map((item) => ({
-                    ...item,
-                    ...item.gigId,
-                    date: new Date(item.gigId.dateTime),
-                    description: item.gigId.title
-                })))
+  
+        const finish = cb || (() => { })
+        apis.getApiCall(endpoints.studentPast, "",
+            token, async data => {
+                console.log('first gig');
+                // console.log(data.data[0].gigId)
+                console.log(JSON.stringify(data.data.data.data))
+                // const adjustedData = await Promise.all(data.data.data.data.map(async (item) => {
+                    
+            
+                //     return {
+                //         ...item,
+                //         ...item.gigId,
+                //         date: new Date(item.gigId.dateTime),
+                //         description: item.gigId.title,
+                //         profilePic: item.gigId?.userId?.profilePicture ? { uri: item.gigId.userId.profilePicture } : constants.defaultProfilePic,
+                //         name: item.gigId?.userId?.firstName
+                //     }
+                // }))
+
+                setData([...data.data.data.data])
                 finish()
             }, error => {
-                console.log(error);
+         
                 finish()
             })
     }
 
     useEffect(() => {
         callApi()
-        setData(contents)
+        // setData(contents)
     }, [])
 
     const contents = [
@@ -44,7 +59,8 @@ export default function MyGigs({ navigation, route }) {
             duration: "03 Hours",
             date: new Date(),
             time: "09:00 AM PDT",
-            address: "45 street XYZ, London"
+            address: "45 street XYZ, London",
+            status: "scheduled"
         },
         {
             name: "William H.",
@@ -54,13 +70,14 @@ export default function MyGigs({ navigation, route }) {
             duration: "04 Hours",
             date: new Date(),
             time: "08:30 AM PDT",
-            address: "45 street XYZ, London"
+            address: "45 street XYZ, London",
+            status: "past"
         }
     ]
 
-    const [data, setData] = useState(contents)
-    const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
-
+    const [data, setData] = useState([])
+     const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
+// alert(JSON.stringify(data[0]["status"]))
 
     return (
         <>
@@ -84,12 +101,12 @@ export default function MyGigs({ navigation, route }) {
             <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, textDecorationLine: "underline", alignSelf: "center", marginTop: "4%" }}>Total Gigs (2)</Text>
 
             <FlatList
-                data={filteredData}
-                renderItem={({ item }) => {
+                data={data}
+                renderItem={({ item,index }) => {
                     if (selectedFilter === 'Scheduled') {
                         return <GigsScheduled data={item} navigation={navigation} />
                     } else {
-                        return <GigsApplied data={item} navigation={navigation} isPast={selectedFilter === 'Past'} />
+                        return <GigsApplied data={item} navigation={navigation} isPast={selectedFilter === 'Past'}  />
                     }
                 }
 
@@ -97,6 +114,7 @@ export default function MyGigs({ navigation, route }) {
                 extraData={selectedFilter}
                 refreshing={refreshing}
                 onRefresh={() => {
+                    // setData(contents)
                     setRefreshing(true)
                     callApi(() => setRefreshing(false))
                 }}
@@ -106,8 +124,8 @@ export default function MyGigs({ navigation, route }) {
 
 }
 
-function GigsScheduled({ data: contents, navigation }) {
-    console.log(contents)
+function GigsScheduled({ data, navigation }) {
+   
 
     const dispatch = useDispatch()
     const authData = useSelector(state => state.auth)
@@ -116,32 +134,28 @@ function GigsScheduled({ data: contents, navigation }) {
 
             <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("ViewGigClient") }}>
+                    <Pressable onPress={(e) => { navigation.navigate("View Gig", contents._id ) }}>
                         <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
-                            {contents.description}
+                            {data.description}
                         </Text>
                     </Pressable>
 
                     <View style={{ flexDirection: 'row' }}>
                         <Text style={{ fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(238, 65, 49, 1)" }}>
-                            ${contents.price}/hr
+                            ${data.price}/hr
                         </Text>
 
                         <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, paddingLeft: '2%' }}>
-                            {"  "}|    {contents.duration}
+                            {"  "}|    {data.duration}
                         </Text>
                     </View>
                 </View>
-                <View style={{ marginTop: '3%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                        <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
-                    </Pressable>
-                    <Pressable onPress={(e) => { navigation.navigate("ProfileScreen") }}>
-                        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
-                            {contents.name}
-                        </Text>
-                    </Pressable>
-                </View>
+                <Pressable onPress={(e) => { navigation.navigate("Profile Screen") }} style={{ marginTop: '3%' }}>
+                    <Image source={data.client.profilePicture} style={{ width: 58, height: 58, borderRadius: 58 }} />
+                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
+                        {data.name}
+                    </Text>
+                </Pressable>
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '9%' }}>
@@ -160,7 +174,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     />
                 </Svg>
 
-                <Text
+                {/* <Text
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
@@ -172,8 +186,8 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10
                     }}
                 >
-                    {contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                </Text>
+                 {data.dateTime.toLocaleDateString()} 
+                </Text> */}
 
             </View>
 
@@ -191,7 +205,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text
+            {/* <Text
                 style={{
                     color: "#263238",
                     fontFamily: "Poppins",
@@ -203,7 +217,9 @@ function GigsScheduled({ data: contents, navigation }) {
                     marginLeft: "-47%",
                     marginTop: "-7.75%"
                 }}
-            >{contents.date.toLocaleTimeString()}</Text>
+            >{data.dateTime.toLocaleTimeString()}</Text> */}
+
+            <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '8%' }}>
 
             <Svg
                 width={19}
@@ -211,7 +227,6 @@ function GigsScheduled({ data: contents, navigation }) {
                 viewBox="0 0 19 19"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-78%", marginTop: "2%" }}
             >
                 <Path
                     fillRule="evenodd"
@@ -221,7 +236,9 @@ function GigsScheduled({ data: contents, navigation }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-24.75%", marginTop: "-7.75%" }}>{contents.address}</Text>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '2%' }}>{data.address}</Text>
+
+            </View>
 
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
@@ -292,17 +309,72 @@ function GigsScheduled({ data: contents, navigation }) {
     )
 }
 
-function GigsApplied({ data: contents, navigation, isPast }) {
-    const userId = useSelector(state => state.auth.tokenData._id)
-    console.log(contents)
+    async function createChatThread(data,user_id_info,navigation){
+      
+        const baseChatId = `${data.client._id}_${user_id_info}`;
+        
+        const dataNode={"gigId": data._id,
+         "lastMessage": "",
+         "userId": user_id_info,
+         "client_id": data.client._id,
+         "des":data.description,
+         "title":data.title,
+         "name":data.client.firstName+" "+data.client.lastName,
+         [user_id_info]: {
+             profilePicture: "https://unigiig.s3.us-west-1.amazonaws.com/profilePics/64c9e08fdfd0a366509359e7.png",
+             name:"temp_name"
+         },
+         [data.client._id]: {
+             profilePicture: data.client.profilePicture,
+             name:data.client.firstName+" "+data.client.lastName
+  
+            
+       
+         },
+         theadId:baseChatId}
+
+        try {
+
+            const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
+
+            console.log(JSON.stringify(dataNode))
+            //console.log(JSON.stringify(data))
+
+            await chatSessionDocRef.set(dataNode)
+
+        } catch (error) {
+            console.error('Firestore Error:', error);
+        }
+        navigation.navigate("Inbox Stack", {
+            screen: "Chat",
+             params: {
+                gigId: data._id,
+                gigTitle: data.title,
+                cleint_id:data.client._id,
+                userId:user_id_info,
+                profilePicture:data.client.profilePicture,
+                name:data.client.firstName+" "+data.client.lastName,
+                des:data.description,
+                title:data.title,
+                isInBox:false,
+                theadID:baseChatId
+
+             },
+            initial: false,
+        })
+    
+}
+function GigsApplied({ data, navigation, isPast }) {
+    const user_id_info = useSelector(state => state.auth.tokenData._id)
+    console.log(JSON.stringify(data))
     return (
         <View style={styles.container}>
 
-            <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
+            <View style={{ flexDirection: 'row', width: '90%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}>
-                        <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
-                            {contents.description}
+                        <Text  numberOfLines={2}style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
+                            {data.description}
                         </Text>
                     </Pressable>
 
@@ -319,7 +391,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                                 fill="#000"
                             />
                         </Svg>
-                        <Text
+                        {/* <Text
                             style={{
                                 color: "#263238",
                                 fontFamily: "Poppins",
@@ -331,15 +403,15 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                                 paddingLeft: 3,
                             }}
                         >
-                            {contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                        </Text>
+                         {data.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} 
+                        </Text> */}
                     </View>
                 </View>
-                <Pressable style={{ marginTop: '3%' }} onPress={() => navigation.navigate("ProfileScreen")}>
-                    <Image source={contents.profilePic} style={{ width: 58, height: 58, borderRadius: 58 }} />
+                <Pressable style={{ marginTop: '3%', width: '30%', alignItems: 'center' }} onPress={() => navigation.navigate("Profile Screen")}>
+                    <Image source={data.client.profilePicture} style={{ width: 58, height: 58, borderRadius: 58 }} />
 
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.078 }}>
-                        {contents.name}
+                        {data.name}
                     </Text>
                 </Pressable>
             </View>
@@ -359,7 +431,7 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                     />
                 </Svg>
 
-                <Text
+                {/* <Text
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
@@ -370,41 +442,32 @@ function GigsApplied({ data: contents, navigation, isPast }) {
                         letterSpacing: 0.13,
                         paddingLeft: 10
                     }}
-                >{contents.date.toLocaleTimeString()}</Text>
+                >{data.dateTime.toLocaleTimeString()}</Text> */}
             </View>
 
-            <Svg
-                width={19}
-                height={19}
-                viewBox="0 0 19 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginLeft: "-78%", marginTop: "2%" }}
-            >
-                <Path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
-                    fill="#000"
-                />
-            </Svg>
-
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, marginLeft: "-25.5%", marginTop: "-7.75%" }}>{contents.address}</Text>
-
-            {!isPast ? <Text style={{ color: "#D95721", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Applied</Text> :
-                <Text style={{ color: "#00B41D", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.13, marginTop: "-10%", marginLeft: "65%" }}>Completed</Text>}
-
-            <Pressable 
-                style={{ width: '100%', paddingBottom: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}
-                onPress={() => navigation.navigate("Inbox Stack", {
-                    screen: "Chat",
-                    params: {
-                        gigId: contents._id,
-                        gigTitle: contents.title
-                    },
-                    initial: false,
-                })}
+            <View style={styles.middle_item_group}>
+                <Svg
+                    width={19}
+                    height={19}
+                    viewBox="0 0 19 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
                 >
+                    <Path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
+                        fill="#000"
+                    />
+                </Svg>
+
+                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: 10, width: '80%' }}>{data.address}</Text>
+            </View>
+
+            <Pressable
+                style={{ width: '100%', paddingBottom: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}
+                onPress={() => createChatThread(data,user_id_info,navigation)}
+            >
 
                 <View>
                     <Svg

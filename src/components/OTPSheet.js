@@ -12,7 +12,7 @@ import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import TouchableOpacity from "./TouchableOpacity";
 
 export default function OTPSheet({ number, navigation }) {
-    const [otp, setOtp] = useState("");
+    const [otp, setOtp] = useState("123456");
     const sheetRef = useRef(null);
     const snapPoints = useMemo(() => ["75%", "90%"], []);
     const dispatch = useDispatch();
@@ -37,6 +37,7 @@ export default function OTPSheet({ number, navigation }) {
             },
             failure: setError,
             success: data => {
+                //   alert(JSON.stringify(data.data.userSignup))
                 data.data.userSignup && navigation.navigate("Client Sign Up 1")
             },
             action: data => {

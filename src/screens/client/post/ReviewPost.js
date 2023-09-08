@@ -1,34 +1,32 @@
 import {
     View,
     Text,
-    TextInput,
     ScrollView,
     Image,
     Pressable,
     Alert,
-    KeyboardAvoidingView
 } from 'react-native';
 import { useState } from 'react';
 import { AntDesign, Entypo } from '@expo/vector-icons';
-import { fontSize } from '../../../constants/responsive';
-import { verticalScale } from '../../../constants/responsive';
 import { useDispatch, useSelector } from 'react-redux';
-import { boringApiPostRequest } from '../../../api_services/apis';
 import { endpoints } from '../../../api_services/endpoints';
 import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
 import { foundGig } from '../../../redux/reducers/authReducer';
 import { subtractDateAndFormat } from '../../../utils/date';
+import constants from '../../../constants/constants';
 
 
 export default function ReviewPostScreen({ navigation, route }) {
     const postData = useSelector(state => state.postScreen);
     const token = useSelector(state => state.auth.token);
     const dispatch = useDispatch();
+    const [image, setImage] = useState(constants.defaultProfilePic)
+
 
     return (
         <ScrollView>
             <View style={{ paddingRight: 20, paddingLeft: 20, alignItems: "center", marginTop: 60 }} >
-            <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}}source={require('../../../../assets/Ellipse11392-removebg-preview.png')}  />
+            <Image style={{alignSelf:"center",marginTop:"-10%", width:138,height:138}} source={image}  />
 
                 <Text style={{ fontSize: 17, fontWeight: 'bold', paddingBottom: "10%", paddingTop: "10%" }}>{postData.title}</Text>
                 <Text style={{ paddingBottom:"10%", fontSize: 13 }}>{postData.description}</Text>
@@ -47,7 +45,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                         <AntDesign name="calendar" size={24} color="black" /> {(new Date(postData.startDate)).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </Text>
                     <Text style={{ fontSize: 18, paddingBottom: "3%" }}>
-                        <AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString().slice(0, -6)}
+                        <AntDesign name="clockcircleo" size={24} color="black" />  {(new Date(postData.startDate)).toLocaleTimeString(undefined, {hour: 'numeric', minute:'2-digit' })}
                     </Text>
                     {postData.showAddress && <Text style={{ fontSize: 18, paddingBottom: "2%" }}>
                         <Entypo name="map" size={20} color="black" /> {postData.address}
@@ -99,7 +97,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                         }))
                     }}
                 >
-                    <Text style={{ fontSize: 25, alignItems: "center" }}>Post</Text>
+                    <Text style={{ fontSize: 25, alignItems: "center", color: "white" }}>Post</Text>
                 </Pressable>
             </View>
         </ScrollView>

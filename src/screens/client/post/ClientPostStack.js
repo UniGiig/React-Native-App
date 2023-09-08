@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack"
 import ClientHomeScreen from "./NewHomeScreen"
-import ApplicantsScreen from "../ApplicantsScreen"
+import ApplicantsScreen from "../Applicants/ApplicantsScreen"
 import PostScreen from "./NewPostScreen"
 import ReviewPostScreen from "./ReviewPost"
 
@@ -9,7 +9,9 @@ const Stack = createNativeStackNavigator()
 export default function ClientPostStack() {
     return (
         <Stack.Navigator initialRouteName="Home">
-            <Stack.Screen name='Home' component={ClientHomeScreen} />
+            <Stack.Screen name='Home' component={ClientHomeScreen} options={{
+                title: ''
+            }} />
             <Stack.Screen name='Post Screen' component={PostScreen} options={{
                 title: "Post a Gig"
             }} />

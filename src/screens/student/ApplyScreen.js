@@ -1,14 +1,16 @@
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Text, View, Pressable, Image, ScrollView } from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
+import constants from "../../constants/constants";
 
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const [item, setItem] = useState({})
+    const image = (item.userData?.profilePicture || item.userId?.profilePicture) ? { uri: item.userData?.firstName || item.userId?.firstName } : constants.defaultProfilePic
+    // const [image, setImage] = useState(constants.defaultProfilePic)
     const token = useSelector(state => state.auth.token)
 
     const updateData = async () => {
@@ -18,7 +20,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
     useEffect(() => {
         updateData()
     }, [data])
-
 
     return (
         <ScrollView>
@@ -33,13 +34,12 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
 
                     <View style={{ flexDirection: "row", marginTop: -10, justifyContent: "space-between", width: '100%' }}>
                         <Text style={{ fontSize: 15, marginLeft: 10, fontWeight: 600, lineHeight: 24, marginRight: 30, paddingTop: 10, width: '50%' }}>{item?.title}</Text>
-                        <Image style={{ width: 58, height: 58, padding: 10, marginRight: "3%" }} source={require('../../../assets/Ellipse11126.png')} />
+                        <Image style={{ width: 58, height: 58, padding: 10, marginRight: "3%" }} source={image} />
                     </View >
                     <View style={{ flexDirection: "row", marginRight: 20, fontSize: 16, marginTop: 20, justifyContent: "space-between", marginLeft: 10 }}>
                         <Text style={{ color: 'red', fontSize: 16, fontWeight: 700 }}>${item.price}/hr</Text>
-                        {/* <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(), new Date(item.dateTime))}</Text> */}
                         <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime))}</Text>
-                        <Text style={{ fontSize: 16, fontWeight: 700 }}>{item.userData?.firstName || "Name"}</Text>
+                        <Text style={{ fontSize: 16, fontWeight: 700 }}>{item.userData?.firstName || item.userId?.firstName  || "Name"}</Text>
                     </View>
 
 

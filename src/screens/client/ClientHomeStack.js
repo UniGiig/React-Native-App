@@ -1,8 +1,8 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack"
 import ClientPostStack from "./post/ClientPostStack"
 import { useSelector } from "react-redux"
-import ClientHomeScreen from './ClientHomeScreen'
-import ApplicantsScreen from "./ApplicantsScreen"
+import ClientHomeScreen from './post/clientHome/ClientHomeScreen'
+import ApplicantsScreen from "./Applicants/ApplicantsScreen"
 import ReviewHireScreen from "./ReviewHireScreen"
 
 const Stack = createNativeStackNavigator()

@@ -25,9 +25,7 @@ export const chat = (gigId, userId, gigTitle, userName) => ({
         screen: "Chat",
         params: {
             gigId,
-            userId,
-            gigTitle,
-            userName
+            userId
         },
         initial: false,
     }

@@ -6,60 +6,52 @@ import firestore from '@react-native-firebase/firestore';
 import apis from "../../../api_services/apis"
 import { endpoints } from "../../../api_services/endpoints";
 import Job from "../../../components/InboxJob";
+import { subtractDateAndFormat } from "../../../utils/date";
+import constants from "../../../constants/constants";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
 
     const [data, setData] = useState([])
     const [refreshing, setRefreshing] = useState(false)
+    const userId = useSelector(state => state.auth.tokenData._id);
+    const userIds = useSelector(state => state.auth);
+   // console.log(JSON.stringify(userIds))
+   const userType = useSelector(state => state.auth.isClient);
+    const reduxGigs = useSelector(state => state.clientData.items)
 
-    const updateFirestore = async () => {
-        if (!token) {
-            // Save some firebase money when we anyways can't use the data
-            return
+
+
+
+    async function getChatList(){
+        let temp=[]
+      
+        console.log(typeof(userId),userId)
+      const docRef = await firestore().collection('chatSession').where('client_id', '==', userId).get()
+      docRef.forEach(function(doc) {
+                // doc.data() is never undefined for query doc snapshots
+                console.log(JSON.stringify( doc.data()))
+                temp.push( doc.data())
+                setData([... temp])
+            })
+            console.log("------")
+            
+
+
         }
-
-        const gigs = await apis.getApiCallPromise(endpoints.client.myGigs, '', token)
-        console.log(gigs.data.map(item => item._id));
-
-        // TODO: Get list of all of the client's gigs
-        const docs = await firestore().collection("chats").where("gigId", "in", gigs.data.map(item => item._id)).get()
-        console.log(docs.size);
-        const newTmp = docs.docs.map(async doc => {
-            const chatNum = (await doc.ref.collection("chats").count().get()).data().count
-            console.log(chatNum);
-            if (chatNum > 0) {
-                const latestMessage = await doc.ref.collection("chats").orderBy("createdAt", "desc").limit(1).get()
-                const gig = await apis.getApiCallPromise(endpoints.gigInfo, doc.data().gigId, token)
-                item = {
-                    _id: doc.get("gigId"),
-                    id: doc.id,
-                    name: gig.data[0]?.userData?.name ?? 'name',
-                    duration: '3 hours',
-                    category: gig.data[0].category,
-                    description: latestMessage.docs[0].get("text")
-                }
-            } else {
-                item = false
-            }
-            return item
-        })
-        const countTmp = await Promise.all(newTmp)
-        console.log(countTmp)
-
-        const newData = countTmp.filter(a=>(a ? true : false))
-        console.log(newData)
-
-        setData(newData)
-    }
+    useEffect(() => {
+        // alert("dfmlkdsmkl")
+        getChatList()
+    }, [])
 
     useEffect(() => {
-        updateFirestore()
+        // alert("dfdsjkl;")
+        //updateFirestore()
     }, [token])
 
     const refresh = () => {
         setRefreshing(true)
-        updateFirestore()
+        getChatList()
         setRefreshing(false)
     }
 
@@ -108,7 +100,7 @@ export default function InboxScreen({ navigation }) {
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId} />}
+                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId}  isClient={userType} />}
                 style={{marginTop: "10%"}}
                 keyExtractor={item => item.id}
                 contentContainerStyle={{

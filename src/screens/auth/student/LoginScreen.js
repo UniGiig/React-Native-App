@@ -10,8 +10,8 @@ import { login } from '../../../redux/reducers/authReducer';
 
 export default function LoginScreen({ routes, navigation }) {
     // If we were provided an email in the params, use it
-    const [email, setEmail] = useState((routes?.params?.email) ? routes.params.email : '')
-    const [password, setPassword] = useState('')
+    const [email, setEmail] = useState((routes?.params?.email) ? routes.params.email : 'sunil.kumar@gmail.edu')
+    const [password, setPassword] = useState('123456789')
 
     const [error, setError] = useState(null)
     const [isValid, setIsValid] = useState(false)
@@ -25,6 +25,7 @@ export default function LoginScreen({ routes, navigation }) {
 
     const handleSubmit = e => {
         if (!isValid) {
+            setError(errors.credentials)
             return
         }
         dispatch(apiPostRequest({
@@ -77,7 +78,6 @@ export default function LoginScreen({ routes, navigation }) {
                 inputMode='text'
                 autoComplete='current-password'
             />
-            {!isValid && <Text>Invalid email. Email must be an edu email.</Text>}
             {error && <View style={{ flexDirection: "row", marginTop: 15 }}>
                 <Svg
                     width={22}
