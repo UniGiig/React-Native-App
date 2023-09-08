@@ -8,6 +8,7 @@ import firestore from '@react-native-firebase/firestore';
 import { useDispatch, useSelector } from "react-redux";
 import { apply, chat, validateUserSetup } from "../utils/handleSetup";
 import moment from "moment";
+import { moderateScale } from "../constants/responsive";
 
 
 export default function ChatScreen({ navigation, route }) {
@@ -20,7 +21,7 @@ export default function ChatScreen({ navigation, route }) {
     const authData = useSelector(state => state.auth)
     const currentUserId = useSelector(state => state.auth.tokenData._id)
     const profile = useSelector(state => state.auth)
-
+//alert(JSON.stringify(profile.profileInfo.profilePicture))
 
     const gigTitleClient = useSelector(state => state.clientData.items?.[gigId]?.title)
     const userNames = useSelector(state => state.clientData.applicants?.[gigId])
@@ -40,11 +41,8 @@ export default function ChatScreen({ navigation, route }) {
     }
 
     const baseChatId = (gigId && userId) ? `${gigId}|${userId}` : null;
-    const baseDoc = baseChatId && firestore().collection('chats').doc(baseChatId)
-    const sessionDoc = firestore().collection('chatSession').doc(baseChatId)
-
-    const [collectionRef, setCollectionRef] = useState(baseDoc?.collection("chats"))
-    const [chatSessionRef, setSession] = useState(baseDoc?.collection("chatSession"))
+    
+    
 
     const [chats, setMessages] = useState([])
 
@@ -75,12 +73,9 @@ export default function ChatScreen({ navigation, route }) {
     }
 
     async function getSnapShot(){
-       
         await firestore().collection("chats").where("thredID", "==", route.params.theadID).orderBy('createdAt', 'desc').limit(1).onSnapshot(docs => {
           const snapMessages=[]  
-            
             docs.forEach((doc) => {
-               
                 snapMessages.push({
                     data: doc.data(),
                     _id: doc.data()._id,
@@ -88,53 +83,11 @@ export default function ChatScreen({ navigation, route }) {
                     text: doc.data().text,
                     user: doc.data().user,
                 })
-      
-              
-       
-                setMessages((previousMessages) => [...snapMessages, ...previousMessages]);    
+                 setMessages((previousMessages) => [...snapMessages, ...previousMessages]);    
                 // alert(JSON.stringify(chats.length))
             })
-           
-           
-        
-            
-          
-            
-
-            
-
-
         })
 
-        // try {
-        //     // Reference to the Firestore collection
-        //     const collectionRef = firestore().collection("chats");
-        
-        //     // Query the collection based on threadID, order by createdAt in descending order, and limit to 1 document
-        //     const querySnapshot = await collectionRef
-        //       .where("threadID", "==", route.params.theadID)
-        //       .orderBy('createdAt', 'desc')
-        //       .limit(1)
-        //       .get();
-        
-        //     // Check if there are any documents in the result
-        //     if (!querySnapshot.empty) {
-        //       // Get the data from the first document in the query result
-        //       const documentData = querySnapshot.docs[0].data();
-        
-        //       // Concatenate the data with the existing array
-        //       const newArray = [...messages, documentData];
-        
-        //       // Do something with the newArray
-        //       console.log(newArray);
-        //       setMessages(newArray)
-        //     } else {
-        //       // No matching document found
-        //       console.log("No matching document found.");
-        //     }
-        //   } catch (error) {
-        //     console.error("Error fetching data:", error);
-        //   }
     }
     useEffect(() => {
             const unsubscribe = navigation.addListener('focus', () => {
@@ -189,21 +142,17 @@ export default function ChatScreen({ navigation, route }) {
             return   <GiftedChat
             messages={chats}
             onSend={onSend}
-            showUserAvatar={true}
+            showUserAvatar={ profile.profileInfo.profilePicture !=""?true:false}
             user={{
                 _id: currentUserId || 1,
-                avatar: 'https://avatars.githubusercontent.com/u/388375?v=4'
+                avatar: profile.profileInfo.profilePicture
             }}
             textInputStyle={{
                 borderRadius: 15,
                 borderWidth: 1,
                 borderStyle: "solid",
                 borderColor: "#9c9c9c",
-                // marginLeft: 15,
-                // marginRight: 15,
-                // marginBottom: -5,
-                // paddingTop: 17,
-                // paddingLeft: 17
+              
             }}
             textInputProps={{
                 textAlignVertical: "center"
@@ -303,7 +252,7 @@ export default function ChatScreen({ navigation, route }) {
 
             <View style={{ flex: 1 }}>
                 <View style={{ width: "100%", height: 75, flexDirection: "row", justifyContent: "flex-start", alignItems: "center" }}>
-                    <Image source={{ uri: route.params.profilePicture }} style={{ width: 47.143, height: 47.143, borderRadius: 47.143, borderWidth: 2, borderColor: "#EC3229", marginLeft: 30 }} />
+                    <Image source={{ uri: route.params.profilePicture }} style={{ width: moderateScale(40), height: moderateScale(40), borderRadius: moderateScale(40)/2, borderWidth: 1, borderColor: "#EC3229", marginLeft: moderateScale(20) }} />
                     <View style={{ marginLeft: 20 }}>
                         <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: 500 }}>{route.params.name}</Text>
                         {/* <Text>{userId}</Text> */}

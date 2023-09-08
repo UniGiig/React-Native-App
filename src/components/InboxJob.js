@@ -1,69 +1,134 @@
 import { Image, Text, StyleSheet, Pressable, View } from "react-native"
 import TouchableOpacity from "./TouchableOpacity"
-import { moderateScale, verticalScale } from "../constants/responsive"
+import { fontSize, moderateScale, verticalScale } from "../constants/responsive"
 
 export default function Job({ data, navigation, userId, isClient }) {
 
     return (
-        <Pressable style={{ width: "70%", borderRadius: 10, backgroundColor: "#FFF", flexDirection: "row", marginVertical: 5, padding: 3 }} onPress={() => {
-            console.log(JSON.stringify(data))
-            navigation.navigate("Chat", {
-                isInbox: true,
-                gigId: data.gigId,
-                userId,
-                cleint_id: data.client_id,
-                profilePicture: data[isClient ? data.userId : data.client_id].profilePicture,
-                name: data[isClient ? data.userId : data.client_id].name,
-                theadID: data.theadId,
-                title: data.title
+        <Pressable
+  style={styles.container}
+  onPress={() => {
+    console.log(JSON.stringify(data));
+    navigation.navigate("Chat", {
+      isInbox: true,
+      gigId: data.gigId,
+      userId,
+      cleint_id: data.client_id,
+      profilePicture: data[isClient ? data.userId : data.client_id].profilePicture,
+      name: data[isClient ? data.userId : data.client_id].name,
+      theadID: data.theadId,
+      title: data.title,
+    });
+  }}
+>
+  <View>
+    <Image
+      source={{ uri: data[isClient ? data.userId : data.client_id].profilePicture }}
+      style={styles.profileImage}
+    />
+  </View>
 
-            })
-        }}>
-            <View style={{ alignSelf: "flex-start", marginTop: "2%", marginLeft: "2%", }}>
-                <Image source={{ uri: data[isClient ? data.userId : data.client_id].profilePicture }} style={{ width: moderateScale(56.624), height: moderateScale(56.624), borderRadius: moderateScale(56.624) / 2 }} />
-            </View>
+  <View>
+    <Pressable onPress={() => navigation.navigate("View Job")} style={{ alignSelf: "flex-start" }}>
+      <Text numberOfLines={2} style={styles.nameText}>
+        {data[isClient ? data.userId : data.client_id].name}
+      </Text>
+    </Pressable>
 
-            <View style={{ alignContent: "flex-start", alignItems: "flex-start", marginLeft: "4%" }}>
-                <Pressable onPress={() => navigation.navigate("View Job")} style={{ alignSelf: "flex-start" }}>
-                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 700, marginBottom: "5%" }}>{data[isClient ? data.userId : data.client_id].name}</Text>
-                </Pressable>
+    <Text style={styles.durationText}>{data.duration}</Text>
 
-                <Text style={{ color: "#ADAFBB", textAlign: "right", fontFamily: "Sk-Modernist", fontSize: 12, fontStyle: "normal", fontWeight: 700, marginTop: "-6%", marginLeft: "70%" }}>{data.duration}</Text>
+    <Text style={styles.titleText}>{data.title}</Text>
 
-                <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 12, fontStyle: "bold", fontWeight: "700", marginTop: "1.75%", marginBottom: verticalScale(10) }}>{data.title}</Text>
+    <Text numberOfLines={2} style={styles.descriptionText}>
+      {data.des}
+    </Text>
 
-                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 16.5 }}>{data.des}</Text>
-
-                <TouchableOpacity
-                    style={{
-                        alignSelf: "flex-end",
-                        marginBottom: "7%",
-                        marginRight: "1%",
-                        width: 63,
-                        height: 28,
-                        backgroundColor: "#474747",
-                        borderRadius: 6,
-                        overflow: "hidden",
-                    }}
-                    onPress={() => navigation.navigate("Apply Screen", data._id)}
-                >
-                    <Text style={styles.applyText}>Apply</Text>
-                </TouchableOpacity>
-            </View>
-        </Pressable>
+    <TouchableOpacity
+      style={styles.applyButton}
+      onPress={() => navigation.navigate("Apply Screen", data._id)}
+    >
+      <Text style={styles.applyText}>Apply</Text>
+    </TouchableOpacity>
+  </View>
+</Pressable>
     )
 }
 
 const styles = StyleSheet.create({
+    container: {
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
+      width: "70%",
+      borderRadius: 10,
+      backgroundColor: "#FFF",
+      flexDirection: "row",
+      marginVertical: 5,
+      padding: 3,
+    },
+    profileImage: {
+      alignSelf: "flex-start",
+      marginTop: verticalScale(13),
+      marginLeft: "3%",
+      width: moderateScale(56.624),
+      height: moderateScale(56.624),
+      borderRadius: moderateScale(56.624) / 2,
+    },
+    nameText: {
+      color: "#000",
+      fontFamily: "Poppins",
+      fontSize: fontSize(14),
+      fontStyle: "normal",
+      fontWeight: 700,
+      marginTop:verticalScale(10)
+    },
+    durationText: {
+      color: "#ADAFBB",
+      textAlign: "right",
+      fontFamily: "Sk-Modernist",
+      fontSize: 12,
+      fontStyle: "normal",
+      fontWeight: 700,
+    //   marginTop: verticalScale(10),
+      marginLeft: "70%",
+    },
+    titleText: {
+      color: "rgba(0,0,0,0.81)",
+      fontFamily: "Poppins",
+      fontSize: 12,
+      fontStyle: "bold",
+      fontWeight: "700",
+    //   marginTop: "1.75%",
+      marginBottom: verticalScale(10),
+    },
+    descriptionText: {
+      color: "#000",
+      fontFamily: "Poppins",
+      fontSize: 11,
+      fontStyle: "normal",
+      fontWeight: 400,
+      lineHeight: 16.5,
+    },
+    applyButton: {
+    //   alignSelf: "flex-end",
+   marginVertical:verticalScale(10),
+      marginRight: "1%",
+      width: moderateScale(63),
+      height: verticalScale(28),
+      backgroundColor: "#474747",
+      borderRadius: 6,
+      overflow: "hidden",
+    },
     applyText: {
-        color: "#FFF",
-        fontFamily: "Poppins",
-        fontSize: 12,
-        fontStyle: "normal",
-        fontWeight: 700,
-        lineHeight: 34,
-        letterSpacing: 0.12,
-        marginLeft: "25%",
-        marginTop: "-5%"
-    }
-})
+      color: "#FFF",
+      textAlign: "center",
+      lineHeight: 28,
+      fontSize: 14,
+      fontWeight: "bold",
+    },
+  });
