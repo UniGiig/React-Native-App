@@ -6,12 +6,12 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Bubble, Composer, GiftedChat, Message, MessageText, Time } from "react-native-gifted-chat";
 import firestore from '@react-native-firebase/firestore';
 import { useDispatch, useSelector } from "react-redux";
-import { apply, validateUserSetup } from "../utils/handleSetup";
+import { apply, chat, validateUserSetup } from "../utils/handleSetup";
 import moment from "moment";
 
 
 export default function ChatScreen({ navigation, route }) {
-    console.log(JSON.stringify(route.params));
+
 
     //   const  {gigId,gigTitle,client_id,"user_id"}
     const gigId = route?.params?.gigId;
@@ -30,9 +30,7 @@ export default function ChatScreen({ navigation, route }) {
     let gigTitle;
     if (authData.isClient) {
         userId = route?.params?.userId;
-        console.log('x');
-        console.log(userNames);
-        console.log(userId);
+  
         userName = userNames?.find(user => user._id == userId)?.firstName || "Cody Fisher"
         gigTitle = gigTitleClient || "Category Gig"
     } else {
@@ -48,7 +46,7 @@ export default function ChatScreen({ navigation, route }) {
     const [collectionRef, setCollectionRef] = useState(baseDoc?.collection("chats"))
     const [chatSessionRef, setSession] = useState(baseDoc?.collection("chatSession"))
 
-    const [messages, setMessages] = useState([])
+    const [chats, setMessages] = useState([])
 
     const dispatch = useDispatch()
 
@@ -70,14 +68,19 @@ export default function ChatScreen({ navigation, route }) {
             })
             
             setMessages(newmsg)
+           // setMessages(messages => [...messages, ...newmsg])
         })
         
+       
+    }
 
+    async function getSnapShot(){
+       
         await firestore().collection("chats").where("thredID", "==", route.params.theadID).orderBy('createdAt', 'desc').limit(1).onSnapshot(docs => {
-            let snapMessages=messages
-
+          const snapMessages=[]  
+            
             docs.forEach((doc) => {
-     
+               
                 snapMessages.push({
                     data: doc.data(),
                     _id: doc.data()._id,
@@ -85,19 +88,53 @@ export default function ChatScreen({ navigation, route }) {
                     text: doc.data().text,
                     user: doc.data().user,
                 })
-                console.log("==========")
- console.log(JSON.stringify(snapMessages.length()))
-                // setMessages(snapMessages);
-                setMessages(messages => [...messages, ...snapMessages])
-
+      
+              
+       
+                setMessages((previousMessages) => [...snapMessages, ...previousMessages]);    
+                // alert(JSON.stringify(chats.length))
             })
            
-
+           
         
+            
+          
+            
+
             
 
 
         })
+
+        // try {
+        //     // Reference to the Firestore collection
+        //     const collectionRef = firestore().collection("chats");
+        
+        //     // Query the collection based on threadID, order by createdAt in descending order, and limit to 1 document
+        //     const querySnapshot = await collectionRef
+        //       .where("threadID", "==", route.params.theadID)
+        //       .orderBy('createdAt', 'desc')
+        //       .limit(1)
+        //       .get();
+        
+        //     // Check if there are any documents in the result
+        //     if (!querySnapshot.empty) {
+        //       // Get the data from the first document in the query result
+        //       const documentData = querySnapshot.docs[0].data();
+        
+        //       // Concatenate the data with the existing array
+        //       const newArray = [...messages, documentData];
+        
+        //       // Do something with the newArray
+        //       console.log(newArray);
+        //       setMessages(newArray)
+        //     } else {
+        //       // No matching document found
+        //       console.log("No matching document found.");
+        //     }
+        //   } catch (error) {
+        //     console.error("Error fetching data:", error);
+        //   }
     }
     useEffect(() => {
             const unsubscribe = navigation.addListener('focus', () => {
@@ -105,6 +142,7 @@ export default function ChatScreen({ navigation, route }) {
                 // Do something
                 //alert(route.params.theadID)
                 getChat()
+                getSnapShot()
             });
 
             return unsubscribe;
@@ -113,9 +151,7 @@ export default function ChatScreen({ navigation, route }) {
         // Send the message
         const onSend = useCallback(async (messages = []) => {
 
-            setMessages(previousMessages =>
-                GiftedChat.append(previousMessages, messages)
-            );
+           // setMessages(previousMessages => GiftedChat.append(previousMessages, messages));
 
             const { _id, createdAt, text, user } = messages[0];
 
@@ -150,118 +186,118 @@ export default function ChatScreen({ navigation, route }) {
 
 
         const rendenrChat = useCallback(() => {
-            return <GiftedChat
-                messages={messages}
-                onSend={onSend}
-                showUserAvatar={true}
-                user={{
-                    _id: currentUserId || 1,
-                    avatar: 'https://avatars.githubusercontent.com/u/388375?v=4'
-                }}
-                textInputStyle={{
+            return   <GiftedChat
+            messages={chats}
+            onSend={onSend}
+            showUserAvatar={true}
+            user={{
+                _id: currentUserId || 1,
+                avatar: 'https://avatars.githubusercontent.com/u/388375?v=4'
+            }}
+            textInputStyle={{
+                borderRadius: 15,
+                borderWidth: 1,
+                borderStyle: "solid",
+                borderColor: "#9c9c9c",
+                // marginLeft: 15,
+                // marginRight: 15,
+                // marginBottom: -5,
+                // paddingTop: 17,
+                // paddingLeft: 17
+            }}
+            textInputProps={{
+                textAlignVertical: "center"
+            }}
+            renderBubble={props => {
+                return (<Bubble {...props} wrapperStyle={{
+                    right: {
+                        marginTop: 5,
+                        marginBottom: 5,
+                        borderTopLeftRadius: 11,
+                        borderTopRightRadius: 11,
+                        borderBottomLeftRadius: 11,
+                        borderBottomRightRadius: 0,
+                        backgroundColor: "rgba(0, 0, 0, 0.72)",
+                        marginLeft: 60,
+                        minHeight: 20,
+                        justifyContent: 'flex-end',
+                    },
+                    left: {
+                        marginTop: 5,
+                        marginBottom: 5,
+                        marginRight: 60,
+                        minHeight: 20,
+                        justifyContent: 'flex-end',
+                        borderTopLeftRadius: 15,
+                        borderTopRightRadius: 15,
+                        borderBottomLeftRadius: 0,
+                        borderBottomRightRadius: 15,
+                        backgroundColor: "#FFF",
+                        ...Platform.select({
+                            ios: {
+                                shadowColor: "#000", shadowOffset: {
+                                    width: 0, height: 0
+                                }, shadowOpacity: 0.14, shadowRadius: 5
+                            }, android: {
+                                elevation: 5
+                            }
+                        })
+                    }
+                }} />)
+            }}
+            renderMessage={props => {
+                return (
+                    <Message {...props} containerStyle={{ paddingRight: 100 }} />
+                )
+            }}
+            renderTime={props => {
+                return (
+                    <>
+                        <Time {...props} timeTextStyle={{ fontFamily: "Sk-Modernist" }} />
+                        {props.position !== "left" &&
+                            <Svg style={{}} width={20} height={20} viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <G fill={props.currentMessage.read ? "#F0615A" : "#6e6e6e"}>
+                                    <Path d="M14.894 7.052a.811.811 0 10-1.148-1.147l-7.539 7.54-3.483-3.483a.811.811 0 00-1.147 1.147l4.056 4.056a.811.811 0 001.148 0l8.113-8.113zM18.95 7.052a.811.811 0 00-1.147-1.147l-7.543 7.543a.811.811 0 00-1.077 1.21l.507.507a.811.811 0 001.147 0l8.113-8.113z" /><Path d="M7.288 10.469l-.507-.507a.811.811 0 00-1.148 1.147l.508.507a.811.811 0 001.147-1.147z" />
+                                </G>
+                            </Svg>}
+                    </>
+                )
+            }}
+            renderMessageText={props => {
+                return (
+                    <MessageText {...props} textStyle={{
+                        left: {
+                            fontFamily: "MazzardRegular",
+                        },
+                        right: {
+                            fontFamily: "MazzardRegular",
+                        }
+                    }} linkStyle={{
+                        left: {
+                            fontFamily: "MazzardRegular",
+                        },
+                        right: {
+                            fontFamily: "MazzardRegular",
+                        }
+                    }} />
+                )
+            }}
+
+            renderComposer={props => (
+                <Composer {...props} textInputStyle={{
                     borderRadius: 15,
                     borderWidth: 1,
                     borderStyle: "solid",
                     borderColor: "#9c9c9c",
-                    // marginLeft: 15,
-                    // marginRight: 15,
-                    // marginBottom: -5,
-                    // paddingTop: 17,
-                    // paddingLeft: 17
-                }}
-                textInputProps={{
-                    textAlignVertical: "center"
-                }}
-                renderBubble={props => {
-                    return (<Bubble {...props} wrapperStyle={{
-                        right: {
-                            marginTop: 5,
-                            marginBottom: 5,
-                            borderTopLeftRadius: 11,
-                            borderTopRightRadius: 11,
-                            borderBottomLeftRadius: 11,
-                            borderBottomRightRadius: 0,
-                            backgroundColor: "rgba(0, 0, 0, 0.72)",
-                            marginLeft: 60,
-                            minHeight: 20,
-                            justifyContent: 'flex-end',
-                        },
-                        left: {
-                            marginTop: 5,
-                            marginBottom: 5,
-                            marginRight: 60,
-                            minHeight: 20,
-                            justifyContent: 'flex-end',
-                            borderTopLeftRadius: 15,
-                            borderTopRightRadius: 15,
-                            borderBottomLeftRadius: 0,
-                            borderBottomRightRadius: 15,
-                            backgroundColor: "#FFF",
-                            ...Platform.select({
-                                ios: {
-                                    shadowColor: "#000", shadowOffset: {
-                                        width: 0, height: 0
-                                    }, shadowOpacity: 0.14, shadowRadius: 5
-                                }, android: {
-                                    elevation: 5
-                                }
-                            })
-                        }
-                    }} />)
-                }}
-                renderMessage={props => {
-                    return (
-                        <Message {...props} containerStyle={{ paddingRight: 100 }} />
-                    )
-                }}
-                renderTime={props => {
-                    return (
-                        <>
-                            <Time {...props} timeTextStyle={{ fontFamily: "Sk-Modernist" }} />
-                            {props.position !== "left" &&
-                                <Svg style={{}} width={20} height={20} viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <G fill={props.currentMessage.read ? "#F0615A" : "#6e6e6e"}>
-                                        <Path d="M14.894 7.052a.811.811 0 10-1.148-1.147l-7.539 7.54-3.483-3.483a.811.811 0 00-1.147 1.147l4.056 4.056a.811.811 0 001.148 0l8.113-8.113zM18.95 7.052a.811.811 0 00-1.147-1.147l-7.543 7.543a.811.811 0 00-1.077 1.21l.507.507a.811.811 0 001.147 0l8.113-8.113z" /><Path d="M7.288 10.469l-.507-.507a.811.811 0 00-1.148 1.147l.508.507a.811.811 0 001.147-1.147z" />
-                                    </G>
-                                </Svg>}
-                        </>
-                    )
-                }}
-                renderMessageText={props => {
-                    return (
-                        <MessageText {...props} textStyle={{
-                            left: {
-                                fontFamily: "MazzardRegular",
-                            },
-                            right: {
-                                fontFamily: "MazzardRegular",
-                            }
-                        }} linkStyle={{
-                            left: {
-                                fontFamily: "MazzardRegular",
-                            },
-                            right: {
-                                fontFamily: "MazzardRegular",
-                            }
-                        }} />
-                    )
-                }}
-
-                renderComposer={props => (
-                    <Composer {...props} textInputStyle={{
-                        borderRadius: 15,
-                        borderWidth: 1,
-                        borderStyle: "solid",
-                        borderColor: "#9c9c9c",
-                        marginLeft: 15,
-                        marginRight: 15,
-                        paddingBottom: 5,
-                        paddingTop: 10,
-                        paddingLeft: 17
-                    }} composerHeight={props.composerHeight * 1.2 || 40} />
-                )}
-            />
-        }, [messages, onSend])
+                    marginLeft: 15,
+                    marginRight: 15,
+                    paddingBottom: 5,
+                    paddingTop: 10,
+                    paddingLeft: 17
+                }} composerHeight={props.composerHeight * 1.2 || 40} />
+            )}
+        />
+        }, [chats])
 
         return (
 
@@ -304,8 +340,8 @@ export default function ChatScreen({ navigation, route }) {
                         </TouchableOpacity>
                     </View>
                 </View>
-                {rendenrChat()}
-
+               
+{rendenrChat()}
             </View>
         );
     }
