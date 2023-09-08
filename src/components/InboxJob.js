@@ -3,23 +3,23 @@ import TouchableOpacity from "./TouchableOpacity"
 import { fontSize, moderateScale, verticalScale } from "../constants/responsive"
 
 export default function Job({ data, navigation, userId, isClient }) {
-
+function naviagteChat(){
+    navigation.navigate("Chat", {
+        isInbox: true,
+        gigId: data.gigId,
+        userId,
+        cleint_id: data.client_id,
+        profilePicture: data[isClient ? data.userId : data.client_id].profilePicture,
+        name: data[isClient ? data.userId : data.client_id].name,
+        theadID: data.theadId,
+        title: data.title,
+      });
+    
+}
     return (
         <Pressable
   style={styles.container}
-  onPress={() => {
-    console.log(JSON.stringify(data));
-    navigation.navigate("Chat", {
-      isInbox: true,
-      gigId: data.gigId,
-      userId,
-      cleint_id: data.client_id,
-      profilePicture: data[isClient ? data.userId : data.client_id].profilePicture,
-      name: data[isClient ? data.userId : data.client_id].name,
-      theadID: data.theadId,
-      title: data.title,
-    });
-  }}
+  onPress={naviagteChat}
 >
   <View>
     <Image
