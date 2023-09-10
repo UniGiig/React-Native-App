@@ -5,6 +5,7 @@ import constants from "../../constants/constants";
 import { useSelector } from "react-redux";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
+import { moderateScale } from "../../constants/responsive";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({})
@@ -42,10 +43,12 @@ export default function AccountInfoScreen({ navigation }) {
     }
 
     return (
-        <ScrollView style={{ alignSelf: 'center', marginTop: '3%' }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+        <ScrollView style={{ alignSelf: 'center', marginTop: '3%',paddingHorizontal:moderateScale(20) }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
             <View style={{ justifyContent: "center" }}>
-                <Image style={{ alignSelf: "center", width: 187, height: 187 }} source={userData.profilePicture ? {uri: userData.profilePicture} : constants.defaultProfilePic} />
-                <Image style={{ position: "relative", alignSelf: "center", bottom: 20, right: -75, width: 50, height: 50 }} source={require('../../../assets/flat-color-icons_plus.png')} />
+                <Image style={{ alignSelf: "center", width: moderateScale(187), height: moderateScale(187) ,borderRadius:moderateScale(187)/2}} source={userData.profilePicture ? {uri: userData.profilePicture} : constants.defaultProfilePic} />
+                <Pressable>
+                <Image style={{ position: "relative", alignSelf: "center", bottom: 40, right: -55, width: moderateScale(40), height: moderateScale(40) }} source={require('../../../assets/flat-color-icons_plus.png')} />
+                </Pressable>
             </View>
             <Text style={styles.textStyle}>Name</Text>
             <TextInput style={styles.textInput} placeholder="William Jones" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={name => {
