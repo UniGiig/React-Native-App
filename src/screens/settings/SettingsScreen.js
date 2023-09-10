@@ -22,9 +22,9 @@ export default function SettingsScreen({ navigation }) {
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(state => state.auth.profileInfo?.firstName + " " + state.auth.profileInfo?.lastName)
 
-    
+
     const reduxProfilePic = useSelector(state => state.auth.profileInfo?.profilePicture)
-    const image = reduxProfilePic ?  {uri:reduxProfilePic} : constants.defaultProfilePic
+    const image = reduxProfilePic ? { uri: reduxProfilePic } : constants.defaultProfilePic
     const [tmpState, setTmpState] = useState(0)
     const dispatch = useDispatch()
     const pickImage = async () => {
@@ -35,7 +35,7 @@ export default function SettingsScreen({ navigation }) {
             aspect: [1, 1],
             quality: 1,
         });
-        
+
         console.log(result);
 
         if (result.canceled) {
@@ -71,19 +71,19 @@ export default function SettingsScreen({ navigation }) {
 
     // Get the image from the S3 bucket based on the user's id and set it as the profile picture if it exists
     useEffect(() => {
-      
+
         dispatch(updateProfileInfoIfNessacary)
     }, [])
 
 
-    async function  onlogoutPress(){
-        
+    async function onlogoutPress() {
+
         try {
             await AsyncStorage.clear();
             dispatch(logoutAction)
-          } catch (e) {
+        } catch (e) {
             // saving error
-          }
+        }
     }
 
     const showAlert = () =>
@@ -147,53 +147,54 @@ export default function SettingsScreen({ navigation }) {
     ]
 
 
-    const SettingsItem = useCallback(( item ) => {
-      return  <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >
+    const SettingsItem = useCallback((item) => {
+        return <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >
             <View style={{ flexDirection: "row" }}>
                 {item.iconUrl}
                 <Text style={styles.menuItemText}>{item.name}</Text>
             </View>
             <SimpleLineIcons name="arrow-right" size={15} color="black" />
         </Pressable>
-},[])
+    }, [])
 
     return (
-        <View style={{flex:1}}>
-         <LinearGradient colors={["#F26647", "#E91B1B"]} style={styles.headerContainer}>
+        <View style={{ flex: 1 }}>
+            <LinearGradient colors={["#F26647", "#E91B1B"]} style={styles.headerContainer}>
+               
                 <Pressable onPress={pickImage}>
                     <Image key={tmpState} style={{ alignSelf: "center", marginTop: "10%%", width: moderateScale(100), height: moderateScale(100), borderRadius: moderateScale(100) / 2 }} source={image} />
                 </Pressable>
-                <Text style={styles.userNameTextStyle}>{ name} </Text>
+                <Text style={styles.userNameTextStyle}>{name} </Text>
             </LinearGradient>
-        <ScrollView  style={styles.container}>
-            
+            <ScrollView style={styles.container}>
 
-            {data.map(item => SettingsItem(item))}
 
-            <Pressable style={styles.logoutButton} onPress={showAlert}>
-                <Text style={styles.logoutButtonText}>Log Out</Text>
-            </Pressable>
-        </ScrollView>
-<Loader/>
+                {data.map(item => SettingsItem(item))}
+
+                <Pressable style={styles.logoutButton} onPress={showAlert}>
+                    <Text style={styles.logoutButtonText}>Log Out</Text>
+                </Pressable>
+            </ScrollView>
+            <Loader />
         </View>
     );
 }
 
 
 const styles = StyleSheet.create({
-    userNameTextStyle:{ color: "white", fontSize: 17, fontWeight: '700', marginTop: 30,marginBottom:verticalScale(20) ,alignSelf: "center" },
+    userNameTextStyle: { color: "white", fontSize: fontSize(17), fontWeight: '700', marginTop: verticalScale(30), marginBottom: verticalScale(20), alignSelf: "center" },
     container: {
         flex: 1,
         paddingBottom: verticalScale(50),
-        
-        
+
+
     },
     headerContainer: {
-        zIndex:300,
+        zIndex: 300,
         width: '100%',
         // height: verticalScale(180),
         // paddingBottom: '10%',
-       paddingVertical:verticalScale(20),
+        paddingVertical: verticalScale(20),
         borderBottomEndRadius: moderateScale(15),
         borderBottomStartRadius: moderateScale(15),
 
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
         borderRadius: 11,
         borderWidth: 1,
         borderColor: "black",
-        marginBottom:verticalScale(30)
+        marginBottom: verticalScale(30)
     },
     logoutButtonText: {
         fontSize: fontSize(15),
