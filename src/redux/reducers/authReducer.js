@@ -11,6 +11,7 @@ const initialState = {
     isClient: null,
     status: "inactive",
     hasGigs: false,
+    isLoading:false,
     /**
      * @typedef {Object} ProfileInfo
      * @property {string} firstName
@@ -30,6 +31,10 @@ export const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
+        appLoader: (state, action) => {
+            state.isLoading = action.payload
+            
+        },
         setToken: (state, action) => {
             state.token = action.payload
             state.tokenData = jwt_decode(action.payload)
@@ -54,7 +59,7 @@ export const authSlice = createSlice({
     }
 })
 
-export const { setToken, login, logout, foundGig, updateStatus, updateProfileData } = authSlice.actions
+export const { setToken, login, logout, foundGig, updateStatus, updateProfileData,appLoader } = authSlice.actions
 
 export default authSlice.reducer
 
@@ -67,11 +72,13 @@ export const updateProfileInfoIfNessacary = (dispatch, getState) => {
 
 export const updateProfileInfo = (dispatch, getState) => {
     const { auth } = getState()
+    dispatch(appLoader(true))
     const token = auth.token
     apis.postApiCall(endpoints.shared.profileInfo, {}, token, async (res) => {
-        console.log(res.data);
+        dispatch(appLoader(false))
         dispatch(updateProfileData(res.data))
     }, (err) => {
+        dispatch(appLoader(false))
         console.log(err);
     })
 }

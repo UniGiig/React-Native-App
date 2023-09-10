@@ -338,7 +338,7 @@ function GigsScheduled({ data, navigation }) {
             const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
 
             console.log(JSON.stringify(dataNode))
-            //console.log(JSON.stringify(data))
+   
 
             await chatSessionDocRef.set(dataNode)
 

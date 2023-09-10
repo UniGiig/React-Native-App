@@ -1,17 +1,14 @@
 
-import { Dimensions, Image, Pressable, Text, View, StyleSheet } from "react-native";
-import { Path, Svg } from "react-native-svg";
-import TouchableOpacity from "../../components/TouchableOpacity";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from "expo-linear-gradient";
+import { useEffect } from "react";
+import { Dimensions, Image, StyleSheet, View } from "react-native";
+import { Path, Svg } from "react-native-svg";
+import { useDispatch } from "react-redux";
+import TouchableOpacity from "../../components/TouchableOpacity";
 import { colors } from "../../constants/colors";
 import { moderateScale, verticalScale } from "../../constants/responsive";
-import { useEffect } from "react";
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { navigationRef } from "../../navigator/rootNavigatorRef";
-import { useDispatch } from "react-redux";
-import { apiPostRequest, enterPhone } from "../../redux/reducers/otpDataReducer";
-import { endpoints } from "../../api_services/endpoints";
-import { login } from "../../redux/reducers/authReducer";
+import { login, setToken } from "../../redux/reducers/authReducer";
 export default function AuthScreen({ navigation }) {
     const dispatch = useDispatch()
     useEffect(() => {
@@ -23,9 +20,15 @@ export default function AuthScreen({ navigation }) {
 
             if (value !== null) {
                 let tempInfo = JSON.parse(value)
+      
                 if (tempInfo) {
-                     dispatch(login({ isClient: true }))
+                    
+                     dispatch(login({ isClient: tempInfo.isClient }))
+                     dispatch(setToken(tempInfo.token))
+             
+                     
                 } else {
+
                 } }
 
         } catch (e) {

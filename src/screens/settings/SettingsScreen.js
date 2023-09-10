@@ -13,15 +13,17 @@ import { fontSize, moderateScale, verticalScale } from '../../constants/responsi
 import { logoutAction } from '../../redux/action/logoutAction';
 import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Loader from '../../components/loader';
 
 export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector(state => state.auth.tokenData)
     // const [name, setName] = useState("William Jones")
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(state => state.auth.profileInfo?.firstName + " " + state.auth.profileInfo?.lastName)
-    alert(JSON.stringify(tokenData))
+
+    
     const reduxProfilePic = useSelector(state => state.auth.profileInfo?.profilePicture)
-    const image =  constants.defaultProfilePic
+    const image = reduxProfilePic ?  {uri:reduxProfilePic} : constants.defaultProfilePic
     const [tmpState, setTmpState] = useState(0)
     const dispatch = useDispatch()
     const pickImage = async () => {
@@ -154,42 +156,49 @@ export default function SettingsScreen({ navigation }) {
     ]
 
 
-    const SettingsItem = memo(({ item }) => (
-        <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >
+    const SettingsItem = useCallback(( item ) => {
+      return  <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >
             <View style={{ flexDirection: "row" }}>
                 {item.iconUrl}
                 <Text style={styles.menuItemText}>{item.name}</Text>
             </View>
             <SimpleLineIcons name="arrow-right" size={15} color="black" />
         </Pressable>
-    ))
+},[])
 
     return (
-        <ScrollView  style={styles.container}>
+        <View style={{flex:1}}>
             <View style={styles.headerContainer}>
                 <Pressable onPress={pickImage}>
                     <Image key={tmpState} style={{ alignSelf: "center", marginTop: "10%%", width: moderateScale(100), height: moderateScale(100), borderRadius: moderateScale(100) / 2 }} source={image} />
                 </Pressable>
-                <Text style={{ color: "white", fontSize: 17, fontWeight: '700', marginTop: 30, alignSelf: "center" }}>{name} </Text>
+                <Text style={styles.userNameTextStyle}>{ name} </Text>
             </View>
+        <ScrollView  style={styles.container}>
+            
 
-            {data.map(item => <SettingsItem item={item} key={data.indexOf(item)} />)}
+            {data.map(item => SettingsItem(item))}
 
             <Pressable style={styles.logoutButton} onPress={showAlert}>
                 <Text style={styles.logoutButtonText}>Log Out</Text>
             </Pressable>
         </ScrollView>
+<Loader/>
+        </View>
     );
 }
 
 
 const styles = StyleSheet.create({
+    userNameTextStyle:{ color: "white", fontSize: 17, fontWeight: '700', marginTop: 30,marginBottom:verticalScale(20) ,alignSelf: "center" },
     container: {
         flex: 1,
         paddingBottom: verticalScale(50),
         
+        
     },
     headerContainer: {
+        zIndex:300,
         width: '100%',
         // height: verticalScale(180),
         // paddingBottom: '10%',
@@ -246,6 +255,7 @@ const styles = StyleSheet.create({
         borderRadius: 11,
         borderWidth: 1,
         borderColor: "black",
+        marginBottom:verticalScale(30)
     },
     logoutButtonText: {
         fontSize: fontSize(15),
