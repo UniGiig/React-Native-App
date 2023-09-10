@@ -35,6 +35,7 @@ export const authSlice = createSlice({
             state.tokenData = jwt_decode(action.payload)
         },
         login: (state, action) => {
+            // alert(action.payload.isClient)
             state.isLogin = true
             console.log(action)
             state.isClient = action.payload.isClient

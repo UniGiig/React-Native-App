@@ -12,16 +12,18 @@ import { endpoints } from '../../api_services/endpoints';
 import { fontSize, moderateScale, verticalScale } from '../../constants/responsive';
 import { logoutAction } from '../../redux/action/logoutAction';
 import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector(state => state.auth.tokenData)
     // const [name, setName] = useState("William Jones")
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(state => state.auth.profileInfo?.firstName + " " + state.auth.profileInfo?.lastName)
+    alert(JSON.stringify(tokenData))
     const reduxProfilePic = useSelector(state => state.auth.profileInfo?.profilePicture)
-    const image = reduxProfilePic ? {uri: reduxProfilePic} : constants.defaultProfilePic
+    const image =  constants.defaultProfilePic
     const [tmpState, setTmpState] = useState(0)
-
+    const dispatch = useDispatch()
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -30,7 +32,7 @@ export default function SettingsScreen({ navigation }) {
             aspect: [1, 1],
             quality: 1,
         });
-
+        
         console.log(result);
 
         if (result.canceled) {
@@ -80,7 +82,16 @@ export default function SettingsScreen({ navigation }) {
         dispatch(updateProfileInfoIfNessacary)
     }, [])
 
-    const dispatch = useDispatch()
+
+    async function  onlogoutPress(){
+        
+        try {
+            await AsyncStorage.clear();
+            dispatch(logoutAction)
+          } catch (e) {
+            // saving error
+          }
+    }
 
     const showAlert = () =>
         Alert.alert(
@@ -91,7 +102,7 @@ export default function SettingsScreen({ navigation }) {
                     text: 'Confirm',
                     isPreferred: true,
                     style: 'default',
-                    onPress: () => dispatch(logoutAction),
+                    onPress: () => onlogoutPress()
                 },
                 {
                     text: 'Cancel',
@@ -154,7 +165,7 @@ export default function SettingsScreen({ navigation }) {
     ))
 
     return (
-        <ScrollView style={styles.container}>
+        <ScrollView  style={styles.container}>
             <View style={styles.headerContainer}>
                 <Pressable onPress={pickImage}>
                     <Image key={tmpState} style={{ alignSelf: "center", marginTop: "10%%", width: moderateScale(100), height: moderateScale(100), borderRadius: moderateScale(100) / 2 }} source={image} />
@@ -175,11 +186,12 @@ export default function SettingsScreen({ navigation }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        paddingBottom: verticalScale(20),
+        paddingBottom: verticalScale(50),
+        
     },
     headerContainer: {
         width: '100%',
-        height: verticalScale(180),
+        // height: verticalScale(180),
         // paddingBottom: '10%',
         backgroundColor: "rgba(233, 27, 27, 1)",
         borderBottomEndRadius: moderateScale(15),
