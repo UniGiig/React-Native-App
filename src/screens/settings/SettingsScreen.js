@@ -14,6 +14,7 @@ import { logoutAction } from '../../redux/action/logoutAction';
 import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Loader from '../../components/loader';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector(state => state.auth.tokenData)
@@ -70,17 +71,7 @@ export default function SettingsScreen({ navigation }) {
 
     // Get the image from the S3 bucket based on the user's id and set it as the profile picture if it exists
     useEffect(() => {
-        // apis.postApiCall(endpoints.shared.profileInfo, {}, token, async (res) => {
-        //     console.log('profile info');
-        //     console.log(res.data);
-
-        //     setName(res.data.firstName + " " + res.data.lastName)
-
-        //     const image = res.data.profilePicture && { uri: res.data.profilePicture }
-        //     image && setImage(image)
-        // }, (err) => {
-        //     console.log(err);
-        // })
+      
         dispatch(updateProfileInfoIfNessacary)
     }, [])
 
@@ -168,12 +159,12 @@ export default function SettingsScreen({ navigation }) {
 
     return (
         <View style={{flex:1}}>
-            <View style={styles.headerContainer}>
+         <LinearGradient colors={["#F26647", "#E91B1B"]} style={styles.headerContainer}>
                 <Pressable onPress={pickImage}>
                     <Image key={tmpState} style={{ alignSelf: "center", marginTop: "10%%", width: moderateScale(100), height: moderateScale(100), borderRadius: moderateScale(100) / 2 }} source={image} />
                 </Pressable>
                 <Text style={styles.userNameTextStyle}>{ name} </Text>
-            </View>
+            </LinearGradient>
         <ScrollView  style={styles.container}>
             
 
@@ -202,9 +193,10 @@ const styles = StyleSheet.create({
         width: '100%',
         // height: verticalScale(180),
         // paddingBottom: '10%',
-        backgroundColor: "rgba(233, 27, 27, 1)",
+       paddingVertical:verticalScale(20),
         borderBottomEndRadius: moderateScale(15),
         borderBottomStartRadius: moderateScale(15),
+
     },
     headerText: {
         color: "white",
