@@ -7,6 +7,7 @@ import RegexInput from '../../../components/Input';
 import { useDispatch } from 'react-redux';
 import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
 import { login } from '../../../redux/reducers/authReducer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function LoginScreen({ routes, navigation }) {
     // If we were provided an email in the params, use it
@@ -36,9 +37,22 @@ export default function LoginScreen({ routes, navigation }) {
                 platform: Platform.OS
             },
             failure: setError,
+            success:(data)=> success(data),
             action: data => login({ isClient: false, status: data.data.status })
         }))
     };
+
+    async function success(data){
+
+let tempData = data.data
+        tempData.isClient = false
+        try {
+            await AsyncStorage.setItem('UserInfo', JSON.stringify(tempData));
+          
+          } catch (e) {
+            // saving error
+          }
+    }
 
     return (
         <Pressable onPress={Keyboard.dismiss}>

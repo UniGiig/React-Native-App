@@ -142,13 +142,13 @@ export default function Routes() {
                             }} />
                         </Tab.Navigator>
                     ) : (
-                        <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
-                                return {
-                                    tabBarIcon: ({ focused, color, size }) => {
-                                        return iconSetup(route, focused, color, size)
-                                    }
-                                }
-                            }} >
+                        <Tab.Navigator initialRouteName='Home Stack'  
+                            screenOptions={({ route }) => ({
+                                headerShown: true, // or false, depending on your logic
+                                tabBarIcon: ({ focused, color, size }) => {
+                                  return iconSetup(route, focused, color, size);
+                                },
+                              })}>
                             <Tab.Screen name="Home Stack" component={ClientHomeStack} options={{
                                 title: 'Home',
                                 headerShown: false,
