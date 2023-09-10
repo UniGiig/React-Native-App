@@ -42,18 +42,26 @@ export default function AccountInfoScreen({ navigation }) {
     }
 
     return (
-        <ScrollView style={{ alignSelf: 'center', marginTop: '3%' }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+        <ScrollView style={{ alignSelf: 'center', marginTop: '3%', width: '80%' }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
             <View style={{ justifyContent: "center" }}>
-                <Image style={{ alignSelf: "center", width: 187, height: 187 }} source={userData.profilePicture ? {uri: userData.profilePicture} : constants.defaultProfilePic} />
+                <Image style={{ alignSelf: "center", width: 187, height: 187 }} source={userData.profilePicture ? { uri: userData.profilePicture } : constants.defaultProfilePic} />
                 <Image style={{ position: "relative", alignSelf: "center", bottom: 20, right: -75, width: 50, height: 50 }} source={require('../../../assets/flat-color-icons_plus.png')} />
             </View>
-            <Text style={styles.textStyle}>Name</Text>
-            <TextInput style={styles.textInput} placeholder="William Jones" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={name => {
+            <Text style={styles.textStyle}>Given Name</Text>
+            <TextInput style={styles.textInput} placeholder="William" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={name => {
                 setUserData({
                     ...userData,
-                    name
+                    firstName: name
                 })
-            }} value={userData.name} autoComplete="given-name" />
+            }} value={userData.firstName} autoComplete="given-name" />
+
+            <Text style={styles.textStyle}>Family Name</Text>
+            <TextInput style={styles.textInput} placeholder="Jones" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={name => {
+                setUserData({
+                    ...userData,
+                    lastName: name
+                })
+            }} value={userData.lastName} autoComplete="family-name" />
 
             <Text style={styles.textStyle}>About Me</Text>
             <TextInput style={{ height: 143, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 3, paddingLeft: 15 }} placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={aboutMe => {

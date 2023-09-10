@@ -19,7 +19,7 @@ export default function SettingsScreen({ navigation }) {
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(state => state.auth.profileInfo?.firstName + " " + state.auth.profileInfo?.lastName)
     const reduxProfilePic = useSelector(state => state.auth.profileInfo?.profilePicture)
-    const image = reduxProfilePic ? {uri: reduxProfilePic} : constants.defaultProfilePic
+    const image = reduxProfilePic ? { uri: reduxProfilePic } : constants.defaultProfilePic
     const [tmpState, setTmpState] = useState(0)
 
     const pickImage = async () => {
@@ -100,8 +100,7 @@ export default function SettingsScreen({ navigation }) {
                 },
             ], {
             cancelable: true,
-        }
-        );
+        });
 
 
     const data = [
@@ -141,7 +140,6 @@ export default function SettingsScreen({ navigation }) {
             iconUrl: <FontAwesome name="flag" size={24} color="red" />
         }
     ]
-
 
     const SettingsItem = memo(({ item }) => (
         <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >

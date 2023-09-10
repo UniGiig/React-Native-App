@@ -1,0 +1,72 @@
+import { View, Text, TextInput, Pressable, ScrollView } from 'react-native';
+
+export default function CancelScreen() {
+
+  return (
+    <>
+      <ScrollView>
+        <View style={{ marginTop: "6%" }}>
+
+          <Text style={{
+            fontSize: 17,
+            color: "#263238",
+            fontWeight: 400,
+            lineHeight: 29,
+            letterSpacing: 0.17,
+            textAlign: 'center',
+            width: '70%',
+            alignSelf: 'center'
+          }}>Are you sure to send a cancel request?</Text>
+          <View style={{ width: '80%', alignSelf: 'center' }}>
+            <Text style={{ fontSize: 15, fontWeight: 400, lineHeight: 19.50, marginTop: '4%', marginLeft: '2%' }}>Reason for cancellation</Text>
+
+            <TextInput
+              style={{
+                alignSelf: "center",
+                height: 226,
+                width: '100%',
+                borderRadius: 8,
+                borderWidth: 1,
+                borderStyle: "solid",
+                borderColor: "rgba(0, 0, 0, 0.22)",
+                marginTop: 15
+              }}
+              placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+              multiline={true}
+            />
+          </View>
+          <Pressable
+            style={{
+              paddingVertical: 10,
+              width: '80%',
+              backgroundColor: 'rgba(238, 75, 27, 1)',
+              alignSelf: 'center',
+              alignItems: 'center',
+              borderRadius: 11,
+              marginTop: "5%",
+            }}
+          >
+            <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF" }} >Yes, Cancel</Text>
+          </Pressable>
+
+          <Pressable
+            style={{
+              paddingVertical: 10,
+              width: '80%',
+              backgroundColor: 'rgba(255, 255, 255, 1)',
+              borderColor: 'rgba(0, 0, 0, 0.45)',
+              alignSelf: 'center',
+              alignItems: 'center',
+              borderRadius: 11,
+              marginTop: "5%",
+              borderWidth: 1,
+            }}
+
+          >
+            <Text style={{ fontSize: 25, alignItems: "center", color: 'rgba(38, 50, 56, 0.58)' }} >No, Don't cancel</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </>
+  );
+}

@@ -3,7 +3,7 @@ import TouchableOpacity from "./TouchableOpacity"
 import { fontSize, moderateScale, verticalScale } from "../constants/responsive"
 
 export default function Job({ data, navigation, userId, isClient }) {
-function naviagteChat(){
+function navigateChat(){
     navigation.navigate("Chat", {
         isInbox: true,
         gigId: data.gigId,
@@ -19,7 +19,7 @@ function naviagteChat(){
     return (
         <Pressable
   style={styles.container}
-  onPress={naviagteChat}
+  onPress={navigateChat}
 >
   <View>
     <Image
@@ -43,12 +43,12 @@ function naviagteChat(){
       {data.des}
     </Text>
 
-    <TouchableOpacity
+    {!isClient && <TouchableOpacity
       style={styles.applyButton}
       onPress={() => navigation.navigate("Apply Screen", data._id)}
     >
       <Text style={styles.applyText}>Apply</Text>
-    </TouchableOpacity>
+    </TouchableOpacity>}
   </View>
 </Pressable>
     )

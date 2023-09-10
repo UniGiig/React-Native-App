@@ -17,7 +17,7 @@ export default function MyGigs({ navigation, route }) {
     const [refreshing, setRefreshing] = useState(false)
 
     const callApi = cb => {
-  
+
         const finish = cb || (() => { })
         apis.getApiCall(endpoints.studentPast, "",
             token, async data => {
@@ -25,8 +25,8 @@ export default function MyGigs({ navigation, route }) {
                 // console.log(data.data[0].gigId)
                 console.log(JSON.stringify(data.data.data.data))
                 // const adjustedData = await Promise.all(data.data.data.data.map(async (item) => {
-                    
-            
+
+
                 //     return {
                 //         ...item,
                 //         ...item.gigId,
@@ -40,7 +40,7 @@ export default function MyGigs({ navigation, route }) {
                 setData([...data.data.data.data])
                 finish()
             }, error => {
-         
+
                 finish()
             })
     }
@@ -76,8 +76,8 @@ export default function MyGigs({ navigation, route }) {
     ]
 
     const [data, setData] = useState([])
-     const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
-// alert(JSON.stringify(data[0]["status"]))
+    const filteredData = data.filter(item => item.status === selectedFilter.toLowerCase())
+    // alert(JSON.stringify(data[0]["status"]))
 
     return (
         <>
@@ -102,11 +102,11 @@ export default function MyGigs({ navigation, route }) {
 
             <FlatList
                 data={data}
-                renderItem={({ item,index }) => {
+                renderItem={({ item, index }) => {
                     if (selectedFilter === 'Scheduled') {
                         return <GigsScheduled data={item} navigation={navigation} />
                     } else {
-                        return <GigsApplied data={item} navigation={navigation} isPast={selectedFilter === 'Past'}  />
+                        return <GigsApplied data={item} navigation={navigation} isPast={selectedFilter === 'Past'} />
                     }
                 }
 
@@ -125,7 +125,7 @@ export default function MyGigs({ navigation, route }) {
 }
 
 function GigsScheduled({ data, navigation }) {
-   
+
 
     const dispatch = useDispatch()
     const authData = useSelector(state => state.auth)
@@ -134,7 +134,7 @@ function GigsScheduled({ data, navigation }) {
 
             <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
-                    <Pressable onPress={(e) => { navigation.navigate("View Gig", contents._id ) }}>
+                    <Pressable onPress={(e) => { navigation.navigate("View Gig", contents._id) }}>
                         <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
                             {data.description}
                         </Text>
@@ -221,22 +221,22 @@ function GigsScheduled({ data, navigation }) {
 
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '8%' }}>
 
-            <Svg
-                width={19}
-                height={19}
-                viewBox="0 0 19 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-                <Path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
-                    fill="#000"
-                />
-            </Svg>
+                <Svg
+                    width={19}
+                    height={19}
+                    viewBox="0 0 19 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <Path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
+                        fill="#000"
+                    />
+                </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '2%' }}>{data.address}</Text>
+                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '2%' }}>{data.address}</Text>
 
             </View>
 
@@ -278,7 +278,9 @@ function GigsScheduled({ data, navigation }) {
                     </Text>
                 </View>
 
-                <View style={styles.bottom_item_group}>
+                <Pressable style={styles.bottom_item_group} onPress={() => {
+                    navigation.navigate("Cancel")
+                }}>
                     <Svg
                         width={20}
                         height={20}
@@ -302,67 +304,66 @@ function GigsScheduled({ data, navigation }) {
                     <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, paddingLeft: '2%' }}>
                         Cancel
                     </Text>
-                </View>
+                </Pressable>
             </View>
 
         </View>
     )
 }
 
-    async function createChatThread(data,user_id_info,navigation){
-      
-        const baseChatId = `${data.client._id}_${user_id_info}`;
-        
-        const dataNode={"gigId": data._id,
-         "lastMessage": "",
-         "userId": user_id_info,
-         "client_id": data.client._id,
-         "des":data.description,
-         "title":data.title,
-         "name":data.client.firstName+" "+data.client.lastName,
-         [user_id_info]: {
-             profilePicture: "https://unigiig.s3.us-west-1.amazonaws.com/profilePics/64c9e08fdfd0a366509359e7.png",
-             name:"temp_name"
-         },
-         [data.client._id]: {
-             profilePicture: data.client.profilePicture,
-             name:data.client.firstName+" "+data.client.lastName
-  
-            
-       
-         },
-         theadId:baseChatId}
+async function createChatThread(data, user_id_info, navigation) {
 
-        try {
+    const baseChatId = `${data.client._id}_${user_id_info}`;
 
-            const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
+    const dataNode = {
+        "gigId": data._id,
+        "lastMessage": "",
+        "userId": user_id_info,
+        "client_id": data.client._id,
+        des: data.description,
+        title: data.title,
+        "name": data.client.firstName + " " + data.client.lastName,
+        [user_id_info]: {
+            profilePicture: "https://unigiig.s3.us-west-1.amazonaws.com/profilePics/64c9e08fdfd0a366509359e7.png",
+            name: "temp_name"
+        },
+        [data.client._id]: {
+            profilePicture: data.client.profilePicture,
+            name: data.client.firstName + " " + data.client.lastName
+        },
+        theadId: baseChatId
+    }
 
-            console.log(JSON.stringify(dataNode))
-            //console.log(JSON.stringify(data))
+    try {
 
-            await chatSessionDocRef.set(dataNode)
+        const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
 
-        } catch (error) {
-            console.error('Firestore Error:', error);
-        }
-        navigation.navigate("Inbox Stack", {
-            screen: "Chat",
-             params: {
-                gigId: data._id,
-                gigTitle: data.title,
-                cleint_id:data.client._id,
-                userId:user_id_info,
-                profilePicture:data.client.profilePicture,
-                name:data.client.firstName+" "+data.client.lastName,
-                des:data.description,
-                title:data.title,
-                isInBox:false,
-                theadID:baseChatId
+        console.log(JSON.stringify(dataNode))
+        //console.log(JSON.stringify(data))
 
-             },
-            initial: false,
-        })
-    
+        await chatSessionDocRef.set(dataNode)
+
+    } catch (error) {
+        console.error('Firestore Error:', error);
+    }
+    navigation.navigate("Inbox Stack", {
+        screen: "Chat",
+        params: {
+            gigId: data._id,
+            gigTitle: data.title,
+            cleint_id: data.client._id,
+            userId: user_id_info,
+            profilePicture: data.client.profilePicture,
+            name: data.client.firstName + " " + data.client.lastName,
+            des: data.description,
+            title: data.title,
+            isInBox: false,
+            theadID: baseChatId
+
+        },
+        initial: false,
+    })
+
 }
 function GigsApplied({ data, navigation, isPast }) {
     const user_id_info = useSelector(state => state.auth.tokenData._id)
@@ -373,7 +374,7 @@ function GigsApplied({ data, navigation, isPast }) {
             <View style={{ flexDirection: 'row', width: '90%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}>
-                        <Text  numberOfLines={2}style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
+                        <Text numberOfLines={2} style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
                             {data.description}
                         </Text>
                     </Pressable>
@@ -466,7 +467,7 @@ function GigsApplied({ data, navigation, isPast }) {
 
             <Pressable
                 style={{ width: '100%', paddingBottom: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '3%' }}
-                onPress={() => createChatThread(data,user_id_info,navigation)}
+                onPress={() => createChatThread(data, user_id_info, navigation)}
             >
 
                 <View>

@@ -77,7 +77,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                             },
                             token: token,
                             success: () => {
-                                Alert.alert("You have succesfully hired someone"),
+                                Alert.alert("You have succesfully hired " + applicantInfo.firstName + " for " + data.title + "."),
                                 navigation.navigate("Client Home Screen")
                             },
                             failure: setError
