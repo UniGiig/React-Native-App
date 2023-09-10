@@ -145,7 +145,7 @@ export default function ChatScreen({ navigation, route }) {
             showUserAvatar={ profile.profileInfo.profilePicture !=""?true:false}
             user={{
                 _id: currentUserId || 1,
-                avatar: profile.profileInfo.profilePicture
+                avatar: !profile.profileInfo.profilePicture ?"": profile.profileInfo.profilePicture
             }}
             textInputStyle={{
                 borderRadius: 15,
