@@ -1,13 +1,10 @@
-import { Text, TextInput, View, Image, ScrollView, FlatList, TouchableOpacity, Pressable } from "react-native";
+import firestore from '@react-native-firebase/firestore';
 import { useEffect, useState } from 'react';
+import { FlatList, Text, TextInput, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
-import firestore from '@react-native-firebase/firestore';
-import apis from "../../../api_services/apis"
-import { endpoints } from "../../../api_services/endpoints";
 import Job from "../../../components/InboxJob";
-import { subtractDateAndFormat } from "../../../utils/date";
-import constants from "../../../constants/constants";
+import { fontSize, moderateScale, verticalScale } from "../../../constants/responsive";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token)
@@ -29,8 +26,7 @@ export default function InboxScreen({ navigation }) {
         console.log(typeof(userId),userId)
       const docRef = await firestore().collection('chatSession').where('client_id', '==', userId).get()
       docRef.forEach(function(doc) {
-                // doc.data() is never undefined for query doc snapshots
-                console.log(JSON.stringify( doc.data()))
+              
                 temp.push( doc.data())
                 setData([... temp])
             })
@@ -40,13 +36,12 @@ export default function InboxScreen({ navigation }) {
 
         }
     useEffect(() => {
-        // alert("dfmlkdsmkl")
+        
         getChatList()
     }, [])
 
     useEffect(() => {
-        // alert("dfdsjkl;")
-        //updateFirestore()
+       
     }, [token])
 
     const refresh = () => {
@@ -56,29 +51,21 @@ export default function InboxScreen({ navigation }) {
     }
 
     return (
-        <>
-            <View style={{ flexDirection: "row", marginTop: "8%", alignContent: "space-between", justifyContent: "space-between" }}>
-                <Text style={{ color: "#263238", fontFamily: "Mazzard", fontSize: 22, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22, marginLeft: "8%" }}>Inbox</Text>
-            </View>
+        <View style={{flex:1, backgroundColor:"white", paddingHorizontal:moderateScale(30)}}>
+          
+                <Text style={{ color: "#263238", fontFamily: "Mazzard", fontSize: moderateScale(22), fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22,marginTop:verticalScale(10),marginBottom:verticalScale(13)}}>Inbox</Text>
+          
 
-            <View>
-                <TextInput
-                    style={{
-                        alignSelf: 'center',
-                        paddingLeft: 45,
-                        display: "flex",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        letterSpacing: -0.08,
-                        marginTop: "6%",
-                        borderWidth: 1,
+            <View style={{
+                 borderWidth: 1,
                         borderColor: "rgba(0,0,0,0.49)",
                         backgroundColor: "#FFF",
                         borderRadius: 7,
-                        width: 346,
-                        height: 50
-                    }} placeholder="Search" />
+                        alignItems:"center",
+                        flexDirection:"row",
+                        justifyContent:"space-between",
+                        height: verticalScale(40)}}>
+               
 
                 <Svg
                     width={22}
@@ -86,7 +73,7 @@ export default function InboxScreen({ navigation }) {
                     viewBox="0 0 22 20"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "12%", marginTop: "-8.5%" }}
+                    style={{ marginLeft: moderateScale(10)}}
                 >
                     <Path
                         fillRule="evenodd"
@@ -96,20 +83,34 @@ export default function InboxScreen({ navigation }) {
                         fillOpacity={0.4}
                     />
                 </Svg>
+
+                <TextInput
+                    style={{
+                       flex:1,
+           
+                        display: "flex",
+                        fontSize: fontSize(13),
+                        fontStyle: "normal",
+                       marginHorizontal:moderateScale(10),
+                  
+                     
+                      
+                    }} placeholder="Search" />
             </View>
 
             <FlatList
                 data={data}
                 renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId}  isClient={userType} />}
-                style={{marginTop: "10%"}}
+                style={{marginTop: verticalScale(10)}}
                 keyExtractor={item => item.id}
                 contentContainerStyle={{
                     alignItems: "center",
+                    marginHorizontal:moderateScale(20)
                 }}
                 refreshing={refreshing}
                 onRefresh={refresh}
             />
-        </>
+        </View>
     )
 
 }

@@ -11,6 +11,7 @@ import { apply, chat, validateUserSetup } from "../utils/handleSetup";
 import moment from "moment";
 import { moderateScale } from "../constants/responsive";
 import React from "react";
+import constants from "../constants/constants";
 
 /**
  * @function ChatScreen
@@ -172,7 +173,7 @@ export default function ChatScreen({ navigation, route }) {
             showUserAvatar={profilePicture != "" ? true : false}
             user={{
                 _id: currentUserId,
-                avatar: profilePicture
+                avatar: profilePicture || constants.defaultProfilePic
             }}
             textInputStyle={{
                 borderRadius: 15,

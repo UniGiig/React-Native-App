@@ -44,7 +44,7 @@ export default function InboxScreen({ navigation }) {
     }
 
     return (
-        <>
+        <View style={{flex:1}}>
             <Text style={{ color: "#263238", marginTop: "8%", fontFamily: "Mazzard", fontSize: 22, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22, marginLeft: "8%" }}>Inbox</Text>
 
             <View>
@@ -95,7 +95,7 @@ export default function InboxScreen({ navigation }) {
                 refreshing={refreshing}
                 onRefresh={refresh}
             />
-        </>
+        </View>
     )
 
 }

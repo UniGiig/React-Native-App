@@ -3,45 +3,47 @@ import TouchableOpacity from "./TouchableOpacity"
 import { fontSize, moderateScale, verticalScale } from "../constants/responsive"
 
 export default function Job({ data, navigation, userId, isClient }) {
-function navigateChat(){
-    navigation.navigate("Chat", {
-        isInbox: true,
-        gigId: data.gigId,
-        userId,
-        cleint_id: data.client_id,
-        profilePicture: data[isClient ? data.userId : data.client_id].profilePicture,
-        name: data[isClient ? data.userId : data.client_id].name,
-        theadID: data.theadId,
-        title: data.title,
-      });
-    
+function navigateChat() {
+  navigation.navigate("Chat", {
+    isInbox: true,
+    gigId: data.gigId,
+    userId,
+    cleint_id: data.client_id,
+    profilePicture:
+      data[isClient ? data.userId : data.client_id].profilePicture,
+    name: data[isClient ? data.userId : data.client_id].name,
+    theadID: data.theadId,
+    title: data.title,
+  });
 }
-    return (
-        <Pressable
-  style={styles.container}
-  onPress={navigateChat}
->
-  <View>
-    <Image
-      source={{ uri: data[isClient ? data.userId : data.client_id].profilePicture }}
-      style={styles.profileImage}
-    />
-  </View>
+return (
+  <Pressable style={styles.container} onPress={navigateChat}>
+    <View>
+      <Image
+        source={{
+          uri: data[isClient ? data.userId : data.client_id].profilePicture,
+        }}
+        style={styles.profileImage}
+      />
+    </View>
 
-  <View>
-    <Pressable onPress={() => navigation.navigate("View Job")} style={{ alignSelf: "flex-start" }}>
-      <Text numberOfLines={2} style={styles.nameText}>
-        {data[isClient ? data.userId : data.client_id].name}
+    <View>
+      <Pressable
+        onPress={() => navigation.navigate("View Job")}
+        style={{ alignSelf: "flex-start" }}
+      >
+        <Text numberOfLines={2} style={styles.nameText}>
+          {data[isClient ? data.userId : data.client_id].name}
+        </Text>
+      </Pressable>
+
+      <Text style={styles.durationText}>{data.duration}</Text>
+
+      <Text style={styles.titleText}>{data.title}</Text>
+
+      <Text numberOfLines={2} style={styles.descriptionText}>
+        {data.des}
       </Text>
-    </Pressable>
-
-    <Text style={styles.durationText}>{data.duration}</Text>
-
-    <Text style={styles.titleText}>{data.title}</Text>
-
-    <Text numberOfLines={2} style={styles.descriptionText}>
-      {data.des}
-    </Text>
 
     {!isClient && <TouchableOpacity
       style={styles.applyButton}
@@ -55,80 +57,82 @@ function navigateChat(){
 }
 
 const styles = StyleSheet.create({
-    container: {
-      shadowColor: "#000",
-      shadowOffset: {
-        width: 0,
-        height: 2,
-      },
-      shadowOpacity: 0.25,
-      shadowRadius: 3.84,
-      elevation: 5,
-      width: "70%",
-      borderRadius: 10,
-      backgroundColor: "#FFF",
-      flexDirection: "row",
-      marginVertical: 5,
-      padding: 3,
+  container: {
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
     },
-    profileImage: {
-      alignSelf: "flex-start",
-      marginTop: verticalScale(13),
-      marginLeft: "3%",
-      width: moderateScale(56.624),
-      height: moderateScale(56.624),
-      borderRadius: moderateScale(56.624) / 2,
-    },
-    nameText: {
-      color: "#000",
-      fontFamily: "Poppins",
-      fontSize: fontSize(14),
-      fontStyle: "normal",
-      fontWeight: 700,
-      marginTop:verticalScale(10)
-    },
-    durationText: {
-      color: "#ADAFBB",
-      textAlign: "right",
-      fontFamily: "Sk-Modernist",
-      fontSize: 12,
-      fontStyle: "normal",
-      fontWeight: 700,
+    
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+width:undefined,alignSelf:'stretch',
+    borderRadius: 10,
+    marginHorizontal:moderateScale(10),
+    backgroundColor: "#FFF",
+    flexDirection: "row",
+    marginVertical: verticalScale(10),
+    padding: moderateScale(3),
+  },
+  profileImage: {
+    alignSelf: "flex-start",
+    marginTop: verticalScale(13),
+    marginLeft: "3%",
+    width: moderateScale(56.624),
+    height: moderateScale(56.624),
+    borderRadius: moderateScale(56.624) / 2,
+  },
+  nameText: {
+    color: "#000",
+    fontFamily: "Poppins",
+    fontSize: fontSize(14),
+    fontStyle: "normal",
+    fontWeight: 700,
+    marginTop: verticalScale(10)
+  },
+  durationText: {
+    color: "#ADAFBB",
+    textAlign: "right",
+    fontFamily: "Sk-Modernist",
+    fontSize: 12,
+    fontStyle: "normal",
+    fontWeight: 700,
     //   marginTop: verticalScale(10),
-      marginLeft: "70%",
-    },
-    titleText: {
-      color: "rgba(0,0,0,0.81)",
-      fontFamily: "Poppins",
-      fontSize: 12,
-      fontStyle: "bold",
-      fontWeight: "700",
+    marginLeft: "70%",
+  },
+  titleText: {
+    color: "rgba(0,0,0,0.81)",
+    fontFamily: "Poppins",
+    fontSize: 12,
+    fontStyle: "bold",
+    fontWeight: "700",
     //   marginTop: "1.75%",
-      marginBottom: verticalScale(10),
-    },
-    descriptionText: {
-      color: "#000",
-      fontFamily: "Poppins",
-      fontSize: 11,
-      fontStyle: "normal",
-      fontWeight: 400,
-      lineHeight: 16.5,
-    },
-    applyButton: {
+    marginBottom: verticalScale(10),
+  },
+  descriptionText: {
+    color: "#000",
+    fontFamily: "Poppins",
+    fontSize: 11,
+    fontStyle: "normal",
+    fontWeight: 400,
+    lineHeight: 16.5,
+  },
+  applyButton: {
     //   alignSelf: "flex-end",
-   marginVertical:verticalScale(10),
-      marginRight: "1%",
-      width: moderateScale(63),
-      height: verticalScale(28),
-      backgroundColor: "#474747",
-      borderRadius: 6,
-      overflow: "hidden",
-    },
-    applyText: {
-      color: "#FFF",
-      textAlign: "center",
-      lineHeight: 28,
-      fontSize: 14,
-      fontWeight: "bold",
-    },
-  });
+    marginVertical: verticalScale(10),
+    marginRight: "1%",
+    width: moderateScale(63),
+    height: verticalScale(28),
+    backgroundColor: "#474747",
+    borderRadius: 6,
+    overflow: "hidden",
+  },
+  applyText: {
+    color: "#FFF",
+    textAlign: "center",
+    lineHeight: 28,
+    fontSize: 14,
+    fontWeight: "bold",
+  },
+});

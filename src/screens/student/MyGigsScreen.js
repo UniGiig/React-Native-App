@@ -338,8 +338,7 @@ async function createChatThread(data, user_id_info, navigation) {
 
         const chatSessionDocRef = await firestore().doc(`chatSession/${baseChatId}`);
 
-        console.log(JSON.stringify(dataNode))
-        //console.log(JSON.stringify(data))
+            console.log(JSON.stringify(dataNode))
 
         await chatSessionDocRef.set(dataNode)
 
