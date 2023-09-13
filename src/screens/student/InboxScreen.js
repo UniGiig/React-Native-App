@@ -1,56 +1,72 @@
+// /@ts-check
 import { Text, TextInput, View, FlatList } from "react-native";
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
-import firestore from '@react-native-firebase/firestore';
+import firestore from "@react-native-firebase/firestore";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import Job from "../../components/InboxJob";
 import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
+import React from "react";
+import { moderateScale } from "../../constants/responsive";
 
 export default function InboxScreen({ navigation }) {
-    const token = useSelector(state => state.auth.token)
-    const userId = useSelector(state => state.auth.tokenData._id);
-    const userType = useSelector(state => state.auth.isClient);
+    const token = useSelector((state) => state.auth.token);
+    const userId = useSelector((state) => state.auth.tokenData._id);
+    const userType = useSelector((state) => state.auth.isClient);
 
-    const [data, setData] = useState([])
-    const [refreshing, setRefreshing] = useState(false)
+    const [data, setData] = useState([]);
+    const [refreshing, setRefreshing] = useState(false);
 
-     async function getChatList(){
-        let temp=[]
-      
-        console.log(typeof(userId),userId)
-      const docRef = await firestore().collection('chatSession').where('userId', '==', userId).get()
-      docRef.forEach(function(doc) {
-                // doc.data() is never undefined for query doc snapshots
-                
-                temp.push( doc.data())
-            })
-            console.log("------")
-            setData([... temp])
+    async function getChatList() {
 
-    
-        }
+        console.log(typeof userId, userId);
+        const docRef = await firestore()
+            .collection("chatSession")
+            .where("userId", "==", userId)
+            .get();
+        const temp = docRef.docs.map(doc => doc.data())
+        setData(temp);
+        console.log('inbox data lookup');
+        console.log(temp);
+        console.log("------");
+    }
     useEffect(() => {
         // alert("dfmlkdsmkl")
-        getChatList()
-    }, [])
+        getChatList();
+    }, []);
 
     const refresh = () => {
-        setRefreshing(true)
-        getChatList()
-        setRefreshing(false)
-    }
+        setRefreshing(true);
+        getChatList().then(() =>
+            setRefreshing(false)
+        );
+    };
 
     return (
-        <View style={{flex:1}}>
-            <Text style={{ color: "#263238", marginTop: "8%", fontFamily: "Mazzard", fontSize: 22, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22, marginLeft: "8%" }}>Inbox</Text>
+        <View>
+            <Text
+                style={{
+                    color: "#263238",
+                    marginTop: "8%",
+                    fontFamily: "Mazzard",
+                    fontSize: 22,
+                    fontStyle: "normal",
+                    fontWeight: '700',
+                    lineHeight: 34,
+                    letterSpacing: 0.22,
+                    marginLeft: "8%",
+                }}
+            >
+                Inbox
+            </Text>
 
             <View>
                 <TextInput
                     style={{
-                        alignSelf: 'center',
+                        alignSelf: "center",
                         paddingLeft: 45,
                         display: "flex",
                         fontSize: 13,
@@ -63,8 +79,10 @@ export default function InboxScreen({ navigation }) {
                         backgroundColor: "#FFF",
                         borderRadius: 7,
                         width: 346,
-                        height: 50
-                    }} placeholder="Search" />
+                        height: 50,
+                    }}
+                    placeholder="Search"
+                />
 
                 <Svg
                     width={22}
@@ -86,16 +104,23 @@ export default function InboxScreen({ navigation }) {
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={userId} isClient={userType} />}
-                style={{marginTop: "10%"}}
-                keyExtractor={item => item._id}
+                renderItem={({ item }) => (
+                    <Job
+                        data={item}
+                        navigation={navigation}
+                        userId={userId}
+                        isClient={userType}
+                    />
+                )}
+                style={{ marginTop: "10%" }}
+                keyExtractor={(item) => item._id}
                 contentContainerStyle={{
                     alignItems: "center",
+                    marginHorizontal: moderateScale(40),
                 }}
                 refreshing={refreshing}
                 onRefresh={refresh}
             />
         </View>
-    )
-
+    );
 }

@@ -8,6 +8,7 @@ import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import useSelect from "./seelctor";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
+import { chat } from "../../../utils/handleSetup";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -67,14 +68,8 @@ function Job({ item, navigation, token, title }) {
 
                     <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "8%" }}>{item.name}</Text>
                 </View>
-                <Pressable onPress={() => navigation.navigate("Inbox Stack", {
-                    screen: "Chat",
-                    params: {
-                        gigId: item.gigId,
-                        userId: item._id,
-                    },
-                    initial: false
-                })}
+                {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
+                <Pressable onPress={() => (c => navigation.navigate(c.route, c.data))(chat(item.gigId, item._id, title, item.name))}
                     style={{ alignSelf: 'flex-end', alignContent: 'center', alignItems: 'center', justifyContent: 'center' }}
                 >
                     <Svg

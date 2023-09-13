@@ -1,32 +1,61 @@
-import { useDispatch, useSelector } from 'react-redux';
-import { logout, updateProfileInfo, updateProfileInfoIfNessacary } from '../../redux/reducers/authReducer';
-import { Text, View, Alert, Pressable, Image, ScrollView, StyleSheet } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import {
+    logout,
+    updateProfileInfo,
+    updateProfileInfoIfNessacary,
+} from "../../redux/reducers/authReducer";
+import {
+    Text,
+    View,
+    Alert,
+    Pressable,
+    Image,
+    ScrollView,
+    StyleSheet,
+} from "react-native";
 import { memo, useCallback, useEffect, useState } from "react";
-import React from 'react';
-import { Ionicons, Foundation, SimpleLineIcons, FontAwesome, Entypo } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
-import { RNS3 } from 'react-native-aws3';
-import constants from '../../constants/constants';
-import apis, { boringApiPostRequest } from '../../api_services/apis';
-import { endpoints } from '../../api_services/endpoints';
-import { fontSize, moderateScale, verticalScale } from '../../constants/responsive';
-import { logoutAction } from '../../redux/action/logoutAction';
-import { apiPostRequest } from '../../redux/reducers/otpDataReducer';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import Loader from '../../components/loader';
-import { LinearGradient } from 'expo-linear-gradient';
+import React from "react";
+import {
+    Ionicons,
+    Foundation,
+    SimpleLineIcons,
+    FontAwesome,
+    Entypo,
+} from "@expo/vector-icons";
+import * as ImagePicker from "expo-image-picker";
+import { RNS3 } from "react-native-aws3";
+import constants from "../../constants/constants";
+import apis, { boringApiPostRequest } from "../../api_services/apis";
+import { endpoints } from "../../api_services/endpoints";
+import {
+    fontSize,
+    moderateScale,
+    verticalScale,
+} from "../../constants/responsive";
+import { logoutAction } from "../../redux/action/logoutAction";
+import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import Loader from "../../components/loader";
+import { LinearGradient } from "expo-linear-gradient";
 
 export default function SettingsScreen({ navigation }) {
-    const tokenData = useSelector(state => state.auth.tokenData)
-    // const [name, setName] = useState("William Jones")
+    const tokenData = useSelector((state) => state.auth.tokenData);
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
-    const name = useSelector(state => state.auth.profileInfo?.firstName + " " + state.auth.profileInfo?.lastName)
+    const name = useSelector(
+        (state) =>
+            state.auth.profileInfo?.firstName +
+            " " +
+            state.auth.profileInfo?.lastName
+    );
 
-
-    const reduxProfilePic = useSelector(state => state.auth.profileInfo?.profilePicture)
-    const image = reduxProfilePic ? { uri: reduxProfilePic } : constants.defaultProfilePic
-    const [tmpState, setTmpState] = useState(0)
-    const dispatch = useDispatch()
+    const reduxProfilePic = useSelector(
+        (state) => state.auth.profileInfo?.profilePicture
+    );
+    const image = reduxProfilePic
+        ? { uri: reduxProfilePic }
+        : constants.defaultProfilePic;
+    const [tmpState, setTmpState] = useState(0);
+    const dispatch = useDispatch();
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -39,30 +68,35 @@ export default function SettingsScreen({ navigation }) {
         console.log(result);
 
         if (result.canceled) {
-            return
+            return;
         }
 
         const modifiedImage = {
             uri: result.assets[0].uri,
             name: tokenData._id + ".png",
-            type: "image/png"
-        }
+            type: "image/png",
+        };
 
-        const response = await RNS3.put(modifiedImage, constants.aws_s3_options)
+        const response = await RNS3.put(
+            modifiedImage,
+            constants.aws_s3_options
+        );
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }
         console.log(response.body);
 
-        dispatch(apiPostRequest({
-            endPoint: endpoints.shared.uploadProfilePic,
-            data: {
-                profilePicURL: response.body.postResponse.location
-            },
-            action: updateProfileInfo,
-            success: () => setTmpState(tmpState + 1),
-            overrideFunc: true
-        }))
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.shared.uploadProfilePic,
+                data: {
+                    profilePicURL: response.body.postResponse.location,
+                },
+                action: updateProfileInfo,
+                success: () => setTmpState(tmpState + 1),
+                overrideFunc: true,
+            })
+        );
 
         // await apis.getApiCallPromise(endpoints.shared.uploadProfilePic, '', token)
 
@@ -71,16 +105,13 @@ export default function SettingsScreen({ navigation }) {
 
     // Get the image from the S3 bucket based on the user's id and set it as the profile picture if it exists
     useEffect(() => {
-
-        dispatch(updateProfileInfoIfNessacary)
-    }, [])
-
+        dispatch(updateProfileInfoIfNessacary);
+    }, []);
 
     async function onlogoutPress() {
-
         try {
             await AsyncStorage.clear();
-            dispatch(logoutAction)
+            dispatch(logoutAction);
         } catch (e) {
             // saving error
         }
@@ -88,87 +119,103 @@ export default function SettingsScreen({ navigation }) {
 
     const showAlert = () =>
         Alert.alert(
-            'Are you sure you want to log out?',
-            '',
+            "Are you sure you want to log out?",
+            "",
             [
                 {
-                    text: 'Confirm',
+                    text: "Confirm",
                     isPreferred: true,
-                    style: 'default',
-                    onPress: () => onlogoutPress()
+                    style: "default",
+                    onPress: () => onlogoutPress(),
                 },
                 {
-                    text: 'Cancel',
+                    text: "Cancel",
                     isPreferred: false,
-                    style: 'cancel'
+                    style: "cancel",
                 },
-            ], {
-            cancelable: true,
-        });
-
+            ],
+            {
+                cancelable: true,
+            }
+        );
 
     const data = [
         {
             name: "Account Info",
             destination: "Account Info",
-            iconUrl: <Ionicons name="person" size={24} color="red" />
+            iconUrl: <Ionicons name="person" size={24} color="red" />,
         },
         {
             name: "Saved Gigs",
             destination: "",
-            iconUrl: <FontAwesome name="flag" size={24} color="red" />
+            iconUrl: <FontAwesome name="flag" size={24} color="red" />,
         },
         {
             name: "Notification Preferences",
             destination: "",
-            iconUrl: <FontAwesome name="bell" size={24} color="red" />
+            iconUrl: <FontAwesome name="bell" size={24} color="red" />,
         },
         {
             name: "Login & Security",
             destination: "",
-            iconUrl: <Entypo name="lock" size={24} color="red" />
+            iconUrl: <Entypo name="lock" size={24} color="red" />,
         },
         {
             name: "Data & Privacy",
             destination: "",
-            iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />
+            iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
         },
         {
             name: "Support",
             destination: "",
-            iconUrl: <Foundation name="lightbulb" size={24} color="red" />
+            iconUrl: <Foundation name="lightbulb" size={24} color="red" />,
         },
         {
             name: "Close your account",
             destination: "Close Account",
-            iconUrl: <FontAwesome name="flag" size={24} color="red" />
-        }
-    ]
-
+            iconUrl: <FontAwesome name="flag" size={24} color="red" />,
+        },
+    ];
 
     const SettingsItem = memo(({ item }) => (
-        <Pressable style={styles.menuItemContainer} onPress={() => navigation.navigate(item.destination)} hitSlop={10} >
+        <Pressable
+            style={styles.menuItemContainer}
+            onPress={() => navigation.navigate(item.destination)}
+            hitSlop={10}
+        >
             <View style={{ flexDirection: "row" }}>
                 {item.iconUrl}
                 <Text style={styles.menuItemText}>{item.name}</Text>
             </View>
             <SimpleLineIcons name="arrow-right" size={15} color="black" />
         </Pressable>
-    ))
+    ));
 
     return (
         <View style={{ flex: 1 }}>
-            <LinearGradient colors={["#F26647", "#E91B1B"]} style={styles.headerContainer}>
-               
+            <LinearGradient
+                colors={["#F26647", "#E91B1B"]}
+                style={styles.headerContainer}
+            >
                 <Pressable onPress={pickImage}>
-                    <Image key={tmpState} style={{ alignSelf: "center", marginTop: "10%%", width: moderateScale(100), height: moderateScale(100), borderRadius: moderateScale(100) / 2 }} source={image} />
+                    <Image
+                        key={tmpState}
+                        style={{
+                            alignSelf: "center",
+                            marginTop: "10%%",
+                            width: moderateScale(100),
+                            height: moderateScale(100),
+                            borderRadius: moderateScale(100) / 2,
+                        }}
+                        source={image}
+                    />
                 </Pressable>
                 <Text style={styles.userNameTextStyle}>{name} </Text>
             </LinearGradient>
             <ScrollView style={styles.container}>
-
-
-                {data.map(item => SettingsItem(item))}
+                {data.map((item) => (
+                    <SettingsItem item={item} key={data.indexOf(item)} />
+                ))}
 
                 <Pressable style={styles.logoutButton} onPress={showAlert}>
                     <Text style={styles.logoutButtonText}>Log Out</Text>
@@ -179,24 +226,27 @@ export default function SettingsScreen({ navigation }) {
     );
 }
 
-
 const styles = StyleSheet.create({
-    userNameTextStyle: { color: "white", fontSize: fontSize(17), fontWeight: '700', marginTop: verticalScale(30), marginBottom: verticalScale(20), alignSelf: "center" },
+    userNameTextStyle: {
+        color: "white",
+        fontSize: fontSize(17),
+        fontWeight: "700",
+        marginTop: verticalScale(30),
+        marginBottom: verticalScale(20),
+        alignSelf: "center",
+    },
     container: {
         flex: 1,
         paddingBottom: verticalScale(50),
-
-
     },
     headerContainer: {
         zIndex: 300,
-        width: '100%',
+        width: "100%",
         // height: verticalScale(180),
         // paddingBottom: '10%',
         paddingVertical: verticalScale(20),
         borderBottomEndRadius: moderateScale(15),
         borderBottomStartRadius: moderateScale(15),
-
     },
     headerText: {
         color: "white",
@@ -221,8 +271,8 @@ const styles = StyleSheet.create({
     menuItemContainer: {
         flexDirection: "row",
         marginTop: verticalScale(20),
-        justifyContent: 'space-between',
-        width: '100%',
+        justifyContent: "space-between",
+        width: "100%",
         alignItems: "center",
         paddingHorizontal: moderateScale(20),
     },
@@ -238,16 +288,16 @@ const styles = StyleSheet.create({
     },
     logoutButton: {
         marginTop: verticalScale(30),
-        justifyContent: 'center',
-        width: '90%',
+        justifyContent: "center",
+        width: "90%",
         height: moderateScale(50),
         alignItems: "center",
-        alignSelf: 'center',
-        alignItems: 'center',
+        alignSelf: "center",
+        alignItems: "center",
         borderRadius: 11,
         borderWidth: 1,
         borderColor: "black",
-        marginBottom: verticalScale(30)
+        marginBottom: verticalScale(30),
     },
     logoutButtonText: {
         fontSize: fontSize(15),

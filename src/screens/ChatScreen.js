@@ -4,8 +4,15 @@ import Svg, { G, Path, Defs, ClipPath } from "react-native-svg";
 import { View, Image, Text, Platform } from "react-native";
 import TouchableOpacity from "../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
-import { Bubble, Composer, GiftedChat, Message, MessageText, Time } from "react-native-gifted-chat";
-import firestore from '@react-native-firebase/firestore';
+import {
+    Bubble,
+    Composer,
+    GiftedChat,
+    Message,
+    MessageText,
+    Time,
+} from "react-native-gifted-chat";
+import firestore from "@react-native-firebase/firestore";
 import { useDispatch, useSelector } from "react-redux";
 import { apply, chat, validateUserSetup } from "../utils/handleSetup";
 import moment from "moment";
@@ -15,22 +22,22 @@ import constants from "../constants/constants";
 
 /**
  * @function ChatScreen
- * 
+ *
  * This is meant to be a list of all of the params that we need
  * Please simiplify this if you can
  * Also, make sure this list is exahustive
+ * We may be able to remove a significant amount of these by adding redux onto the student side
  * Made using this regex to find all of the params: /route\??\.params\??\./
  * @param {Object} params
- * @param {Object} params.route 
+ * @param {Object} params.route
  * @param {Object} params.route.params
- * @param {String} params.route.params.gigId
- * @param {String} params.route.params.userId
- * @param {String} params.route.params.userName
- * @param {String} params.route.params.theadID
- * @param {String} params.route.params.cleint_id
- * @param {String} params.route.params.name
- * @param {String} params.route.params.title
- * @param {String} params.route.params.profilePicture Only for backup
+ * @param {String=} params.route.params.theadID Runs the whole chat - now optional
+ * @param {String} params.route.params.gigId Controls client side, but also used on student
+ * @param {String} params.route.params.userId Used on client for the student's id
+ * @param {String} params.route.params.name Used on student for the client's name
+ * @param {String} params.route.params.cleint_id Used on student for the client's id
+ * @param {String} params.route.params.title Used on student for the gig title
+ * @param {String} params.route.params.profilePicture Used on student for the other persons profile picture
  * @param {Object} params.navigation
  * @param {function} params.navigation.addListener
  * @param {Function} params.navigation.navigate
@@ -39,131 +46,146 @@ import constants from "../constants/constants";
 export default function ChatScreen({ navigation, route }) {
     // const  {gigId,gigTitle,client_id,"user_id"}
     const gigId = route?.params?.gigId;
-    const authData = useSelector(state => state.auth)
-    const currentUserId = useSelector(state => state.auth.tokenData._id)
-    const profilePicture = useSelector(state => state.auth.profileInfo.profilePicture) || route.params.profilePicture
+    const authData = useSelector((state) => state.auth);
+    const currentUserId = useSelector((state) => state.auth.tokenData._id);
+    const profilePicture =
+        useSelector((state) => state.auth.profileInfo.profilePicture) ||
+        route.params.profilePicture;
 
-    const gigTitleClient = useSelector(state => state.clientData.items?.[gigId]?.title)
-    const userNames = useSelector(state => state.clientData.applicants?.[gigId])
+    const gigTitleClient = useSelector(
+        state => state.clientData.items?.[gigId]?.title
+    );
+    const userNames = useSelector(
+        state => state.clientData.applicants?.[gigId]
+    );
 
-    let userName;
-    let gigTitle;
+    let userName, // This is the name of the other person
+        gigTitle, // This is the title of the gig
+        studentId, // This is the id of the other student
+        client_id, // The clients id
+        opposingPicture, // The other persons profile picture
+        opposingId; // The id of the other person
     if (authData.isClient) {
-        const userId = route?.params?.userId;
-        userName = userNames?.find(user => user._id == userId)?.firstName
-        gigTitle = gigTitleClient
+        opposingId = studentId = route?.params?.userId;
+        client_id = currentUserId;
+        const student = userNames?.find((user) => user._id == studentId)
+        userName = student?.firstName + " " + student?.lastName;
+        gigTitle = gigTitleClient;
+        opposingPicture = student?.profilePicture;
     } else {
-        userId = currentUserId;
-        userName = route?.params?.userName
-        gigTitle = route?.params?.title
+        opposingId = client_id = route.params.cleint_id;
+        studentId = currentUserId;
+        userName = route?.params?.name;
+        gigTitle = route?.params?.title;
+        profilePicture = route?.params?.profilePicture;
     }
+    // This is the id of the thread
+    const theadID = client_id + '_' + studentId || route.params.theadID;
 
-    const [chats, setMessages] = useState([])
 
-    const dispatch = useDispatch()
+    const [chats, setMessages] = useState([]);
 
+    const dispatch = useDispatch();
 
     async function getChat() {
-        firestore().collection("chats").where("thredID", "==", route.params.theadID).orderBy('createdAt', 'desc').get().then((querySnapShot) => {
-            const newmsg = querySnapShot.docs.map(doc => ({
-                data: doc.data(),
-                _id: doc.data()._id,
-                // True id:
-                // _id: doc.id,
-                createdAt: doc.data().createdAt.toDate(),
-                text: doc.data().text,
-                user: doc.data().user,
-            }))
-            setMessages(newmsg)
-            // setMessages(messages => [...messages, ...newmsg])
-        })
+        firestore()
+            .collection("chats")
+            .where("thredID", "==", theadID)
+            .orderBy("createdAt", "desc")
+            .get()
+            .then((querySnapShot) => {
+                console.log('initialData');
+                dataDump()
+                console.log('querySnapShot', querySnapShot)
+                const newmsg = querySnapShot.docs.map((doc) => ({
+                    data: doc.data(),
+                    _id: doc.data()._id,
+                    // True id:
+                    // _id: doc.id,
+                    createdAt: doc.data().createdAt.toDate(),
+                    text: doc.data().text,
+                    user: doc.data().user,
+                }));
+                setMessages(newmsg);
+            });
     }
 
     async function getSnapShot() {
-        firestore().collection("chats").where("thredID", "==", route.params.theadID).orderBy('createdAt', 'desc').limit(1).onSnapshot(docs => {
-            const snapMessages = []
-            // /* To switch to my method, uncomment this line and comment line that starts with this "/*"
-            docs.forEach((doc) => {
-                snapMessages.push({
+        console.log('snapshot');
+        firestore()
+            .collection("chats")
+            .where("thredID", "==", theadID)
+            .orderBy("createdAt", "desc")
+            .limit(1)
+            .onSnapshot((docs) => {
+                console.log('newData');
+                console.log('docs', docs);
+                const snapMessages = docs.docs.map((doc) => ({
                     data: doc.data(),
                     _id: doc.data()._id,
                     createdAt: doc.data().createdAt.toDate(),
                     text: doc.data().text,
                     user: doc.data().user,
-                })
-                console.log("==========")
-                console.log(snapMessages.length)
-                // This doesnt make sense
-
-                // messages = ["existing"]
-                // docs = ["new1", "new2"]
-                // snapMessages = []
-
-                // snapMessages = ["new1"]
-                // messages = ["existing", "new1"]
-
-                // Cycle again:
-                // snapMessages = ["new1", "new2"]
-                // messages = ["existing", "new1", "new1", "new2"]
-                setMessages(messages => [...messages, ...snapMessages])
-            })
-            //*/
-            /*
-            const snapMessages = data.docs.map(doc => ({
-                data: doc.data(),
-                _id: doc.data()._id,
-                createdAt: doc.data().createdAt.toDate(),
-                text: doc.data().text,
-                user: doc.data().user,
-            }))
-            setMessages(messages => [...messages, ...snapMessages])
-            //*/
-        })
+                }));
+                console.log('snapMessages', snapMessages);
+                console.log(chats)
+                setMessages(messages => [...snapMessages, ...messages]);
+            });
     }
 
     useEffect(() => {
-        const unsubscribe = navigation.addListener('focus', () => {
+        const unsubscribe = navigation.addListener("focus", () => {
             // Screen was focused
             //alert(route.params.theadID)
-            getChat()
-            getSnapShot()
+            getChat();
+            getSnapShot();
         });
 
         return unsubscribe;
     }, [navigation]);
 
+    const dataDump = () => {
+        console.log("chats", chats);
+        console.log("gigId", gigId);
+        console.log("gigTitle", gigTitle);
+        console.log("userName", userName);
+        console.log("studentId", studentId);
+        console.log("theadID", theadID);
+        console.log("client_id", client_id);
+    };
+
     // Send the message
     const onSend = useCallback(async (messages = []) => {
-        // I understand why you may have commented it out, but it's not working for me
-        setMessages(previousMessages => GiftedChat.append(previousMessages, messages));
 
         const { _id, createdAt, text, user } = messages[0];
 
-        firestore().collection('chats')
-            .add({
-                _id,
-                createdAt,
-                text,
-                user,
-                read: false,
-                "gigId": gigId,
-                "userId": route.params.userId,
-                "client_id": route.params.cleint_id,
-                "thredID": route.params.theadID
-            });
+        console.group('sendingMessage');
+        dataDump()
+        console.groupEnd('sendingMessage')
+
+        firestore().collection("chats").add({
+            _id,
+            createdAt,
+            text,
+            user,
+            read: false,
+            gigId,
+            userId: studentId,
+            client_id: client_id,
+            thredID: theadID,
+        });
 
         firestore()
-            .collection('chatSession')
-            .doc(route.params.theadID)
+            .collection("chatSession")
+            .doc(theadID)
             .update({
-                "lastMessage": text,
-                "createdAt": new Date(),
-                "isRead": false
+                lastMessage: text,
+                createdAt: new Date(),
+                isRead: false,
             })
             .then(() => {
-                console.log('User updated!');
+                console.log("User updated!");
             });
-
     }, []);
 
     const renderChat = useCallback(() => {
@@ -277,36 +299,156 @@ export default function ChatScreen({ navigation, route }) {
     }, [chats])
 
     return (
-
         <View style={{ flex: 1 }}>
-            <View style={{ width: "100%", height: 75, flexDirection: "row", justifyContent: "flex-start", alignItems: "center" }}>
-                <Image source={{ uri: profilePicture }} style={{ width: moderateScale(40), height: moderateScale(40), borderRadius: moderateScale(40) / 2, borderWidth: 1, borderColor: "#EC3229", marginLeft: moderateScale(20) }} />
+            <View
+                style={{
+                    width: "100%",
+                    height: 75,
+                    flexDirection: "row",
+                    justifyContent: "flex-start",
+                    alignItems: "center",
+                }}
+            >
+                <Image
+                    source={{ uri: route?.params?.profilePicture }}
+                    style={{
+                        width: moderateScale(40),
+                        height: moderateScale(40),
+                        borderRadius: moderateScale(40) / 2,
+                        borderWidth: 1,
+                        borderColor: "#EC3229",
+                        marginLeft: moderateScale(20),
+                    }}
+                />
                 <View style={{ marginLeft: 20 }}>
-                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 19, fontWeight: '500' }}>{route.params.name}</Text>
-                    <Text style={{ color: "#000", fontFamily: "PoppinsRegular", fontSize: 15, fontWeight: '500' }}>{gigTitle}</Text>
-                    <View style={{ flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 3 }}>
-                        <View style={{ width: 7.302, height: 7.302, borderRadius: 7.302, backgroundColor: "#7d7d7d" }}></View>
-                        <Text style={{ color: "#6E5541", fontFamily: "Sk-Modernist", fontSize: 12, fontWeight: '400', marginLeft: 5 }}>Offline</Text>
+                    <Text
+                        style={{
+                            color: "#000",
+                            fontFamily: "PoppinsRegular",
+                            fontSize: 19,
+                            fontWeight: "500",
+                        }}
+                    >
+                        {userName}
+                    </Text>
+                    <Text
+                        style={{
+                            color: "#000",
+                            fontFamily: "PoppinsRegular",
+                            fontSize: 15,
+                            fontWeight: "500",
+                        }}
+                    >
+                        {gigTitle}
+                    </Text>
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            justifyContent: "flex-start",
+                            alignItems: "center",
+                            marginTop: 3,
+                        }}
+                    >
+                        <View
+                            style={{
+                                width: 7.302,
+                                height: 7.302,
+                                borderRadius: 7.302,
+                                backgroundColor: "#7d7d7d",
+                            }}
+                        ></View>
+                        <Text
+                            style={{
+                                color: "#6E5541",
+                                fontFamily: "Sk-Modernist",
+                                fontSize: 12,
+                                fontWeight: "400",
+                                marginLeft: 5,
+                            }}
+                        >
+                            Offline
+                        </Text>
                     </View>
                 </View>
-                <View style={{ flexDirection: "row", justifyContent: "flex-end", flexGrow: 1, marginRight: '2%' }}>
-                    {!authData.isClient && <TouchableOpacity onPress={() => validateUserSetup(apply(gigId), navigation, authData, dispatch)}>
-                        <LinearGradient colors={["#F26647", "#E91B1B"]} style={{ borderRadius: 35, backgroundColor: "linear-gradient(122deg, 0%, 100%)", width: 35, height: 35, justifyContent: "center", alignItems: "center" }} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
-                            <Svg width={19} height={20} viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <G clipPath="url(#clip0_273_1983)">
-                                    <Path d="M14.986 7.125a1.558 1.558 0 00-.747.002 1.83 1.83 0 00-.477-1 1.682 1.682 0 00-1.197-.5l-.063.002h-.008c-.262 0-.51.052-.738.147a1.424 1.424 0 00-.344-.551 1.726 1.726 0 00-1.324-.474h.006a2.968 2.968 0 10-4.164.577l.008 3.164a2.605 2.605 0 00-1.701.69c-.675.735-.675 1.875-.675 3.3v.855a4.295 4.295 0 001.665 3.282l.425.423c1.473 1.508 2.827 1.96 5.962 1.96 3.42 0 5.011-1.913 5.011-6.01v-2.98c0-.915-.261-2.519-1.639-2.887zm.451 2.79v3.076c0 4.002-1.531 4.822-3.823 4.822-3.088 0-4.038-.464-5.107-1.58l-.427-.44a3.15 3.15 0 01-1.33-2.451v-.873a3.975 3.975 0 01.354-2.482c.22-.157.512-.27.829-.285l.003.831v-.261l-.403 1.781a.221.221 0 00.403.18l1.188-1.439a.254.254 0 000-.108v-6.66l-.001-.047c0-.304.098-.584.264-.812a.606.606 0 01.474-.186c.25 0 .45.202.45.45V8.04a.594.594 0 001.188 0V6.472a.558.558 0 01.596-.534.5.5 0 01.592.489v1.612a.594.594 0 001.187 0v-.76a.534.534 0 01.596-.45.512.512 0 01.401.131c.12.153.19.35.19.562v.992a.594.594 0 00.599.587.605.605 0 00.589-.463.61.61 0 01.19-.324.32.32 0 01.265 0 1.64 1.64 0 01.733 1.574l.002-.008-.002.036z" fill="#fff" />
-                                </G>
-                                <Defs>
-                                    <ClipPath id="clip0_273_1983">
-                                        <Path fill="#fff" d="M0 0H19V20H0z" />
-                                    </ClipPath>
-                                </Defs>
-                            </Svg>
-                        </LinearGradient>
-                    </TouchableOpacity>}
+                <View
+                    style={{
+                        flexDirection: "row",
+                        justifyContent: "flex-end",
+                        flexGrow: 1,
+                        marginRight: "2%",
+                    }}
+                >
+                    {!authData.isClient && (
+                        <TouchableOpacity
+                            onPress={() =>
+                                validateUserSetup(
+                                    apply(gigId),
+                                    navigation,
+                                    authData,
+                                    dispatch
+                                )
+                            }
+                        >
+                            <LinearGradient
+                                colors={["#F26647", "#E91B1B"]}
+                                style={{
+                                    borderRadius: 35,
+                                    backgroundColor:
+                                        "linear-gradient(122deg, 0%, 100%)",
+                                    width: 35,
+                                    height: 35,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                }}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
+                            >
+                                <Svg
+                                    width={19}
+                                    height={20}
+                                    viewBox="0 0 19 20"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <G clipPath="url(#clip0_273_1983)">
+                                        <Path
+                                            d="M14.986 7.125a1.558 1.558 0 00-.747.002 1.83 1.83 0 00-.477-1 1.682 1.682 0 00-1.197-.5l-.063.002h-.008c-.262 0-.51.052-.738.147a1.424 1.424 0 00-.344-.551 1.726 1.726 0 00-1.324-.474h.006a2.968 2.968 0 10-4.164.577l.008 3.164a2.605 2.605 0 00-1.701.69c-.675.735-.675 1.875-.675 3.3v.855a4.295 4.295 0 001.665 3.282l.425.423c1.473 1.508 2.827 1.96 5.962 1.96 3.42 0 5.011-1.913 5.011-6.01v-2.98c0-.915-.261-2.519-1.639-2.887zm.451 2.79v3.076c0 4.002-1.531 4.822-3.823 4.822-3.088 0-4.038-.464-5.107-1.58l-.427-.44a3.15 3.15 0 01-1.33-2.451v-.873a3.975 3.975 0 01.354-2.482c.22-.157.512-.27.829-.285l.003.831v-.261l-.403 1.781a.221.221 0 00.403.18l1.188-1.439a.254.254 0 000-.108v-6.66l-.001-.047c0-.304.098-.584.264-.812a.606.606 0 01.474-.186c.25 0 .45.202.45.45V8.04a.594.594 0 001.188 0V6.472a.558.558 0 01.596-.534.5.5 0 01.592.489v1.612a.594.594 0 001.187 0v-.76a.534.534 0 01.596-.45.512.512 0 01.401.131c.12.153.19.35.19.562v.992a.594.594 0 00.599.587.605.605 0 00.589-.463.61.61 0 01.19-.324.32.32 0 01.265 0 1.64 1.64 0 01.733 1.574l.002-.008-.002.036z"
+                                            fill="#fff"
+                                        />
+                                    </G>
+                                    <Defs>
+                                        <ClipPath id="clip0_273_1983">
+                                            <Path
+                                                fill="#fff"
+                                                d="M0 0H19V20H0z"
+                                            />
+                                        </ClipPath>
+                                    </Defs>
+                                </Svg>
+                            </LinearGradient>
+                        </TouchableOpacity>
+                    )}
                     <TouchableOpacity onPress={() => alert("other info")}>
-                        <View style={{ borderRadius: 35, width: 35, height: 35, marginLeft: 10, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.28)", justifyContent: "center", alignItems: "center" }}>
-                            <Svg width={18} height={18} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <View
+                            style={{
+                                borderRadius: 35,
+                                width: 35,
+                                height: 35,
+                                marginLeft: 10,
+                                borderWidth: 1,
+                                borderStyle: "solid",
+                                borderColor: "rgba(0, 0, 0, 0.28)",
+                                justifyContent: "center",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Svg
+                                width={18}
+                                height={18}
+                                viewBox="0 0 18 18"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
                                 <G fill="#000" stroke="#000" strokeWidth={0.5}>
                                     <Path d="M9.846 4.615a.846.846 0 11-1.693 0 .846.846 0 011.693 0zM9.846 9a.846.846 0 11-1.693 0 .846.846 0 011.693 0zM9.846 13.02a.846.846 0 11-1.693 0 .846.846 0 011.693 0z" />
                                 </G>

@@ -1,79 +1,94 @@
-import firestore from '@react-native-firebase/firestore';
-import { useEffect, useState } from 'react';
+import firestore from "@react-native-firebase/firestore";
+import { useEffect, useState } from "react";
 import { FlatList, Text, TextInput, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
 import Job from "../../../components/InboxJob";
-import { fontSize, moderateScale, verticalScale } from "../../../constants/responsive";
+import {
+    fontSize,
+    moderateScale,
+    verticalScale,
+} from "../../../constants/responsive";
 
 export default function InboxScreen({ navigation }) {
-    const token = useSelector(state => state.auth.token)
+    const token = useSelector((state) => state.auth.token);
 
-    const [data, setData] = useState([])
-    const [refreshing, setRefreshing] = useState(false)
-    const userId = useSelector(state => state.auth.tokenData._id);
-    const userIds = useSelector(state => state.auth);
-   // console.log(JSON.stringify(userIds))
-   const userType = useSelector(state => state.auth.isClient);
-    const reduxGigs = useSelector(state => state.clientData.items)
+    const [data, setData] = useState([]);
+    const [refreshing, setRefreshing] = useState(false);
+    const userId = useSelector((state) => state.auth.tokenData._id);
+    const userIds = useSelector((state) => state.auth);
+    // console.log(JSON.stringify(userIds))
+    const userType = useSelector((state) => state.auth.isClient);
+    const reduxGigs = useSelector((state) => state.clientData.items);
 
+    async function getChatList() {
 
+        console.log(typeof userId, userId);
+        const docRef = await firestore()
+            .collection("chatSession")
+            .where("client_id", "==", userId)
+            .get();
 
-
-    async function getChatList(){
-        let temp=[]
-      
-        console.log(typeof(userId),userId)
-      const docRef = await firestore().collection('chatSession').where('client_id', '==', userId).get()
-      docRef.forEach(function(doc) {
-              
-                temp.push( doc.data())
-                setData([... temp])
-            })
-            console.log("------")
-            
-
-
-        }
+        const temp = docRef.docs.map(doc => doc.data())
+        setData(temp);
+        console.log("------");
+    }
     useEffect(() => {
-        
-        getChatList()
-    }, [])
+        getChatList();
+    }, []);
 
-    useEffect(() => {
-       
-    }, [token])
+    useEffect(() => {}, [token]);
 
     const refresh = () => {
-        setRefreshing(true)
-        getChatList()
-        setRefreshing(false)
-    }
+        setRefreshing(true);
+        getChatList().then(() => 
+            setRefreshing(false)
+        );
+    };
 
     return (
-        <View style={{flex:1, backgroundColor:"white", paddingHorizontal:moderateScale(30)}}>
-          
-                <Text style={{ color: "#263238", fontFamily: "Mazzard", fontSize: moderateScale(22), fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.22,marginTop:verticalScale(10),marginBottom:verticalScale(13)}}>Inbox</Text>
-          
+        <View
+            style={{
+                flex: 1,
+                backgroundColor: "white",
+                paddingHorizontal: moderateScale(30),
+            }}
+        >
+            <Text
+                style={{
+                    color: "#263238",
+                    fontFamily: "Mazzard",
+                    fontSize: moderateScale(22),
+                    fontStyle: "normal",
+                    fontWeight: 700,
+                    lineHeight: 34,
+                    letterSpacing: 0.22,
+                    marginTop: verticalScale(10),
+                    marginBottom: verticalScale(13),
+                }}
+            >
+                Inbox
+            </Text>
 
-            <View style={{
-                 borderWidth: 1,
-                        borderColor: "rgba(0,0,0,0.49)",
-                        backgroundColor: "#FFF",
-                        borderRadius: 7,
-                        alignItems:"center",
-                        flexDirection:"row",
-                        justifyContent:"space-between",
-                        height: verticalScale(40)}}>
-               
-
+            <View
+                style={{
+                    borderWidth: 1,
+                    borderColor: "rgba(0,0,0,0.49)",
+                    backgroundColor: "#FFF",
+                    borderRadius: 7,
+                    alignItems: "center",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    height: verticalScale(40),
+                }}
+            >
                 <Svg
                     width={22}
                     height={20}
                     viewBox="0 0 22 20"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: moderateScale(10)}}
+                    style={{ marginLeft: moderateScale(10) }}
                 >
                     <Path
                         fillRule="evenodd"
@@ -86,31 +101,36 @@ export default function InboxScreen({ navigation }) {
 
                 <TextInput
                     style={{
-                       flex:1,
-           
+                        flex: 1,
+
                         display: "flex",
                         fontSize: fontSize(13),
                         fontStyle: "normal",
-                       marginHorizontal:moderateScale(10),
-                  
-                     
-                      
-                    }} placeholder="Search" />
+                        marginHorizontal: moderateScale(10),
+                    }}
+                    placeholder="Search"
+                />
             </View>
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job data={item} navigation={navigation} userId={item.userId}  isClient={userType} />}
-                style={{marginTop: verticalScale(10)}}
-                keyExtractor={item => item.id}
+                renderItem={({ item }) => (
+                    <Job
+                        data={item}
+                        navigation={navigation}
+                        userId={item.userId}
+                        isClient={userType}
+                    />
+                )}
+                style={{ marginTop: verticalScale(10) }}
+                keyExtractor={(item) => item.id}
                 contentContainerStyle={{
                     alignItems: "center",
-                    marginHorizontal:moderateScale(20)
+                    marginHorizontal: moderateScale(20),
                 }}
                 refreshing={refreshing}
                 onRefresh={refresh}
             />
         </View>
-    )
-
+    );
 }

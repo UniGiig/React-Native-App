@@ -10,8 +10,8 @@ import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch } from "react-redux";
 
 export default function RegisterScreen({ navigation }) {
-    const [email, setEmail] = useState('sunil.kumar@gmail.edu')
-    const [password, setPassword] = useState('123456789')
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
     const [isChecked, setIsChecked] = useState(false)
     const [isEmailValid, setIsEmailValid] = useState(false)
     const [isPasswordValid, setIsPasswordValid] = useState(false)

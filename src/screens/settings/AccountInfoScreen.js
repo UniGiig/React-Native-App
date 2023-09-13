@@ -10,6 +10,7 @@ import { moderateScale } from "../../constants/responsive";
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({})
     const token = useSelector(state => state.auth.token);
+    const isClient = useSelector(state => state.auth.isClient);
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
@@ -43,76 +44,169 @@ export default function AccountInfoScreen({ navigation }) {
     }
 
     return (
-        <ScrollView style={{ alignSelf: 'center', marginTop: '3%',paddingHorizontal:moderateScale(20) }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+        <ScrollView
+            style={{
+                alignSelf: "center",
+                marginTop: "3%",
+                paddingHorizontal: moderateScale(20),
+            }}
+            keyboardDismissMode="on-drag"
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+        >
             <View style={{ justifyContent: "center" }}>
-                <Image style={{ alignSelf: "center", width: moderateScale(187), height: moderateScale(187) ,borderRadius:moderateScale(187)/2}} source={userData.profilePicture ? {uri: userData.profilePicture} : constants.defaultProfilePic} />
+                <Image
+                    style={{
+                        alignSelf: "center",
+                        width: moderateScale(187),
+                        height: moderateScale(187),
+                        borderRadius: moderateScale(187) / 2,
+                    }}
+                    source={
+                        userData.profilePicture
+                            ? { uri: userData.profilePicture }
+                            : constants.defaultProfilePic
+                    }
+                />
                 <Pressable>
-                <Image style={{ position: "relative", alignSelf: "center", bottom: 40, right: -55, width: moderateScale(40), height: moderateScale(40) }} source={require('../../../assets/flat-color-icons_plus.png')} />
+                    <Image
+                        style={{
+                            position: "relative",
+                            alignSelf: "center",
+                            bottom: 40,
+                            right: -55,
+                            width: moderateScale(40),
+                            height: moderateScale(40),
+                        }}
+                        source={require("../../../assets/flat-color-icons_plus.png")}
+                    />
                 </Pressable>
             </View>
-            <Text style={styles.textStyle}>Given Name</Text>
-            <TextInput style={styles.textInput} placeholder="William" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={name => {
-                setUserData({
-                    ...userData,
-                    firstName: name
-                })
-            }} value={userData.firstName} autoComplete="given-name" />
+            <Text style={styles.textStyle}>First Name</Text>
+            <TextInput
+                style={styles.textInput}
+                placeholder="William"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                onChangeText={(name) => {
+                    setUserData({
+                        ...userData,
+                        firstName: name,
+                    });
+                }}
+                value={userData.firstName}
+                autoComplete="given-name"
+            />
 
-            <Text style={styles.textStyle}>Family Name</Text>
-            <TextInput style={styles.textInput} placeholder="Jones" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={name => {
-                setUserData({
-                    ...userData,
-                    lastName: name
-                })
-            }} value={userData.lastName} autoComplete="family-name" />
+            <Text style={styles.textStyle}>Last Name</Text>
+            <TextInput
+                style={styles.textInput}
+                placeholder="Jones"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                onChangeText={(name) => {
+                    setUserData({
+                        ...userData,
+                        lastName: name,
+                    });
+                }}
+                value={userData.lastName}
+                autoComplete="family-name"
+            />
 
-            <Text style={styles.textStyle}>About Me</Text>
-            <TextInput style={{ height: 143, borderRadius: 8, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.22)", marginTop: 3, paddingLeft: 15 }} placeholderTextColor={"rgba(0, 0, 0, 0.45)"} multiline={true} onChangeText={aboutMe => {
-                setUserData({
-                    ...userData,
-                    aboutMe
-                })
-            }} value={userData.aboutMe} />
+            {!isClient && (
+                <>
+                    <Text style={styles.textStyle}>About Me</Text>
+                    <TextInput
+                        style={{
+                            height: 143,
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 3,
+                            paddingLeft: 15,
+                        }}
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        multiline={true}
+                        onChangeText={(aboutMe) => {
+                            setUserData({
+                                ...userData,
+                                aboutMe,
+                            });
+                        }}
+                        value={userData.aboutMe}
+                    />
+                </>
+            )}
 
             <Text style={styles.textStyle}>Email Address</Text>
-            <TextInput style={styles.textInput} placeholder="jsmith@example.com" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={email => {
-                setUserData({
-                    ...userData,
-                    email
-                })
-            }} value={userData.email} inputMode="email" autoComplete="email" />
+            <TextInput
+                style={styles.textInput}
+                placeholder="jsmith@example.com"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                onChangeText={(email) => {
+                    setUserData({
+                        ...userData,
+                        email,
+                    });
+                }}
+                value={userData.email}
+                inputMode="email"
+                autoComplete="email"
+            />
 
             <Text style={styles.textStyle}>Phone Number</Text>
-            <TextInput style={styles.textInput} placeholder="+1 4343 0054" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={phoneNumber => {
-                setUserData({
-                    ...userData,
-                    phoneNumber
-                })
-            }} value={userData.phoneNumber} inputMode="tel" autoComplete="tel" />
+            <TextInput
+                style={styles.textInput}
+                placeholder="+1 4343 0054"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                onChangeText={(phoneNumber) => {
+                    setUserData({
+                        ...userData,
+                        phoneNumber,
+                    });
+                }}
+                value={userData.phoneNumber}
+                inputMode="tel"
+                autoComplete="tel"
+            />
 
             <Text style={styles.textStyle}>Address</Text>
-            <TextInput style={styles.textInput} placeholder="34 Street Nela, USA" placeholderTextColor={"rgba(0, 0, 0, 0.45)"} onChangeText={address => {
-                setUserData({
-                    ...userData,
-                    address
-                })
-            }} value={userData.address} />
+            <TextInput
+                style={styles.textInput}
+                placeholder="34 Street Nela, USA"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                onChangeText={(address) => {
+                    setUserData({
+                        ...userData,
+                        address,
+                    });
+                }}
+                value={userData.address}
+            />
 
             <Pressable
                 style={{
                     paddingTop: 15,
                     width: 319,
                     height: 58,
-                    backgroundColor: '#F26647',
+                    backgroundColor: "#F26647",
 
-                    alignItems: 'center',
+                    alignItems: "center",
                     borderRadius: 11,
                     marginTop: 50,
                     marginBottom: 25,
                 }}
             >
-
-                <Text style={{ fontSize: 25, fontWeight: 600, alignItems: "center", color: "white" }} >Update</Text>
+                <Text
+                    style={{
+                        fontSize: 25,
+                        fontWeight: 600,
+                        alignItems: "center",
+                        color: "white",
+                    }}
+                >
+                    Update
+                </Text>
             </Pressable>
         </ScrollView>
     );

@@ -46,7 +46,7 @@ export default function ReviewPostScreen({ navigation, route }) {
           </View>
 
           <Text style={styles.durationText}>
-            Duration: {subtractDateAndFormat(new Date(postData.endDate), new Date(postData.startDate))}
+            Duration: {subtractDateAndFormat(new Date(postData.startDate), new Date(postData.endDate))}
           </Text>
           <Text style={styles.calendarIcon}>
             <AntDesign name="calendar" size={moderateScale(20)} color="black" /> {new Date(postData.startDate).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}

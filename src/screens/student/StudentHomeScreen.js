@@ -36,7 +36,7 @@ export default function HomeScreen({ navigation, route }) {
     const loadData = async cb => {
         apis.getApiCall(endpoints.studentHomePageData, '', token, data => {
             console.log(data.data)
-            const newData = data.data.map(item => ({
+            const newData = data.data.data.data.map(item => ({
                 ...item,
                 date: new Date(item.dateTime),
                 duration: subtractDateAndFormat(new Date(item.dateTime), new Date(item.endDateTime)),

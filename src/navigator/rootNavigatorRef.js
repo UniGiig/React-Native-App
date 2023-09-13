@@ -1,8 +1,9 @@
+// @ts-check
 import React from "react";
 export const navigationRef = React.createRef();
 
 export function navigate(name, params) {
-  //@ts-ignore
+  // @ts-ignore
   navigationRef.current?.navigate(name, params);
 }
 
@@ -15,7 +16,7 @@ export function reset(name, params) {
 }
 
 export function replace(name, params) {
-  //@ts-ignore
+  // @ts-ignore
   navigationRef.current?.replace({
     index: 0,
     routes: [{ name: name, params: params }],

@@ -156,7 +156,7 @@ export default function HomeScreen({ navigation }) {
                 </View>
             </View>
             <Text style={{ fontSize: fontSize(18), fontWeight: "bold" }}>
-                25 students are available nearby!
+                Let's Get Started
             </Text>
 
             <Text style={{ fontSize: 20 }}>Choose a category:</Text>

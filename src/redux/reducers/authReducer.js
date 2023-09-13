@@ -33,7 +33,6 @@ export const authSlice = createSlice({
     reducers: {
         appLoader: (state, action) => {
             state.isLoading = action.payload
-            
         },
         setToken: (state, action) => {
             state.token = action.payload
@@ -59,7 +58,7 @@ export const authSlice = createSlice({
     }
 })
 
-export const { setToken, login, logout, foundGig, updateStatus, updateProfileData,appLoader } = authSlice.actions
+export const { setToken, login, logout, foundGig, updateStatus, updateProfileData, appLoader } = authSlice.actions
 
 export default authSlice.reducer
 

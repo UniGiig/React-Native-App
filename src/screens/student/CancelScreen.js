@@ -1,4 +1,5 @@
 import { View, Text, TextInput, Pressable, ScrollView } from 'react-native';
+import { fontSize } from '../../constants/responsive';
 
 export default function CancelScreen() {
 
@@ -8,7 +9,7 @@ export default function CancelScreen() {
         <View style={{ marginTop: "6%" }}>
 
           <Text style={{
-            fontSize: 17,
+            fontSize: fontSize(17),
             color: "#263238",
             fontWeight: 400,
             lineHeight: 29,
@@ -16,7 +17,7 @@ export default function CancelScreen() {
             textAlign: 'center',
             width: '70%',
             alignSelf: 'center'
-          }}>Are you sure to send a cancel request?</Text>
+          }}>Are you sure you want to cancel it?</Text>
           <View style={{ width: '80%', alignSelf: 'center' }}>
             <Text style={{ fontSize: 15, fontWeight: 400, lineHeight: 19.50, marginTop: '4%', marginLeft: '2%' }}>Reason for cancellation</Text>
 
@@ -46,7 +47,7 @@ export default function CancelScreen() {
               marginTop: "5%",
             }}
           >
-            <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF" }} >Yes, Cancel</Text>
+            <Text style={{ fontSize: fontSize(17), fontWeight: 'bold', alignItems: "center", color: "#FFF" }} >Yes, Cancel</Text>
           </Pressable>
 
           <Pressable
@@ -63,7 +64,7 @@ export default function CancelScreen() {
             }}
 
           >
-            <Text style={{ fontSize: 25, alignItems: "center", color: 'rgba(38, 50, 56, 0.58)' }} >No, Don't cancel</Text>
+            <Text style={{ fontSize: fontSize(17), fontWeight: 'bold', alignItems: "center", color: 'rgba(38, 50, 56, 0.58)' }} >No, Don't cancel</Text>
           </Pressable>
         </View>
       </ScrollView>

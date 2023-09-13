@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { View, Text, Keyboard, Modal,StyleSheet } from "react-native";
+import { View, Text, Keyboard, Modal,StyleSheet, Alert } from "react-native";
 import Svg, { Path, Defs, Stop } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
 import { Dimensions } from "react-native";
@@ -22,14 +22,6 @@ export default function OTPSheet({ number, navigation }) {
     const clientAuthData = useSelector(state => state.otpData);
     const [error, setError] = useState("");
 
-    Keyboard.addListener("keyboardDidShow", () => {
-        sheetRef.current?.snapToIndex(1);
-    });
-
-    Keyboard.addListener("keyboardDidHide", () => {
-        sheetRef.current?.snapToIndex(0);
-    });
-
     async function submitOTP(e) {
         dispatch(apiPostRequest({
             endPoint: endpoints.verifyOtp,
@@ -39,16 +31,14 @@ export default function OTPSheet({ number, navigation }) {
                 otp
             },
             failure: (error)=>{
-            
+                setError(error)
                 Toast.show(error.split(":")[1].toString(), {
                     duration: Toast.durations.LONG,
                   });
-                  
             },
             success: data => {
                 setModal(false)
                 data.data.userSignup && navigation.navigate("Client Sign Up 1")
-                
             },
             action: data => {
                 setModal(false)
@@ -62,7 +52,7 @@ export default function OTPSheet({ number, navigation }) {
     }
 
     return (
-        <Modal statusBarTranslucent={true} visible={isModdal} transparent={true}>
+        <Modal statusBarTranslucent={true} visible={isModdal} transparent={true} onRequestClose={()=>setModal(false)}>
             <View style={styles.modalContainer}>
             <BottomSheet ref={sheetRef} snapPoints={snapPoints} backgroundStyle={{ borderRadius: moderateScale(70),}} >
                 <View style={styles.bottomSheetContainer}>
@@ -76,7 +66,7 @@ export default function OTPSheet({ number, navigation }) {
                         <OtpInputs handleChange={setOtp} bottomSheet={sheetRef} numberOfInputs={6} style={{ flexDirection: "row" }} inputStyles={{ textAlign: "center", width: 46, height: 49, borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.28)", marginRight: 7 }} />
                     </View>
                     <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text>
-                    {error && <Text>{error}</Text>}
+                    {error && <Text style={{width: '80%', marginVertical: '4%'}}>{error}</Text>}
                     <TouchableOpacity onPress={submitOTP}>
                         <LinearGradient colors={["#F26647", "#E91B1B"]} style={styles.buttonStyle} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
                             <Svg width={50} height={19} viewBox="0 0 50 19" fill="none" xmlns="http://www.w3.org/2000/svg">

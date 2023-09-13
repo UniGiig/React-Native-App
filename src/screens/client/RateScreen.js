@@ -1,15 +1,41 @@
-import { useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, Image, ScrollView, Alert } from 'react-native';
-import { AntDesign } from '@expo/vector-icons';
-import apis, { boringApiPostRequest } from '../../api_services/apis';
-import { endpoints } from '../../api_services/endpoints';
-import { useSelector } from 'react-redux';
+import { useCallback, useMemo, useState } from "react";
+import {
+    View,
+    Text,
+    TextInput,
+    Pressable,
+    Image,
+    ScrollView,
+    Alert,
+    StyleSheet,
+} from "react-native";
+import { AntDesign } from "@expo/vector-icons";
+import { boringApiPostRequest } from "../../api_services/apis";
+import { endpoints } from "../../api_services/endpoints";
+import { useSelector } from "react-redux";
+import { Modal } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import constants from "../../constants/constants";
+import { colors } from "../../constants/colors";
+import { fontSize } from "../../constants/responsive";
 
-export default function RateScreen({ route: { params: { gigId, studentId } }, navigation }) {
-    const list = [1, 2, 3, 4, 5]
-    const [stars, setStars] = useState(0)
-    const token = useSelector(state => state.auth.token)
-    const [review, setReview] = useState('')
+export default function RateScreen({
+    route: {
+        params: { gigId, studentId },
+    },
+    navigation,
+}) {
+    const list = [1, 2, 3, 4, 5];
+    const [stars, setStars] = useState(0);
+    const token = useSelector((state) => state.auth.token);
+    const [review, setReview] = useState("");
+    const [modalVisible, setModalVisible] = useState(false);
+
+    const student = useSelector((state) =>
+        state.clientData.applicants[gigId].find(
+            (applicant) => applicant._id == studentId
+        )
+    );
 
     const rateGig = () => {
         boringApiPostRequest({
@@ -19,76 +45,258 @@ export default function RateScreen({ route: { params: { gigId, studentId } }, na
                 rating: stars,
                 review,
                 studentId,
-                gigId
+                gigId,
             },
             success: () => {
-                Alert.alert('Success', 'You have successfully rated the student')
-                navigation.navigate('MyGigs')
-            }
-        })
-    }
+                // Alert.alert('Success', 'You have successfully rated the student')
+                // navigation.navigate('MyGigs')
+                setModalVisible(true);
+            },
+        });
+    };
+
+    const dynamicStars = useCallback(
+        () => (
+            <View
+                style={{
+                    flexDirection: "row",
+                    paddingHorizontal: "1%",
+                    justifyContent: "space-between",
+                    marginTop: "10%",
+                    alignSelf: "center",
+                }}
+            >
+                {list.map((key, index) => (
+                    <Pressable onPress={() => setStars(index + 1)} key={key}>
+                        <AntDesign
+                            name="star"
+                            size={38}
+                            color={stars > index ? "red" : "grey"}
+                        />
+                    </Pressable>
+                ))}
+            </View>
+        ),
+        [stars]
+    );
+
+    const staticStars = useCallback(
+        () => (
+            <View
+                style={{
+                    flexDirection: "row",
+                    paddingHorizontal: "1%",
+                    justifyContent: "space-between",
+                    marginTop: "10%",
+                    alignSelf: "center",
+                }}
+            >
+                {list.map((key, index) => (
+                    <AntDesign
+                        name="star"
+                        size={38}
+                        color={stars > index ? "red" : "grey"}
+                    />
+                ))}
+            </View>
+        ),
+        [stars]
+    );
 
     return (
-        <ScrollView>
-            <View style={{ marginLeft: "15%", marginRight: "15%", marginTop: "10%" }}>
-
-                <Image style={{ alignSelf: "center", marginTop: "10%", height: 78, width: 78 }} source={require('../../../assets/Ellipse11392-removebg-preview.png')} />
-
-                <Text style={{ fontSize: 17, fontWeight: 400, lineHeight: 34, color: "#263238", marginTop: "10%" }}> Review the student William Jones for their service provided</Text>
-                <View style={{ flexDirection: "row", width: 200, justifyContent: "space-between", marginTop: "10%" }}>
-
-                    {list.map((key, index) => (
-                        <Pressable onPress={() => setStars(index + 1)} key={key}>
-                            <AntDesign name="star" size={30} color={stars > index ? "red" : "black"} />
-                        </Pressable>
-                    ))}
-
-                </View>
-
-                <Text style={{ fontSize: 15, fontWeight: 400, marginTop: "20%", lineHeight: 19.50 }}>Comments</Text>
-
-                <TextInput
+        <>
+            <ScrollView>
+                <View
                     style={{
-                        alignSelf: "center",
-                        width: 317,
-                        height: 192,
-                        borderRadius: 8,
-                        borderWidth: 1,
-                        borderStyle: "solid",
-                        borderColor: "rgba(0, 0, 0, 0.22)",
-                        marginTop: 15
+                        marginLeft: "15%",
+                        marginRight: "15%",
+                        marginTop: "10%",
                     }}
-                    placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                    multiline={true}
-                    onChangeText={setReview}
-                    value={review}
-                />
-                <Pressable
-                    style={{
-                        paddingTop: 15,
-                        width: '80%',
-                        height: 58,
-                        backgroundColor: 'rgba(238, 75, 27, 1)',
-                        alignSelf: 'center',
-                        alignItems: 'center',
-                        borderRadius: 11,
-                        marginTop: "5%",
-                        marginBottom: 25,
-                    }}
-                    onPress={rateGig}
                 >
-                    <Text style={{ fontSize: 25, alignItems: "center" }} >Submit</Text>
-                </Pressable>
-            </View>
-        </ScrollView>
+                    <Image
+                        source={
+                            student.profilePicture
+                                ? { uri: student.profilePicture }
+                                : constants.defaultProfilePic
+                        }
+                        style={{ alignSelf: "center" }}
+                    />
+
+                    <Text
+                        style={{
+                            fontSize: 17,
+                            fontWeight: 400,
+                            lineHeight: 34,
+                            color: "#263238",
+                            marginTop: "10%",
+                        }}
+                    >
+                        {" "}
+                        Review the student {student?.firstName}{" "}
+                        {student?.lastName} for their service provided
+                    </Text>
+
+                    {dynamicStars()}
+
+                    <Text
+                        style={{
+                            fontSize: 15,
+                            fontWeight: 400,
+                            marginTop: "20%",
+                            lineHeight: 19.5,
+                        }}
+                    >
+                        Comments
+                    </Text>
+
+                    <TextInput
+                        style={{
+                            alignSelf: "center",
+                            width: 317,
+                            height: 192,
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 15,
+                        }}
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        multiline={true}
+                        onChangeText={setReview}
+                        value={review}
+                    />
+                    <Pressable
+                        style={{
+                            paddingTop: 15,
+                            width: "80%",
+                            height: 58,
+                            backgroundColor: "rgba(238, 75, 27, 1)",
+                            alignSelf: "center",
+                            alignItems: "center",
+                            borderRadius: 11,
+                            marginTop: "5%",
+                            marginBottom: 25,
+                        }}
+                        onPress={rateGig}
+                    >
+                        <Text
+                            style={{
+                                fontSize: fontSize(15),
+                                alignItems: "center",
+                                color: "#FFF",
+                                fontWeight: "bold",
+                            }}
+                        >
+                            Submit
+                        </Text>
+                    </Pressable>
+                </View>
+            </ScrollView>
+            <Modal
+                animationType="slide"
+                transparent={true}
+                visible={modalVisible}
+                onRequestClose={() => setModalVisible(!modalVisible)}
+            >
+                <View style={styles.centeredView}>
+                    <View style={styles.modalView}>
+                        <Text style={[styles.modalText, styles.modalTitleText]}>
+                            Thanks for your review
+                        </Text>
+                        <Text style={styles.modalText}>
+                            People rely on great reviews like yours to find the
+                            best services to go.
+                        </Text>
+
+                        <Image
+                            source={
+                                student.profilePicture
+                                    ? { uri: student.profilePicture }
+                                    : constants.defaultProfilePic
+                            }
+                        />
+
+                        {staticStars()}
+
+                        <Text
+                            style={{
+                                marginTop: "3%",
+                                fontWeight: "bold",
+                                fontSize: fontSize(15),
+                            }}
+                        >
+                            {stars + ".0"}
+                        </Text>
+                        <Text style={{ textAlign: "center" }}>{review}</Text>
+
+                        <Pressable
+                            onPress={() => {
+                                setModalVisible(false);
+                                navigation.navigate("Home Stack");
+                            }}
+                            style={{ marginTop: "5%" }}
+                        >
+                            <LinearGradient
+                                {...colors.LINEAR_GRADIENT}
+                                style={styles.buttonCancel}
+                            >
+                                <Text style={styles.textStyle}>
+                                    Back to home
+                                </Text>
+                            </LinearGradient>
+                        </Pressable>
+                    </View>
+                </View>
+            </Modal>
+        </>
     );
 }
 
 const styles = StyleSheet.create({
-    option: { fontSize: 20 },
-    switches: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: "55%"
-    }
-})
+    centeredView: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        marginTop: 22,
+    },
+    modalView: {
+        margin: 20,
+        backgroundColor: "white",
+        borderRadius: 20,
+        padding: 35,
+        alignItems: "center",
+        shadowColor: "#000",
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowOpacity: 0.25,
+        shadowRadius: 4,
+        elevation: 5,
+    },
+    submitRating: {
+        backgroundColor: "##F26647",
+        borderRadius: 10,
+        padding: 10,
+        elevation: 2,
+    },
+    buttonCancel: {
+        backgroundColor: "red",
+        borderRadius: 10,
+        padding: 10,
+        elevation: 2,
+    },
+    textStyle: {
+        color: "white",
+        fontWeight: "bold",
+        textAlign: "center",
+    },
+    modalText: {
+        marginBottom: 10,
+        textAlign: "center",
+    },
+    modalTitleText: {
+        fontSize: 20,
+        fontWeight: "bold",
+    },
+});

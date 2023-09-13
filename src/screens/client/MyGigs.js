@@ -312,7 +312,6 @@ function GigsScheduled({ data: contents, navigation }) {
                 </View>
 
                 <Pressable style={styles.bottom_item_group} onPress={() => {
-                    Alert.alert("cancel")
                     navigation.navigate("Cancel")
                 }}>
                     <Svg

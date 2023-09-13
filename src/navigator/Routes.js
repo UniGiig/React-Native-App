@@ -74,7 +74,7 @@ export default function Routes() {
 
     
     return (
-        <View style={{flex: 1}} onLayout={onLayoutRootView}>
+        <View style={{flex: 1, paddingTop: insets.top}} onLayout={onLayoutRootView}>
             <NavigationContainer 
                 ref={navigationRef} 
                 onReady={() => {
@@ -86,7 +86,7 @@ export default function Routes() {
                     const trackScreenView = async () => {
                       // Your implementation of analytics goes here!
                     };
-            
+
                     if (previousRouteName !== currentRouteName) {
                         // Save the current route name for later comparison
                         routeNameRef.current = currentRouteName;
@@ -207,15 +207,4 @@ function iconSetup(route, focused, color, size) {
             icon = "settings"
     }
     return <Component name={icon} size={size} color={color} />
-}
-
-function tabBarStyleSetup(route) {
-    const focusedRouteName = getFocusedRouteNameFromRoute(route);
-
-    // If the focused route name doesn't exist, it means that we are on the original 
-    if (!focusedRouteName || focusedRouteName === 'Auth') {
-        return { display: 'flex' };
-    }
-
-    return { display: 'none' };
 }

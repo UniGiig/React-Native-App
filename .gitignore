@@ -31,3 +31,7 @@ assets/app
 
 .idea/
 .env
+
+# We are using NPM
+yarn.lock
+.yarn
