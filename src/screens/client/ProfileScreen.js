@@ -97,7 +97,7 @@ const Header = ({ data, ratings }) => (
         </View>
         <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "10%", marginTop: "5%" }}>About Me</Text>
 
-        <Text style={{ width: '80%', color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginLeft: "10%", marginTop: "3%", marginBottom: '6%' }}>{data.description}</Text>
+        <Text style={{ width: '80%', color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginLeft: "10%", marginTop: "3%" }}>{data.description}</Text>
 
         <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "10%", marginTop: "1%" }}>Reviews({ratings.length})</Text>
     </>

@@ -1,76 +1,31 @@
 import {
     Text,
-    TextInput,
     View,
     StyleSheet,
     Pressable,
     Image,
-    SafeAreaView,
-    ScrollView,
-    Touchable,
     FlatList,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import Svg, {
-    Path,
-    G,
-    Rect,
-    Circle,
-    Defs,
-    Pattern,
-    Use,
-    Ellipse,
-    LinearGradient,
-    Stop,
-    ClipPath,
-} from "react-native-svg";
-import apis from "../../api_services/apis";
+import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
-import { endpoints } from "../../api_services/endpoints";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import firestore from "@react-native-firebase/firestore";
+import {
+    updateGigs,
+    updateGigsIfNecessary,
+} from "../../redux/reducers/studentDataReducer";
 
-export default function MyGigs({ navigation, route }) {
+export default function MyGigs({ navigation }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
-    const token = useSelector((state) => state.auth.token);
+    const reduxGigs = useSelector(state => state.studentData.items);
 
     const [refreshing, setRefreshing] = useState(false);
-
-    const callApi = (cb) => {
-        const finish = cb || (() => {});
-        apis.getApiCall(
-            endpoints.studentPast,
-            "",
-            token,
-            async (data) => {
-                console.log("first gig");
-                // console.log(data.data[0].gigId)
-                console.log(JSON.stringify(data.data.data.data));
-                // const adjustedData = await Promise.all(data.data.data.data.map(async (item) => {
-
-                //     return {
-                //         ...item,
-                //         ...item.gigId,
-                //         date: new Date(item.gigId.dateTime),
-                //         description: item.gigId.title,
-                //         profilePic: item.gigId?.userId?.profilePicture ? { uri: item.gigId.userId.profilePicture } : constants.defaultProfilePic,
-                //         name: item.gigId?.userId?.firstName
-                //     }
-                // }))
-
-                setData([...data.data.data.data]);
-                finish();
-            },
-            (error) => {
-                finish();
-            }
-        );
-    };
+    const dispatch = useDispatch();
 
     useEffect(() => {
-        callApi();
-        // setData(contents)
+        dispatch(updateGigsIfNecessary);
     }, []);
 
     const contents = [
@@ -98,11 +53,10 @@ export default function MyGigs({ navigation, route }) {
         },
     ];
 
-    const [data, setData] = useState([]);
+    const data = Object.values(reduxGigs);
     const filteredData = data.filter(
-        (item) => item.status === selectedFilter.toLowerCase()
+        item => item.status === selectedFilter.toLowerCase()
     );
-    // alert(JSON.stringify(data[0]["status"]))
 
     return (
         <>
@@ -211,11 +165,11 @@ export default function MyGigs({ navigation, route }) {
                     marginTop: "4%",
                 }}
             >
-                Total Gigs (2)
+                Total Gigs ({data.length})
             </Text>
 
             <FlatList
-                data={data}
+                data={data} // filteredData
                 renderItem={({ item, index }) => {
                     if (selectedFilter === "Scheduled") {
                         return (
@@ -237,9 +191,9 @@ export default function MyGigs({ navigation, route }) {
                 extraData={selectedFilter}
                 refreshing={refreshing}
                 onRefresh={() => {
-                    // setData(contents)
                     setRefreshing(true);
-                    callApi(() => setRefreshing(false));
+                    dispatch(updateGigs);
+                    setRefreshing(false)
                 }}
             />
         </>
@@ -248,7 +202,7 @@ export default function MyGigs({ navigation, route }) {
 
 function GigsScheduled({ data, navigation }) {
     const dispatch = useDispatch();
-    const authData = useSelector((state) => state.auth);
+    const authData = useSelector(state => state.auth);
     return (
         <View style={styles.container}>
             <View
@@ -267,8 +221,8 @@ function GigsScheduled({ data, navigation }) {
                 >
                     <View style={{ width: "70%" }}>
                         <Pressable
-                            onPress={(e) => {
-                                navigation.navigate("View Gig", contents._id);
+                            onPress={e => {
+                                navigation.navigate("View Gig", data._id);
                             }}
                         >
                             <Text
@@ -318,7 +272,7 @@ function GigsScheduled({ data, navigation }) {
                         </View>
                     </View>
                     <Pressable
-                        onPress={(e) => {
+                        onPress={e => {
                             navigation.navigate("Profile Screen");
                         }}
                         style={{ marginTop: "3%" }}
@@ -471,7 +425,7 @@ function GigsScheduled({ data, navigation }) {
                 }}
             >
                 <Pressable
-                    onPress={(e) => {
+                    onPress={e => {
                         validateUserSetup(
                             chat(data._id, undefined, data.title),
                             navigation,
@@ -591,12 +545,11 @@ async function createChatThread(data, user_id_info, navigation) {
         lastMessage: "",
         userId: user_id_info.tokenData._id,
         client_id: data.client._id,
-        des: data.description,
         title: data.title,
-        name: data.client.firstName + " " + data.client.lastName,
         [user_id_info.tokenData._id]: {
             profilePicture:
-                user_id_info.profileInfo.profilePicture || constants.defaultProfilePic,
+                user_id_info.profileInfo.profilePicture ||
+                constants.defaultProfilePic,
             name: user_id_info.profileInfo.firstName,
         },
         [data.client._id]: {
@@ -634,7 +587,7 @@ async function createChatThread(data, user_id_info, navigation) {
     });
 }
 function GigsApplied({ data, navigation }) {
-    const user_id_info = useSelector((state) => state.auth);
+    const user_id_info = useSelector(state => state.auth);
     console.log(JSON.stringify(data));
     return (
         <View style={styles.container}>
@@ -651,7 +604,7 @@ function GigsApplied({ data, navigation }) {
             >
                 <View style={{ width: "70%" }}>
                     <Pressable
-                        onPress={(e) => {
+                        onPress={e => {
                             navigation.navigate("ViewJob");
                         }}
                     >

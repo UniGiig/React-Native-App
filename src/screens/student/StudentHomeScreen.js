@@ -1,17 +1,18 @@
 import { Text, TextInput, View, Platform, StyleSheet, FlatList, Alert } from "react-native";
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Svg, { Path, G } from "react-native-svg"
 import Job from "../../components/Job";
-import apis from "../../api_services/apis";
-import { endpoints } from "../../api_services/endpoints";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../constants/constants";
 import { subtractDateAndFormat } from "../../utils/date";
 import * as Location from "expo-location";
+import { updateGigs, updateGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
 
 export default function HomeScreen({ navigation, route }) {
+    const dispatch = useDispatch()
+
     const userDataSelector = createSelector([
         state => state.authtokenData,
         state => state.auth.status,
@@ -23,6 +24,7 @@ export default function HomeScreen({ navigation, route }) {
     }))
 
     route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
+
     if (route?.params?.message) {
         route.params.message = null
     }
@@ -30,30 +32,24 @@ export default function HomeScreen({ navigation, route }) {
     const [sortBestMatches, setSortBestMatches] = useState(false);
     const token = useSelector(state => state.auth.token)
     const userData = useSelector(userDataSelector);
-    const [DATA, setData] = useState([])
+    // const [DATA, setData] = useState([])
+    const reduxGigs = useSelector(state => state.studentData.items)
+    const DATA = Object.values(reduxGigs).map(item => ({
+        ...item,
+        date: new Date(item.dateTime),
+        duration: subtractDateAndFormat(new Date(item.dateTime), new Date(item.endDateTime)),
+    })).reverse()
     const [refreshing, setRefreshing] = useState(false)
-
-    const loadData = async cb => {
-        apis.getApiCall(endpoints.studentHomePageData, '', token, data => {
-            console.log(data.data)
-            const newData = data.data.data.data.map(item => ({
-                ...item,
-                date: new Date(item.dateTime),
-                duration: subtractDateAndFormat(new Date(item.dateTime), new Date(item.endDateTime)),
-            })).reverse()
-            setData(newData)
-            cb()
-        }, cb)
-    }
 
     const [location, setLocation] = useState(null);
     const [address, setAddress] = useState("")
 
     useEffect(() => {
-        loadData(e=>e)
+        // loadData(e=>e)
     }, [token])
 
     useEffect(() => {
+        dispatch(updateGigsIfNecessary);
         (async () => {
             // const permission = await Location.getForegroundPermissionsAsync()
             const permission = await Location.requestForegroundPermissionsAsync()
@@ -103,7 +99,8 @@ export default function HomeScreen({ navigation, route }) {
             ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} getCurrentLocation={getCurrentLocation} />}
             onRefresh={() => {
                 setRefreshing(true)
-                loadData(() => setRefreshing(false))
+                dispatch(updateGigs)
+                setRefreshing(false)
             }}
             refreshing={refreshing}
         />

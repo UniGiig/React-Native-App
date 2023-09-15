@@ -14,11 +14,12 @@ import {
 } from "react-native-gifted-chat";
 import firestore from "@react-native-firebase/firestore";
 import { useDispatch, useSelector } from "react-redux";
-import { apply, chat, validateUserSetup } from "../utils/handleSetup";
-import moment from "moment";
+import { apply, validateUserSetup } from "../utils/handleSetup";
 import { moderateScale } from "../constants/responsive";
 import React from "react";
 import constants from "../constants/constants";
+import { updateApplicantsForGigIfNecessary, updateGigsIfNecessary } from "../redux/reducers/clientDataReducer";
+import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 
 /**
  * @function ChatScreen
@@ -31,7 +32,6 @@ import constants from "../constants/constants";
  * @param {Object} params
  * @param {Object} params.route
  * @param {Object} params.route.params
- * @param {String=} params.route.params.theadID Runs the whole chat - now optional
  * @param {String} params.route.params.gigId Controls client side, but also used on student
  * @param {String} params.route.params.userId Used on client for the student's id
  * @param {String} params.route.params.name Used on student for the client's name
@@ -44,7 +44,6 @@ import constants from "../constants/constants";
  * @returns React.Component
  */
 export default function ChatScreen({ navigation, route }) {
-    // const  {gigId,gigTitle,client_id,"user_id"}
     const gigId = route?.params?.gigId;
     const authData = useSelector((state) => state.auth);
     const currentUserId = useSelector((state) => state.auth.tokenData._id);
@@ -77,15 +76,23 @@ export default function ChatScreen({ navigation, route }) {
         studentId = currentUserId;
         userName = route?.params?.name;
         gigTitle = route?.params?.title;
-        profilePicture = route?.params?.profilePicture;
+        opposingPicture = route?.params?.profilePicture;
     }
     // This is the id of the thread
-    const theadID = client_id + '_' + studentId || route.params.theadID;
-
+    const theadID = client_id + '_' + studentId || client_id + '_' + gigId + '_' + studentId;
 
     const [chats, setMessages] = useState([]);
 
     const dispatch = useDispatch();
+
+    useEffect(() => {
+        // dispatch
+        if (authData.isClient) {
+            dispatch(updateApplicantsForGigIfNecessary(gigId));
+            dispatch(updateProfileInfoIfNessacary)
+            dispatch(updateGigsIfNecessary)
+        }
+    }, [])
 
     async function getChat() {
         firestore()
@@ -310,7 +317,7 @@ export default function ChatScreen({ navigation, route }) {
                 }}
             >
                 <Image
-                    source={{ uri: route?.params?.profilePicture }}
+                    source={{ uri: opposingPicture }}
                     style={{
                         width: moderateScale(40),
                         height: moderateScale(40),
@@ -428,7 +435,7 @@ export default function ChatScreen({ navigation, route }) {
                             </LinearGradient>
                         </TouchableOpacity>
                     )}
-                    <TouchableOpacity onPress={() => alert("other info")}>
+                    {/* <TouchableOpacity onPress={() => alert("other info")}>
                         <View
                             style={{
                                 borderRadius: 35,
@@ -454,7 +461,7 @@ export default function ChatScreen({ navigation, route }) {
                                 </G>
                             </Svg>
                         </View>
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                 </View>
             </View>
 

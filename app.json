@@ -19,12 +19,12 @@
             "supportsTablet": true,
             "bundleIdentifier": "com.unigiig.main",
             "googleServicesFile": "./GoogleService-Info.plist",
-            // "infoPlist": {
-            //     "UIBackgroundModes": [
-            //         "fetch",
-            //         "remote-notifications"
-            //     ]
-            // }
+            "infoPlist": {
+                "UIBackgroundModes": [
+                    "fetch",
+                    "remote-notifications"
+                ]
+            }
         },
         "android": {
             "adaptiveIcon": {
@@ -68,6 +68,7 @@
                     }
                 }
             ],
+            
             // "@react-native-firebase/crashlytics"
         ],
         "owner": "unigiig",

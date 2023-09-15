@@ -6,9 +6,8 @@ import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import { Image } from "react-native";
 import constants from "../../../constants/constants";
-import useSelect from "./seelctor";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
-import { chat } from "../../../utils/handleSetup";
+import { chat, createChatThreadIfNessacary, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -45,6 +44,8 @@ export default function ApplicantsScreen({ navigation, route }) {
 }
 
 function Job({ item, navigation, token, title }) {
+    const dispatch = useDispatch()
+
     const hireStudent = () => {
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
@@ -53,24 +54,88 @@ function Job({ item, navigation, token, title }) {
     }
 
     return (
-        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', alignSelf: 'flex-start', marginTop: '5%' }}>
+        <View
+            style={{
+                ...Platform.select({
+                    ios: {
+                        shadowColor: "#000",
+                        shadowOpacity: 0.14,
+                        shadowRadius: 5,
+                    },
+                    android: { elevation: 5 },
+                }),
+                width: "80%",
+                borderRadius: 10,
+                backgroundColor: "#FFF",
+                justifyContent: "center",
+                alignItems: "center",
+                alignSelf: "center",
+                marginTop: "5%",
+            }}
+        >
+            <View
+                style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    width: "100%",
+                }}
+            >
+                <Pressable
+                    onPress={() =>
+                        navigation.navigate("Profile Screen", {
+                            userId: item._id,
+                        })
+                    }
+                    style={{
+                        flexDirection: "row",
+                        justifyContent: "space-evenly",
+                        alignItems: "center",
+                        alignSelf: "flex-start",
+                        marginTop: "5%",
+                    }}
+                >
                     <Image
                         style={{
                             alignSelf: "flex-start",
-                            marginLeft: '8%',
+                            marginLeft: "8%",
                         }}
                         width={67}
                         height={68}
                         source={item.profilePicture}
                     />
 
-                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "8%" }}>{item.name}</Text>
-                </View>
+                    <Text
+                        style={{
+                            color: "#000",
+                            fontFamily: "Poppins",
+                            fontSize: 17,
+                            fontStyle: "normal",
+                            fontWeight: 700,
+                            lineHeight: 24,
+                            letterSpacing: -0.102,
+                            marginLeft: "8%",
+                        }}
+                    >
+                        {item.name}
+                    </Text>
+                </Pressable>
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
-                <Pressable onPress={() => (c => navigation.navigate(c.route, c.data))(chat(item.gigId, item._id, title, item.name))}
-                    style={{ alignSelf: 'flex-end', alignContent: 'center', alignItems: 'center', justifyContent: 'center' }}
+                <Pressable
+                    onPress={() => {
+                        dispatch(createChatThreadIfNessacaryThunk(item.gigId, item._id, {
+                            name: item.name,
+                            profilePicture: item.profilePicture.uri
+                        }));
+                        ;(c => navigation.navigate(c.route, c.data))(
+                            chat(item.gigId, item._id, title, item.name, false)
+                        );
+                    }}
+                    style={{
+                        alignSelf: "flex-end",
+                        alignContent: "center",
+                        alignItems: "center",
+                        justifyContent: "center",
+                    }}
                 >
                     <Svg
                         width={70}
@@ -79,11 +144,17 @@ function Job({ item, navigation, token, title }) {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                         // style={{ marginLeft: "70%", marginTop: "-12.5%" }}
-                        style={{ position: 'relative' }}
+                        style={{ position: "relative" }}
                     >
                         <G filter="url(#filter0_d_379_1917)">
-                            { }
-                            <Circle cx={33} cy={33} r={20.5} stroke="#000" strokeOpacity={0.26} />
+                            {}
+                            <Circle
+                                cx={33}
+                                cy={33}
+                                r={20.5}
+                                stroke="#000"
+                                strokeOpacity={0.26}
+                            />
                         </G>
                     </Svg>
 
@@ -94,7 +165,7 @@ function Job({ item, navigation, token, title }) {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                         // style={{ marginLeft: "76.25%", marginTop: "-14.25%" }}
-                        style={{ position: 'relative', top: -47 }}
+                        style={{ position: "relative", top: -47 }}
                     >
                         <Path
                             d="M8 8.625h8m-8 3.833h6m4-8.625c.796 0 1.559.303 2.121.842.563.54.879 1.27.879 2.033v7.667c0 .762-.316 1.494-.879 2.033A3.068 3.068 0 0118 17.25h-5l-5 2.875V17.25H6a3.068 3.068 0 01-2.121-.842A2.816 2.816 0 013 14.375V6.708c0-.762.316-1.493.879-2.033A3.067 3.067 0 016 3.833h12z"
@@ -107,16 +178,71 @@ function Job({ item, navigation, token, title }) {
                 </Pressable>
             </View>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.084, marginLeft: "-66%", marginTop: "10%" }}>About me</Text>
+            <Text
+                style={{
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: 14,
+                    fontStyle: "normal",
+                    fontWeight: 700,
+                    lineHeight: 24,
+                    letterSpacing: -0.084,
+                    marginLeft: "-66%",
+                    marginTop: "10%",
+                }}
+            >
+                About me
+            </Text>
 
-            <View style={{ width: 301, height: 92, marginTop: "1.5%", marginLeft: "5%" }}>
-                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 12, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.072 }}>{item.aboutMe}</Text>
+            <View
+                style={{
+                    width: 301,
+                    height: 92,
+                    marginTop: "1.5%",
+                    marginLeft: "5%",
+                }}
+            >
+                <Text
+                    style={{
+                        color: "#000",
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 24,
+                        letterSpacing: -0.072,
+                    }}
+                >
+                    {item.aboutMe}
+                </Text>
             </View>
 
-            <Pressable onPress={hireStudent} style={{ width: 342, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5, 64.5, 49, 1)", marginTop: "-1%" }}>
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.17, marginTop: "2.25%", marginLeft: "38.5%" }}>Hire Now</Text>
+            <Pressable
+                onPress={hireStudent}
+                style={{
+                    width: 342,
+                    height: 50,
+                    borderRadius: (0, 0, 10, 10),
+                    backgroundColor: "rgba(237.5, 64.5, 49, 1)",
+                    marginTop: "-1%",
+                }}
+            >
+                <Text
+                    style={{
+                        color: "#FFF",
+                        fontFamily: "Poppins",
+                        fontSize: 17,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 34,
+                        letterSpacing: 0.17,
+                        marginTop: "2.25%",
+                        marginLeft: "38.5%",
+                    }}
+                >
+                    Hire Now
+                </Text>
             </Pressable>
-
         </View>
-    )
+    );
 }

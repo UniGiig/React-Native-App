@@ -32,8 +32,10 @@ import { foundGig } from "./authReducer";
 /**
  * @type {Object} initialState
  * @typedef {Object} initialState
- * @property {Object<Gig[]>} items
- * @property {Object<Applicant[]>} applicants
+ * @property {Object.<Gig["_id"], Gig[]>} items
+ * @property {Object.<Gig["_id"], Applicant[]>} applicants
+ * @property {string} gigsRefreshDate Last time the gigs list was refreshed
+ * @property {string} applicantsRefreshDate Last time the applicants list was refreshed
  */
 const initialState = {
     items: {},
@@ -85,6 +87,7 @@ export default clientDataSlice.reducer
 export const updateGigsIfNecessary = (dispatch, getState) => {
     console.log("updateGigsIfNecessary")
     const { clientData } = getState()
+    // @ts-expect-error
     if (Object.keys(clientData.items).length == 0 || new Date() - new Date(clientData.gigsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateGigs)
     }
@@ -96,6 +99,7 @@ export const updateGigs = (dispatch, getState) => {
     apis.getApiCall(endpoints.client.myGigs, '', token, data => {
         console.log(JSON.stringify(data.data.data))
         if (data.data.data.length > 0) {
+            // @ts-expect-error
             dispatch(foundGig())
         }
         console.log(JSON.stringify(data.data.data))
@@ -106,6 +110,7 @@ export const updateGigs = (dispatch, getState) => {
 export const updateApplicantsIfNecessary = (dispatch, getState) => {
     console.log("updateApplicantsIfNecessary")
     const { clientData } = getState()
+    // @ts-expect-error
     if (Object.keys(clientData.applicants).length == 0 || new Date() - new Date(clientData.applicantsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateApplicants)
     }
@@ -134,6 +139,7 @@ export const updateApplicants = (dispatch, getState) => {
 export const updateApplicantsForGigIfNecessary = (gigId) => (dispatch, getState) => {
     console.log("updateApplicantsForGigIfNecessary")
     const { clientData } = getState()
+    // @ts-expect-error
     if (!clientData.applicants[gigId] || new Date() - new Date(clientData.applicantsRefreshDate) > 1000 * 60 * 60 * 24) {
         dispatch(updateApplicantsForGig(gigId))
     }

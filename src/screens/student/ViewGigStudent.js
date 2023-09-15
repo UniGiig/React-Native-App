@@ -1,33 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Text, View, ScrollView, Pressable } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop, ClipPath } from "react-native-svg"
-import apis from "../../api_services/apis";
-import { endpoints } from "../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
 import { apply, chat, validateUserSetup } from "../../utils/handleSetup";
-import { updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
+import { updateGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
 
 export default function ViewGigStudent({ route, navigation }) {
     const gigId = route.params
-    const [data, setData] = useState({})
-    // const data = useSelector(state => state.clientData.items[gigId])
+    // const [data, setData] = useState({})
+    const data = useSelector(state => state.studentData.items[gigId]) || {}
     // console.log(data);
     // console.log(gigId);
     // console.log(useSelector(state => state.clientData.items));
-    const token = useSelector(state => state.auth.token)
 
     const dispatch = useDispatch()
     const authData = useSelector(state => state.auth)
 
     useEffect(() => {
-        
-        apis.getApiCall(endpoints.gigInfo, gigId, token, data => {
-           
-            console.log(data.data[0])
-            setData(data.data[0])
-        })
-        // dispatch(updateGigsIfNecessary)
+        dispatch(updateGigsIfNecessary)
     }, [])
 
     return (

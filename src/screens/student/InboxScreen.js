@@ -4,11 +4,7 @@ import { useEffect, useState } from "react";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
 import firestore from "@react-native-firebase/firestore";
-import apis from "../../api_services/apis";
-import { endpoints } from "../../api_services/endpoints";
 import Job from "../../components/InboxJob";
-import { subtractDateAndFormat } from "../../utils/date";
-import constants from "../../constants/constants";
 import React from "react";
 import { moderateScale } from "../../constants/responsive";
 

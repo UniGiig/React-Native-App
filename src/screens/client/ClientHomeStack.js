@@ -4,6 +4,9 @@ import { useSelector } from "react-redux"
 import ClientHomeScreen from './post/clientHome/ClientHomeScreen'
 import ApplicantsScreen from "./Applicants/ApplicantsScreen"
 import ReviewHireScreen from "./ReviewHireScreen"
+import ChatScreen from "../ChatScreen"
+import ProfileScreen from "./ProfileScreen"
+import ViewGigClient from "./ViewGigClient"
 
 const Stack = createNativeStackNavigator()
 
@@ -22,6 +25,9 @@ export default function ClientHomeStack() {
                     }} />
                     <Stack.Screen name="Applicants Screen" component={ApplicantsScreen} />
                     <Stack.Screen name="Review Hire" component={ReviewHireScreen} />
+                    <Stack.Screen name="Chat Screen" component={ChatScreen} />
+                    <Stack.Screen name="Profile Screen" component={ProfileScreen} />
+                    <Stack.Screen name="ViewGigClient" component={ViewGigClient} />
                 </>
             ) : (
                 <Stack.Screen name='Post Screens' component={ClientPostStack} />

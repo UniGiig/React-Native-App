@@ -5,9 +5,10 @@ import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../../../utils/date";
-import { getData } from "../../../../redux/action/clientAction";
 import useSelect from './selector'
 import { addGigs, updateGigsIfNecessary } from "../../../../redux/reducers/clientDataReducer";
+import messaging from '@react-native-firebase/messaging';
+
 export default function ClientHomeScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false)
     const [page, setPage] = useState(0)
@@ -37,11 +38,35 @@ export default function ClientHomeScreen({ navigation }) {
         console.log(list);
         const unsubscribe = navigation.addListener('focus', () => {
             // updateData()
+            console.log('test');
+            requestUserPermission()
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
         return unsubscribe;
     }, [navigation]);
+
+
+    async function requestUserPermission() {
+        const authStatus = await messaging().requestPermission();
+        const enabled =
+          authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+          authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+      
+        if (enabled) {
+          console.log('Authorization status:', authStatus);
+        }
+      }
+
+      useEffect(() => {
+        (async()=>console.log(await messaging().getToken()))()
+        const unsubscribe = messaging().onMessage(async remoteMessage => {
+          Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
+        });
+    
+        return unsubscribe;
+      }, []);
+
 
     const updateData = finish => {
         const cb = finish || function () { }
@@ -161,7 +186,7 @@ export default function ClientHomeScreen({ navigation }) {
 function Job({ item, navigation }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <Text style={{ width: '80%', color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.title}</Text>
+            <Text onPress={()=> navigation.navigate("ViewGigClient", {gigId: item._id})} style={{ width: '80%', color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.title}</Text>
             {/* <View>
                 <Svg
                     width={60}

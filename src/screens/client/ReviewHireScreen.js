@@ -11,7 +11,7 @@ import { useState, useEffect } from 'react';
 import { AntDesign, Entypo } from '@expo/vector-icons';
 import { verticalScale, fontSize } from '../../constants/responsive';
 import { useDispatch, useSelector } from 'react-redux';
-import apis, { boringApiPostRequest } from '../../api_services/apis';
+import { boringApiPostRequest } from '../../api_services/apis';
 import { endpoints } from '../../api_services/endpoints';
 import { subtractDateAndFormat } from '../../utils/date';
 import constants from '../../constants/constants';

@@ -1,8 +1,5 @@
 import { Text, View, Platform, Pressable, StyleSheet } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop } from "react-native-svg"
-import apis from "../api_services/apis";
-import { endpoints } from "../api_services/endpoints";
-import { updateStatus } from "../redux/reducers/authReducer";
 import { useDispatch } from "react-redux";
 import { apply, auth, chat, validateUserSetup } from "../utils/handleSetup";
 

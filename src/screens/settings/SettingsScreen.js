@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import {
-    logout,
     updateProfileInfo,
-    updateProfileInfoIfNessacary,
+    updateProfileInfoIfNessacary
 } from "../../redux/reducers/authReducer";
 import {
     Text,
@@ -13,7 +12,7 @@ import {
     ScrollView,
     StyleSheet,
 } from "react-native";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import React from "react";
 import {
     Ionicons,
@@ -25,7 +24,6 @@ import {
 import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import constants from "../../constants/constants";
-import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import {
     fontSize,
@@ -97,8 +95,6 @@ export default function SettingsScreen({ navigation }) {
                 overrideFunc: true,
             })
         );
-
-        // await apis.getApiCallPromise(endpoints.shared.uploadProfilePic, '', token)
 
         // setImage({ uri: result.assets[0].uri })
     };
