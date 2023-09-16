@@ -21,7 +21,9 @@ export const endpoints = {
         applied: '/studentGig/student/mine',
         ratings: {
             getAll: '/review?userId=',
-        }
+        },
+        redux: "/gig/",
+        cancel: "/gig/cancel"
     },
     client: {
         myGigs: "/gig/mine",
@@ -43,6 +45,7 @@ export const endpoints = {
     shared: {
         uploadProfilePic: '/user/profilePic',
         profileInfo: '/user/profileInfo',
+        updateProfileData: '/user/profile',
     }
 }
 

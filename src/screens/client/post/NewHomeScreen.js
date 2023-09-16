@@ -1,5 +1,4 @@
 import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useEffect, useCallback, useState, useMemo } from "react";
 import { setCategory } from "../../../redux/reducers/postScreenReducer";
@@ -22,7 +21,6 @@ export default function HomeScreen({ navigation }) {
     const data = categories
     const dispatch = useDispatch();
     const hasGig = useSelector(state => state.auth.hasGigs);
-    const token = useSelector(state => state.auth.token);
 
     const [address, setAddress] = useState("");
 

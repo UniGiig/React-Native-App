@@ -8,18 +8,8 @@ import constants from "../../constants/constants";
 
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
-    const [item, setItem] = useState({})
-    const image = (item.userData?.profilePicture || item.userId?.profilePicture) ? { uri: item.userData?.firstName || item.userId?.firstName } : constants.defaultProfilePic
-    // const [image, setImage] = useState(constants.defaultProfilePic)
-    const token = useSelector(state => state.auth.token)
-
-    const updateData = async () => {
-        const items = await apis.getApiCallPromise(endpoints.gigInfo, data, token)
-        setItem(items.data[0])
-    }
-    useEffect(() => {
-        updateData()
-    }, [data])
+    const item = useSelector(state => state.studentData.items[data])
+    const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
 
     return (
         <ScrollView>

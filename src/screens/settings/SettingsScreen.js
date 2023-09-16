@@ -106,7 +106,8 @@ export default function SettingsScreen({ navigation }) {
 
     async function onlogoutPress() {
         try {
-            await AsyncStorage.clear();
+            // await AsyncStorage.clear();
+            await AsyncStorage.removeItem("UserInfo")
             dispatch(logoutAction);
         } catch (e) {
             // saving error

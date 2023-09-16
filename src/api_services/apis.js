@@ -73,21 +73,33 @@ const getApiCall = (
     successCallback,
     errorCallBack = () => {}
 ) => {
-        console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint + paramsData);
+        console.log(
+            networkBuilder.axiosInstance.defaults.baseURL +
+                endPoint +
+                paramsData
+        );
         networkBuilder.axiosInstance
-                .get(endPoint + paramsData, {
-                    headers: {
-                            'Authorization': token !== constants.basicRequest ? `Bearer ${token}` : 'Basic ' + Buffer.from(constants.basicUsername + ':' + constants.basicPassword).toString('base64')
-                    }
-                })
-                .then((response) => {
-                    successCallback(response);
-                })
-                .catch((error) => {
-                        //errorhandlers(error);
-                        // errorCallBack(error);
-                        errorHandler(error, errorCallBack)
-                });
+            .get(endPoint + paramsData, {
+                headers: {
+                    Authorization:
+                        token !== constants.basicRequest
+                            ? `Bearer ${token}`
+                            : "Basic " +
+                              Buffer.from(
+                                  constants.basicUsername +
+                                      ":" +
+                                      constants.basicPassword
+                              ).toString("base64"),
+                },
+            })
+            .then(response => {
+                successCallback(response);
+            })
+            .catch(error => {
+                //errorhandlers(error);
+                // errorCallBack(error);
+                errorHandler(error, errorCallBack);
+            });
 };
 
 const getApiCallPromise = (...args) => {
@@ -104,24 +116,39 @@ const getApiCallPromise = (...args) => {
  * for PUT API request
  * @param endPoint
  * @param paramsData
- * @param successCallback
- * @param errorCallBack
+ * @param token
+ * @callback successCallback
+ * @callback errorCallBack
  */
 const putApiCall = (
     endPoint,
     paramsData,
+    token,
     successCallback,
-    errorCallBack
+    errorCallBack = () => {}
 ) => {
     console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
     networkBuilder.axiosInstance
-        .put(endPoint, paramsData)
-        .then((response) => {
+        .put(endPoint, paramsData, {
+            headers: {
+                Authorization:
+                    token !== constants.basicRequest
+                        ? `Bearer ${token}`
+                        : "Basic " +
+                          Buffer.from(
+                              constants.basicUsername +
+                                  ":" +
+                                  constants.basicPassword
+                          ).toString("base64"),
+            },
+        })
+        .then(response => {
             successCallback(response);
         })
-        .catch((error) => {
+        .catch(error => {
             //errorhandlers(error);
-            errorCallBack(error);
+            // errorCallBack(error);
+            errorHandler(error, errorCallBack);
         });
 };
 

@@ -16,6 +16,7 @@ import {
     updateGigs,
     updateGigsIfNecessary,
 } from "../../redux/reducers/studentDataReducer";
+import { subtractDateAndFormat } from "../../utils/date";
 
 export default function MyGigs({ navigation }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
@@ -267,7 +268,7 @@ function GigsScheduled({ data, navigation }) {
                                     paddingLeft: "2%",
                                 }}
                             >
-                                {"  "}| {data.duration}
+                                {"  "}| {subtractDateAndFormat(new Date(data.endDateTime), new Date(data.dateTime))}
                             </Text>
                         </View>
                     </View>
@@ -297,10 +298,9 @@ function GigsScheduled({ data, navigation }) {
                     </Pressable>
                 </View>
 
-                <View style={{ paddingRight: "3%" }}>
+                <View style={{ paddingRight: "10%" }}>
                     <Image
-                        src={data.profilePicture}
-                        source={constants.defaultProfilePic}
+                        source={data.profilePicture ? {uri: data.profilePicture} : constants.defaultProfilePic}
                     />
                 </View>
             </View>
@@ -376,7 +376,7 @@ function GigsScheduled({ data, navigation }) {
             <View
                 style={{
                     flexDirection: "row",
-                    alignItems: "center",
+                    // alignItems: "center",
                     alignSelf: "flex-start",
                     marginLeft: "8%",
                 }}
@@ -403,7 +403,7 @@ function GigsScheduled({ data, navigation }) {
                         fontSize: 13,
                         fontStyle: "normal",
                         fontWeight: 400,
-                        lineHeight: 34,
+                        lineHeight: 24,
                         letterSpacing: 0.13,
                         paddingLeft: "2%",
                     }}
@@ -494,7 +494,7 @@ function GigsScheduled({ data, navigation }) {
                 <Pressable
                     style={styles.bottom_item_group}
                     onPress={() => {
-                        navigation.navigate("Cancel");
+                        navigation.navigate("Cancel", {_id: data._id});
                     }}
                 >
                     <Svg
@@ -597,7 +597,7 @@ function GigsApplied({ data, navigation }) {
                     width: "90%",
                     borderRadius: 1,
                     marginTop: "3%",
-                    marginLeft: "10%",
+                    marginLeft: "8%",
                     justifyContent: "space-between",
                     alignSelf: "flex-start",
                 }}
@@ -639,7 +639,7 @@ function GigsApplied({ data, navigation }) {
                                 fill="#000"
                             />
                         </Svg>
-                        {/* <Text
+                        <Text
                             style={{
                                 color: "#263238",
                                 fontFamily: "Poppins",
@@ -648,11 +648,11 @@ function GigsApplied({ data, navigation }) {
                                 fontWeight: 400,
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
-                                paddingLeft: 3,
+                                paddingLeft: '4%',
                             }}
                         >
-                         {data.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} 
-                        </Text> */}
+                         {new Date(data.dateTime).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} 
+                        </Text>
                     </View>
                 </View>
                 <Pressable
@@ -664,7 +664,7 @@ function GigsApplied({ data, navigation }) {
                     onPress={() => navigation.navigate("Profile Screen")}
                 >
                     <Image
-                        source={data.client.profilePicture}
+                        source={data.profilePicture ? {uri: data.profilePicture} : constants.defaultProfilePic}
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
 
@@ -698,7 +698,7 @@ function GigsApplied({ data, navigation }) {
                     />
                 </Svg>
 
-                {/* <Text
+                <Text
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
@@ -709,10 +709,10 @@ function GigsApplied({ data, navigation }) {
                         letterSpacing: 0.13,
                         paddingLeft: 10
                     }}
-                >{data.dateTime.toLocaleTimeString()}</Text> */}
+                >{new Date(data.dateTime).toLocaleTimeString()}</Text>
             </View>
 
-            <View style={styles.middle_item_group}>
+            <View style={[styles.middle_item_group, {alignItems: 'stretch'}]}>
                 <Svg
                     width={19}
                     height={19}
@@ -735,7 +735,7 @@ function GigsApplied({ data, navigation }) {
                         fontSize: 13,
                         fontStyle: "normal",
                         fontWeight: 400,
-                        lineHeight: 34,
+                        lineHeight: 24,
                         letterSpacing: 0.13,
                         paddingLeft: 10,
                         width: "80%",

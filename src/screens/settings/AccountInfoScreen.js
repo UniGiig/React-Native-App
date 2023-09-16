@@ -19,7 +19,8 @@ export default function AccountInfoScreen({ navigation }) {
             console.log(res.data);
             const item = res.data;
             setUserData({
-                name: item.firstName + ' ' + item.lastName,
+                firstName: item.firstName,
+                lastName: item.lastName,
                 profilePicture: item.profilePicture,
                 aboutMe: item.aboutYourSelf,
                 email: item.email,
@@ -30,15 +31,16 @@ export default function AccountInfoScreen({ navigation }) {
     }, [token])
 
     const updateProfile = () => {
-        apis.postApiCall(endpoints.shared.updateProfile, {
-            firstName: userData.name.split(' ')[0],
-            lastName: userData.name.split(' ')[1],
-            profilePicture: userData.profilePicture,
+        apis.putApiCall(endpoints.shared.updateProfileData, {
+            firstName: userData.firstName,
+            lastName: userData.lastName,
+            // profilePicture: userData.profilePicture,
             aboutYourSelf: userData.aboutMe,
-            email: userData.email,
-            mobileNo: userData.phoneNumber,
-            address: userData.address
+            // email: userData.email,
+            // mobileNo: userData.phoneNumber,
+            // address: userData.address
         }, token, async (res) => {
+            console.log(res.data.data);
             navigation.goBack();
         })
     }
@@ -152,6 +154,7 @@ export default function AccountInfoScreen({ navigation }) {
                 value={userData.email}
                 inputMode="email"
                 autoComplete="email"
+                editable={false}
             />
 
             <Text style={styles.textStyle}>Phone Number</Text>
@@ -168,6 +171,7 @@ export default function AccountInfoScreen({ navigation }) {
                 value={userData.phoneNumber}
                 inputMode="tel"
                 autoComplete="tel"
+                editable={false}
             />
 
             <Text style={styles.textStyle}>Address</Text>
@@ -196,6 +200,7 @@ export default function AccountInfoScreen({ navigation }) {
                     marginTop: 50,
                     marginBottom: 25,
                 }}
+                onPress={updateProfile}
             >
                 <Text
                     style={{

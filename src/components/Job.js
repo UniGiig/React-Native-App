@@ -1,7 +1,8 @@
 import { Text, View, Platform, Pressable, StyleSheet } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop } from "react-native-svg"
 import { useDispatch } from "react-redux";
-import { apply, auth, chat, validateUserSetup } from "../utils/handleSetup";
+import { apply, chat, validateUserSetup } from "../utils/handleSetup";
+import { subtractDateAndFormat } from "../utils/date";
 
 export default function Job({ data, userData, navigation }) {
     const dispatch = useDispatch()
@@ -10,13 +11,66 @@ export default function Job({ data, userData, navigation }) {
         validateUserSetup(chat(data._id, userData._id, data.title), navigation, userData, dispatch)
 
     return (
-        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '8%' }}>
-            <View style={{ flexDirection: 'row' }}>
-                <Pressable onPress={(e) => { navigation.navigate("ViewGigStudent", data._id) }} style={{ width: '60%' }}>
-                    <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, alignSelf: 'flex-start', marginTop: "5%" }}>{data.title}</Text>
+        <View
+            style={{
+                ...Platform.select({
+                    ios: {
+                        shadowColor: "#000",
+                        shadowOffset: { width: 0, height: 0 },
+                        shadowOpacity: 0.14,
+                        shadowRadius: 5,
+                    },
+                    android: { elevation: 5 },
+                }),
+                width: "80%",
+                borderRadius: 10,
+                backgroundColor: "#FFF",
+                justifyContent: "center",
+                alignItems: "center",
+                alignSelf: "center",
+                marginTop: "8%",
+            }}
+        >
+            <View style={{ flexDirection: "row" }}>
+                <Pressable
+                    onPress={e => {
+                        navigation.navigate("ViewGigStudent", data._id);
+                    }}
+                    style={{ width: "60%" }}
+                >
+                    <Text
+                        style={{
+                            color: "#000",
+                            fontFamily: "Poppins",
+                            fontSize: 15,
+                            fontStyle: "normal",
+                            fontWeight: 700,
+                            lineHeight: 24,
+                            letterSpacing: -0.09,
+                            alignSelf: "flex-start",
+                            marginTop: "5%",
+                        }}
+                    >
+                        {data.title}
+                    </Text>
                 </Pressable>
-                <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'flex-start', alignSelf: 'flex-end', paddingRight: '2%', marginTop: '1%' }} >
-                    <View style={{ justifyContent: 'center', alignItems: 'center', marginTop: -13 }}>
+                <View
+                    style={{
+                        flexDirection: "row",
+                        justifyContent: "flex-start",
+                        alignItems: "flex-start",
+                        alignSelf: "flex-end",
+                        paddingRight: "2%",
+                        marginTop: "1%",
+                    }}
+                >
+                    <View
+                        style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                            marginTop: -13,
+                        }}
+                    >
                         <Svg
                             width={67}
                             height={67}
@@ -26,8 +80,19 @@ export default function Job({ data, userData, navigation }) {
                             onPress={handleChat}
                         >
                             <G filter="url(#filter0_d_63_446)">
-                                <Circle cx={31.5} cy={31.5} r={19.5} fill="#fff" />
-                                <Circle cx={31.5} cy={31.5} r={19} stroke="#000" strokeOpacity={0.26} />
+                                <Circle
+                                    cx={31.5}
+                                    cy={31.5}
+                                    r={19.5}
+                                    fill="#fff"
+                                />
+                                <Circle
+                                    cx={31.5}
+                                    cy={31.5}
+                                    r={19}
+                                    stroke="#000"
+                                    strokeOpacity={0.26}
+                                />
                             </G>
                         </Svg>
                         <Svg
@@ -36,7 +101,7 @@ export default function Job({ data, userData, navigation }) {
                             viewBox="0 0 22 22"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
-                            style={{ position: 'absolute' }}
+                            style={{ position: "absolute" }}
                             onPress={handleChat}
                         >
                             <Path
@@ -48,16 +113,33 @@ export default function Job({ data, userData, navigation }) {
                             />
                         </Svg>
                     </View>
-                    <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+                    <View
+                        style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                        }}
+                    >
                         <Svg
                             width={39}
                             height={39}
                             viewBox="0 0 39 39"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
-                            onPress={() => validateUserSetup(apply(data._id), navigation, userData, dispatch)}
+                            onPress={() =>
+                                validateUserSetup(
+                                    apply(data._id),
+                                    navigation,
+                                    userData,
+                                    dispatch
+                                )
+                            }
                         >
-                            <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
+                            <Circle
+                                cx={19.5}
+                                cy={19.5}
+                                r={19.5}
+                                fill="url(#paint0_linear_63_445)"
+                            />
                             <Defs>
                                 <LinearGradient
                                     id="paint0_linear_63_445"
@@ -78,7 +160,7 @@ export default function Job({ data, userData, navigation }) {
                             viewBox="0 0 19 20"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
-                            style={{ position: 'absolute' }}
+                            style={{ position: "absolute" }}
                         >
                             <G clipPath="url(#clip0_195_1168)">
                                 <Path
@@ -90,7 +172,7 @@ export default function Job({ data, userData, navigation }) {
                     </View>
                 </View>
             </View>
-            <View style={{ flexDirection: 'row', alignSelf: 'flex-start' }}>
+            <View style={{ flexDirection: "row", alignSelf: "flex-start" }}>
                 <Text
                     style={{
                         fontFamily: "Poppins",
@@ -99,11 +181,13 @@ export default function Job({ data, userData, navigation }) {
                         fontWeight: 700,
                         lineHeight: 34,
                         letterSpacing: 0.16,
-                        alignSelf: 'flex-start',
-                        paddingLeft: '10%',
-                        color: "rgba(237.5, 64.5, 49, 1)"
+                        alignSelf: "flex-start",
+                        paddingLeft: "10%",
+                        color: "rgba(237.5, 64.5, 49, 1)",
                     }}
-                >${data.price}/hr</Text>
+                >
+                    ${data.price}/hr
+                </Text>
 
                 <Text
                     style={{
@@ -115,7 +199,10 @@ export default function Job({ data, userData, navigation }) {
                         lineHeight: 34,
                         letterSpacing: 0.15,
                     }}
-                >   |    {data.duration}</Text>
+                >
+                    {" "}
+                    | {data.duration}
+                </Text>
             </View>
             <View style={styles.iconLabelContainer}>
                 <Svg
@@ -139,9 +226,16 @@ export default function Job({ data, userData, navigation }) {
                         fontWeight: 400,
                         lineHeight: 34,
                         letterSpacing: 0.13,
-                        paddingLeft: '3%'
+                        paddingLeft: "3%",
                     }}
-                >{data.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
+                >
+                    {data.date.toLocaleDateString(undefined, {
+                        weekday: "long",
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                    })}
+                </Text>
             </View>
 
             <View style={styles.iconLabelContainer}>
@@ -167,22 +261,29 @@ export default function Job({ data, userData, navigation }) {
                         fontWeight: 400,
                         lineHeight: 34,
                         letterSpacing: 0.13,
-                        alignSelf: 'flex-start',
-                        paddingLeft: '3%'
+                        alignSelf: "flex-start",
+                        paddingLeft: "3%",
                     }}
-                >11:00 AM PDT</Text>
+                >
+                    {data.date.toLocaleTimeString()}
+                </Text>
             </View>
 
-            <View style={[styles.iconLabelContainer, {
-                alignItems: 'flex-start'
-            }]}>
+            <View
+                style={[
+                    styles.iconLabelContainer,
+                    {
+                        alignItems: "flex-start",
+                    },
+                ]}
+            >
                 <Svg
                     width={19}
                     height={19}
                     viewBox="0 0 19 19"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    style={{paddingTop: '10%'}}
+                    style={{ paddingTop: "10%" }}
                 >
                     <Path
                         fillRule="evenodd"
@@ -191,22 +292,41 @@ export default function Job({ data, userData, navigation }) {
                         fill="#000"
                     />
                 </Svg>
-                <Text style={{
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 24,
+                        letterSpacing: 0.13,
+                        paddingLeft: "3%",
+                    }}
+                >
+                    {data.address}
+                </Text>
+            </View>
+
+            <Text
+                style={{
                     color: "#263238",
                     fontFamily: "Poppins",
-                    fontSize: 13,
+                    fontSize: 10,
                     fontStyle: "normal",
                     fontWeight: 400,
                     lineHeight: 34,
-                    letterSpacing: 0.13,
-                    paddingLeft: '3%',
-
-                }}>{data.address}</Text>
-            </View>
-
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 10, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.1, marginLeft: "62%", marginTop: "-4%" }}>Posted 19 mins ago</Text>
+                    letterSpacing: 0.1,
+                    marginLeft: "62%",
+                    marginTop: "-4%",
+                }}
+            >
+                Posted{" "}
+                {subtractDateAndFormat(new Date(), new Date(data.createdAt))}{" "}
+                ago
+            </Text>
         </View>
-    )
+    );
 }
 
 const styles = StyleSheet.create({
@@ -214,6 +334,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignSelf: 'flex-start',
         paddingLeft: '10%',
-        alignItems: 'center'
+        alignItems: 'center',
+        width: "90%"
     }
 })

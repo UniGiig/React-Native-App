@@ -57,7 +57,7 @@ export const updateGigsIfNecessary = (dispatch, getState) => {
 export const updateGigs = (dispatch, getState) => {
     const token = getState().auth.token
     console.log("updateGigs")
-    apis.getApiCall(endpoints.studentPast, '', token, data => {
+    apis.getApiCall(endpoints.student.redux, '', token, data => {
         // console.log(JSON.stringify(data.data.data))
         dispatch(addGigs(data.data.data.data))
     })
