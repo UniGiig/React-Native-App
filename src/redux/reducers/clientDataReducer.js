@@ -97,13 +97,13 @@ export const updateGigs = (dispatch, getState) => {
     const token = getState().auth.token
     console.log("updateGigs")
     apis.getApiCall(endpoints.client.myGigs, '', token, data => {
-        console.log(JSON.stringify(data.data.data))
-        if (data.data.data.length > 0) {
+        console.log(JSON.stringify(data.data.data.data))
+        if (data.data.data.data.length > 0) {
             // @ts-expect-error
             dispatch(foundGig())
         }
-        console.log(JSON.stringify(data.data.data))
-        dispatch(addGigs(data.data.data))
+        console.log(data.data.data.data)
+        dispatch(addGigs(data.data.data.data))
     })
 }
 

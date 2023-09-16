@@ -9,6 +9,7 @@ import constants from "../../constants/constants";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const item = useSelector(state => state.studentData.items[data])
+    const token = useSelector(state => state.auth.token);
     const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
 
     return (

@@ -6,7 +6,7 @@ import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../ut
 import { chat } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import { Entypo } from '@expo/vector-icons';
-import { updateApplicantsIfNecessary, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
+import { updateApplicants, updateApplicantsIfNecessary, updateGigs, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
@@ -133,7 +133,9 @@ export default function MyGigs({ navigation, route }) {
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true)
-                    callApi(() => setRefreshing(false))
+                    dispatch(updateGigs)
+                    dispatch(updateApplicants)
+                    setRefreshing(false)
                 }}
             />
         </>

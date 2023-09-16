@@ -4,6 +4,7 @@ import {
     fontSize,
     moderateScale,
     verticalScale,
+    wp,
 } from "../constants/responsive";
 
 export default function Job({ data, navigation, userId, isClient }) {
@@ -20,9 +21,16 @@ export default function Job({ data, navigation, userId, isClient }) {
         });
     }
 
+    function viewProfile() {
+        isClient && navigation.navigate(
+            "View Profile",
+            data[isClient ? data.userId : data.client_id].id
+        );
+    }
+
     return (
         <Pressable style={styles.container} onPress={navigateChat}>
-            <View>
+            <Pressable onPress={viewProfile}>
                 <Image
                     source={{
                         uri: data[isClient ? data.userId : data.client_id]
@@ -30,21 +38,21 @@ export default function Job({ data, navigation, userId, isClient }) {
                     }}
                     style={styles.profileImage}
                 />
-            </View>
+            </Pressable>
 
             <View>
-                <Pressable
-                    onPress={() => navigation.navigate("View Job")}
-                    style={{ alignSelf: "flex-start" }}
-                >
+                <Pressable onPress={viewProfile}>
                     <Text numberOfLines={2} style={styles.nameText}>
                         {data[isClient ? data.userId : data.client_id].name}
                     </Text>
                 </Pressable>
 
-                <Text style={styles.durationText}>{data.duration}</Text>
-
-                <Text style={styles.titleText}>{data.title}</Text>
+                <Pressable
+                    onPress={() => navigation.navigate("View Job", data.gigId)}
+                    style={{ alignSelf: "flex-start" }}
+                >
+                    <Text style={styles.titleText}>{data.title}</Text>
+                </Pressable>
 
                 <Text numberOfLines={2} style={styles.descriptionText}>
                     {data.lastMessage}
@@ -54,7 +62,7 @@ export default function Job({ data, navigation, userId, isClient }) {
                     <TouchableOpacity
                         style={styles.applyButton}
                         onPress={() =>
-                            navigation.navigate("Apply Screen", data._id)
+                            navigation.navigate("Apply Screen", data.gigId)
                         }
                     >
                         <Text style={styles.applyText}>Apply</Text>
@@ -76,7 +84,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.25,
         shadowRadius: 3.84,
         elevation: 5,
-        width: '100%',
+        width: wp(70),
         alignSelf: "stretch",
         borderRadius: 10,
         marginHorizontal: moderateScale(10),
@@ -108,7 +116,6 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontStyle: "normal",
         fontWeight: 700,
-        //   marginTop: verticalScale(10),
         marginLeft: "70%",
     },
     titleText: {

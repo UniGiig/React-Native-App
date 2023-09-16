@@ -14,7 +14,7 @@ export default function CancelScreen({
     const [description, setDescription] = useState("");
 
     const submit = () => {
-        apis.postApiCall(endpoints.student.cancel, { Id: gigId }, token, (res) => {
+        apis.postApiCall(endpoints.student.cancel, { Id: gigId, reason: description }, token, (res) => {
             console.log(res.data);
         })
         navigation.goBack();
@@ -51,7 +51,7 @@ export default function CancelScreen({
                             Reason for cancellation
                         </Text>
 
-                        {/* <TextInput
+                        <TextInput
                             style={{
                                 alignSelf: "center",
                                 height: 226,
@@ -66,7 +66,7 @@ export default function CancelScreen({
                             onChangeText={setDescription}
                             placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                             multiline={true}
-                        /> */}
+                        />
                     </View>
                     <Pressable
                         style={{

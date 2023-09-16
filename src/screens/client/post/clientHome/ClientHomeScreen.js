@@ -6,7 +6,7 @@ import { endpoints } from "../../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../../../utils/date";
 import useSelect from './selector'
-import { addGigs, updateGigsIfNecessary } from "../../../../redux/reducers/clientDataReducer";
+import { addGigs, updateGigs, updateGigsIfNecessary } from "../../../../redux/reducers/clientDataReducer";
 import messaging from '@react-native-firebase/messaging';
 
 export default function ClientHomeScreen({ navigation }) {
@@ -14,6 +14,9 @@ export default function ClientHomeScreen({ navigation }) {
     const [page, setPage] = useState(0)
     const dispatch = useDispatch()
     const token = useSelector(state => state.auth.token)
+    const requestsData = useState([])
+    const pastData = useState([])
+    const scheduledData = useState([])
     /**
      * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
      */
@@ -56,10 +59,16 @@ export default function ClientHomeScreen({ navigation }) {
         if (enabled) {
           console.log('Authorization status:', authStatus);
         }
+        (async ()=>await messaging().registerDeviceForRemoteMessages())();
+        messaging()
+            .getToken()
+            .then(fcmToken => {
+                console.log(fcmToken);
+                apis.postApiCall("/user/push", { token: fcmToken }, token);
+            });
       }
 
       useEffect(() => {
-        (async()=>console.log(await messaging().getToken()))()
         const unsubscribe = messaging().onMessage(async remoteMessage => {
           Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
         });
@@ -174,6 +183,7 @@ export default function ClientHomeScreen({ navigation }) {
                 onRefresh={() => {
                     setRefreshing(true)
                     // updateData()
+                    dispatch(updateGigs)
                     setRefreshing(false)
                 }}
                 // persistentScrollbar={true}

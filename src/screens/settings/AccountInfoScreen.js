@@ -38,7 +38,7 @@ export default function AccountInfoScreen({ navigation }) {
             aboutYourSelf: userData.aboutMe,
             // email: userData.email,
             // mobileNo: userData.phoneNumber,
-            // address: userData.address
+            address: userData.address
         }, token, async (res) => {
             console.log(res.data.data);
             navigation.goBack();

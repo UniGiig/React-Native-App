@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from "react";
 import { View, Text, Keyboard, Modal,StyleSheet, Alert } from "react-native";
 import Svg, { Path, Defs, Stop } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
-import { Dimensions } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { apiPostRequest } from "../redux/reducers/otpDataReducer";
 import { endpoints } from "../api_services/endpoints";
@@ -15,7 +14,7 @@ import Toast from "react-native-root-toast";
 
 export default function OTPSheet({ number, navigation }) {
     const [isModdal, setModal] = useState(true);
-    const [otp, setOtp] = useState("123456");
+    const [otp, setOtp] = useState("");
     const sheetRef = useRef(null);
     const snapPoints = useMemo(() => ["70%"], []);
     const dispatch = useDispatch();
