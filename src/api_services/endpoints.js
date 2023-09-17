@@ -30,6 +30,7 @@ export const endpoints = {
         applicants: "/studentGig/applicants?gigId=",
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire",
+        notification:"/notification/list",
         applicantInfo: (/** @type {string} */ gigId, /** @type {string} */ studentId) => `/studentGig/applicant?gigId=${gigId}&studentId=${studentId}`,
     },
     auth: {

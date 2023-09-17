@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StudentHomeStack from '../screens/student/StudentHomeStack';
 import StudentInboxStack from '../screens/student/StudentInboxStack';
 import ClientPostStack from '../screens/client/post/ClientPostStack'
-import { View, useColorScheme } from 'react-native';
+import { SafeAreaView, StatusBar, View, useColorScheme } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { useSelector } from 'react-redux';
@@ -24,11 +24,12 @@ import ClientMyGigsStack from '../screens/client/ClientMyGigsStack';
 import ClientHomeStack from '../screens/client/ClientHomeStack';
 import StudentMyGigsStack from '../screens/student/MyGigsStack';
 import SettingsStack from '../screens/settings/SettingsStack';
-
+import {createStackNavigator} from '@react-navigation/stack';
+import { colors } from '../constants/colors';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
 const TopTabs = createMaterialTopTabNavigator();
-
+const RootStack = createStackNavigator();
 SplashScreen.preventAutoHideAsync()
 
 export default function Routes() {
@@ -74,7 +75,15 @@ export default function Routes() {
 
     
     return (
-        <View style={{flex: 1}} onLayout={onLayoutRootView}>
+        <SafeAreaView style={{flex: 1}} onLayout={onLayoutRootView}>
+            
+
+
+
+
+
+            <StatusBar animated={true}
+        backgroundColor={colors.BLACK}/>
             <NavigationContainer 
                 ref={navigationRef} 
                 onReady={() => {
@@ -118,6 +127,7 @@ export default function Routes() {
                     </Stack.Navigator>
                 ) : !isClient ? (
                         <Tab.Navigator initialRouteName='Home Stack' screenOptions={({route}) => {
+                            
                                 return {
                                     tabBarIcon: ({ focused, color, size }) => {
                                         return iconSetup(route, focused, color, size)
@@ -144,7 +154,7 @@ export default function Routes() {
                     ) : (
                         <Tab.Navigator initialRouteName='Home Stack'  
                             screenOptions={({ route }) => ({
-                                headerShown: true, // or false, depending on your logic
+                                headerShown: false, // or false, depending on your logic
                                 tabBarIcon: ({ focused, color, size }) => {
                                   return iconSetup(route, focused, color, size);
                                 },
@@ -173,7 +183,7 @@ export default function Routes() {
                     )
                 }
             </NavigationContainer>
-        </View>
+        </SafeAreaView>
     );
 }
 

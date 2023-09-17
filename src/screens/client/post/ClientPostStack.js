@@ -3,6 +3,7 @@ import ClientHomeScreen from "./NewHomeScreen"
 import ApplicantsScreen from "../Applicants/ApplicantsScreen"
 import PostScreen from "./NewPostScreen"
 import ReviewPostScreen from "./ReviewPost"
+import Notification from "./notiification"
 
 const Stack = createNativeStackNavigator()
 
@@ -12,6 +13,8 @@ export default function ClientPostStack() {
             <Stack.Screen name='Home' component={ClientHomeScreen} options={{
                 title: ''
             }} />
+             <Stack.Screen name='Notification' component={Notification}   options={{ headerShown: false }} />
+            
             <Stack.Screen name='Post Screen' component={PostScreen} options={{
                 title: "Post a Gig"
             }} />

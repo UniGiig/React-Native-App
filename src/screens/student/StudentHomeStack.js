@@ -4,13 +4,15 @@ import SetupScreen from "./SetupScreen";
 import ApplyScreen from "./ApplyScreen";
 import ViewGigStudent from "./ViewGigStudent";
 import Setup2Screen from './Setup2Screen'
+import Notification from "../client/post/notiification";
 
 const Stack = createNativeStackNavigator()
 
 export default function StudentHomeStack() {
     return (
         <Stack.Navigator>
-            <Stack.Screen name="Home" component={StudentHomeScreen}/>
+            <Stack.Screen name="Home" component={StudentHomeScreen}  options={{ headerShown: true ,title: "Setup Profile" }} />
+            <Stack.Screen name='Notification' component={Notification}   options={{ headerShown: false }} />
             <Stack.Screen name="Set Up 1" component={SetupScreen} options={{
                 title: "Setup Profile"
             }}/>

@@ -1,4 +1,4 @@
-import { Text, TextInput, View, Platform, StyleSheet, FlatList, Alert } from "react-native";
+import { Text, TextInput, View, Platform, StyleSheet, FlatList,Image ,Alert,TouchableOpacity } from "react-native";
 import React, { useEffect, useMemo, useState } from 'react';
 import Svg, { Path, G } from "react-native-svg"
 import Job from "../../components/Job";
@@ -10,6 +10,7 @@ import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplet
 import constants from "../../constants/constants";
 import { subtractDateAndFormat } from "../../utils/date";
 import * as Location from "expo-location";
+import { moderateScale, verticalScale } from "../../constants/responsive";
 
 export default function HomeScreen({ navigation, route }) {
     const userDataSelector = createSelector([
@@ -100,7 +101,7 @@ export default function HomeScreen({ navigation, route }) {
         <FlatList
             data={DATA}
             renderItem={({ item }) => <Job data={item} userData={userData} navigation={navigation} />}
-            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} getCurrentLocation={getCurrentLocation} />}
+            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} getCurrentLocation={getCurrentLocation}  navigation={navigation}/>}
             onRefresh={() => {
                 setRefreshing(true)
                 loadData(() => setRefreshing(false))
@@ -110,10 +111,13 @@ export default function HomeScreen({ navigation, route }) {
     )
 }
 
-export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress, getCurrentLocation }) {
+function onBellPress(){
+    
+}
+export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress, getCurrentLocation,navigation }) {
     return (
         <>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={{ flexDirection: 'row',marginTop:verticalScale(10),alignItems:"center" }}>
 
                 <Svg
                     width={24}
@@ -143,7 +147,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     }}
                     styles={{
                         textInput: {
-                            width: 225, height: 50, borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9, marginBottom: 15
+                            width:undefined,alignSelf:"stretch", height: verticalScale(50), borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9,
                         }
                     }}
                     placeholder={"Address"} // text input placeholder attribute goes here
@@ -153,6 +157,9 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                         onChangeText: setRawAddress
                     }}
                 />
+                  <TouchableOpacity style={{height:verticalScale(20),width:moderateScale(20),marginHorizontal:moderateScale(8)}} onPress={()=>navigation.navigate("Notification")}>
+                  <Image style={{height:verticalScale(20),width:moderateScale(20)}} resizeMode="contain" source={require('../../../assets/_ic_bell.png')} />
+                  </TouchableOpacity>
             </View>
 
             <View style={{ flexDirection: "row", padding:"3%", alignSelf:'center' }}>
@@ -162,7 +169,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                         fontSize: 13,
                         fontStyle: "normal",
                         fontWeight: "400",
-                        letterSpacing: -0.08,
+                      
                         borderWidth: 1,
                         borderColor: "black",
                         borderRadius: 12,
