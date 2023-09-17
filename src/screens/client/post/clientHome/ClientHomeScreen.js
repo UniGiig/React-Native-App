@@ -50,31 +50,7 @@ export default function ClientHomeScreen({ navigation }) {
     }, [navigation]);
 
 
-    async function requestUserPermission() {
-        const authStatus = await messaging().requestPermission();
-        const enabled =
-          authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-          authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-      
-        if (enabled) {
-          console.log('Authorization status:', authStatus);
-        }
-        (async ()=>await messaging().registerDeviceForRemoteMessages())();
-        messaging()
-            .getToken()
-            .then(fcmToken => {
-                console.log(fcmToken);
-                apis.postApiCall("/user/push", { token: fcmToken }, token);
-            });
-      }
-
-      useEffect(() => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-          Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
-        });
-    
-        return unsubscribe;
-      }, []);
+   
 
 
     const updateData = finish => {
@@ -122,7 +98,7 @@ export default function ClientHomeScreen({ navigation }) {
                         marginLeft: "6.5%"
 
                     }} placeholder="Search Services" />
-                    
+
                 <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "absolute", right: "12%", top: "43%" }}>
                     <Svg
                         width={25}

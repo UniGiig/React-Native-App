@@ -75,7 +75,7 @@ export default function Routes() {
 
     
     return (
-        <SafeAreaView style={{flex: 1}} onLayout={onLayoutRootView}>
+        <SafeAreaView style={{flex: 1,backgroundColor:"#F26647"}} onLayout={onLayoutRootView}>
             
 
 
@@ -83,7 +83,7 @@ export default function Routes() {
 
 
             <StatusBar animated={true}
-        backgroundColor={colors.BLACK}/>
+        backgroundColor={"#F26647"}/>
             <NavigationContainer 
                 ref={navigationRef} 
                 onReady={() => {
@@ -167,10 +167,10 @@ export default function Routes() {
                                 headerShown: false,
                                 title: "Gigs"
                             }} />
-                            <Tab.Screen name="Post Stack" component={ClientPostStack} options={{
+                            <Tab.Screen  name="Post Stack" component={ClientPostStack} options={{
                                 headerShown: false,
                                 title: "Post"
-                            }} />
+                            }}  />
                             <Tab.Screen name="Inbox Stack" component={ClientInboxStack} options={{
                                 title: "Inbox",
                                 headerShown: false

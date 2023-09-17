@@ -9,7 +9,7 @@ import {
   StyleSheet
 } from 'react-native';
 
-
+import Toast from "react-native-root-toast";
 import { useDispatch, useSelector } from 'react-redux';
 import { AntDesign, Entypo } from '@expo/vector-icons';
 import { endpoints } from '../../../api_services/endpoints';
@@ -29,6 +29,43 @@ export default function ReviewPostScreen({ navigation, route }) {
 
   console.log(image);
 
+  function onPostPress(){
+    dispatch(apiPostRequest({
+      endPoint: endpoints.postGig,
+      data: {
+        title: postData.title,
+        description: postData.description,
+        category: postData.category,
+        address: postData.address,
+        price: postData.price,
+        isPriceNegotiable: postData.priceNegotiable,
+        isShowMobileNo: postData.showNumber,
+        isShowLocation: postData.showAddress,
+        dateTime: postData.startDate,
+        endDateTime: postData.endDate,
+        isDateTimeFlexible: postData.dateTimeFlexible,
+      },
+      token: token,
+      action: foundGig(),
+      success: handleNavigation,
+      failure: Alert.alert,
+    }));
+  }
+
+  function handleNavigation(){
+     Toast.show('Your gig is successfully posted', {
+      duration: Toast.durations.LONG,
+    });
+   navigation.navigate("Home")
+    setTimeout(()=>{
+      navigation.navigate('Home Stack', {
+        screen: 'Client Home Screen',
+      });
+    },100)
+
+
+    
+  }
   return (
     <ScrollView>
       <View style={styles.container}>
@@ -62,33 +99,7 @@ export default function ReviewPostScreen({ navigation, route }) {
 
           <Pressable
             style={styles.postButton}
-            onPress={() => {
-              dispatch(apiPostRequest({
-                endPoint: endpoints.postGig,
-                data: {
-                  title: postData.title,
-                  description: postData.description,
-                  category: postData.category,
-                  address: postData.address,
-                  price: postData.price,
-                  isPriceNegotiable: postData.priceNegotiable,
-                  isShowMobileNo: postData.showNumber,
-                  isShowLocation: postData.showAddress,
-                  dateTime: postData.startDate,
-                  endDateTime: postData.endDate,
-                  isDateTimeFlexible: postData.dateTimeFlexible,
-                },
-                token: token,
-                action: foundGig(),
-                success: () => {
-                  navigation.navigate('Home Stack', {
-                    screen: 'Client Home Screen',
-                  });
-                  Alert.alert('Your gig is successfully posted');
-                },
-                failure: Alert.alert,
-              }));
-            }}
+            onPress={onPostPress}
           >
             <Text style={styles.buttonText}>Post</Text>
           </Pressable>

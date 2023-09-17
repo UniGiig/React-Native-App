@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { View, TouchableOpacity, Image, Text, FlatList } from 'react-native'
 import { connect, useDispatch } from 'react-redux'
 import { colors } from '../../../../constants/colors'
@@ -12,6 +12,7 @@ import RenderItem from './renderItem'
 
 const Notification = (props) => {
     const { notificationList, loader } = useSelect();
+    const[isRefresh,setRefresh]=useState(false)
     const dispatch = useDispatch()
     useEffect(() => {
         getNotificationData()
@@ -37,7 +38,11 @@ const Notification = (props) => {
             </View>
         )
     })
-
+function onRefresh(){
+setRefresh(true)
+dispatch(makeGetNotiifcationAPIRequest(false))
+setRefresh(false)
+}
     const renderItem = useCallback(({ item, index }) => {
         return <RenderItem item={item} index={index} />
     }, [])
@@ -46,6 +51,8 @@ const Notification = (props) => {
             {renderHeader()}
             <FlatList
                 style={{ flexGrow: 1 }}
+                refreshing={isRefresh}
+                onRefresh={onRefresh}
                 data={notificationList}
                 renderItem={renderItem}
                 contentContainerStyle={{paddingBottom:verticalScale(50)}}

@@ -4,10 +4,11 @@ import ApplicantsScreen from "../Applicants/ApplicantsScreen"
 import PostScreen from "./NewPostScreen"
 import ReviewPostScreen from "./ReviewPost"
 import Notification from "./notiification"
-
+import { useNavigation } from "expo-router"
 const Stack = createNativeStackNavigator()
 
 export default function ClientPostStack() {
+
     return (
         <Stack.Navigator initialRouteName="Home">
             <Stack.Screen name='Home' component={ClientHomeScreen} options={{
