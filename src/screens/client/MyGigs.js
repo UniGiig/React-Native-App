@@ -7,8 +7,10 @@ import { endpoints } from "../../api_services/endpoints";
 import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../utils/date";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
-import { updateApplicants, updateApplicantsIfNecessary, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
+import { getPastData, getRequestData, getScheduleData, updateApplicants, updateApplicantsIfNecessary, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
 import moment from 'moment';
+import Loader from "../../components/loader";
+import { moderateScale } from "../../constants/responsive";
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
     // const token = useSelector(state => state.auth.token)
@@ -16,6 +18,9 @@ export default function MyGigs({ navigation, route }) {
     const list = useSelector(state => state.clientData.items)
     const applicants = useSelector(state => state.clientData.applicants)
     const dispatch = useDispatch()
+const scheduledList = useSelector(state => state.clientData.schedulegig)
+const requestGig = useSelector(state => state.clientData.requestGig)
+const pastGig=useSelector(state => state.clientData.pastGig)
 
     // const tmpData = [];
 
@@ -47,7 +52,7 @@ export default function MyGigs({ navigation, route }) {
         duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
         name: applicants?.[item._id]?.[0]?.firstName + " " + applicants?.[item._id]?.[0]?.lastName,
     }))
-    // alert(JSON.stringify(paddingData))
+     
     const currentDate = moment(); // Current date and time
     const pastFilter = tmpData.filter(item => moment(item.endDateTime).isBefore(currentDate));
     const scheduleData = tmpData.filter(item => item.status === "scheduled")
@@ -55,15 +60,10 @@ export default function MyGigs({ navigation, route }) {
    // const pastFilter = tmpData.filter(item =>  moment().isBefore(item.createdAt))
     console.log(JSON.stringify(scheduleData))
  
-    const callApi = cb => {
-        const finish = cb || (() => { })
-        dispatch(updateGigsIfNecessary)
-        dispatch(updateApplicantsIfNecessary)
-        finish()
-    }
 
     useEffect(() => {
-        callApi()
+        //callApi()
+        onSchedulePress()
     }, [])
 
     const contents = [
@@ -97,22 +97,23 @@ export default function MyGigs({ navigation, route }) {
 
     const renderCount=useMemo(()=>{
         if (selectedFilter === 'Scheduled') {
-            return  scheduleData.length
+            return  scheduledList.length
         } else if (selectedFilter === 'Pending') {
-            return  paddingData.length
+            return  requestGig.length
         } else {
-            return pastFilter.length
+            return pastGig.length
         } 
-    },[selectedFilter])
+    },[scheduledList,requestGig,pastGig])
+
     const retunList=useMemo(()=>{
         if (selectedFilter === 'Scheduled') {
-            return  scheduleData
+            return  scheduledList
         } else if (selectedFilter === 'Pending') {
-            return  paddingData
+            return  requestGig
         } else {
-            return pastFilter
+            return pastGig
         } 
-    },[selectedFilter])
+    },[scheduledList,requestGig,pastGig])
 
     const renderList=useCallback(({item,index})=>{
         if (selectedFilter === 'Scheduled') {
@@ -124,20 +125,51 @@ export default function MyGigs({ navigation, route }) {
         }
     },[selectedFilter,scheduleData,pastFilter])
 
+
+function onSchedulePress(){
+    setSelectedFilter("Scheduled")
+
+   dispatch(getScheduleData(true,true))
+}
+
+function onPenddingPress(){
+    setSelectedFilter("Pending")
+
+   dispatch(getRequestData(true,true))
+}
+//getPastData
+function onPastPress(){
+    setSelectedFilter("Past")
+
+   dispatch(getPastData(true,true))
+}
+function onRefresh(){
+    setRefreshing(true)
+    if (selectedFilter === 'Scheduled') {
+        dispatch(getScheduleData(false,false))
+    } else if (selectedFilter === 'Pending') {
+        dispatch(getRequestData(false,false))
+    } else {
+        dispatch(getPastData(false,false))
+    }
+    setRefreshing(false)
+}
+
+
     return (
         <>
             <View style={{ ...Platform.select({ ios: { shadowOffset: { width: 0, height: 0 }, shadowOpacity: .14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 8, backgroundColor: "#FFF", alignSelf: "center", marginTop: '5%' }}>
                 <View style={{ flexDirection: 'row', width: '100%', backgroundColor: "#FFF", alignSelf: "center", justifyContent: "center" }}>
 
-                    <Pressable onPress={() => setSelectedFilter("Scheduled")} style={[styles.baseFilterView, selectedFilter === 'Scheduled' ? styles.activeFilterView : styles.inactiveFilterView]}>
+                    <Pressable onPress={onSchedulePress} style={[styles.baseFilterView, selectedFilter === 'Scheduled' ? styles.activeFilterView : styles.inactiveFilterView]}>
                         <Text style={[styles.baseFilterText, selectedFilter === 'Scheduled' ? styles.activefilterText : styles.inactiveFilterText]}>Scheduled</Text>
                     </Pressable>
 
-                    <Pressable onPress={() => setSelectedFilter("Pending")} style={[styles.baseFilterView, selectedFilter === 'Pending' ? styles.activeFilterView : styles.inactiveFilterView]}>
+                    <Pressable onPress={onPenddingPress} style={[styles.baseFilterView, selectedFilter === 'Pending' ? styles.activeFilterView : styles.inactiveFilterView]}>
                         <Text style={[styles.baseFilterText, selectedFilter === 'Pending' ? styles.activefilterText : styles.inactiveFilterText]}>Requests</Text>
                     </Pressable>
 
-                    <Pressable onPress={() => setSelectedFilter("Past")} style={[styles.baseFilterView, selectedFilter === 'Past' ? styles.activeFilterView : styles.inactiveFilterView]}>
+                    <Pressable onPress={onPastPress} style={[styles.baseFilterView, selectedFilter === 'Past' ? styles.activeFilterView : styles.inactiveFilterView]}>
                         <Text style={[styles.baseFilterText, selectedFilter === 'Past' ? styles.activefilterText : styles.inactiveFilterText]}>Past</Text>
                     </Pressable>
                 </View>
@@ -148,13 +180,11 @@ export default function MyGigs({ navigation, route }) {
             <FlatList
                 data={ retunList}
                 renderItem={renderList}
-                extraData={selectedFilter}
+             
                 refreshing={refreshing}
-                onRefresh={() => {
-                    setRefreshing(true)
-                    callApi(() => setRefreshing(false))
-                }}
+                onRefresh={onRefresh}
             />
+            <Loader/>
         </>
     )
 
@@ -162,7 +192,7 @@ export default function MyGigs({ navigation, route }) {
 
 function GigsScheduled({ data: contents, navigation }) {
     console.log('scheduled')
-    // console.log(contents)
+
     console.log(contents.userId);
 
     return (
@@ -171,7 +201,7 @@ function GigsScheduled({ data: contents, navigation }) {
             <View style={{ flexDirection: 'row', width: '80%', borderRadius: 1, marginTop: '3%', marginLeft: '10%', justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("ViewGigClient", { gigId: contents._id }) }}>
-                        <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
+                        <Text numberOfLines={2} style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
                             {contents.description}
                         </Text>
                     </Pressable>
@@ -225,7 +255,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10
                     }}
                 >
-                    {contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    {moment(contents.endDateTime).format("L")}
                 </Text>
 
             </View>
@@ -255,7 +285,9 @@ function GigsScheduled({ data: contents, navigation }) {
                         letterSpacing: 0.13,
                         paddingLeft: 10
                     }}
-                >{contents.date.toLocaleTimeString()}</Text>
+                >
+                   {moment(contents.endDateTime).format("h:mm: a")}
+                </Text>
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginLeft: '9%' }}>
@@ -356,7 +388,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     </Text>
                 </View>
             </View>
-
+<Loader/>
         </View>
     )
 }
@@ -365,7 +397,7 @@ function GigsRequest({ data: item, navigation }) {
     console.log('request')
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <Text style={{
+            <Text numberOfLines={2} style={{
                 color: "#000",
                 fontFamily: "Poppins",
                 fontSize: 15,
@@ -464,11 +496,12 @@ function GigsRequest({ data: item, navigation }) {
                     width: '92%',
                     paddingLeft: '5%'
                 }}>
-                    {subtractDateAndFormatNoNegative(item.expiry, new Date()) ? "Expires in" + subtractDateAndFormatNoNegative(item.expiry, new Date()) : "Expired"}
+                     {/* {subtractDateAndFormatNoNegative(item.expiry, new Date()) ? "Expires in" + subtractDateAndFormatNoNegative(item.expiry, new Date()) : "Expired"}  */}
+                     { moment(item.endDateTime).diff(moment(item.dateTime)) == 0 ?"Expired": "Expires in " +moment(moment(item.endDateTime).diff(moment(item.dateTime))).fromNow(true)}
                 </Text>
             </View>
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.11, marginLeft: "50%", marginBottom: "9.5%" }}>Posted {subtractDateAndFormat(new Date(), item.posted)} ago</Text>
-            <View style={{ width: 342, height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", marginTop: '-8.5%' }}>
+            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.11,  marginBottom: "9.5%" }}>Posted { moment(item.posted).fromNow(true)} ago</Text>
+            <View style={{ width: undefined,alignSelf:'stretch',margin:moderateScale(5), height: 50, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", marginTop: '-8.5%' }}>
                 <Svg
                     width={31}
                     height={31}
@@ -497,7 +530,7 @@ function GigsPast({ data: contents, navigation }) {
             <View style={{ flexDirection: 'row', width: '85%', borderRadius: 1, marginTop: '3%',  justifyContent: 'space-between', alignSelf: 'flex-start' }} >
                 <View style={{ width: '70%' }}>
                     <Pressable onPress={(e) => { navigation.navigate("ViewJob") }}>
-                        <Text style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
+                        <Text numberOfLines={2} style={{ color: "rgba(0,0,0,0.81)", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09 }}>
                             {contents.description}
                         </Text>
                     </Pressable>
@@ -527,7 +560,8 @@ function GigsPast({ data: contents, navigation }) {
                                 paddingLeft: 3,
                             }}
                         >
-                            {contents.date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                           
+                            {moment(contents.date).format("L")}
                         </Text>
                     </View>
                 </View>
@@ -566,7 +600,8 @@ function GigsPast({ data: contents, navigation }) {
                         letterSpacing: 0.13,
                         paddingLeft: 10
                     }}
-                >{contents.date.toLocaleTimeString()}</Text>
+                >
+                    {moment(contents.date).format("h:mm: a")}</Text>
             </View>
 
             <Svg

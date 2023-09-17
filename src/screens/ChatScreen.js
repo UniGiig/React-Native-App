@@ -51,7 +51,7 @@ export default function ChatScreen({ navigation, route }) {
 
     async function getChat() {
         let newmsg = []
-       
+     
         firestore().collection("chats").where("thredID", "==", route.params.theadID).orderBy('createdAt', 'desc').get().then((querySnapShot) => {
            
             querySnapShot.forEach((doc) => {
