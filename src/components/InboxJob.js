@@ -21,14 +21,14 @@ export default function Job({ data, navigation, userId, isClient }) {
       style={styles.container}
       onPress={naviagteChat}
     >
-      <View>
+    
         <Image
           source={{ uri: data[isClient ? data.userId : data.client_id].profilePicture }}
           style={styles.profileImage}
         />
-      </View>
+ 
 
-      <View>
+      <View style={{width:"80%"}}>
         <Pressable onPress={() => navigation.navigate("View Job")} style={{ alignSelf: "flex-start" }}>
           <Text numberOfLines={2} style={styles.nameText}>
             {data[isClient ? data.userId : data.client_id].name}
@@ -65,13 +65,14 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 5,
-width:undefined,alignSelf:'stretch',
+width:'95%',
     borderRadius: 10,
-    marginHorizontal:moderateScale(10),
-    backgroundColor: "#FFF",
+
+    backgroundColor: "white",
     flexDirection: "row",
     marginVertical: verticalScale(10),
     padding: moderateScale(3),
+    
   },
   profileImage: {
     alignSelf: "flex-start",

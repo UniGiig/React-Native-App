@@ -105,7 +105,7 @@ export default function InboxScreen({ navigation }) {
                 keyExtractor={item => item.id}
                 contentContainerStyle={{
                     alignItems: "center",
-                    marginHorizontal:moderateScale(20)
+                   
                 }}
                 refreshing={refreshing}
                 onRefresh={refresh}
