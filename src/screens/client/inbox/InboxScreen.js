@@ -1,6 +1,6 @@
 import firestore from "@react-native-firebase/firestore";
 import { useEffect, useState } from "react";
-import { FlatList, Text, TextInput, View } from "react-native";
+import { FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
 import Job from "../../../components/InboxJob";

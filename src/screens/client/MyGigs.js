@@ -9,8 +9,6 @@ import { getPastData, getRequestData, getScheduleData, updateApplicants, updateA
 import moment from 'moment';
 import Loader from "../../components/loader";
 import { moderateScale } from "../../constants/responsive";
-import { Entypo } from '@expo/vector-icons';
-import { updateApplicants, updateApplicantsIfNecessary, updateGigs, updateGigsIfNecessary } from "../../redux/reducers/clientDataReducer";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState('Scheduled')
@@ -314,7 +312,7 @@ function GigsScheduled({ data: contents, navigation }) {
 
             </View>
 
-            <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
+            <Pressable style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
 
                 <Pressable onPress={(e) => navigation.navigate("Inbox Stack", chat(contents._id, contents.userId._id, contents.title, contents.userId.firstName).data)}>
                     <Svg
@@ -378,8 +376,8 @@ function GigsScheduled({ data: contents, navigation }) {
                     <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15, paddingLeft: '2%' }}>
                         Cancel
                     </Text>
-                </View>
-            </View>
+                </Pressable>
+            </Pressable>
 
         </View>
     )
