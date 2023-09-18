@@ -5,14 +5,16 @@ import logger from 'redux-logger';
 import postScreenReducer from "./reducers/postScreenReducer";
 import clientDataReducer from "./reducers/clientDataReducer";
 import studentDataReducer from "./reducers/studentDataReducer";
-
+import notificationSlice from "./reducers/notiificationReducer";
 export default configureStore({
     reducer: {
         auth: authReducer,
         otpData: otpDataReducer,
         postScreen: postScreenReducer,
         clientData: clientDataReducer,
-        studentData: studentDataReducer
+        studentData: studentDataReducer,
+        notificationSlice:notificationSlice
+        
     },
     middleware: current => [...current(), logger]
 })

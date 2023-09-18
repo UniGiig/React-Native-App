@@ -2,7 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
-import { foundGig } from "./authReducer";
+import { appLoader, foundGig } from "./authReducer";
 
 /**
  * @typedef {Object} Applicant
@@ -42,7 +42,10 @@ const initialState = {
     gigsRefreshDate: JSON.stringify(new Date()),
     applicants: {},
     applicantsRefreshDate: JSON.stringify(new Date()),
-    pastGigs: []
+    pastGigs:[],
+    schedulegig:[],
+    requestGig:[],
+    pastGig:[]
 }
 
 export const clientDataSlice = createSlice({
@@ -65,7 +68,18 @@ export const clientDataSlice = createSlice({
                 }
             })
         },
-
+        updateSchedule: (state, action) => {
+           
+            state.schedulegig = action.payload
+        },
+        updateRequestGig: (state, action) => {
+           
+            state.requestGig = action.payload
+        },
+        updatePastGig: (state, action) => {
+           
+            state.pastGig = action.payload
+        },
         /**
          * 
          * @param {initialState} state
@@ -80,7 +94,7 @@ export const clientDataSlice = createSlice({
     }
 })
 
-export const { addApplicants, addGigs, clearSlice } = clientDataSlice.actions
+export const { addApplicants, addGigs, clearSlice,updateSchedule ,updatePastGig,updateRequestGig} = clientDataSlice.actions
 
 export default clientDataSlice.reducer
 
@@ -153,5 +167,62 @@ export const updateApplicantsForGig = (gigId) => (dispatch, getState) => {
             gigId,
             applicants: data.data.map(item => item.userId)
         }))
+    )
+}
+
+
+export const getScheduleData = (isLoading,isEmpty) => (dispatch, getState) => {
+    const token = getState().auth.token
+    isEmpty &&  dispatch(updateSchedule([]))
+    dispatch(appLoader(isLoading))
+    apis.getApiCall(endpoints.client.clientSchedule, "", token, (data) => {
+     
+        dispatch(updateSchedule([...data.data.data.data]))
+        dispatch(appLoader(false))
+    },(err)=>{
+        dispatch(appLoader(false))
+        
+    }
+   
+       
+    )
+}
+
+export const getRequestData = (isLoading,isEmpty) => (dispatch, getState) => {
+    const token = getState().auth.token
+   isEmpty && dispatch(updateRequestGig([]))
+dispatch(appLoader(isLoading))
+    apis.getApiCall(endpoints.client.clientRequest, "", token, (data) => {
+
+        dispatch(updateRequestGig([...data.data.data.data]))
+        dispatch(appLoader(false))
+        
+        console.log(JSON.stringify(data.data.data.data))
+    },(err)=>{
+        dispatch(appLoader(false))
+   
+    }
+   
+       
+    )
+}
+
+
+export const getPastData = (isLoading,isEmpty) => (dispatch, getState) => {
+    const token = getState().auth.token
+dispatch(appLoader(isLoading))
+isEmpty && dispatch(updatePastGig([]))
+    apis.getApiCall(endpoints.client.clientPast, "", token, (data) => {
+
+        dispatch(updatePastGig([...data.data.data.data]))
+        dispatch(appLoader(false))
+        console.log(JSON.stringify("Past.data.data.data"))
+        console.log(JSON.stringify(data.data.data.data))
+    },(err)=>{
+        dispatch(appLoader(false))
+        alert(err)
+    }
+   
+       
     )
 }

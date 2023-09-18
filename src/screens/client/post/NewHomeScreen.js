@@ -1,4 +1,5 @@
-import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert } from "react-native";
+import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert, TouchableOpacity } from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useEffect, useCallback, useState, useMemo } from "react";
 import { setCategory } from "../../../redux/reducers/postScreenReducer";
@@ -10,7 +11,7 @@ import constants from "../../../constants/constants";
 import { colors } from '../../../constants/colors'
 import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
-import { fontSize } from "../../../constants/responsive";
+import { fontSize, moderateScale, verticalScale } from "../../../constants/responsive";
 import { updateGigs } from "../../../redux/reducers/clientDataReducer";
 
 export default function HomeScreen({ navigation }) {
@@ -114,11 +115,14 @@ export default function HomeScreen({ navigation }) {
         </Pressable>
     }, [selected])
 
+    function onBellPress(){
+       navigation.navigate("Notification") 
+    }
 
     return (
         <View style={{ flex: 1, paddingHorizontal: 10 }}>
             <View style={{ flexDirection: "row", marginTop: '2%' }}>
-                <View style={{ flexDirection: 'row', width: '100%' }}>
+                <View style={{ flexDirection: 'row', width: '100%',alignItems:"center" }}>
                     <Svg
                         width={24}
                         height={24}
@@ -151,7 +155,11 @@ export default function HomeScreen({ navigation }) {
                             defaultValue: address,
                         }}
                     />
+                    <TouchableOpacity onPress={onBellPress}>
+                  <Image style={{height:verticalScale(20),width:moderateScale(20),marginHorizontal:moderateScale(8)}} resizeMode="contain" source={require('../../../../assets/_ic_bell.png')} />
+                  </TouchableOpacity>
                 </View>
+                
             </View>
             <Text style={{ fontSize: fontSize(18), fontWeight: "bold" }}>
                 Let's Get Started

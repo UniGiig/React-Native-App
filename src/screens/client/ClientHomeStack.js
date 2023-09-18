@@ -21,7 +21,7 @@ export default function ClientHomeStack() {
             {hasGigs ? (
                 <>
                     <Stack.Screen name="Client Home Screen" component={ClientHomeScreen} options={{
-                        headerShown: false
+                        // headerShown: false
                     }} />
                     <Stack.Screen name="Applicants Screen" component={ApplicantsScreen} />
                     <Stack.Screen name="Review Hire" component={ReviewHireScreen} />
