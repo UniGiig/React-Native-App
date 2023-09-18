@@ -1,14 +1,11 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import {
-    View,
     Text,
     Image,
-    TextInput,
     Pressable,
     KeyboardAvoidingView,
     ScrollView,
     StyleSheet,
-    Alert,
 } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
@@ -19,20 +16,27 @@ import {
 } from "../../../redux/reducers/otpDataReducer";
 import OTPSheet from "../../../components/OTPSheet";
 import { endpoints } from "../../../api_services/endpoints";
-import { colors } from "../../../constants/colors";
 import Toast from "react-native-root-toast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { moderateScale, verticalScale } from "../../../constants/responsive";
+import RegexInput from "../../../components/Input";
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
     const [phoneNumber, setPhoneNumber] = useState("");
+    const [isValidNumber, setIsValidNumber] = useState(false);
     const [error, setError] = useState(false);
     const dispatch = useDispatch();
 
     function loginRequest() {
         if (!phoneNumber) {
             Toast.show("Please enter your mobile number", {
+                duration: Toast.durations.LONG,
+            });
+            return;
+        } else if (!isValidNumber) {
+            console.log(phoneNumber);
+            Toast.show("Invalid Phone Number", {
                 duration: Toast.durations.LONG,
             });
             return;
@@ -48,13 +52,14 @@ export default function PhoneNumberScreen({ navigation }) {
                         countryCode: "1",
                         mobileNo: phoneNumber,
                     },
-                    failure: (error) => {
-                        Toast.show(error.split(":")[1].toString(), {
+                    failure: error => {
+                        Toast.show(error, {
                             duration: Toast.durations.LONG,
                         });
+                        // Alert.alert(error)
                         // commonToast.showToast(error.split(":")[1].toString())
                     },
-                    success: (res) => success(res),
+                    success: res => success(res),
                     action: enterPhone(data),
                 })
             );
@@ -73,7 +78,7 @@ export default function PhoneNumberScreen({ navigation }) {
     }
 
     return (
-        <Fragment>
+        <>
             <ScrollView
                 keyboardShouldPersistTaps="handled"
                 style={styles.scrollView}
@@ -88,18 +93,7 @@ export default function PhoneNumberScreen({ navigation }) {
                         source={require("../../../../assets/app_logo_small.png")}
                         style={styles.logoImage}
                     />
-                    <Svg
-                        width={275}
-                        height={24}
-                        viewBox="0 0 275 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={styles.svgImage}
-                    >
-                        {/* ... your SVG code */}
-                    </Svg>
-                    {/* ... your other components */}
-                    <TextInput
+                    <RegexInput
                         style={styles.textInput}
                         keyboardType="phone-pad"
                         placeholder="Enter number here"
@@ -107,8 +101,9 @@ export default function PhoneNumberScreen({ navigation }) {
                         autoComplete="tel"
                         value={phoneNumber}
                         onChangeText={setPhoneNumber}
+                        onValidation={setIsValidNumber}
+                        pattern="[0-9]{6,16}"
                     />
-
                     <Text
                         style={{
                             color: "rgba(0, 0, 0, 0.62)",
@@ -176,7 +171,7 @@ export default function PhoneNumberScreen({ navigation }) {
             {otpScreen && (
                 <OTPSheet navigation={navigation} number={phoneNumber} />
             )}
-        </Fragment>
+        </>
     );
 }
 

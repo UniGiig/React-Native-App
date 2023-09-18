@@ -1,22 +1,38 @@
-import { Text, View, Image, FlatList, TextInput, StyleSheet, Pressable, Alert } from "react-native";
-import React, { useEffect, useState } from 'react';
-import Svg, { Path, G, Circle, Defs } from "react-native-svg"
+import {
+    Text,
+    View,
+    Image,
+    FlatList,
+    TextInput,
+    StyleSheet,
+    Pressable,
+    Alert,
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import Svg, { Path, G, Circle, Defs } from "react-native-svg";
 import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
-import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../../../utils/date";
-import useSelect from './selector'
-import { addGigs, updateGigs, updateGigsIfNecessary } from "../../../../redux/reducers/clientDataReducer";
-import messaging from '@react-native-firebase/messaging';
+import {
+    subtractDateAndFormat,
+    subtractDateAndFormatNoNegative,
+} from "../../../../utils/date";
+import useSelect from "./selector";
+import {
+    addGigs,
+    updateGigs,
+    updateGigsIfNecessary,
+} from "../../../../redux/reducers/clientDataReducer";
+import messaging from "@react-native-firebase/messaging";
 
 export default function ClientHomeScreen({ navigation }) {
-    const [refreshing, setRefreshing] = useState(false)
-    const [page, setPage] = useState(0)
-    const dispatch = useDispatch()
-    const token = useSelector(state => state.auth.token)
-    const requestsData = useState([])
-    const pastData = useState([])
-    const scheduledData = useState([])
+    const [refreshing, setRefreshing] = useState(false);
+    const [page, setPage] = useState(0);
+    const dispatch = useDispatch();
+    const token = useSelector(state => state.auth.token);
+    const requestsData = useState([]);
+    const pastData = useState([]);
+    const scheduledData = useState([]);
     /**
      * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
      */
@@ -30,74 +46,82 @@ export default function ClientHomeScreen({ navigation }) {
             location: item.address,
             posted: new Date(item.createdAt),
             // Simulate 5 day expiry
-            expiry: new Date((new Date(item.createdAt)).getTime() + 1000 * 60 * 60 * 24 * 15),
-        })
+            expiry: new Date(
+                new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
+            ),
+        });
     }
 
-    const data = tmpData.sort((a, b) => b.posted - a.posted)
+    const data = tmpData.filter(item => item.status == "pending").sort((a, b) => b.posted - a.posted);
 
     useEffect(() => {
-        console.log('list');
+        console.log("list");
         console.log(list);
-        const unsubscribe = navigation.addListener('focus', () => {
+        const unsubscribe = navigation.addListener("focus", () => {
             // updateData()
-            console.log('test');
-            requestUserPermission()
+            console.log("test");
+            requestUserPermission();
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
         return unsubscribe;
     }, [navigation]);
 
-
     async function requestUserPermission() {
         const authStatus = await messaging().requestPermission();
         const enabled =
-          authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-          authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-      
+            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
         if (enabled) {
-          console.log('Authorization status:', authStatus);
+            console.log("Authorization status:", authStatus);
         }
-        (async ()=>await messaging().registerDeviceForRemoteMessages())();
+        (async () => await messaging().registerDeviceForRemoteMessages())();
         messaging()
             .getToken()
             .then(fcmToken => {
                 console.log(fcmToken);
                 apis.postApiCall("/user/push", { token: fcmToken }, token);
             });
-      }
-
-      useEffect(() => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-          Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
-        });
-    
-        return unsubscribe;
-      }, []);
-
-
-    const updateData = finish => {
-        const cb = finish || function () { }
-        dispatch(updateGigsIfNecessary);
-        cb()
-    }
-
-    const updatePage = () => {
-        console.log('OK');
-        apis.getApiCallPromise(endpoints.client.myGigsPage(page + 1, 20), '', token, res => {
-            if (res.data.length == 0) {
-                return Alert.alert('out of items')
-            }
-            console.log(res.data);
-            dispatch(addGigs(res.data))
-        })
-        setPage(page + 1)
     }
 
     useEffect(() => {
+        const unsubscribe = messaging().onMessage(async remoteMessage => {
+            Alert.alert(
+                "A new FCM message arrived!",
+                JSON.stringify(remoteMessage)
+            );
+        });
+
+        return unsubscribe;
+    }, []);
+
+    const updateData = finish => {
+        const cb = finish || function () {};
+        dispatch(updateGigsIfNecessary);
+        cb();
+    };
+
+    const updatePage = () => {
+        console.log("OK");
+        apis.getApiCallPromise(
+            endpoints.client.myGigsPage(page + 1, 20),
+            "",
+            token,
+            res => {
+                if (res.data.data.data.length == 0) {
+                    return Alert.alert("out of items");
+                }
+                console.log(res.data.data.data);
+                dispatch(addGigs(res.data.data.data));
+            }
+        );
+        setPage(page + 1);
+    };
+
+    useEffect(() => {
         // updateData()
-    }, [])
+    }, []);
 
     return (
         <>
@@ -119,17 +143,29 @@ export default function ClientHomeScreen({ navigation }) {
                         padding: 5,
                         width: 342,
                         height: 59,
-                        marginLeft: "6.5%"
-
-                    }} placeholder="Search Services" />
-                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "absolute", right: "12%", top: "43%" }}>
+                        marginLeft: "6.5%",
+                    }}
+                    placeholder="Search Services"
+                />
+                <View
+                    style={{
+                        width: 48,
+                        height: 46,
+                        borderRadius: 8,
+                        backgroundColor: "rgba(0, 0, 0, 0.83)",
+                        position: "absolute",
+                        right: "12%",
+                        top: "43%",
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }}
+                >
                     <Svg
                         width={25}
                         height={25}
                         viewBox="0 0 25 25"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{ right: "-25%", top: "21%" }}
                     >
                         <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
                             <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
@@ -139,7 +175,13 @@ export default function ClientHomeScreen({ navigation }) {
                 </View>
             </View>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: "center" }}>
+            <View
+                style={{
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                }}
+            >
                 <Svg
                     width={91}
                     height={1}
@@ -148,7 +190,11 @@ export default function ClientHomeScreen({ navigation }) {
                     xmlns="http://www.w3.org/2000/svg"
                     style={{ marginTop: "5%" }}
                 >
-                    <Path stroke="#000" strokeOpacity={0.17} d="M0 0.5L91 0.5" />
+                    <Path
+                        stroke="#000"
+                        strokeOpacity={0.17}
+                        d="M0 0.5L91 0.5"
+                    />
                 </Svg>
 
                 <Text
@@ -161,8 +207,11 @@ export default function ClientHomeScreen({ navigation }) {
                         lineHeight: 24,
                         letterSpacing: 0.09,
                         paddingHorizontal: 10,
-                        marginTop: "5%"
-                    }}>Your Job Postings</Text>
+                        marginTop: "5%",
+                    }}
+                >
+                    Your Job Postings
+                </Text>
 
                 <Svg
                     width={91}
@@ -172,31 +221,73 @@ export default function ClientHomeScreen({ navigation }) {
                     xmlns="http://www.w3.org/2000/svg"
                     style={{ marginTop: "5%" }}
                 >
-                    <Path stroke="#000" strokeOpacity={0.17} d="M0 0.5L91 0.5" />
+                    <Path
+                        stroke="#000"
+                        strokeOpacity={0.17}
+                        d="M0 0.5L91 0.5"
+                    />
                 </Svg>
             </View>
 
             <FlatList
                 data={data}
-                renderItem={({ item }) => <Job item={item} navigation={navigation} />}
+                renderItem={({ item }) => (
+                    <Job item={item} navigation={navigation} />
+                )}
                 refreshing={refreshing}
                 onRefresh={() => {
-                    setRefreshing(true)
-                    // updateData()
-                    dispatch(updateGigs)
-                    setRefreshing(false)
+                    setRefreshing(true);
+                    dispatch(updateGigs);
+                    setRefreshing(false);
                 }}
                 // persistentScrollbar={true}
                 onEndReached={updatePage}
             />
         </>
-    )
+    );
 }
 
 function Job({ item, navigation }) {
     return (
-        <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: '80%', borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
-            <Text onPress={()=> navigation.navigate("ViewGigClient", {gigId: item._id})} style={{ width: '80%', color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-15%", marginTop: "4.5%" }}>{item.title}</Text>
+        <View
+            style={{
+                ...Platform.select({
+                    ios: {
+                        shadowColor: "#000",
+                        shadowOffset: { width: 0, height: 0 },
+                        shadowOpacity: 0.14,
+                        shadowRadius: 5,
+                    },
+                    android: { elevation: 5 },
+                }),
+                width: "80%",
+                borderRadius: 10,
+                backgroundColor: "#FFF",
+                justifyContent: "center",
+                alignItems: "center",
+                alignSelf: "center",
+                marginTop: "5%",
+            }}
+        >
+            <Text
+                onPress={() =>
+                    navigation.navigate("ViewGigClient", { gigId: item._id })
+                }
+                style={{
+                    width: "80%",
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: 15,
+                    fontStyle: "normal",
+                    fontWeight: 700,
+                    lineHeight: 24,
+                    letterSpacing: -0.09,
+                    marginLeft: "-15%",
+                    marginTop: "4.5%",
+                }}
+            >
+                {item.title}
+            </Text>
             {/* <View>
                 <Svg
                     width={60}
@@ -244,17 +335,21 @@ function Job({ item, navigation }) {
                         fill="#000"
                     />
                 </Svg>
-                <Text style={{
-                    color: "#263238",
-                    fontFamily: "Poppins",
-                    fontSize: 13,
-                    fontStyle: "normal",
-                    fontWeight: 400,
-                    paddingTop: '2%',
-                    letterSpacing: 0.13,
-                    paddingLeft: '10%',
-                    width: '90%'
-                }}>{item.location}</Text>
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        paddingTop: "2%",
+                        letterSpacing: 0.13,
+                        paddingLeft: "10%",
+                        width: "90%",
+                    }}
+                >
+                    {item.location}
+                </Text>
             </View>
             <View style={styles.iconLabelGroup}>
                 <Svg
@@ -269,10 +364,59 @@ function Job({ item, navigation }) {
                         fill="#000"
                     />
                 </Svg>
-                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.13, paddingLeft: '10%' }}>{subtractDateAndFormatNoNegative(item.expiry, new Date()) ? "Expires in " + subtractDateAndFormatNoNegative(item.expiry, new Date()) : "Expired"}</Text>
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        paddingLeft: "10%",
+                    }}
+                >
+                    {subtractDateAndFormatNoNegative(item.expiry, new Date())
+                        ? "Expires in " +
+                          subtractDateAndFormatNoNegative(
+                              item.expiry,
+                              new Date()
+                          )
+                        : "Expired"}
+                </Text>
             </View>
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 11, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.11, alignSelf: 'flex-end', paddingRight: '2%' }}>Posted {subtractDateAndFormat(new Date(), item.posted)} ago</Text>
-            <Pressable onPress={() => navigation.navigate("Applicants Screen", { gigId: item._id, gigTitle: item.title })} style={{ width: '100%', paddingVertical: '2%', borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(237.5,64.5,49,1)", flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+            <Text
+                style={{
+                    color: "#263238",
+                    fontFamily: "Poppins",
+                    fontSize: 11,
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: 34,
+                    letterSpacing: 0.11,
+                    alignSelf: "flex-end",
+                    paddingRight: "2%",
+                }}
+            >
+                Posted {subtractDateAndFormat(new Date(), item.posted)} ago
+            </Text>
+            <Pressable
+                onPress={() =>
+                    navigation.navigate("Applicants Screen", {
+                        gigId: item._id,
+                        gigTitle: item.title,
+                    })
+                }
+                style={{
+                    width: "100%",
+                    paddingVertical: "2%",
+                    borderRadius: (0, 0, 10, 10),
+                    backgroundColor: "rgba(237.5,64.5,49,1)",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                }}
+            >
                 <Svg
                     width={31}
                     height={31}
@@ -285,17 +429,29 @@ function Job({ item, navigation }) {
                         <Path d="M15.595 17.48a8.345 8.345 0 00-6.123 2.325l-.215.242v5.45a1.352 1.352 0 001.378 1.327h9.894a1.353 1.353 0 001.378-1.327v-5.433l-.207-.259a8.249 8.249 0 00-6.105-2.325z" />
                     </G>
                 </Svg>
-                <Text style={{ color: "#FFF", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 400, lineHeight: 34, letterSpacing: 0.15 }} >View Applicants ({item.appliedUsers})</Text>
+                <Text
+                    style={{
+                        color: "#FFF",
+                        fontFamily: "Poppins",
+                        fontSize: 15,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 34,
+                        letterSpacing: 0.15,
+                    }}
+                >
+                    View Applicants ({item.appliedUsers})
+                </Text>
             </Pressable>
         </View>
-    )
+    );
 }
 
 const styles = StyleSheet.create({
     iconLabelGroup: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        alignSelf: 'flex-start',
-        paddingLeft: '5%'
-    }
-})
+        flexDirection: "row",
+        alignItems: "center",
+        alignSelf: "flex-start",
+        paddingLeft: "5%",
+    },
+});

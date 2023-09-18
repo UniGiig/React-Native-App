@@ -34,6 +34,9 @@ export const endpoints = {
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire",
         applicantInfo: (/** @type {string} */ gigId, /** @type {string} */ studentId) => `/studentGig/applicant?gigId=${gigId}&studentId=${studentId}`,
+        clientSchedule:"/gig/scheduled",
+        clientRequest:"/gig/requests",
+        clientPast:"/gig/past",
     },
     auth: {
         student: {
@@ -46,6 +49,7 @@ export const endpoints = {
         uploadProfilePic: '/user/profilePic',
         profileInfo: '/user/profileInfo',
         updateProfileData: '/user/profile',
+        notification:"/notification/list",
     }
 }
 

@@ -37,7 +37,7 @@ export default function ProfileScreen({ route: { params: { userId } }}) {
 
     useEffect(() => {
         boringApiPostRequest({
-            endPoint: endpoints.shared.profileInfo + '?userId=' + userId,
+            endPoint: endpoints.shared.profileInfo + "?userId=" + userId,
             data: {},
             token,
             success: data => {
@@ -47,18 +47,21 @@ export default function ProfileScreen({ route: { params: { userId } }}) {
                     ...data,
                     name: data.firstName + " " + data.lastName,
                     stars: data.averageRating,
-                    description: data.aboutYourSelf
-                })
+                    description: data.aboutYourSelf,
+                });
+            },
+        });
+        apis.getApiCall(
+            endpoints.student.ratings.getAll,
+            userId,
+            token,
+            data => {
+                console.log(2);
+                console.log(data.data);
+                setRatings(data.data.data.data);
             }
-        })
-        apis.getApiCall(endpoints.student.ratings.getAll, userId, token, (data) => {
-            console.log(2);
-            console.log(data.data);
-            setRatings(data.data.map(item => ({
-                ...item
-            })))
-        })
-    }, [token])
+        );
+    }, [token]);
 
     return (
         <>
@@ -112,11 +115,12 @@ function Profile({ data: contents }) {
             <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.096, marginLeft: "4%", marginTop: "4%" }}>{contents.description}</Text>
 
             <View style={{ flexDirection: 'row' }}>
-                <Image
+                {Array(Number(contents.rating)).fill(0).map(_ => <Image
                     source={require('../../../assets/Vector.png')}
                     style={{ width: 15, height: 14, marginLeft: '4%', marginTop: '2%' }}
-                />
-                <Image
+                />)}
+                
+                {/* <Image
                     source={require('../../../assets/Vector.png')}
                     style={{ width: 15, height: 14, marginLeft: '2%', marginTop: '2%' }}
                 />
@@ -131,14 +135,14 @@ function Profile({ data: contents }) {
                 <Image
                     source={require('../../../assets/Vector.png')}
                     style={{ width: 15, height: 14, marginLeft: '2%', marginTop: '2%' }}
-                />
+                /> */}
             </View>
 
             <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.084, marginLeft: "37%", marginTop: "-5.75%" }}>{contents.stars}</Text>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.078, marginTop: "-7%", marginLeft: "47%" }}>|   {contents.date}</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.078, marginTop: "-7%", marginLeft: "47%" }}>|   {new Date(contents.createdAt).toLocaleString()}</Text>
 
-            <Text style={{ width: 319, height: 72, color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginLeft: "4.5%", marginTop: "1%" }}>{contents.details}</Text>
+            <Text style={{ width: 319, height: 72, color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginLeft: "4.5%", marginTop: "1%" }}>{contents.review}</Text>
 
         </View>
     )

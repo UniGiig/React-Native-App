@@ -102,7 +102,6 @@ export default function InboxScreen({ navigation }) {
                 <TextInput
                     style={{
                         flex: 1,
-
                         display: "flex",
                         fontSize: fontSize(13),
                         fontStyle: "normal",

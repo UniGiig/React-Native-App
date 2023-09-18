@@ -477,7 +477,7 @@ function GigsPast({ data: contents, navigation }) {
             </View>
 
             <View style={{ width: '100%', paddingVertical: 10, borderRadius: (0, 0, 10, 10), backgroundColor: "rgba(0,0,0,0.79)", marginTop: '2%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
-                <Pressable onPress={(e) => navigation.navigate("Inbox Stack", chat(contents._id, contents.userId._id, contents.title, contents.userId.firstName).data)} style={styles.bottom_item_group}>
+                <Pressable onPress={(e) => navigation.navigate("Chat Screen", chat(contents._id, contents.userId._id, contents.title, contents.userId.firstName, false).data)} style={styles.bottom_item_group}>
                     <Svg
                         width={31}
                         height={31}

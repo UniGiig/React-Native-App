@@ -1,7 +1,7 @@
 // /@ts-check
 import { useState, useCallback, useEffect } from "react";
 import Svg, { G, Path, Defs, ClipPath } from "react-native-svg";
-import { View, Image, Text, Platform } from "react-native";
+import { View, Image, Text, Platform, Pressable } from "react-native";
 import TouchableOpacity from "../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
 import {
@@ -70,14 +70,15 @@ export default function ChatScreen({ navigation, route }) {
         const student = userNames?.find((user) => user._id == studentId)
         userName = student?.firstName + " " + student?.lastName;
         gigTitle = gigTitleClient;
-        opposingPicture = student?.profilePicture;
+        opposingPicture = student?.profilePicture ? {uri: student?.profilePicture} : constants.defaultProfilePic;
     } else {
         opposingId = client_id = route.params.cleint_id;
         studentId = currentUserId;
         userName = route?.params?.name;
         gigTitle = route?.params?.title;
-        opposingPicture = route?.params?.profilePicture;
+        opposingPicture = route?.params?.profilePicture ? {uri: route?.params?.profilePicture} : constants.defaultProfilePic;
     }
+    // console.log('opposingPicture', opposingPicture);
     // This is the id of the thread
     const theadID = client_id + '_' + studentId || client_id + '_' + gigId + '_' + studentId;
 
@@ -138,6 +139,16 @@ export default function ChatScreen({ navigation, route }) {
                 console.log(chats)
                 setMessages(messages => [...snapMessages, ...messages]);
             });
+    }
+
+    function viewProfile() {
+        if (authData.isClient) {
+            navigation.navigate("View Profile", { userId: studentId });
+        }
+    }
+
+    function viewGig() {
+        // navigation.navigate("View Job", gigId);
     }
 
     useEffect(() => {
@@ -316,38 +327,44 @@ export default function ChatScreen({ navigation, route }) {
                     alignItems: "center",
                 }}
             >
-                <Image
-                    source={{ uri: opposingPicture }}
-                    style={{
-                        width: moderateScale(40),
-                        height: moderateScale(40),
-                        borderRadius: moderateScale(40) / 2,
-                        borderWidth: 1,
-                        borderColor: "#EC3229",
-                        marginLeft: moderateScale(20),
-                    }}
-                />
+                <Pressable onPress={viewProfile}>
+                    <Image
+                        source={opposingPicture}
+                        style={{
+                            width: moderateScale(40),
+                            height: moderateScale(40),
+                            borderRadius: moderateScale(40) / 2,
+                            borderWidth: 1,
+                            borderColor: "#EC3229",
+                            marginLeft: moderateScale(20),
+                        }}
+                    />
+                </Pressable>
                 <View style={{ marginLeft: 20 }}>
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "PoppinsRegular",
-                            fontSize: 19,
-                            fontWeight: "500",
-                        }}
-                    >
-                        {userName}
-                    </Text>
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "PoppinsRegular",
-                            fontSize: 15,
-                            fontWeight: "500",
-                        }}
-                    >
-                        {gigTitle}
-                    </Text>
+                    <Pressable onPress={viewProfile}>
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontFamily: "PoppinsRegular",
+                                fontSize: 19,
+                                fontWeight: "500",
+                            }}
+                        >
+                            {userName}
+                        </Text>
+                    </Pressable>
+                    <Pressable onPress={viewGig}>
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontFamily: "PoppinsRegular",
+                                fontSize: 15,
+                                fontWeight: "500",
+                            }}
+                        >
+                            {gigTitle}
+                        </Text>
+                    </Pressable>
                     <View
                         style={{
                             flexDirection: "row",

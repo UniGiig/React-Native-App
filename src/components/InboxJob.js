@@ -6,6 +6,7 @@ import {
     verticalScale,
     wp,
 } from "../constants/responsive";
+import constants from "../constants/constants";
 
 export default function Job({ data, navigation, userId, isClient }) {
     function navigateChat() {
@@ -24,35 +25,36 @@ export default function Job({ data, navigation, userId, isClient }) {
     function viewProfile() {
         isClient && navigation.navigate(
             "View Profile",
-            data[isClient ? data.userId : data.client_id].id
+            {userId: data.userId}
         );
     }
 
     return (
         <Pressable style={styles.container} onPress={navigateChat}>
-            <Pressable onPress={viewProfile}>
-                <Image
-                    source={{
-                        uri: data[isClient ? data.userId : data.client_id]
-                            .profilePicture,
-                    }}
-                    style={styles.profileImage}
-                />
-            </Pressable>
+            <Image
+                source={
+                    data?.[isClient ? data.userId : data.client_id]
+                        ?.profilePicture
+                        ? {
+                              uri: data[isClient ? data.userId : data.client_id]
+                                  .profilePicture,
+                          }
+                        : constants.defaultProfilePic
+                }
+                style={styles.profileImage}
+            />
 
-            <View>
-                <Pressable onPress={viewProfile}>
-                    <Text numberOfLines={2} style={styles.nameText}>
-                        {data[isClient ? data.userId : data.client_id].name}
-                    </Text>
-                </Pressable>
+            <View style={{paddingLeft: '2%'}}>
+                <Text numberOfLines={2} style={styles.nameText}>
+                    {data[isClient ? data.userId : data.client_id].name}
+                </Text>
 
-                <Pressable
+                <View
                     onPress={() => navigation.navigate("View Job", data.gigId)}
                     style={{ alignSelf: "flex-start" }}
                 >
                     <Text style={styles.titleText}>{data.title}</Text>
-                </Pressable>
+                </View>
 
                 <Text numberOfLines={2} style={styles.descriptionText}>
                     {data.lastMessage}
