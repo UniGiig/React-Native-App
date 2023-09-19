@@ -33,7 +33,6 @@ export const endpoints = {
         rate: "/review/submit",
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire",
-        notification:"/notification/list",
         clientSchedule:"/gig/scheduled",
         clientRequest:"/gig/requests",
         clientPast:"/gig/past",
@@ -51,6 +50,7 @@ export const endpoints = {
         profileInfo: '/user/profileInfo',
         updateProfileData: '/user/profile',
         notification:"/notification/list",
+        pushNotification:"/push/add",
     }
 }
 

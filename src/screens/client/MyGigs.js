@@ -84,7 +84,7 @@ export default function MyGigs({ navigation, route }) {
         } else if (selectedFilter === 'Pending') {
             return pendingData.length
         } else {
-            return pastGig.length
+            return pastFilter.length
         } 
     },[scheduleData,pendingData,pastFilter])
 
