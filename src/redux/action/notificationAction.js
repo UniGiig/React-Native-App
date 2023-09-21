@@ -1,3 +1,4 @@
+// @ts-check
 import Toast from "react-native-root-toast";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";

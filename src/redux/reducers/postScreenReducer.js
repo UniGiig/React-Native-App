@@ -1,13 +1,15 @@
+// @ts-check
 import { createSlice } from "@reduxjs/toolkit"
 
 const initialState = {
     title: "",
     description: "",
-    dateTimeFlexible: "",
+    dateTimeFlexible: false,
     startDate: "",
     endDate: "",
     recurring: "",
     price: 0,
+    address: "",
     priceNegotiable: false,
     showNumber: false,
     showAddress: false,

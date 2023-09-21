@@ -181,6 +181,7 @@ export default function LoginScreen({ routes, navigation }) {
                                 fontStyle: "normal",
                                 fontWeight: 400,
                                 paddingLeft: 10,
+                                maxWidth: '95%'
                             }}
                         >
                             {error}

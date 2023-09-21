@@ -9,7 +9,7 @@ import {
     Alert,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import Svg, { Path, G, Circle, Defs } from "react-native-svg";
+import Svg, { Path, G } from "react-native-svg";
 import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
@@ -24,18 +24,16 @@ import {
     updateGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
 import messaging from "@react-native-firebase/messaging";
-import constants from "../../../../constants/constants";
-import { moderateScale } from "../../../../constants/responsive";
 import { Ionicons } from "@expo/vector-icons";
+import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 
 export default function ClientHomeScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false);
     const [page, setPage] = useState(0);
     const dispatch = useDispatch();
     const token = useSelector(state => state.auth.token);
-    const requestsData = useState([]);
-    const pastData = useState([]);
-    const scheduledData = useState([]);
+    const name = useSelector(state => state.auth.profileInfo.firstName + " " + state.auth.profileInfo.lastName);
+
     /**
      * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
      */
@@ -55,7 +53,7 @@ export default function ClientHomeScreen({ navigation }) {
         });
     }
 
-    const data = tmpData.filter(item => item.status == "pending").sort((a, b) => b.posted - a.posted);
+    const data = tmpData.sort((a, b) => b.posted - a.posted);
 
     // useEffect(() => {
     //     console.log("list");
@@ -68,15 +66,20 @@ export default function ClientHomeScreen({ navigation }) {
     //     return unsubscribe;
     // }, [navigation]);
 
+    useEffect(() => {dispatch(updateProfileInfoIfNessacary)})
+
     async function requestUserPermission() {
         const authStatus = await messaging().requestPermission();
         const enabled =
             authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
             authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-        if (enabled) {
-            console.log("Authorization status:", authStatus);
+        if (!enabled) {
+            return
         }
+        console.log("Authorization status:", authStatus);
+
+        console.log(messaging().isDeviceRegisteredForRemoteMessages);
         if (!messaging().isDeviceRegisteredForRemoteMessages) {
             (async () => await messaging().registerDeviceForRemoteMessages())();
         }
@@ -84,7 +87,7 @@ export default function ClientHomeScreen({ navigation }) {
             .getToken()
             .then(fcmToken => {
                 console.log(fcmToken);
-                apis.postApiCall("/user/push/add", { pushToken: fcmToken }, token, () => {}, () => {});
+                apis.postApiCall("/user/push/add", { pushKey: fcmToken }, token, () => {}, () => {});
             });
     }
 
@@ -178,12 +181,20 @@ export default function ClientHomeScreen({ navigation }) {
                                 fontWeight: "800",
                             }}
                         >
-                            William Jones
+                            {name}
                         </Text>
                     </View>
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
-                        <Pressable style={{}}>
-                        <Ionicons name="md-notifications" size={26} color="black" />
+                    <View
+                        style={{ flexDirection: "row", alignItems: "center" }}
+                    >
+                        <Pressable
+                            onPress={() => navigation.navigate("Notification")}
+                        >
+                            <Ionicons
+                                name="md-notifications"
+                                size={26}
+                                color="black"
+                            />
                         </Pressable>
                         {/* <Image
                             source={constants.defaultProfilePic}

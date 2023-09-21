@@ -1,7 +1,5 @@
 import React from 'react'
 import { Image, View, Text, TouchableOpacity } from 'react-native'
-
-import { fontSize, moderateScale, verticalScale } from '../../../../constants/responsive'
 import moment from 'moment'
 import styles from './styles'
 

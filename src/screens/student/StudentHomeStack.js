@@ -11,16 +11,32 @@ const Stack = createNativeStackNavigator()
 export default function StudentHomeStack() {
     return (
         <Stack.Navigator>
-            <Stack.Screen name="Home" component={StudentHomeScreen}  options={{ headerShown: true ,title: "Setup Profile" }} />
-            <Stack.Screen name='Notification' component={Notification}   options={{ headerShown: false }} />
-            <Stack.Screen name="Set Up 1" component={SetupScreen} options={{
-                title: "Setup Profile"
-            }}/>
+            <Stack.Screen
+                name="Home"
+                component={StudentHomeScreen}
+                options={{ headerShown: true }}
+            />
+            <Stack.Screen
+                name="Notification"
+                component={Notification}
+                options={{ headerShown: false }}
+            />
+            <Stack.Screen
+                name="Set Up 1"
+                component={SetupScreen}
+                options={{
+                    title: "Setup Profile",
+                }}
+            />
             <Stack.Screen name="Set Up 2" component={Setup2Screen} />
             <Stack.Screen name="Apply" component={ApplyScreen} />
-            <Stack.Screen name="ViewGigStudent" component={ViewGigStudent} options={{
-                title: "View Job"
-            }} />
+            <Stack.Screen
+                name="ViewGigStudent"
+                component={ViewGigStudent}
+                options={{
+                    title: "View Job",
+                }}
+            />
         </Stack.Navigator>
-    )
+    );
 }

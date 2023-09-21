@@ -11,7 +11,7 @@ const initialState = {
     isClient: null,
     status: "inactive",
     hasGigs: false,
-    isLoading:false,
+    isLoading: false,
     /**
      * @typedef {Object} ProfileInfo
      * @property {string} firstName

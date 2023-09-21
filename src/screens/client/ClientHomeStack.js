@@ -27,7 +27,9 @@ export default function ClientHomeStack() {
                     <Stack.Screen name="Review Hire" component={ReviewHireScreen} />
                     <Stack.Screen name="Chat Screen" component={ChatScreen} />
                     <Stack.Screen name="Profile Screen" component={ProfileScreen} />
-                    <Stack.Screen name="ViewGigClient" component={ViewGigClient} />
+                    <Stack.Screen name="ViewGigClient" component={ViewGigClient} options={{
+                        title: "View Gig"
+                    }} />
                 </>
             ) : (
                 <Stack.Screen name='Post Screens' component={ClientPostStack} />

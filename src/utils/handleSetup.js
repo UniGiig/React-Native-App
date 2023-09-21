@@ -1,27 +1,37 @@
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
 import constants from "../constants/constants";
-import { updateStatus } from "../redux/reducers/authReducer";
+import { updateProfileInfo, updateStatus } from "../redux/reducers/authReducer";
 import firestore from "@react-native-firebase/firestore";
 
 export function validateUserSetup(nav, navigation, authData, dispatch) {
-    if (authData.status !== "active") {
-        apis.getApiCall(
-            endpoints.userSetup,
-            "",
-            authData.token,
-            (data) => {
-                // I just love data!
-                if (data.data.data === true) {
-                    dispatch(updateStatus("active"));
-                    return navigation.navigate(nav.route, nav.data);
-                } else {
-                    dispatch(updateStatus("inactive"));
-                    navigation.navigate("Set Up 1", nav);
-                }
-            },
-            () => {}
-        );
+    // if (authData.status !== "active") {
+    dispatch(updateProfileInfo)
+    console.log(authData.profileInfo);
+    if (!(authData.profileInfo?.firstName && authData.profileInfo?.lastName && authData.profileInfo?.mobileNo && authData.profileInfo?.isMobileVerified)) {
+
+        if (authData.profileInfo?.isMobileVerified && authData.profileInfo?.mobileNo) {
+            navigation.navigate("Set Up 2", nav);
+        } else {
+            navigation.navigate("Set Up 1", nav);
+        }
+
+        // apis.getApiCall(
+        //     endpoints.userSetup,
+        //     "",
+        //     authData.token,
+        //     (data) => {
+        //         // I just love data!
+        //         if (data.data.data === true) {
+        //             dispatch(updateStatus("active"));
+        //             return navigation.navigate(nav.route, nav.data);
+        //         } else {
+        //             dispatch(updateStatus("inactive"));
+        //             navigation.navigate("Set Up 1", nav);
+        //         }
+        //     },
+        //     () => {}
+        // );
     } else {
         navigation.navigate(nav.route, nav.data);
     }
@@ -121,8 +131,13 @@ export const createChatThreadIfNessacary = async (
 };
 
 export const createChatThreadIfNessacaryThunk =
-    (gigId, opposingId, opposingData, useGlobal=false) => (_, getState) => {
-        const { auth, clientData: clientGigData, studentData: {items: studentGigData} } = getState();
+    (gigId, opposingId, opposingData, useGlobal = false) =>
+    (_, getState) => {
+        const {
+            auth,
+            clientData: clientGigData,
+            studentData: { items: studentGigData },
+        } = getState();
         const { isClient, tokenData } = auth;
         const { _id: userId } = tokenData;
 
@@ -148,11 +163,17 @@ export const createChatThreadIfNessacaryThunk =
             // throw "not implemented";
         }
 
-        return createChatThreadIfNessacary(gigId, studentId, clientId, {
-            title: gigTitle,
-            clientData,
-            studentData,
-        }, {isClient, useGlobal});
+        return createChatThreadIfNessacary(
+            gigId,
+            studentId,
+            clientId,
+            {
+                title: gigTitle,
+                clientData,
+                studentData,
+            },
+            { isClient, useGlobal }
+        );
     };
 
 export const apply = (gigId) => ({
