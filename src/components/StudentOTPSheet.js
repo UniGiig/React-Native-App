@@ -67,7 +67,7 @@ function OTPSheet({ number, navigation }) {
                         <View style={{ flexDirection: "row", paddingTop: 30 }}>
                             <OtpInputs handleChange={setOtp} bottomSheet={sheetRef} numberOfInputs={6} style={{ flexDirection: "row" }} inputStyles={{ textAlign: "center", width: 46, height: 49, borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.28)", marginRight: 7 }} />
                         </View>
-                        <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: 500, lineHeight: 27, textDecorationLine: "underline", paddingTop: 30, paddingBottom: 30 }}>Resend Code</Text>
+                        <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingTop: 30, paddingBottom: 30 }}>Resend Code</Text>
                         {error && <Text>{error}</Text>}
                         <TouchableOpacity onPress={submitOTP}>
                             <LinearGradient colors={["#F26647", "#E91B1B"]} style={{ borderRadius: 11, width: 319, height: 58.748, justifyContent: "center", alignItems: "center" }} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>

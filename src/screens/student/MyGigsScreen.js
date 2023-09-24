@@ -7,7 +7,7 @@ import {
     Image,
     FlatList,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
 import { chat, validateUserSetup } from "../../utils/handleSetup";
@@ -16,50 +16,64 @@ import firestore from "@react-native-firebase/firestore";
 import {
     updateGigs,
     updateGigsIfNecessary,
+    updatePastGigs,
+    updatePastGigsIfNecessary,
+    updatePendingGigs,
+    updatePendingGigsIfNecessary,
+    updateScheduledGigs,
+    updateScheduledGigsIfNecessary,
 } from "../../redux/reducers/studentDataReducer";
 import { subtractDateAndFormat } from "../../utils/date";
 import { fontSize } from "../../constants/responsive";
 
 export default function MyGigs({ navigation }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
-    const reduxGigs = useSelector(state => state.studentData.items);
+    const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
+    const pendingGigs = useSelector(state => state.studentData.pendingGigs);
+    const pastGigs = useSelector(state => state.studentData.pastGigs);
 
     const [refreshing, setRefreshing] = useState(false);
     const dispatch = useDispatch();
 
     useEffect(() => {
+        onSchedulePress()
         dispatch(updateGigsIfNecessary);
     }, []);
 
-    const contents = [
-        {
-            name: "Miekie K.",
-            profilePic: require("../../../assets/Ellipse11126.png"),
-            description: "Help me to do some presentations ready.",
-            price: 45,
-            duration: "03 Hours",
-            date: new Date(),
-            time: "09:00 AM PDT",
-            address: "45 street XYZ, London",
-            status: "scheduled",
-        },
-        {
-            name: "William H.",
-            profilePic: 30,
-            description: "Need a yoga expert for me to do yoga.",
-            price: 37,
-            duration: "04 Hours",
-            date: new Date(),
-            time: "08:30 AM PDT",
-            address: "45 street XYZ, London",
-            status: "past",
-        },
-    ];
+    const data = useMemo(() => {
+        if (selectedFilter === "Scheduled") {
+            return scheduledGigs;
+        } else if (selectedFilter === "Pending") {
+            return pendingGigs;
+        } else {
+            return pastGigs;
+        }
+    }, [selectedFilter, scheduledGigs, pendingGigs, pastGigs]);
 
-    const data = Object.values(reduxGigs);
-    const filteredData = data.filter(
-        item => item.status === selectedFilter.toLowerCase()
-    );
+    const onSchedulePress = () => {
+        setSelectedFilter("Scheduled");
+        dispatch(updateScheduledGigsIfNecessary)
+    }
+
+    const onPendingPress = () => {
+        setSelectedFilter("Pending");
+        dispatch(updatePendingGigsIfNecessary)
+    }
+
+    const onPastPress = () => {
+        setSelectedFilter("Past");
+        dispatch(updatePastGigsIfNecessary)
+    }
+
+    const onRefresh = () => {
+        if (selectedFilter === "Scheduled") {
+            dispatch(updateScheduledGigs)
+        } else if (selectedFilter === "Pending") {
+            dispatch(updatePendingGigs)
+        } else {
+            dispatch(updatePastGigs)
+        }
+    }
 
     return (
         <>
@@ -90,7 +104,7 @@ export default function MyGigs({ navigation }) {
                     }}
                 >
                     <Pressable
-                        onPress={() => setSelectedFilter("Scheduled")}
+                        onPress={onSchedulePress}
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Scheduled"
@@ -111,7 +125,7 @@ export default function MyGigs({ navigation }) {
                     </Pressable>
 
                     <Pressable
-                        onPress={() => setSelectedFilter("Pending")}
+                        onPress={onPendingPress}
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Pending"
@@ -132,7 +146,7 @@ export default function MyGigs({ navigation }) {
                     </Pressable>
 
                     <Pressable
-                        onPress={() => setSelectedFilter("Past")}
+                        onPress={onPastPress}
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Past"
@@ -172,25 +186,7 @@ export default function MyGigs({ navigation }) {
             </Text>
 
             <FlatList
-                data={data} // filteredData
-                // renderItem={({ item, index }) => {
-                //     if (selectedFilter === "Scheduled") {
-                //         return (
-                //             <GigsScheduled
-                //                 data={item}
-                //                 navigation={navigation}
-                //             />
-                //         );
-                //     } else {
-                //         return (
-                //             <GigsApplied
-                //                 data={item}
-                //                 navigation={navigation}
-                //                 isPast={selectedFilter === "Past"}
-                //             />
-                //         );
-                //     }
-                // }}
+                data={data}
                 renderItem={({ item }) => (
                     <GigsContainer
                         data={item}
@@ -202,7 +198,7 @@ export default function MyGigs({ navigation }) {
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true);
-                    dispatch(updateGigs);
+                    onRefresh()
                     setRefreshing(false);
                 }}
             />

@@ -11,16 +11,31 @@ export default function ClientPostStack() {
 
     return (
         <Stack.Navigator initialRouteName="Home">
-            <Stack.Screen name='Home' component={ClientHomeScreen} options={{
-                title: ''
-            }} />
-             <Stack.Screen name='Notification' component={Notification}   options={{ headerShown: false }} />
-            
-            <Stack.Screen name='Post Screen' component={PostScreen} options={{
-                title: "Post a Gig"
-            }} />
-            <Stack.Screen name='Review Post' component={ReviewPostScreen} />
-            <Stack.Screen name='Applicants Screen' component={ApplicantsScreen} />
+            <Stack.Screen
+                name="Home"
+                component={ClientHomeScreen}
+                options={{
+                    title: "",
+                }}
+            />
+            <Stack.Screen
+                name="Notification"
+                component={Notification}
+                options={{ headerShown: false }}
+            />
+
+            <Stack.Screen
+                name="Post Screen"
+                component={PostScreen}
+                options={{
+                    title: "Post a Gig",
+                }}
+            />
+            <Stack.Screen name="Review Post" component={ReviewPostScreen} />
+            <Stack.Screen
+                name="Applicants Screen"
+                component={ApplicantsScreen}
+            />
         </Stack.Navigator>
-    )
+    );
 }

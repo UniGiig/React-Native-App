@@ -63,8 +63,9 @@ export default function Job({ data, navigation, userId, isClient }) {
                 {!isClient && (
                     <TouchableOpacity
                         style={styles.applyButton}
-                        onPress={() =>
+                        onPress={() =>{
                             navigation.navigate("Apply Screen", data.gigId)
+                            console.log(data.gigId);}
                         }
                     >
                         <Text style={styles.applyText}>Apply</Text>
@@ -82,11 +83,10 @@ const styles = StyleSheet.create({
             width: 0,
             height: 2,
         },
-
         shadowOpacity: 0.25,
         shadowRadius: 3.84,
         elevation: 5,
-        width: wp(70),
+        width: wp(80),
         alignSelf: "stretch",
         borderRadius: 10,
         marginHorizontal: moderateScale(10),
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: fontSize(14),
         fontStyle: "normal",
-        fontWeight: 700,
+        fontWeight: '700',
         marginTop: verticalScale(10),
     },
     durationText: {
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
         fontFamily: "Sk-Modernist",
         fontSize: 12,
         fontStyle: "normal",
-        fontWeight: 700,
+        fontWeight: '700',
         marginLeft: "70%",
     },
     titleText: {
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: 11,
         fontStyle: "normal",
-        fontWeight: 400,
+        fontWeight: '400',
         lineHeight: 16.5,
     },
     applyButton: {

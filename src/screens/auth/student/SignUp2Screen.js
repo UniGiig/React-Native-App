@@ -42,10 +42,10 @@ export default function StudentSignUp2({ navigation, route }) {
                 />
                 <View style={{ alignSelf: "center", flexDirection: "row", marginTop: '2%', justifyContent: 'space-between', width: '68%' }}>
                     <Pressable onPress={(e) => alert("Terms & Conditions")}>
-                        <Text style={{ color: "#000", fontFamily: "PoppinsBold", fontSize: 13, fontStyle: "normal", fontWeight: 500, textDecorationLine: "underline" }}>Terms & Conditions</Text>
+                        <Text style={{ color: "#000", fontFamily: "PoppinsBold", fontSize: 13, fontStyle: "normal", fontWeight: '500', textDecorationLine: "underline" }}>Terms & Conditions</Text>
                     </Pressable>
                     <Pressable onPress={(e) => alert("Privacy Policy")}>
-                        <Text style={{ color: "#000", fontFamily: "PoppinsBold", fontSize: 13, fontStyle: "normal", fontWeight: 500, textDecorationLine: "underline" }}>Privacy Policy</Text>
+                        <Text style={{ color: "#000", fontFamily: "PoppinsBold", fontSize: 13, fontStyle: "normal", fontWeight: '500', textDecorationLine: "underline" }}>Privacy Policy</Text>
                     </Pressable>
                 </View>
                 <TouchableOpacity onPress={handleStudentSignUp} style={{
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
         fontFamily: "PoppinsBold",
         fontSize: 20,
         fontStyle: "normal",
-        fontWeight: 600,
+        fontWeight: '600',
         lineHeight: 34,
         letterSpacing: 0.25,
         textAlign: 'center',

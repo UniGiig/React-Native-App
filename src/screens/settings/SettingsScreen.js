@@ -12,7 +12,7 @@ import {
     ScrollView,
     StyleSheet,
 } from "react-native";
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import React from "react";
 import {
     Ionicons,
@@ -47,13 +47,15 @@ export default function SettingsScreen({ navigation }) {
     );
 
     const reduxProfilePic = useSelector(
-        (state) => state.auth.profileInfo?.profilePicture
+        state => state.auth.profileInfo?.profilePicture
     );
-    const image = reduxProfilePic
-        ? { uri: reduxProfilePic }
-        : constants.defaultProfilePic;
     const [tmpState, setTmpState] = useState(0);
     const dispatch = useDispatch();
+    const dateRef = useRef(new Date());
+    const image = reduxProfilePic
+        ? { uri: reduxProfilePic + "?" + dateRef.current.getTime() }
+        : require("../../../assets/white_user.png");
+
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -91,7 +93,10 @@ export default function SettingsScreen({ navigation }) {
                     profilePicURL: response.body.postResponse.location,
                 },
                 action: updateProfileInfo,
-                success: () => setTmpState(tmpState + 1),
+                success: () => {
+                    setTmpState(tmpState + 1);
+                    dateRef.current = new Date();
+                },
                 overrideFunc: true,
             })
         );
@@ -199,12 +204,23 @@ export default function SettingsScreen({ navigation }) {
                         key={tmpState}
                         style={{
                             alignSelf: "center",
-                            marginTop: "10%%",
+                            marginTop: "10%",
                             width: moderateScale(100),
                             height: moderateScale(100),
                             borderRadius: moderateScale(100) / 2,
                         }}
                         source={image}
+                    />
+                    <Image
+                        style={{
+                            position: "relative",
+                            alignSelf: "center",
+                            bottom: 40,
+                            right: -45,
+                            width: moderateScale(40),
+                            height: moderateScale(40),
+                        }}
+                        source={require("../../../assets/flat-color-icons_plus.png")}
                     />
                 </Pressable>
                 <Text style={styles.userNameTextStyle}>{name} </Text>

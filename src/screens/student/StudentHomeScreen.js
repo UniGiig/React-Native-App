@@ -51,7 +51,7 @@ export default function HomeScreen({ navigation, route }) {
         ...item,
         date: new Date(item.dateTime),
         duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
-    })).reverse()
+    }))
     const [refreshing, setRefreshing] = useState(false)
 
     const [location, setLocation] = useState(null);

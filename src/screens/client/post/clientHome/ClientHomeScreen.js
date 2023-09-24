@@ -44,8 +44,6 @@ export default function ClientHomeScreen({ navigation }) {
     for (const item of Object.values(list)) {
         tmpData.push({
             ...item,
-            location: item.address,
-            posted: new Date(item.createdAt),
             // Simulate 5 day expiry
             expiry: new Date(
                 new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
@@ -53,7 +51,7 @@ export default function ClientHomeScreen({ navigation }) {
         });
     }
 
-    const data = tmpData.sort((a, b) => b.posted - a.posted);
+    const data = tmpData.sort((a, b) => new Date(b.createdAt) - new Date(a.posted));
 
     // useEffect(() => {
     //     console.log("list");
@@ -87,7 +85,7 @@ export default function ClientHomeScreen({ navigation }) {
             .getToken()
             .then(fcmToken => {
                 console.log(fcmToken);
-                apis.postApiCall("/user/push/add", { pushKey: fcmToken }, token, () => {}, () => {});
+                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
             });
     }
 
@@ -95,9 +93,9 @@ export default function ClientHomeScreen({ navigation }) {
         console.log("requesting permissions");
         requestUserPermission();
 
-        return messaging().onTokenRefresh(token => {
-            saveTokenToDatabase(token);
-          });
+        return messaging().onTokenRefresh(fcmToken => {
+            apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+        });
     })
 
     function saveToken(token) {
@@ -230,7 +228,7 @@ export default function ClientHomeScreen({ navigation }) {
                         }}
                         placeholder="Search Services"
                     />
-                    <View
+                    <Pressable
                         style={{
                             width: 48,
                             height: 46,
@@ -242,6 +240,7 @@ export default function ClientHomeScreen({ navigation }) {
                             alignItems: "center",
                             justifyContent: "center",
                         }}
+                        onPress={() => {}}
                     >
                         <Svg
                             width={25}
@@ -259,7 +258,7 @@ export default function ClientHomeScreen({ navigation }) {
                                 <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
                             </G>
                         </Svg>
-                    </View>
+                    </Pressable>
                 </View>
             </View>
 
@@ -436,7 +435,7 @@ function Job({ item, navigation }) {
                         width: "90%",
                     }}
                 >
-                    {item.location}
+                    {item.address}
                 </Text>
             </View>
             <View style={styles.iconLabelGroup}>
@@ -486,7 +485,7 @@ function Job({ item, navigation }) {
                     paddingRight: "2%",
                 }}
             >
-                Posted {subtractDateAndFormat(new Date(), item.posted)} ago
+                Posted {subtractDateAndFormat(new Date(), new Date(item.createdAt))} ago
             </Text>
             <Pressable
                 onPress={() =>

@@ -179,7 +179,7 @@ export default function LoginScreen({ routes, navigation }) {
                                 fontSize: 12,
                                 fontFamily: "Poppins",
                                 fontStyle: "normal",
-                                fontWeight: 400,
+                                fontWeight: '400',
                                 paddingLeft: 10,
                                 maxWidth: '95%'
                             }}

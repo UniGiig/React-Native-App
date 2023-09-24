@@ -10,15 +10,18 @@ import {
 } from "react-native";
 
 import Toast from "react-native-root-toast";
-import { useDispatch, useSelector } from 'react-redux';
-import { AntDesign, Entypo } from '@expo/vector-icons';
-import { endpoints } from '../../../api_services/endpoints';
-import { apiPostRequest } from '../../../redux/reducers/otpDataReducer';
-import { foundGig } from '../../../redux/reducers/authReducer';
-import { subtractDateAndFormat } from '../../../utils/date';
-import constants from '../../../constants/constants';
-import { fontSize, moderateScale, verticalScale } from '../../../constants/responsive';
-
+import { useDispatch, useSelector } from "react-redux";
+import { AntDesign, Entypo } from "@expo/vector-icons";
+import { endpoints } from "../../../api_services/endpoints";
+import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
+import { foundGig } from "../../../redux/reducers/authReducer";
+import { subtractDateAndFormat } from "../../../utils/date";
+import constants from "../../../constants/constants";
+import {
+    fontSize,
+    moderateScale,
+    verticalScale,
+} from "../../../constants/responsive";
 
 export default function ReviewPostScreen({ navigation, route }) {
     const postData = useSelector(state => state.postScreen);
@@ -26,59 +29,65 @@ export default function ReviewPostScreen({ navigation, route }) {
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
     );
+    const dispatch = useDispatch();
+    const name = useSelector(
+        state =>
+            state.auth.profileInfo?.firstName +
+            " " +
+            state.auth.profileInfo?.lastName
+    );
+
     const image = reduxProfilePic
         ? { uri: reduxProfilePic }
         : constants.defaultProfilePic;
-    const dispatch = useDispatch();
 
     console.log(image);
 
-  function onPostPress(){
-    dispatch(apiPostRequest({
-      endPoint: endpoints.postGig,
-      data: {
-        title: postData.title,
-        description: postData.description,
-        category: postData.category,
-        address: postData.address,
-        price: postData.price,
-        isPriceNegotiable: postData.priceNegotiable,
-        isShowMobileNo: postData.showNumber,
-        isShowLocation: postData.showAddress,
-        dateTime: postData.startDate,
-        endDateTime: postData.endDate,
-        isDateTimeFlexible: postData.dateTimeFlexible,
-      },
-      token: token,
-      action: foundGig(),
-      success: handleNavigation,
-      failure: Alert.alert,
-    }));
-  }
+    function onPostPress() {
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.postGig,
+                data: {
+                    title: postData.title,
+                    description: postData.description,
+                    category: postData.category,
+                    address: postData.address,
+                    price: postData.price,
+                    isPriceNegotiable: postData.priceNegotiable,
+                    isShowMobileNo: postData.showNumber,
+                    isShowLocation: postData.showAddress,
+                    dateTime: postData.startDate,
+                    endDateTime: postData.endDate,
+                    isDateTimeFlexible: postData.dateTimeFlexible,
+                },
+                token: token,
+                action: foundGig(),
+                success: handleNavigation,
+                failure: Alert.alert,
+            })
+        );
+    }
 
-  function handleNavigation(){
-     Toast.show('Your gig is successfully posted', {
-      duration: Toast.durations.LONG,
-    });
-   navigation.navigate("Home")
-    setTimeout(()=>{
-      navigation.navigate('Home Stack', {
-        screen: 'Client Home Screen',
-      });
-    },100)
-
-
-    
-  }
-  return (
-    <ScrollView>
-      <View style={styles.container}>
-        <Image
-          style={styles.profileImage}
-          source={image}
-        />
-        <Text style={styles.titleText}>{postData.title}</Text>
-        <Text style={styles.descriptionText}>{postData.description}</Text>
+    function handleNavigation() {
+        Toast.show("Your gig is successfully posted", {
+            duration: Toast.durations.LONG,
+        });
+        navigation.navigate("Home");
+        setTimeout(() => {
+            navigation.navigate("Home Stack", {
+                screen: "Client Home Screen",
+            });
+        }, 100);
+    }
+    return (
+        <ScrollView>
+            <View style={styles.container}>
+                <Image style={styles.profileImage} source={image} />
+                <Text style={styles.nameText}>{name}</Text>
+                <Text style={styles.titleText}>{postData.title}</Text>
+                <Text style={styles.descriptionText}>
+                    {postData.description}
+                </Text>
 
                 <View
                     style={{
@@ -105,7 +114,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     <Text style={styles.calendarIcon}>
                         <AntDesign
                             name="calendar"
-                            size={moderateScale(20)}
+                            size={moderateScale(15)}
                             color="black"
                         />{" "}
                         {new Date(postData.startDate).toLocaleDateString(
@@ -121,7 +130,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     <Text style={styles.clockIcon}>
                         <AntDesign
                             name="clockcircleo"
-                            size={moderateScale(20)}
+                            size={moderateScale(15)}
                             color="black"
                         />{" "}
                         {new Date(postData.startDate).toLocaleTimeString(
@@ -131,21 +140,18 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                     {postData.showAddress && (
                         <Text style={styles.addressText}>
-                            <Entypo name="map" size={20} color="black" />{" "}
+                            <Entypo name="map" size={15} color="black" />{" "}
                             {postData.address}
                         </Text>
                     )}
 
-          <Pressable
-            style={styles.postButton}
-            onPress={onPostPress}
-          >
-            <Text style={styles.buttonText}>Post</Text>
-          </Pressable>
-        </View>
-      </View>
-    </ScrollView>
-  );
+                    <Pressable style={styles.postButton} onPress={onPostPress}>
+                        <Text style={styles.buttonText}>Post</Text>
+                    </Pressable>
+                </View>
+            </View>
+        </ScrollView>
+    );
 }
 
 const styles = StyleSheet.create({
@@ -161,14 +167,20 @@ const styles = StyleSheet.create({
         width: moderateScale(138),
         height: moderateScale(138),
     },
+    nameText: {
+        fontWeight: "bold",
+        alignSelf: "center",
+        marginTop: verticalScale(10),
+        fontSize: fontSize(14),
+    },
     titleText: {
         fontSize: fontSize(15),
         fontWeight: "bold",
         marginTop: verticalScale(20),
     },
     descriptionText: {
-        marginTop: verticalScale(20),
-        fontSize: moderateScale(13),
+        marginTop: verticalScale(10),
+        fontSize: fontSize(13),
     },
     priceContainer: {
         flexDirection: "row",
@@ -177,7 +189,7 @@ const styles = StyleSheet.create({
     },
     priceText: {
         marginTop: verticalScale(10),
-        fontSize: fontSize(18),
+        fontSize: fontSize(16),
         fontWeight: "700",
         letterSpacing: 0.16,
         color: "rgba(242,101,72,1)",
@@ -185,13 +197,14 @@ const styles = StyleSheet.create({
     negotiableText: {
         fontSize: fontSize(16),
         fontWeight: "semibold",
+        color: "black",
     },
     durationText: {
         fontSize: fontSize(16),
         paddingBottom: "3%",
     },
     calendarIcon: {
-        fontSize: fontSize(19),
+        fontSize: fontSize(16),
         // paddingBottom: '3%',
         marginBottom: verticalScale(15),
     },

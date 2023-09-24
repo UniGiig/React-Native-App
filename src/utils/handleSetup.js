@@ -6,7 +6,8 @@ import firestore from "@react-native-firebase/firestore";
 
 export function validateUserSetup(nav, navigation, authData, dispatch) {
     // if (authData.status !== "active") {
-    dispatch(updateProfileInfo)
+    // dispatch(updateProfileInfo)
+    updateProfileInfo(dispatch, ()=>({auth: authData}));
     console.log(authData.profileInfo);
     if (!(authData.profileInfo?.firstName && authData.profileInfo?.lastName && authData.profileInfo?.mobileNo && authData.profileInfo?.isMobileVerified)) {
 

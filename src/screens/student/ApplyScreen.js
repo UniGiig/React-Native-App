@@ -8,9 +8,11 @@ import constants from "../../constants/constants";
 
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
-    const item = useSelector(state => state.studentData.items[data])
+    const item = useSelector(state => state.studentData.items[data]) || {}
     const token = useSelector(state => state.auth.token);
-    const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
+    const profileInfo = useSelector(state => state.auth.profileInfo);
+    // const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
+    const image = profileInfo?.profilePicture ? { uri: profileInfo.profilePicture } : constants.defaultProfilePic
 
     return (
         <ScrollView>
@@ -30,7 +32,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                     <View style={{ flexDirection: "row", marginRight: 20, fontSize: 16, marginTop: 20, justifyContent: "space-between", marginLeft: 10 }}>
                         <Text style={{ color: 'red', fontSize: 16, fontWeight: 700 }}>${item.price}/hr</Text>
                         <Text style={{ fontSize: 16, fontWeight: 400 }}>{subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime))}</Text>
-                        <Text style={{ fontSize: 16, fontWeight: 700 }}>{item.userData?.firstName || item.userId?.firstName  || "Name"}</Text>
+                        <Text style={{ fontSize: 16, fontWeight: 700 }}>{profileInfo.firstName}</Text>
                     </View>
 
 

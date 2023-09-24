@@ -12,7 +12,7 @@ export const SharedStyles = StyleSheet.create({
         textAlign: "center"
     },
     signin_header: {
-        fontWeight: 600,
+        fontWeight: '600',
         fontSize: fontSize(25),
         paddingBottom: verticalScale(20),
         margin: "auto",
@@ -34,12 +34,12 @@ export const SharedStyles = StyleSheet.create({
     },
     h1: {
         fontSize: fontSize(35),
-        fontWeight: 600,
+        fontWeight: '600',
         textAlign: 'center'
     },
     h2: {
         fontSize: 25,
-        fontWeight: 500,
+        fontWeight: '500',
         textAlign: 'center'
     },
     linearGradientButton: {

@@ -1,12 +1,9 @@
-import { useSelector } from 'react-redux';
-
-
+import { useSelector } from "react-redux";
 
 const useSelect = () => {
-  const Data = useSelector(state => state.clientData.items);
-  
-  return Data
+    const Data = useSelector(state => state.clientData.requestsGigs);
 
+    return Data;
 };
 
 export default useSelect;
