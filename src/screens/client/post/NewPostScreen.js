@@ -252,7 +252,7 @@ export default function PostScreen({ navigation, route }) {
                         setValue={setValue}
                         setItems={setItems}
                         style={{
-                            width: "100%%",
+                            width: "100%",
                             height: 45,
                             flexShrink: 0,
                             borderRadius: 8,

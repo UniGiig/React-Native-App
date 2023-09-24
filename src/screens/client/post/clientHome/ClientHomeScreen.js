@@ -23,7 +23,7 @@ import {
     updateGigs,
     updateGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-import messaging from "@react-native-firebase/messaging";
+//import messaging from "@react-native-firebase/messaging";
 
 export default function ClientHomeScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false);
@@ -60,40 +60,40 @@ export default function ClientHomeScreen({ navigation }) {
         const unsubscribe = navigation.addListener("focus", () => {
             // updateData()
             console.log("test");
-            requestUserPermission();
+            //requestUserPermission();
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
         return unsubscribe;
     }, [navigation]);
 
-    async function requestUserPermission() {
-        const authStatus = await messaging().requestPermission();
-        const enabled =
-            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    // async function requestUserPermission() {
+    //     const authStatus = await messaging().requestPermission();
+    //     const enabled =
+    //         authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+    //         authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-        if (enabled) {
-            console.log("Authorization status:", authStatus);
-        }
-        (async () => await messaging().registerDeviceForRemoteMessages())();
-        messaging()
-            .getToken()
-            .then(fcmToken => {
-                console.log(fcmToken);
-                apis.postApiCall("/user/push", { token: fcmToken }, token);
-            });
-    }
+    //     if (enabled) {
+    //         console.log("Authorization status:", authStatus);
+    //     }
+    //     (async () => await messaging().registerDeviceForRemoteMessages())();
+    //     messaging()
+    //         .getToken()
+    //         .then(fcmToken => {
+    //             console.log(fcmToken);
+    //             apis.postApiCall("/user/push", { token: fcmToken }, token);
+    //         });
+    // }
 
     useEffect(() => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-            Alert.alert(
-                "A new FCM message arrived!",
-                JSON.stringify(remoteMessage)
-            );
-        });
+        // const unsubscribe = messaging().onMessage(async remoteMessage => {
+        //     Alert.alert(
+        //         "A new FCM message arrived!",
+        //         JSON.stringify(remoteMessage)
+        //     );
+        // });
 
-        return unsubscribe;
+        // return unsubscribe;
     }, []);
 
     const updateData = finish => {

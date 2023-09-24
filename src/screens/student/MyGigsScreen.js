@@ -538,7 +538,7 @@ function GigsScheduled({ data, navigation }) {
 }
 
 async function createChatThread(data, user_id_info, navigation) {
-  const baseChatId = `${data.client._id}_${user_id_info.tokenData._id}`;
+  const baseChatId = `${data.client._id}_${data._id}_${user_id_info.tokenData._id}`;
 
   const dataNode = {
       gigId: data._id,

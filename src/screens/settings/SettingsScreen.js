@@ -199,7 +199,7 @@ export default function SettingsScreen({ navigation }) {
                         key={tmpState}
                         style={{
                             alignSelf: "center",
-                            marginTop: "10%%",
+                            marginTop: "10%",
                             width: moderateScale(100),
                             height: moderateScale(100),
                             borderRadius: moderateScale(100) / 2,
