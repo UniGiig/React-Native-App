@@ -1,5 +1,5 @@
 import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert, TouchableOpacity } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useEffect, useCallback, useState, useMemo } from "react";
 import { setCategory } from "../../../redux/reducers/postScreenReducer";
@@ -121,8 +121,14 @@ export default function HomeScreen({ navigation }) {
 
     return (
         <View style={{ flex: 1, paddingHorizontal: 10 }}>
-            <View style={{ flexDirection: "row", marginTop: '2%' }}>
-                <View style={{ flexDirection: 'row', width: '100%',alignItems:"center" }}>
+            <View style={{ flexDirection: "row", marginTop: "2%" }}>
+                <View
+                    style={{
+                        flexDirection: "row",
+                        width: "100%",
+                        alignItems: "center",
+                    }}
+                >
                     <Svg
                         width={24}
                         height={24}
@@ -131,7 +137,7 @@ export default function HomeScreen({ navigation }) {
                         xmlns="http://www.w3.org/2000/svg"
                         style={{
                             padding: "2%",
-                            margin: "3%"
+                            margin: "3%",
                         }}
                         onPress={getCurrentLocation}
                     >
@@ -145,8 +151,8 @@ export default function HomeScreen({ navigation }) {
                         enablePoweredByContainer={false}
                         query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
                         onPress={(data, detail) => {
-                            setAddress(data.description)
-                            console.log(data)
+                            setAddress(data.description);
+                            console.log(data);
                         }}
                         placeholder={"Address"} // text input placeholder attribute goes here
                         textInputProps={{
@@ -156,10 +162,22 @@ export default function HomeScreen({ navigation }) {
                         }}
                     />
                     <TouchableOpacity onPress={onBellPress}>
-                  <Image style={{height:verticalScale(20),width:moderateScale(20),marginHorizontal:moderateScale(8)}} resizeMode="contain" source={require('../../../../assets/_ic_bell.png')} />
-                  </TouchableOpacity>
+                        {/* <Image
+                            style={{
+                                height: verticalScale(20),
+                                width: moderateScale(20),
+                                marginHorizontal: moderateScale(8),
+                            }}
+                            resizeMode="contain"
+                            source={require("../../../../assets/_ic_bell.png")}
+                        /> */}
+                        <Ionicons
+                            name="md-notifications"
+                            size={26}
+                            color="black"
+                        />
+                    </TouchableOpacity>
                 </View>
-                
             </View>
             <Text style={{ fontSize: fontSize(18), fontWeight: "bold" }}>
                 Let's Get Started
@@ -171,14 +189,14 @@ export default function HomeScreen({ navigation }) {
                 numColumns={2}
                 data={data}
                 style={{ flex: 1 }}
-                contentContainerStyle={{ alignItems: 'center' }}
+                contentContainerStyle={{ alignItems: "center" }}
                 renderItem={renderItem}
                 keyExtractor={item => item.id}
                 // ListFooterComponent={<Footer />}
                 refreshing={refreshing}
                 onRefresh={() => {
-                    setRefreshing(true)
-                    checkForGigs(() => setRefreshing(false))
+                    setRefreshing(true);
+                    checkForGigs(() => setRefreshing(false));
                 }}
             />
             <Footer />

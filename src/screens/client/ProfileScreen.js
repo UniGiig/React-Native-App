@@ -80,7 +80,7 @@ const Header = ({ data, ratings }) => (
     <>
         <Image source={data.profilePicture ? { uri: data.profilePicture } : constants.defaultProfilePic } style={{ width: 97, height: 97, borderRadius: 97, alignSelf: "center", marginTop: "6%" }} />
 
-        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 19, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.114, alignSelf: "center", marginTop: "4%" }}>{data.name}</Text>
+        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 19, fontStyle: "normal", fontWeight: '700', lineHeight: 24, letterSpacing: -0.114, alignSelf: "center", marginTop: "4%" }}>{data.name}</Text>
 
         <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             <Svg
@@ -96,13 +96,13 @@ const Header = ({ data, ratings }) => (
                 />
             </Svg>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 19, fontStyle: "normal", fontWeight: 700, letterSpacing: -0.114 }}> {data.stars ?? "N/A"}</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 19, fontStyle: "normal", fontWeight: '700', letterSpacing: -0.114 }}> {data.stars ?? "N/A"}</Text>
         </View>
-        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "10%", marginTop: "5%" }}>About Me</Text>
+        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: '700', lineHeight: 24, letterSpacing: -0.09, marginLeft: "10%", marginTop: "5%" }}>About Me</Text>
 
-        <Text style={{ width: '80%', color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginLeft: "10%", marginTop: "3%" }}>{data.description}</Text>
+        <Text style={{ width: '80%', color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: '400', lineHeight: 24, letterSpacing: -0.084, marginLeft: "10%", marginTop: "3%" }}>{data.description}</Text>
 
-        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.102, marginLeft: "10%", marginTop: "1%" }}>Reviews({ratings.length})</Text>
+        <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: '700', lineHeight: 24, letterSpacing: -0.102, marginLeft: "10%", marginTop: "1%" }}>Reviews({ratings.length})</Text>
     </>
 )
 
@@ -112,7 +112,7 @@ function Profile({ data: contents }) {
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 11 }, android: { elevation: 11 } }), width: 335, height: 151, borderRadius: 7, backgroundColor: "#FFF", boxShadow: "rgba(0,0,0,0.12)", alignSelf: "center", marginTop: "5%" }}>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.096, marginLeft: "4%", marginTop: "4%" }}>{contents.description}</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: '700', lineHeight: 24, letterSpacing: -0.096, marginLeft: "4%", marginTop: "4%" }}>{contents.description}</Text>
 
             <View style={{ flexDirection: 'row' }}>
                 {Array(Number(contents.rating)).fill(0).map(_ => <Image
@@ -138,11 +138,11 @@ function Profile({ data: contents }) {
                 /> */}
             </View>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.084, marginLeft: "37%", marginTop: "-5.75%" }}>{contents.stars}</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: '700', lineHeight: 24, letterSpacing: -0.084, marginLeft: "37%", marginTop: "-5.75%" }}>{contents.stars}</Text>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.078, marginTop: "-7%", marginLeft: "47%" }}>|   {new Date(contents.createdAt).toLocaleString()}</Text>
+            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: '400', lineHeight: 24, letterSpacing: -0.078, marginTop: "-7%", marginLeft: "47%" }}>|   {new Date(contents.createdAt).toLocaleString()}</Text>
 
-            <Text style={{ width: 319, height: 72, color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginLeft: "4.5%", marginTop: "1%" }}>{contents.review}</Text>
+            <Text style={{ width: 319, height: 72, color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: '400', lineHeight: 24, letterSpacing: -0.084, marginLeft: "4.5%", marginTop: "1%" }}>{contents.review}</Text>
 
         </View>
     )

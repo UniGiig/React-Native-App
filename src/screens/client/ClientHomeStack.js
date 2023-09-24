@@ -7,6 +7,7 @@ import ReviewHireScreen from "./ReviewHireScreen"
 import ChatScreen from "../ChatScreen"
 import ProfileScreen from "./ProfileScreen"
 import ViewGigClient from "./ViewGigClient"
+import Notification from "./post/notiification"
 
 const Stack = createNativeStackNavigator()
 
@@ -15,24 +16,51 @@ export default function ClientHomeStack() {
     // const hasGigs = true
 
     return (
-        <Stack.Navigator screenOptions={{
-            headerShown: hasGigs
-        }}>
+        <Stack.Navigator
+            screenOptions={{
+                headerShown: hasGigs,
+            }}
+        >
             {hasGigs ? (
                 <>
-                    <Stack.Screen name="Client Home Screen" component={ClientHomeScreen} options={{
-                        // headerShown: false
-                    }} />
-                    <Stack.Screen name="Applicants Screen" component={ApplicantsScreen} />
-                    <Stack.Screen name="Review Hire" component={ReviewHireScreen} />
+                    <Stack.Screen
+                        name="Client Home Screen"
+                        component={ClientHomeScreen}
+                        options={
+                            {
+                                // headerShown: false
+                            }
+                        }
+                    />
+                    <Stack.Screen
+                        name="Applicants Screen"
+                        component={ApplicantsScreen}
+                    />
+                    <Stack.Screen
+                        name="Review Hire"
+                        component={ReviewHireScreen}
+                    />
                     <Stack.Screen name="Chat Screen" component={ChatScreen} />
-                    <Stack.Screen name="Profile Screen" component={ProfileScreen} />
-                    <Stack.Screen name="ViewGigClient" component={ViewGigClient} />
+                    <Stack.Screen
+                        name="Profile Screen"
+                        component={ProfileScreen}
+                    />
+                    <Stack.Screen
+                        name="ViewGigClient"
+                        component={ViewGigClient}
+                        options={{
+                            title: "View Gig",
+                        }}
+                    />
+                    <Stack.Screen
+                        name="Notification"
+                        component={Notification}
+                        options={{ headerShown: false }}
+                    />
                 </>
             ) : (
-                <Stack.Screen name='Post Screens' component={ClientPostStack} />
-                )
-            }
+                <Stack.Screen name="Post Screens" component={ClientPostStack} />
+            )}
         </Stack.Navigator>
-    )
+    );
 }

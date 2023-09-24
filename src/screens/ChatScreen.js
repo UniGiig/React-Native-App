@@ -210,7 +210,7 @@ export default function ChatScreen({ navigation, route }) {
         return <GiftedChat
             messages={chats}
             onSend={onSend}
-            showUserAvatar={profilePicture != "" ? true : false}
+            showUserAvatar={!!(profilePicture != "")}
             user={{
                 _id: currentUserId,
                 avatar: profilePicture || constants.defaultProfilePic

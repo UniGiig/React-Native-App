@@ -1,7 +1,6 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { StyleSheet, TextInput, Text, View, KeyboardAvoidingView } from "react-native";
-import { SetStateContext, StateContext } from "../../../../StateContext";
-import { SharedStyles, buttonStyles } from "../../SharedStyles";
+import {  buttonStyles } from "../../SharedStyles";
 import Button from "../../../components/Button";
 import { useDispatch } from "react-redux";
 import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";

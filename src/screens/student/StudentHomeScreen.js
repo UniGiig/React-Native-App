@@ -25,13 +25,15 @@ export default function HomeScreen({ navigation, route }) {
     const dispatch = useDispatch()
 
     const userDataSelector = createSelector([
-        state => state.authtokenData,
+        state => state.auth.tokenData,
         state => state.auth.status,
-        state => state.auth.token
-    ], (tokenData, status, token) => ({
+        state => state.auth.token,
+        state => state.auth.profileInfo,
+    ], (tokenData, status, token, profileInfo) => ({
         ...tokenData,
         status,
-        token
+        token,
+        profileInfo,
     }))
 
     route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
@@ -49,7 +51,7 @@ export default function HomeScreen({ navigation, route }) {
         ...item,
         date: new Date(item.dateTime),
         duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
-    })).reverse()
+    }))
     const [refreshing, setRefreshing] = useState(false)
 
     const [location, setLocation] = useState(null);

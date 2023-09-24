@@ -1,17 +1,10 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image } from 'react-native';
 import Button from '../../components/Button'
-import { useContext, useState } from 'react';
-import { SetStateContext, StateContext } from '../../../StateContext';
+import { useState } from 'react';
 import { SharedStyles } from '../SharedStyles';
-import { useDispatch } from 'react-redux';
-import { logout } from '../../redux/reducers/authReducer';
-
 
 export default function AuthScreen({ navigation }) {
-    const state = useContext(StateContext)
-    const setState = useContext(SetStateContext)
-
     const [error, setError] = useState('')
 
     // // If a user decides to ever "go back", completely reset the auth state.

@@ -7,12 +7,13 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { fontSize, verticalScale, windowWidth, moderateScale } from '../../../constants/responsive.js';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { updateGigInfo } from '../../../redux/reducers/postScreenReducer.js';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from '../../../constants/constants.js';
 import * as Location from "expo-location";
 import { colors } from '../../../constants/colors.js';
 import Checkbox from 'expo-checkbox';
+import React from 'react';
 
 export default function PostScreen({ navigation, route }) {
     // const reduxPrefill = useSelector(state => state.post) || {}
@@ -52,12 +53,13 @@ export default function PostScreen({ navigation, route }) {
         { label: 'Daily', value: 'daily' },
         { label: 'One Time', value: 'onetime' }
     ]);
-    const [location, setLocation] = useState({})
+
+    const [location, setLocation] = useState(/** @type {Location.LocationObject} */({}))
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
         if (status !== "granted") {
-            setErrorMsg("Permission to access location was denied");
+            // setErrorMsg("Permission to access location was denied");
             return;
         }
 
@@ -148,7 +150,7 @@ export default function PostScreen({ navigation, route }) {
                                 color: "#000000",
                                 fontSize: 13,
                                 fontStyle: "normal",
-                                fontWeight: 500,
+                                fontWeight: '500',
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                             }}
@@ -295,7 +297,7 @@ export default function PostScreen({ navigation, route }) {
                                 color: "#000",
                                 fontSize: fontSize(12),
                                 fontStyle: "normal",
-                                fontWeight: 500,
+                                fontWeight: '500',
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                             }}
@@ -402,7 +404,6 @@ export default function PostScreen({ navigation, route }) {
                                 height={24}
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
                                 style={{
                                     padding: "2%",
                                     margin: "3%",

@@ -1,70 +1,93 @@
 import { Text, View, Pressable, Image, ScrollView } from "react-native";
 import { useState } from "react";
-import { TextInput } from 'react-native';
-import React from 'react';
+import { TextInput } from "react-native";
+import React from "react";
 import { useDispatch } from "react-redux";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import { endpoints } from "../../api_services/endpoints";
 import { updateStatus } from "../../redux/reducers/authReducer";
 
 export default function Setup2Screen({ navigation, route }) {
-    const [description, setDescription] = useState('')
-    const dispatch = useDispatch()
+    const [description, setDescription] = useState("");
+    const dispatch = useDispatch();
 
     const submitBio = () => {
-        dispatch(apiPostRequest({
-            endPoint: endpoints.auth.student.studentSetupFinish,
-            data: {
-                about: description
-            },
-            action: updateStatus("active"),
-            success: () => {
-                navigation.navigate(route.params.route, route.params.data)
-            }
-        }))
-    }
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.auth.student.studentSetupFinish,
+                data: {
+                    about: description,
+                },
+                action: updateStatus("active"),
+                success: () => {
+                    navigation.navigate(route.params.route, route.params.data);
+                },
+            })
+        );
+    };
 
     return (
-        <ScrollView>
-            <View style={{ marginLeft: 20 }}>
-                <Text style={{ fontSize: 25, paddingTop: 20, fontWeight: '600', lineHeight: 34, letterSpacing: 0.25 }}>Why Hire You ?</Text>
-                <Text style={{ paddingTop: 20, color: 'gray', fontSize: 15 }}>Tell us about yourself, your skills etc.</Text>
-                <Image style={{ alignSelf: "center", width: 187, height: 187 }} source={require('../../../assets/question_mark.png')} />
-                <TextInput
+        <ScrollView style={{ marginLeft: 20 }}>
+            <Text
+                style={{
+                    fontSize: 25,
+                    paddingTop: 20,
+                    fontWeight: "600",
+                    lineHeight: 34,
+                    letterSpacing: 0.25,
+                }}
+            >
+                Why Hire You ?
+            </Text>
+            <Text style={{ paddingTop: 20, color: "gray", fontSize: 15 }}>
+                Tell us about yourself, your skills etc.
+            </Text>
+            <Image
+                style={{ alignSelf: "center", width: 187, height: 187 }}
+                source={require("../../../assets/question_mark.png")}
+            />
+            <TextInput
+                style={{
+                    width: "80%",
+                    height: "50%",
+                    paddingLeft: 10,
+                    borderRadius: 9,
+                    borderWidth: 1,
+                    borderStyle: "solid",
+                    borderColor: "rgba(0, 0, 0, 0.22)",
+                    marginTop: 15,
+                    paddingTop: 15,
+                    alignSelf: "center",
+                }}
+                placeholder="Type Here"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                multiline={true}
+                onChangeText={setDescription}
+                value={description}
+            />
+            <Pressable
+                style={{
+                    paddingTop: 10,
+                    width: 300,
+                    height: 50,
+                    backgroundColor: "#F26647",
+                    alignSelf: "center",
+                    alignItems: "center",
+                    borderRadius: 11,
+                    marginTop: 15,
+                }}
+                onPress={submitBio}
+            >
+                <Text
                     style={{
-                        width: '80%',
-                        height: '50%',
-                        paddingLeft: 10,
-                        borderRadius: 9,
-                        borderWidth: 1,
-                        borderStyle: "solid",
-                        borderColor: "rgba(0, 0, 0, 0.22)",
-                        marginTop: 15,
-                        paddingTop: 15,
-                        alignSelf: "center"
+                        fontSize: 25,
+                        alignItems: "center",
+                        color: "white",
                     }}
-                    placeholder="Type Here"
-                    placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                    multiline={true}
-                    onChangeText={setDescription}
-                    value={description}
-                    />
-                <Pressable
-                    style={{
-                        paddingTop: 10,
-                        width: 300,
-                        height: 50,
-                        backgroundColor: '#F26647',
-                        alignSelf: 'center',
-                        alignItems: 'center',
-                        borderRadius: 11,
-                        marginTop: 15,
-                    }}
-                    onPress={submitBio}
                 >
-                    <Text style={{ fontSize: 25, alignItems: "center", color: 'white' }}>Finish Setup</Text>
-                </Pressable>
-            </View>
+                    Finish Setup
+                </Text>
+            </Pressable>
         </ScrollView>
     );
 }

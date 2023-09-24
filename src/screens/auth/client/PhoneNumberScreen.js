@@ -110,7 +110,7 @@ export default function PhoneNumberScreen({ navigation }) {
                             fontSize: 12,
                             fontFamily: "Poppins",
                             fontStyle: "normal",
-                            fontWeight: 400,
+                            fontWeight: '400',
                             lineHeight: 18,
                             paddingLeft: 30,
                             paddingRight: 30,
@@ -123,7 +123,7 @@ export default function PhoneNumberScreen({ navigation }) {
                         Message and data rates may apply.
                     </Text>
                     {/* {error && (
-                        <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 14, fontFamily: "Poppins", fontStyle: "normal", fontWeight: 400, lineHeight: 18, paddingLeft: 30, paddingRight: 30, marginBottom: 20 }}>{error}</Text>
+                        <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 14, fontFamily: "Poppins", fontStyle: "normal", fontWeight: '400', lineHeight: 18, paddingLeft: 30, paddingRight: 30, marginBottom: 20 }}>{error}</Text>
                     )} */}
                     <Pressable
                         style={styles.continueButton}

@@ -9,7 +9,7 @@ import {
     Alert,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import Svg, { Path, G, Circle, Defs } from "react-native-svg";
+import Svg, { Path, G } from "react-native-svg";
 import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,16 +23,17 @@ import {
     updateGigs,
     updateGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-//import messaging from "@react-native-firebase/messaging";
+import messaging from "@react-native-firebase/messaging";
+import { Ionicons } from "@expo/vector-icons";
+import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 
 export default function ClientHomeScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false);
     const [page, setPage] = useState(0);
     const dispatch = useDispatch();
     const token = useSelector(state => state.auth.token);
-    const requestsData = useState([]);
-    const pastData = useState([]);
-    const scheduledData = useState([]);
+    const name = useSelector(state => state.auth.profileInfo.firstName + " " + state.auth.profileInfo.lastName);
+
     /**
      * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
      */
@@ -43,8 +44,6 @@ export default function ClientHomeScreen({ navigation }) {
     for (const item of Object.values(list)) {
         tmpData.push({
             ...item,
-            location: item.address,
-            posted: new Date(item.createdAt),
             // Simulate 5 day expiry
             expiry: new Date(
                 new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
@@ -52,20 +51,20 @@ export default function ClientHomeScreen({ navigation }) {
         });
     }
 
-    const data = tmpData.filter(item => item.status == "pending").sort((a, b) => b.posted - a.posted);
+    const data = tmpData.sort((a, b) => new Date(b.createdAt) - new Date(a.posted));
 
-    useEffect(() => {
-        console.log("list");
-        console.log(list);
-        const unsubscribe = navigation.addListener("focus", () => {
-            // updateData()
-            console.log("test");
-            //requestUserPermission();
-        });
+    // useEffect(() => {
+    //     console.log("list");
+    //     console.log(list);
+    //     const unsubscribe = navigation.addListener("focus", () => {
+            
+    //     });
 
-        // Return the function to unsubscribe from the event so it gets removed on unmount
-        return unsubscribe;
-    }, [navigation]);
+    //     // Return the function to unsubscribe from the event so it gets removed on unmount
+    //     return unsubscribe;
+    // }, [navigation]);
+
+    useEffect(() => {dispatch(updateProfileInfoIfNessacary)})
 
     // async function requestUserPermission() {
     //     const authStatus = await messaging().requestPermission();
@@ -73,25 +72,43 @@ export default function ClientHomeScreen({ navigation }) {
     //         authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
     //         authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-    //     if (enabled) {
-    //         console.log("Authorization status:", authStatus);
-    //     }
-    //     (async () => await messaging().registerDeviceForRemoteMessages())();
-    //     messaging()
-    //         .getToken()
-    //         .then(fcmToken => {
-    //             console.log(fcmToken);
-    //             apis.postApiCall("/user/push", { token: fcmToken }, token);
-    //         });
-    // }
+        // if (!enabled) {
+        //     return
+        // }
+        // console.log("Authorization status:", authStatus);
+
+        // console.log(messaging().isDeviceRegisteredForRemoteMessages);
+        // if (!messaging().isDeviceRegisteredForRemoteMessages) {
+        //     (async () => await messaging().registerDeviceForRemoteMessages())();
+        // }
+        // messaging()
+        //     .getToken()
+        //     .then(fcmToken => {
+        //         console.log(fcmToken);
+        //         apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+        //     });
+    }
 
     useEffect(() => {
-        // const unsubscribe = messaging().onMessage(async remoteMessage => {
-        //     Alert.alert(
-        //         "A new FCM message arrived!",
-        //         JSON.stringify(remoteMessage)
-        //     );
-        // });
+        console.log("requesting permissions");
+        requestUserPermission();
+
+        return messaging().onTokenRefresh(fcmToken => {
+            apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+        });
+    })
+
+    function saveToken(token) {
+
+    }
+
+    useEffect(() => {
+        const unsubscribe = messaging().onMessage(async remoteMessage => {
+            Alert.alert(
+                "A new FCM message arrived!",
+                JSON.stringify(remoteMessage)
+            );
+        });
 
         // return unsubscribe;
     }, []);
@@ -126,52 +143,122 @@ export default function ClientHomeScreen({ navigation }) {
     return (
         <>
             <View>
-                <TextInput
-                    style={{
-                        paddingLeft: 20,
-                        display: "flex",
-                        width: 288,
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        letterSpacing: -0.08,
-                        marginTop: "8%",
-                        marginLeft: "10%",
-                        borderWidth: 1,
-                        borderColor: "black",
-                        borderRadius: 12,
-                        padding: 5,
-                        width: 342,
-                        height: 59,
-                        marginLeft: "6.5%",
-                    }}
-                    placeholder="Search Services"
-                />
                 <View
                     style={{
-                        width: 48,
-                        height: 46,
-                        borderRadius: 8,
-                        backgroundColor: "rgba(0, 0, 0, 0.83)",
-                        position: "absolute",
-                        right: "12%",
-                        top: "43%",
-                        alignItems: 'center',
-                        justifyContent: 'center'
+                        // borderWidth: 1,
+                        borderBottomEndRadius: 20,
+                        borderBottomLeftRadius: 20,
+                        backgroundColor: "#FFF",
+                        paddingVertical: "4%",
+                        paddingHorizontal: "3%",
+                        elevation: 5,
+                        shadowRadius: 5,
+                        shadowOpacity: 0.2,
+                        shadowOffset: { width: 0, height: 0 },
+                        flexDirection: "row",
+                        justifyContent: "space-between",
                     }}
                 >
-                    <Svg
-                        width={25}
-                        height={25}
-                        viewBox="0 0 25 25"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
+                    <View>
+                        <Text
+                            style={{
+                                color: "rgba(0,0,0,0.71)",
+                                fontSize: 15,
+                                fontFamily: "Montserrat",
+                                fontWeight: "600",
+                                marginBottom: "1.5%",
+                            }}
+                        >
+                            Good Morning
+                        </Text>
+                        <Text
+                            style={{
+                                color: "rgba(0,0,0,0.9)",
+                                fontSize: 18,
+                                fontFamily: "Montserrat",
+                                fontWeight: "800",
+                            }}
+                        >
+                            {name}
+                        </Text>
+                    </View>
+                    <View
+                        style={{ flexDirection: "row", alignItems: "center" }}
                     >
-                        <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
-                            <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
-                            <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
-                        </G>
-                    </Svg>
+                        <Pressable
+                            onPress={() => navigation.navigate("Notification")}
+                        >
+                            <Ionicons
+                                name="md-notifications"
+                                size={26}
+                                color="black"
+                            />
+                        </Pressable>
+                        {/* <Image
+                            source={constants.defaultProfilePic}
+                            width={10}
+                            height={10}
+                            style={{
+                                borderRadius: 10,
+                                // borderWidth: 1,
+                                width: moderateScale(35),
+                                height: moderateScale(35),
+                            }}
+                        /> */}
+                    </View>
+                </View>
+                <View>
+                    <TextInput
+                        style={{
+                            paddingLeft: 20,
+                            display: "flex",
+                            width: 342,
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            letterSpacing: -0.08,
+                            marginTop: "8%",
+                            marginLeft: "10%",
+                            borderWidth: 1,
+                            borderColor: "black",
+                            borderRadius: 12,
+                            padding: 5,
+                            height: 48,
+                            marginLeft: "6.5%",
+                        }}
+                        placeholder="Search Services"
+                    />
+                    <Pressable
+                        style={{
+                            width: 48,
+                            height: 46,
+                            borderRadius: 8,
+                            backgroundColor: "rgba(0, 0, 0, 0.83)",
+                            position: "absolute",
+                            right: "15%",
+                            top: "43%",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                        onPress={() => {}}
+                    >
+                        <Svg
+                            width={25}
+                            height={25}
+                            viewBox="0 0 25 25"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <G
+                                fillRule="evenodd"
+                                clipRule="evenodd"
+                                fill="#fff"
+                            >
+                                <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
+                                <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
+                            </G>
+                        </Svg>
+                    </Pressable>
                 </View>
             </View>
 
@@ -348,7 +435,7 @@ function Job({ item, navigation }) {
                         width: "90%",
                     }}
                 >
-                    {item.location}
+                    {item.address}
                 </Text>
             </View>
             <View style={styles.iconLabelGroup}>
@@ -398,7 +485,7 @@ function Job({ item, navigation }) {
                     paddingRight: "2%",
                 }}
             >
-                Posted {subtractDateAndFormat(new Date(), item.posted)} ago
+                Posted {subtractDateAndFormat(new Date(), new Date(item.createdAt))} ago
             </Text>
             <Pressable
                 onPress={() =>

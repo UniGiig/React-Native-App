@@ -125,7 +125,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 17,
-                            fontWeight: 400,
+                            fontWeight: '400',
                             lineHeight: 34,
                             color: "#263238",
                             marginTop: "10%",
@@ -141,7 +141,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 15,
-                            fontWeight: 400,
+                            fontWeight: '400',
                             marginTop: "20%",
                             lineHeight: 19.5,
                         }}

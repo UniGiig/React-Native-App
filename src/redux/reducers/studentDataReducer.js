@@ -4,61 +4,143 @@ import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { foundGig } from "./authReducer";
 
-
 /**
  * @type {Object} initialState
  * @typedef {Object} initialState
+ * @property {Object.<string, import("./clientDataReducer").Gig>} items
+ * @property {import("./clientDataReducer").Gig[]} scheduledGigs
+ * @property {import("./clientDataReducer").Gig[]} pendingGigs
+ * @property {import("./clientDataReducer").Gig[]} pastGigs
  * @property {string} gigsRefreshDate Last time the gigs list was refreshed
- * @property {Object.<string, import("./clientDataReducer").Gig[]>} items
  */
 const initialState = {
     items: {},
+    scheduledGigs: [],
+    pendingGigs: [],
+    pastGigs: [],
+    otherGigs: [],
     gigsRefreshDate: JSON.stringify(new Date()),
-}
+};
 
 export const studentDataSlice = createSlice({
-    name: 'studentData',
+    name: "studentData",
     initialState,
     reducers: {
+        addScheduledGigs: (state, action) => {
+            state.scheduledGigs.concat(action.payload);
+        },
+        replaceScheduledGigs: (state, action) => {
+            state.scheduledGigs = action.payload;
+        },
+        addPendingGigs: (state, action) => {
+            state.pendingGigs.concat(action.payload);
+        },
+        replacePendingGigs: (state, action) => {
+            state.pendingGigs = action.payload;
+        },
+        addPastGigs: (state, action) => {
+            state.pastGigs.concat(action.payload);
+        },
+        replacePastGigs: (state, action) => {
+            state.pastGigs = action.payload;
+        },
         /**
-         * 
-         * @param {*} state 
-         * @param {Object} action 
+         *
+         * @param {*} state
+         * @param {Object} action
          * @param {import("./clientDataReducer").Gig[]} action.payload
          * @param {string} action.type
          */
         addGigs: (state, action) => {
-            state.gigsRefreshDate = JSON.stringify(new Date())
+            state.gigsRefreshDate = JSON.stringify(new Date());
             action.payload.forEach(gig => {
                 state.items[gig._id] = {
                     ...state.items[gig._id],
-                    ...gig
-                }
-            })
+                    ...gig,
+                };
+            });
         },
 
-        clearSlice: () => initialState
-    }
-})
+        clearSlice: () => initialState,
+    },
+});
 
-export const { addGigs, clearSlice } = studentDataSlice.actions
+export const {
+    addGigs,
+    clearSlice,
+    addPastGigs,
+    addPendingGigs,
+    addScheduledGigs,
+    replacePastGigs,
+    replacePendingGigs,
+    replaceScheduledGigs,
+} = studentDataSlice.actions;
 
-export default studentDataSlice.reducer
+export default studentDataSlice.reducer;
 
 export const updateGigsIfNecessary = (dispatch, getState) => {
-    console.log("updateGigsIfNecessary")
-    const { studentData } = getState()
-    // @ts-expect-error
-    if (Object.keys(studentData.items).length == 0 || new Date() - new Date(studentData.gigsRefreshDate) > 1000 * 60 * 60 * 24) {
-        dispatch(updateGigs)
+    console.log("updateGigsIfNecessary");
+    const { studentData } = getState();
+    if (Object.keys(studentData.items).length == 0) {
+        dispatch(updateGigs);
     }
-}
+};
 
 export const updateGigs = (dispatch, getState) => {
-    const token = getState().auth.token
-    console.log("updateGigs")
-    apis.getApiCall(endpoints.student.redux, '', token, data => {
+    const token = getState().auth.token;
+    console.log("updateGigs");
+    apis.getApiCall(endpoints.student.redux, "", token, data => {
         // console.log(JSON.stringify(data.data.data))
-        dispatch(addGigs(data.data.data.data))
-    })
-}
+        dispatch(addGigs(data.data.data.data));
+    });
+};
+
+const updateGigsNew =
+    (
+        /** @type {String} */ endpoint,
+        /** @type {(arg0: Array) => any} */ thunk
+    ) =>
+    (dispatch, getState) => {
+        const token = getState().auth.token;
+        console.log("updateGigsNew");
+        apis.getApiCall(endpoint, "", token, data => {
+            console.log(data);
+            console.log(JSON.stringify(data.data.data.data));
+            if (data.data.data.data.length > 0) {
+                // @ts-expect-error
+                dispatch(foundGig());
+            }
+            console.log(data.data.data.data);
+            dispatch(thunk(data.data.data.data));
+        });
+    };
+
+export const updateScheduledGigsIfNecessary = (dispatch, getState) => {
+    const { studentData } = getState();
+    studentData.scheduledGigs.length <= 0 && dispatch(updateScheduledGigs);
+};
+
+export const updateScheduledGigs = updateGigsNew(
+    endpoints.student.scheduled,
+    replaceScheduledGigs
+);
+
+export const updatePendingGigsIfNecessary = (dispatch, getState) => {
+    const { studentData } = getState();
+    studentData.pendingGigs.length <= 0 && dispatch(updatePendingGigs);
+};
+
+export const updatePendingGigs = updateGigsNew(
+    endpoints.student.pending,
+    replacePendingGigs
+);
+
+export const updatePastGigsIfNecessary = (dispatch, getState) => {
+    const { studentData } = getState();
+    studentData.pastGigs.length <= 0 && dispatch(updatePastGigs);
+};
+
+export const updatePastGigs = updateGigsNew(
+    endpoints.student.past,
+    replacePastGigs
+);

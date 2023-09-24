@@ -5,14 +5,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
 import { apply, chat, validateUserSetup } from "../../utils/handleSetup";
 import { updateGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
+import { fontSize, moderateScale } from "../../constants/responsive";
 
 export default function ViewGigStudent({ route, navigation }) {
     const gigId = route.params
-    // const [data, setData] = useState({})
     const data = useSelector(state => state.studentData.items[gigId]) || {}
-    // console.log(data);
-    // console.log(gigId);
-    // console.log(useSelector(state => state.clientData.items));
 
     const dispatch = useDispatch()
     const authData = useSelector(state => state.auth)
@@ -22,74 +19,144 @@ export default function ViewGigStudent({ route, navigation }) {
     }, [])
 
     return (
-        <ScrollView contentContainerStyle={{alignSelf: 'center'}}>
-            <Text style={{ width: 289, color: "#000", fontFamily: "Poppins", fontSize: 17, fontStyle: "normal", fontWeight: '700', lineHeight: 28, letterSpacing: -0.102, marginTop: "6%" }}>
+        <ScrollView
+            contentContainerStyle={{ alignSelf: "center", paddingLeft: "1%" }}
+        >
+            <Text
+                style={{
+                    width: moderateScale(289),
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: fontSize(20),
+                    fontStyle: "normal",
+                    fontWeight: "700",
+                    lineHeight: 26,
+                    letterSpacing: -0.102,
+                    marginTop: "6%",
+                }}
+            >
                 {data.title}
             </Text>
 
-            <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13, marginTop: "3%" }}>Expires in 4 hours</Text>
+            <Text
+                style={{
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: 13,
+                    fontStyle: "normal",
+                    fontWeight: 500,
+                    lineHeight: 34,
+                    letterSpacing: 0.13,
+                    marginTop: "3%",
+                }}
+            >
+                Expires in 4 hours
+            </Text>
 
-            <View style={{flexDirection: 'row'}}>
-                <Text style={{ fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, color: "rgba(237.5, 64.5, 49, 1)" }}>${data.price}/hr</Text>
+            <View style={{ flexDirection: "row" }}>
+                <Text
+                    style={{
+                        fontFamily: "Poppins",
+                        fontSize: 16,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 34,
+                        letterSpacing: 0.16,
+                        color: "rgba(237.5, 64.5, 49, 1)",
+                    }}
+                >
+                    ${data.price}/hr
+                </Text>
 
-                <Text style={{ color: "#000", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: 500, lineHeight: 34, letterSpacing: 0.13 }}>   |    {subtractDateAndFormat(new Date(data.endDateTime), new Date(data.dateTime))}</Text>
+                <Text
+                    style={{
+                        color: "#000",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 500,
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                    }}
+                >
+                    {" "}
+                    |{" "}
+                    {subtractDateAndFormat(
+                        new Date(data.endDateTime),
+                        new Date(data.dateTime)
+                    )}
+                </Text>
             </View>
-            
-            <Svg
-                width={17}
-                height={17}
-                viewBox="0 0 17 17"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginTop: "5%" }}
-            >
-                <Path
-                    d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                    fill="#000"
-                />
-            </Svg>
 
-            <Text
-                style={{
-                    color: "#263238",
-                    fontFamily: "Poppins",
-                    fontSize: 13,
-                    fontStyle: "normal",
-                    fontWeight: 400,
-                    lineHeight: 34,
-                    letterSpacing: 0.13,
-                    marginLeft: "10%",
-                    marginTop: "-6.25%"
-                }}
-            >{new Date(data.dateTime).toLocaleDateString({ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</Text>
+            <View style={styles.bottom_item_group}>
+                <Svg
+                    width={17}
+                    height={17}
+                    viewBox="0 0 17 17"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <Path
+                        d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                        fill="#000"
+                    />
+                </Svg>
 
-            <Svg
-                width={19}
-                height={19}
-                viewBox="0 0 19 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ marginTop: "2%" }}
-            >
-                <Path
-                    d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                    fill="#000"
-                />
-            </Svg>
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        marginLeft: "5%",
+                    }}
+                >
+                    {new Date(data.dateTime).toLocaleDateString({
+                        weekday: "long",
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                    })}
+                </Text>
+            </View>
 
-            <Text
-                style={{
-                    color: "#263238",
-                    fontFamily: "Poppins",
-                    fontSize: 13,
-                    fontStyle: "normal",
-                    fontWeight: '400',
-                    lineHeight: 34,
-                    letterSpacing: 0.13,
-                    marginLeft: "10%",
-                    marginTop: "-6.75%"
-                }}
-            >{new Date(data.dateTime).toLocaleTimeString(undefined, {hour: "numeric", minute: "numeric", dayPeriod: "short"})}</Text>
+            <View style={styles.bottom_item_group}>
+                <Svg
+                    width={19}
+                    height={19}
+                    viewBox="0 0 19 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <Path
+                        d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                        fill="#000"
+                    />
+                </Svg>
+
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        marginLeft: "5%",
+
+                    }}
+                >
+                    {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                        hour: "numeric",
+                        minute: "numeric",
+                        dayPeriod: "short",
+                    })}
+                </Text>
+            </View>
 
             <Svg
                 width={19}
@@ -107,27 +174,79 @@ export default function ViewGigStudent({ route, navigation }) {
                 />
             </Svg>
 
-            <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 13, fontStyle: "normal", fontWeight: '400', lineHeight: 34, letterSpacing: 0.13, marginLeft: "10%", marginTop: "-6.5%" }}>
+            <Text
+                style={{
+                    color: "#263238",
+                    fontFamily: "Poppins",
+                    fontSize: 13,
+                    fontStyle: "normal",
+                    fontWeight: "400",
+                    lineHeight: 34,
+                    letterSpacing: 0.13,
+                    marginLeft: "10%",
+                    marginTop: "-6.5%",
+                }}
+            >
                 {data.address}
             </Text>
 
-            <Text style={{ width: 319, color: "rgba(0,0,0,0.91)", fontFamily: "Poppins", fontSize: 14, fontStyle: "normal", fontWeight: 400, lineHeight: 24, letterSpacing: -0.084, marginTop: "3%" }}>
+            <Text
+                style={{
+                    width: 319,
+                    color: "rgba(0,0,0,0.91)",
+                    fontFamily: "Poppins",
+                    fontSize: 14,
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: 24,
+                    letterSpacing: -0.084,
+                    marginTop: "3%",
+                }}
+            >
                 {data.description}
             </Text>
 
-            <View style={{ flexDirection: 'row', width: 342, height: 100, borderRadius: 10, alignSelf: 'center', marginTop: "1%" }}>
-                <Pressable onPress={() => validateUserSetup(chat(gigId), navigation, authData, dispatch)}>
+            <View
+                style={{
+                    flexDirection: "row",
+                    width: 342,
+                    height: 100,
+                    borderRadius: 10,
+                    alignSelf: "center",
+                    marginTop: "1%",
+                }}
+            >
+                <Pressable
+                    onPress={() =>
+                        validateUserSetup(
+                            chat(gigId),
+                            navigation,
+                            authData,
+                            dispatch
+                        )
+                    }
+                >
                     <Svg
                         width={125}
                         height={125}
                         viewBox="0 0 67 67"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        style={{ marginLeft: "30%", marginTop: "-4%", position: 'relative' }}
+                        style={{
+                            marginLeft: "30%",
+                            marginTop: "-4%",
+                            position: "relative",
+                        }}
                     >
                         <G filter="url(#filter0_d_63_446)">
                             <Circle cx={31.5} cy={31.5} r={19.5} fill="#fff" />
-                            <Circle cx={31.5} cy={31.5} r={19} stroke="#000" strokeOpacity={0.26} />
+                            <Circle
+                                cx={31.5}
+                                cy={31.5}
+                                r={19}
+                                stroke="#000"
+                                strokeOpacity={0.26}
+                            />
                         </G>
                     </Svg>
 
@@ -147,10 +266,19 @@ export default function ViewGigStudent({ route, navigation }) {
                             strokeLinejoin="round"
                         />
                     </Svg>
-
                 </Pressable>
 
-                <Pressable style={{ marginTop: "5%" }} onPress={() => validateUserSetup(apply(gigId), navigation, authData, dispatch)} >
+                <Pressable
+                    style={{ marginTop: "5%" }}
+                    onPress={() =>
+                        validateUserSetup(
+                            apply(gigId),
+                            navigation,
+                            authData,
+                            dispatch
+                        )
+                    }
+                >
                     <Svg
                         width={66}
                         height={66}
@@ -159,7 +287,12 @@ export default function ViewGigStudent({ route, navigation }) {
                         xmlns="http://www.w3.org/2000/svg"
                         style={{}}
                     >
-                        <Circle cx={19.5} cy={19.5} r={19.5} fill="url(#paint0_linear_63_445)" />
+                        <Circle
+                            cx={19.5}
+                            cy={19.5}
+                            r={19.5}
+                            fill="url(#paint0_linear_63_445)"
+                        />
                         <Defs>
                             <LinearGradient
                                 id="paint0_linear_63_445"
@@ -195,12 +328,18 @@ export default function ViewGigStudent({ route, navigation }) {
                             </ClipPath>
                         </Defs>
                     </Svg>
-
                 </Pressable>
             </View>
-
         </ScrollView>
-    )
+    );
 
 }
 
+const styles = {
+    bottom_item_group: {
+        flexDirection: "row",
+        alignItems: "center",
+        alignSelf: 'flex-start',
+        justifyContent: "space-between",
+    },
+}

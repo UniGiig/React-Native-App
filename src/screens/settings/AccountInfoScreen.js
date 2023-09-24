@@ -1,21 +1,36 @@
-import { Text, View, Pressable, Image, ScrollView, StyleSheet } from "react-native";
-import { TextInput } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import {
+    Text,
+    View,
+    Pressable,
+    Image,
+    ScrollView,
+    StyleSheet,
+} from "react-native";
+import { TextInput } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
 import constants from "../../constants/constants";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { moderateScale } from "../../constants/responsive";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import { updateProfileInfo } from "../../redux/reducers/authReducer";
+import * as ImagePicker from "expo-image-picker";
+import { RNS3 } from "react-native-aws3";
+import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 
 export default function AccountInfoScreen({ navigation }) {
-    const [userData, setUserData] = useState({})
+    const [userData, setUserData] = useState({});
     const token = useSelector(state => state.auth.token);
     const isClient = useSelector(state => state.auth.isClient);
+    const dateRef = useRef(new Date());
+
+    const dispatch = useDispatch();
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
-        apis.postApiCall(endpoints.shared.profileInfo, {}, token, async (res) => {
-            console.log('profile info');
+        apis.postApiCall(endpoints.shared.profileInfo, {}, token, async res => {
+            console.log("profile info");
             console.log(res.data);
             const item = res.data;
             setUserData({
@@ -25,25 +40,79 @@ export default function AccountInfoScreen({ navigation }) {
                 aboutMe: item.aboutYourSelf,
                 email: item.email,
                 phoneNumber: item.mobileNo,
-                address: item.address
+                address: item.address,
+            });
+        });
+    }, [token]);
+
+    const pickImage = async () => {
+        // No permissions request is necessary for launching the image library
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 1,
+        });
+
+        console.log(result);
+
+        if (result.canceled) {
+            return;
+        }
+
+        const modifiedImage = {
+            uri: result.assets[0].uri,
+            name: tokenData._id + ".png",
+            type: "image/png",
+        };
+
+        const response = await RNS3.put(
+            modifiedImage,
+            constants.aws_s3_options
+        );
+        if (response.status !== 201) {
+            throw new Error("Failed to upload image to S3");
+        }
+        console.log(response.body);
+
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.shared.uploadProfilePic,
+                data: {
+                    profilePicURL: response.body.postResponse.location,
+                },
+                action: updateProfileInfo,
+                success: () => {
+                    dateRef.current = new Date();
+                },
+                overrideFunc: true,
             })
-        })
-    }, [token])
+        );
+
+        // setImage({ uri: result.assets[0].uri })
+    };
 
     const updateProfile = () => {
-        apis.putApiCall(endpoints.shared.updateProfileData, {
-            firstName: userData.firstName,
-            lastName: userData.lastName,
-            // profilePicture: userData.profilePicture,
-            aboutYourSelf: userData.aboutMe,
-            // email: userData.email,
-            // mobileNo: userData.phoneNumber,
-            address: userData.address
-        }, token, async (res) => {
-            console.log(res.data.data);
-            navigation.goBack();
-        })
-    }
+        apis.putApiCall(
+            endpoints.shared.updateProfileData,
+            {
+                firstName: userData.firstName,
+                lastName: userData.lastName,
+                // profilePicture: userData.profilePicture,
+                aboutYourSelf: userData.aboutMe,
+                // email: userData.email,
+                // mobileNo: userData.phoneNumber,
+                address: userData.address,
+            },
+            token,
+            async res => {
+                dispatch(updateProfileInfo)
+                console.log(res.data.data);
+                
+                navigation.goBack();
+            }
+        );
+    };
 
     return (
         <ScrollView
@@ -66,11 +135,11 @@ export default function AccountInfoScreen({ navigation }) {
                     }}
                     source={
                         userData.profilePicture
-                            ? { uri: userData.profilePicture }
+                            ? { uri: userData.profilePicture + "?" + dateRef.current.getTime() }
                             : constants.defaultProfilePic
                     }
                 />
-                <Pressable>
+                <Pressable onPress={pickImage}>
                     <Image
                         style={{
                             position: "relative",
@@ -87,9 +156,9 @@ export default function AccountInfoScreen({ navigation }) {
             <Text style={styles.textStyle}>First Name</Text>
             <TextInput
                 style={styles.textInput}
-                placeholder="William"
+                // placeholder="William"
                 placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                onChangeText={(name) => {
+                onChangeText={name => {
                     setUserData({
                         ...userData,
                         firstName: name,
@@ -102,9 +171,9 @@ export default function AccountInfoScreen({ navigation }) {
             <Text style={styles.textStyle}>Last Name</Text>
             <TextInput
                 style={styles.textInput}
-                placeholder="Jones"
+                // placeholder="Jones"
                 placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                onChangeText={(name) => {
+                onChangeText={name => {
                     setUserData({
                         ...userData,
                         lastName: name,
@@ -129,7 +198,7 @@ export default function AccountInfoScreen({ navigation }) {
                         }}
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
-                        onChangeText={(aboutMe) => {
+                        onChangeText={aboutMe => {
                             setUserData({
                                 ...userData,
                                 aboutMe,
@@ -137,32 +206,32 @@ export default function AccountInfoScreen({ navigation }) {
                         }}
                         value={userData.aboutMe}
                     />
+
+                    <Text style={styles.textStyle}>Email Address</Text>
+                    <TextInput
+                        style={styles.textInput}
+                        placeholder="jsmith@example.com"
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        onChangeText={email => {
+                            setUserData({
+                                ...userData,
+                                email,
+                            });
+                        }}
+                        value={userData.email}
+                        inputMode="email"
+                        autoComplete="email"
+                        editable={false}
+                    />
                 </>
             )}
-
-            <Text style={styles.textStyle}>Email Address</Text>
-            <TextInput
-                style={styles.textInput}
-                placeholder="jsmith@example.com"
-                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                onChangeText={(email) => {
-                    setUserData({
-                        ...userData,
-                        email,
-                    });
-                }}
-                value={userData.email}
-                inputMode="email"
-                autoComplete="email"
-                editable={false}
-            />
 
             <Text style={styles.textStyle}>Phone Number</Text>
             <TextInput
                 style={styles.textInput}
-                placeholder="+1 4343 0054"
+                // placeholder="+1 4343 0054"
                 placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                onChangeText={(phoneNumber) => {
+                onChangeText={phoneNumber => {
                     setUserData({
                         ...userData,
                         phoneNumber,
@@ -175,17 +244,34 @@ export default function AccountInfoScreen({ navigation }) {
             />
 
             <Text style={styles.textStyle}>Address</Text>
-            <TextInput
-                style={styles.textInput}
-                placeholder="34 Street Nela, USA"
-                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                onChangeText={(address) => {
+            <GooglePlacesAutocomplete
+                enablePoweredByContainer={false}
+                query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                onPress={(data, detail) => {
                     setUserData({
                         ...userData,
-                        address,
+                        address: data.description,
                     });
+                    console.log(data);
                 }}
-                value={userData.address}
+                // placeholder="34 Street Nela, USA"
+                textInputProps={{
+                    placeholderTextColor: "rgba(0, 0, 0, 0.45)",
+                    value: userData.address,
+                    defaultValue: userData.address,
+                    onChangeText: address => {
+                        setUserData({
+                            ...userData,
+                            address,
+                        });
+                    },
+                }}
+                styles={{
+                    textInput: {
+                        ...styles.textInput,
+                        backgroundColor: "transparent",
+                    },
+                }}
             />
 
             <Pressable
@@ -219,12 +305,12 @@ export default function AccountInfoScreen({ navigation }) {
 
 const styles = StyleSheet.create({
     textStyle: {
-        color: '#E91B1B',
+        color: "#E91B1B",
         fontSize: 14,
         fontWeight: 500,
         lineHeight: 34,
         letterSpacing: 0.14,
-        marginTop: 19
+        marginTop: 19,
     },
     textInput: {
         height: 53,
@@ -233,6 +319,6 @@ const styles = StyleSheet.create({
         borderStyle: "solid",
         borderColor: "rgba(0, 0, 0, 0.22)",
         marginTop: 3,
-        paddingLeft: 15
-    }
-})
+        paddingLeft: 15,
+    },
+});

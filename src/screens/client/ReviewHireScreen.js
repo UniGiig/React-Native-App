@@ -33,6 +33,12 @@ export default function ReviewHireScreen({ navigation, route }) {
 
     const data = gigInfo;
 
+    console.log("data", data);
+    console.log("applicantId", applicantId);
+    console.log("applicantInfo", applicantInfo);
+    console.log("gigId", gigId);
+    console.log("gigInfo", gigInfo);
+
     return (
         <ScrollView>
             <View
@@ -71,6 +77,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                     {data.title}
                 </Text>
 
+
                 <View
                     style={{
                         alignSelf: "flex-start",
@@ -89,7 +96,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         <Text
                             style={{
                                 fontSize: 20,
-                                fontWeight: 700,
+                                fontWeight: '700',
                                 letterSpacing: 0.16,
                                 color: "rgba(242,101,72,1)",
                             }}
