@@ -9,13 +9,9 @@ import {
 } from "react-native";
 import { useDispatch } from "react-redux";
 import { TouchableOpacity } from "../../../../components/TouchableOpacity";
-import {
-    fontSize,
-    moderateScale,
-    verticalScale,
-} from "../../../../constants/responsive";
+
 import styles from "./styles";
-import useSelect from "./selector";
+
 import Loader from "../../../../components/loader";
 
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
