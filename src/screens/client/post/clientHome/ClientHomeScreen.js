@@ -87,11 +87,11 @@ export default function ClientHomeScreen({ navigation }) {
         //         console.log(fcmToken);
         //         apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
         //     });
-    }
+    //}
 
     useEffect(() => {
         console.log("requesting permissions");
-        requestUserPermission();
+      //  requestUserPermission();
 
         return messaging().onTokenRefresh(fcmToken => {
             apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});

@@ -261,10 +261,14 @@ export default function MyGigs({ navigation, route }) {
         </>
     );
 }
+function onReschedulePRess(data,navigation){
 
-function GigsScheduled({ data: contents, navigation }) {
+    
+navigation.navigate("Reschedule",{item:data})
+}
+function GigsScheduled({ data, navigation }) {
     console.log("scheduled");
-    console.log(contents.userId);
+    console.log(data.userId);
 
     return (
         <View style={styles.container}>
@@ -283,8 +287,8 @@ function GigsScheduled({ data: contents, navigation }) {
                     <Pressable
                         onPress={e => {
                             navigation.navigate("ViewGigClient", {
-                                gigId: contents._id,
-                                data: contents
+                                gigId: data._id,
+                                data: data
                             });
                         }}
                     >
@@ -300,7 +304,7 @@ function GigsScheduled({ data: contents, navigation }) {
                                 letterSpacing: -0.09,
                             }}
                         >
-                            {contents.title}
+                            {data.title}
                         </Text>
                     </Pressable>
 
@@ -316,7 +320,7 @@ function GigsScheduled({ data: contents, navigation }) {
                                 color: "rgba(238, 65, 49, 1)",
                             }}
                         >
-                            ${contents.price}/hr
+                            ${data.price}/hr
                         </Text>
 
                         <Text
@@ -331,7 +335,7 @@ function GigsScheduled({ data: contents, navigation }) {
                                 paddingLeft: "2%",
                             }}
                         >
-                            {"  "}| {contents.duration}
+                            {"  "}| {data.duration}
                         </Text>
                     </View>
                 </View>
@@ -343,12 +347,12 @@ function GigsScheduled({ data: contents, navigation }) {
                     }}
                     onPress={e => {
                         navigation.navigate("Profile Screen", {
-                            userId: contents.userId._id,
+                            userId: data.userId._id,
                         });
                     }}
                 >
                     <Image
-                        source={contents.profilePic}
+                        source={data.profilePic}
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
                     <Text
@@ -363,7 +367,7 @@ function GigsScheduled({ data: contents, navigation }) {
                             textAlign: "center",
                         }}
                     >
-                        {contents.name}
+                        {data.name}
                     </Text>
                 </Pressable>
             </View>
@@ -395,7 +399,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10,
                     }}
                 >
-                    {moment(contents.endDateTime).format("L")}
+                    {moment(data.endDateTime).format("L")}
                 </Text>
             </View>
 
@@ -432,7 +436,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10,
                     }}
                 >
-                    {moment(contents.endDateTime).format("h:mm: a")}
+                    {moment(data.endDateTime).format("h:mm: a")}
                 </Text>
             </View>
 
@@ -475,7 +479,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         width: "93%",
                     }}
                 >
-                    {contents.address}
+                    {data.address}
                 </Text>
             </View>
 
@@ -492,17 +496,7 @@ function GigsScheduled({ data: contents, navigation }) {
                 }}
             >
                 <Pressable
-                    onPress={e =>
-                        navigation.navigate(
-                            "Inbox Stack",
-                            chat(
-                                contents._id,
-                                contents.userId._id,
-                                contents.title,
-                                contents.userId.firstName
-                            ).data
-                        )
-                    }
+                   
                 >
                     <Svg
                         width={34}
@@ -545,6 +539,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     </Svg>
 
                     <Text
+                     onPress={()=>onReschedulePRess(data,navigation)}
                         style={{
                             color: "#FFF",
                             fontFamily: "Poppins",
