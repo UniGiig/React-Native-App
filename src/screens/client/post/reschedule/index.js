@@ -19,15 +19,15 @@ import { makeRescheduleAPIRequest } from "../../../../redux/action/rescheduleAct
 import Toast from "react-native-root-toast";
 
 const Reschedule = props => {
-    const { notificationList, loader } = useSelect();
+
     const { item } = props.route.params;
 
-    const [isRefresh, setRefresh] = useState(false);
+
     const dispatch = useDispatch();
     const [text, setText] = useState("");
 
     function getNotificationData() {
-        if (text) {
+        if (!text) {
             Toast.show("Please enter Reason of cancelation", {
                 duration: Toast.durations.LONG,
             });
@@ -91,7 +91,7 @@ const Reschedule = props => {
                     <Text style={styles.text2}>{"Reason of Cancellation"}</Text>
                 </View>
                 <TextInput
-                    style={styles.inut}
+                    style={styles.input}
                     value={text}
                     onChangeText={setText}
                     multiline={true}
