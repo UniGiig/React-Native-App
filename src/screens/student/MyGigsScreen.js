@@ -239,21 +239,19 @@ async function createChatThread(data, user_id_info, navigation) {
     } catch (error) {
         console.error("Firestore Error:", error);
     }
-    navigation.navigate("Inbox Stack", {
-        screen: "Chat",
-        params: {
-            gigId: data._id,
-            gigTitle: data.title,
-            cleint_id: data.client._id,
-            userId: user_id_info,
-            profilePicture: data.client.profilePicture,
-            name: data.client.firstName + " " + data.client.lastName,
-            des: data.description,
-            title: data.title,
-            theadID: baseChatId,
-        },
-        initial: false,
-    });
+    navigation.navigate("Chat",{
+        gigId: data._id,
+        gigTitle: data.title,
+        cleint_id:data.client._id,
+        userId:user_id_info,
+        profilePicture:data.client.profilePicture,
+        name:data.client.firstName+" "+data.client.lastName,
+        des:data.description,
+        title:data.title,
+        isInBox:false,
+        theadID:baseChatId
+    
+     })
 }
 
 function GigsScheduledBottomBar({ data, navigation }) {

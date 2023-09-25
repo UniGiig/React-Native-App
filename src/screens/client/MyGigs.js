@@ -822,6 +822,9 @@ function GigsRequest({ data: item, navigation }) {
     );
 }
 
+function onchatPress(data,navigation){
+    alert(JSON.stringify(data))
+}
 function GigsPast({ data: contents, navigation }) {
     console.log("past");
 
@@ -1059,17 +1062,7 @@ function GigsPast({ data: contents, navigation }) {
                 }}
             >
                 <Pressable
-                    onPress={e =>
-                        navigation.navigate(
-                            "Inbox Stack",
-                            chat(
-                                contents._id,
-                                contents.userId._id,
-                                contents.title,
-                                contents.userId.firstName
-                            ).data
-                        )
-                    }
+                    onPress={()=>onchatPress(contents,navigation)}
                 >
                     <Svg
                         width={34}
