@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     },
     userImageStyle: {
         backgroundColor: "gray",
-        height: verticalScale(40),
+        height: moderateScale(40),
         width: moderateScale(40),
         borderRadius: moderateScale(40) / 2,
     },
