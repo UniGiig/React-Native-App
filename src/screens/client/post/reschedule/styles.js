@@ -60,52 +60,71 @@ const styles = StyleSheet.create({
         borderRadius: 5,
         padding: 10,
         fontSize: fontSize(15),
-     
+        marginHorizontal: verticalScale(20),
         width:undefined,alignSelf:"stretch",
-       height:verticalScale(180), // Set the minimum height to control the number of lines
+       height:verticalScale(120), // Set the minimum height to control the number of lines
       },
     
     
       container2: {
         flex: 1,
-        padding: verticalScale(30),
+        paddingTop: verticalScale(10),
+        
         
       },
       text1: {
-        lineHeight: verticalScale(25),
-        color: 'gray',
-        fontSize: fontSize(20),
-        width: moderateScale(200),
+      
+        color: 'blck',
+        fontSize: fontSize(15),
+        marginBottom:moderateScale(10),
         textAlign: 'center',
+        fontWeight:"200"
       },
       row: {
         flexDirection: 'row',
         alignItems: 'center',
         width: '100%',
         alignSelf: 'stretch',
-        marginTop: verticalScale(30),
+        marginTop: verticalScale(20),
+        
+        paddingHorizontal: verticalScale(20),
       },
       icon: {
         height: verticalScale(20),
         width: moderateScale(20),
       },
       text2: {
-        lineHeight: verticalScale(25),
+
         fontWeight: 'bold',
         color: 'black',
         fontSize: fontSize(15),
         width: moderateScale(200),
-        textAlign: 'center',
+    marginLeft:moderateScale(10)
       },
  
       cancelButton: {
         height: verticalScale(40),
-        width: '100%',
+        width: undefined,
+        alignSelf:"stretch",
         backgroundColor: 'red',
         alignItems: 'center',
         justifyContent: 'center',
         marginTop: verticalScale(20),
         borderRadius: moderateScale(10),
+        marginHorizontal:moderateScale(20)
+      },
+      startDateButtonStyle: {
+        flexDirection:'row',
+        height: verticalScale(40),
+        width: moderateScale(140),
+        alignSelf:"stretch",
+  justifyContent:"space-between",
+        alignItems: 'center',
+paddingHorizontal:moderateScale(10),
+        marginHorizontal:moderateScale(20),
+        borderRadius: moderateScale(10),
+borderWidth:1,
+borderColor:"#857389"
       },
       cancelButtonText: {
         lineHeight: verticalScale(25),
@@ -113,6 +132,14 @@ const styles = StyleSheet.create({
         color: 'white',
         fontSize: fontSize(15),
         width: moderateScale(200),
+        textAlign: 'center',
+      },
+      startDateButtonText: {
+        lineHeight: verticalScale(25),
+        fontWeight: 'bold',
+        color: '#00000073',
+        fontSize: fontSize(15),
+        
         textAlign: 'center',
       },
       noCancelButton: {
@@ -124,6 +151,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         marginTop: verticalScale(12),
         borderRadius: moderateScale(10),
+        marginHorizontal:moderateScale(30)
       },
       noCancelButtonText: {
         lineHeight: verticalScale(25),
@@ -132,6 +160,7 @@ const styles = StyleSheet.create({
         fontSize: fontSize(15),
         width: moderateScale(200),
         textAlign: 'center',
+        marginHorizontal:moderateScale(30)
       },
     
     
