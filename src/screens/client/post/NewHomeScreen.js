@@ -12,7 +12,7 @@ import { colors } from '../../../constants/colors'
 import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
 import { fontSize, moderateScale, verticalScale } from "../../../constants/responsive";
-import { updateGigs } from "../../../redux/reducers/clientDataReducer";
+import { updatePastGigs, updateRequestGigs, updateScheduledGigs } from "../../../redux/reducers/clientDataReducer";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
@@ -70,7 +70,9 @@ export default function HomeScreen({ navigation }) {
     }
 
     const checkForGigs = (cb = () => { }) => {
-        !hasGig && dispatch(updateGigs)
+        !hasGig && dispatch(updateRequestGigs)
+        !hasGig && dispatch(updateScheduledGigs)
+        !hasGig && dispatch(updatePastGigs)
         cb()
     }
 

@@ -51,22 +51,6 @@ export const clientDataSlice = createSlice({
     name: "clientData",
     initialState,
     reducers: {
-        /**
-         *
-         * @param {initialState} state
-         * @param {Object} action
-         * @param {Gig[]} action.payload
-         * @param {string} action.type
-         */
-        addGigs: (state, action) => {
-            state.gigsRefreshDate = JSON.stringify(new Date());
-            action.payload.forEach(gig => {
-                state.items[gig._id] = {
-                    ...state.items[gig._id],
-                    ...gig,
-                };
-            });
-        },
         addScheduledGigs: (state, action) => {
             state.scheduledGigs.concat(action.payload);
         },
@@ -104,7 +88,6 @@ export const clientDataSlice = createSlice({
 
 export const {
     addApplicants,
-    addGigs,
     clearSlice,
     addScheduledGigs,
     replaceScheduledGigs,
@@ -115,32 +98,6 @@ export const {
 } = clientDataSlice.actions;
 
 export default clientDataSlice.reducer;
-
-export const updateGigsIfNecessary = (dispatch, getState) => {
-    console.log("updateGigsIfNecessary");
-    const { clientData } = getState();
-    // @ts-expect-error
-    if (
-        Object.keys(clientData.items).length == 0 ||
-        new Date() - new Date(clientData.gigsRefreshDate) > 1000 * 60 * 60 * 24
-    ) {
-        dispatch(updateGigs);
-    }
-};
-
-export const updateGigs = (dispatch, getState) => {
-    const token = getState().auth.token;
-    console.log("updateGigs");
-    apis.getApiCall(endpoints.client.myGigs, "", token, data => {
-        console.log(JSON.stringify(data.data.data.data));
-        if (data.data.data.data.length > 0) {
-            // @ts-expect-error
-            dispatch(foundGig());
-        }
-        console.log(data.data.data.data);
-        dispatch(addGigs(data.data.data.data));
-    });
-};
 
 const updateGigsNew =
     (
@@ -162,40 +119,6 @@ const updateGigsNew =
         });
     };
 
-export const updateApplicantsIfNecessary = (dispatch, getState) => {
-    console.log("updateApplicantsIfNecessary");
-    const { clientData } = getState();
-    // @ts-expect-error
-    if (
-        Object.keys(clientData.applicants).length == 0 ||
-        new Date() - new Date(clientData.applicantsRefreshDate) >
-            1000 * 60 * 60 * 24
-    ) {
-        dispatch(updateApplicants);
-    }
-};
-
-export const updateApplicants = (dispatch, getState) => {
-    const token = getState().auth.token;
-    console.log("updateApplicants");
-    let iteraterTxt = "?";
-    for (const gigId of Object.keys(getState().clientData.items)) {
-        iteraterTxt += `&gigs=${gigId}`;
-    }
-
-    iteraterTxt = iteraterTxt.replace("?&", "?");
-
-    apis.getApiCall(endpoints.client.modifiedMyGigs, "", token, data => {
-        data.data.forEach(gig => {
-            dispatch(
-                addApplicants({
-                    gigId: gig.gigId._id,
-                    applicants: [gig.userId],
-                })
-            );
-        });
-    });
-};
 
 export const updateApplicantsForGigIfNecessary =
     gigId => (dispatch, getState) => {

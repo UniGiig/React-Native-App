@@ -44,6 +44,12 @@ export const studentDataSlice = createSlice({
         replacePastGigs: (state, action) => {
             state.pastGigs = action.payload;
         },
+        addOtherGigs: (state, action) => {
+            state.otherGigs.concat(action.payload);
+        },
+        replaceOtherGigs: (state, action) => {
+            state.otherGigs = action.payload;
+        },
         /**
          *
          * @param {*} state
@@ -71,9 +77,11 @@ export const {
     addPastGigs,
     addPendingGigs,
     addScheduledGigs,
+    addOtherGigs,
     replacePastGigs,
     replacePendingGigs,
     replaceScheduledGigs,
+    replaceOtherGigs,
 } = studentDataSlice.actions;
 
 export default studentDataSlice.reducer;
@@ -143,4 +151,14 @@ export const updatePastGigsIfNecessary = (dispatch, getState) => {
 export const updatePastGigs = updateGigsNew(
     endpoints.student.past,
     replacePastGigs
+);
+
+export const updateOtherGigsIfNecessary = (dispatch, getState) => {
+    const { studentData } = getState();
+    studentData.otherGigs.length <= 0 && dispatch(updateOtherGigs);
+};
+
+export const updateOtherGigs = updateGigsNew(
+    endpoints.student.redux,
+    replaceOtherGigs
 );

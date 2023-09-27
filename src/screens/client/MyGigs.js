@@ -11,7 +11,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
-import { chat } from "../../utils/handleSetup";
+import { chat, createChatThreadIfNessacaryThunk } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import {
     updatePastGigs,
@@ -28,14 +28,14 @@ import { moderateScale } from "../../constants/responsive";
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const [refreshing, setRefreshing] = useState(false);
-    const list = useSelector(state => state.clientData.items);
     const pastGigs = useSelector(state => state.clientData.pastGigs);
     const scheduleGigs = useSelector(state => state.clientData.scheduledGigs);
     const requestsGigs = useSelector(state => state.clientData.requestsGigs);
     const applicants = useSelector(state => state.clientData.applicants);
     const dispatch = useDispatch();
 
-    const tmpData = Object.values(list).map(item => ({
+    // This represents what the code expects to see in each gig object
+    const tmpData = [].map(item => ({
         ...item,
         userId: applicants?.[item._id]?.[0],
         date: new Date(item.dateTime),
@@ -46,10 +46,6 @@ export default function MyGigs({ navigation, route }) {
         profilePic: applicants?.[item?._id]?.[0]?.profilePicture
             ? { uri: applicants[item._id][0]?.profilePicture }
             : constants.defaultProfilePic,
-        duration: subtractDateAndFormat(
-            new Date(item.endDateTime),
-            new Date(item.dateTime)
-        ),
         name:
             applicants?.[item._id]?.[0]?.firstName +
             " " +
@@ -263,8 +259,11 @@ export default function MyGigs({ navigation, route }) {
 }
 
 function GigsScheduled({ data: contents, navigation }) {
+    const dispatch = useDispatch()
+
     console.log("scheduled");
-    console.log(contents.userId);
+    console.log(contents.students);
+    contents.students = contents.students || {}
 
     return (
         <View style={styles.container}>
@@ -284,7 +283,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         onPress={e => {
                             navigation.navigate("ViewGigClient", {
                                 gigId: contents._id,
-                                data: contents
+                                data: contents,
                             });
                         }}
                     >
@@ -331,7 +330,11 @@ function GigsScheduled({ data: contents, navigation }) {
                                 paddingLeft: "2%",
                             }}
                         >
-                            {"  "}| {contents.duration}
+                            {"  "}|{" "}
+                            {subtractDateAndFormat(
+                                new Date(contents.endDateTime),
+                                new Date(contents.dateTime)
+                            )}
                         </Text>
                     </View>
                 </View>
@@ -343,12 +346,12 @@ function GigsScheduled({ data: contents, navigation }) {
                     }}
                     onPress={e => {
                         navigation.navigate("Profile Screen", {
-                            userId: contents.userId._id,
+                            userId: contents.students?._id,
                         });
                     }}
                 >
                     <Image
-                        source={contents.profilePic}
+                        source={contents.students?.profilePicture ? { uri: contents.students?.profilePicture } : constants.defaultProfilePic}
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
                     <Text
@@ -363,7 +366,7 @@ function GigsScheduled({ data: contents, navigation }) {
                             textAlign: "center",
                         }}
                     >
-                        {contents.name}
+                        {contents.students?.firstName}
                     </Text>
                 </Pressable>
             </View>
@@ -492,32 +495,47 @@ function GigsScheduled({ data: contents, navigation }) {
                 }}
             >
                 <Pressable
-                    onPress={e =>
-                        navigation.navigate(
-                            "Inbox Stack",
+                    onPress={e => {
+                        dispatch(
+                            createChatThreadIfNessacaryThunk(
+                                contents._id,
+                                contents.title,
+                                // TODO: This has not been implemented -- also fix in past
+                                contents.students?._id,
+                                {
+                                    name: contents.students?.firstName,
+                                    profilePicture: contents.students?.profilePicture,
+                                }
+                            )
+                        );
+                        (c => navigation.navigate(c.route, c.data))(
                             chat(
                                 contents._id,
-                                contents.userId._id,
+                                contents.students?._id,
                                 contents.title,
-                                contents.userId.firstName
-                            ).data
-                        )
-                    }
+                                contents.students?.firstName,
+                                false
+                            )
+                        );
+                        // navigation.navigate(
+                        //     "Inbox Stack",
+                        //     chat(
+                        //         contents._id,
+                        //         contents.students?._id,
+                        //         contents.title,
+                        //         contents.students?.firstName
+                        //     ).data
+                        // );
+                    }}
                 >
-                    <Svg
-                        width={34}
-                        height={34}
-                        viewBox="0 0 34 34"
-                        fill="none"
-                        // style={{position: "absolute"}}
-                    >
-                        <Circle
+                    <Svg width={34} height={34} viewBox="0 0 34 34" fill="none">
+                        {/* <Circle
                             cx={17}
                             cy={17}
                             r={17}
                             fill="#fff"
                             fillOpacity={0.13}
-                        />
+                        /> */}
                         <G
                             clipPath="url(#clip0_194_1040)"
                             fill="#fff"
@@ -817,7 +835,7 @@ function GigsRequest({ data: item, navigation }) {
                         marginTop: "-9.5%",
                     }}
                     onPress={() =>
-                        navigation.navigate("Applicants", { gigId: item._id })
+                        navigation.navigate("Applicants", { gigId: item._id, gigTitle: item.title })
                     }
                 >
                     View Applicants ({item.appliedUsers})
@@ -829,8 +847,9 @@ function GigsRequest({ data: item, navigation }) {
 
 function GigsPast({ data: contents, navigation }) {
     console.log("past");
+    console.log(contents.students);
 
-    console.log(contents.userId);
+    const dispatch = useDispatch();
 
     return (
         <View style={styles.container}>
@@ -896,7 +915,11 @@ function GigsPast({ data: contents, navigation }) {
                                 paddingLeft: "2%",
                             }}
                         >
-                            {"  "}| {contents.duration}
+                            {"  "}|{" "}
+                            {subtractDateAndFormat(
+                                new Date(contents.endDateTime),
+                                new Date(contents.dateTime)
+                            )}
                         </Text>
                     </View>
                 </View>
@@ -908,12 +931,12 @@ function GigsPast({ data: contents, navigation }) {
                     }}
                     onPress={e => {
                         navigation.navigate("Profile Screen", {
-                            userId: contents.userId._id,
+                            userId: contents.students?._id,
                         });
                     }}
                 >
                     <Image
-                        source={contents.profilePic}
+                        source={contents.students?.profilePicture ? { uri: contents.students?.profilePicture } : constants.defaultProfilePic}
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
                     <Text
@@ -928,7 +951,7 @@ function GigsPast({ data: contents, navigation }) {
                             textAlign: "center",
                         }}
                     >
-                        {contents.name}
+                        {contents.students?.firstName}
                     </Text>
                 </Pressable>
             </View>
@@ -1064,17 +1087,23 @@ function GigsPast({ data: contents, navigation }) {
                 }}
             >
                 <Pressable
-                    onPress={e =>
+                    onPress={e => {
+                        // TODO: Make this work
+                        dispatch(createChatThreadIfNessacaryThunk(contents._id, contents.title, contents.students?._id, {
+                            name: contents.student.firstName,
+                            profilePicture: contents.student.profilePicture,
+                        }));
                         navigation.navigate(
-                            "Inbox Stack",
+                            "Chat Screen",
                             chat(
                                 contents._id,
-                                contents.userId._id,
+                                contents.students?._id,
                                 contents.title,
-                                contents.userId.firstName
+                                contents.students?.firstName,
+                                false
                             ).data
-                        )
-                    }
+                        );
+                    }}
                 >
                     <Svg
                         width={34}

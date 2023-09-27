@@ -7,7 +7,7 @@ import { TextInput } from "react-native-gesture-handler";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 
 export default function ViewGigClient({ route }) {
-    const { gigId } = route.params;
+    const { gigId, reduxPath } = route.params;
 
     // const sampleData = {
     //     title: "Help me to arrange party for my friend's birthday.",
@@ -19,7 +19,9 @@ export default function ViewGigClient({ route }) {
     //     description: "Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris."
     // }
 
-    const data = useSelector((state) => state.clientData.items[gigId]);
+    const data = useSelector(
+        reduxPath || (state => state.clientData.items[gigId])
+    );
 
     const [price, setPrice] = useState(String(data.price));
     const [description, setDescription] = useState(data.description);

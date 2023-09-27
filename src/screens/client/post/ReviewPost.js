@@ -22,6 +22,7 @@ import {
     moderateScale,
     verticalScale,
 } from "../../../constants/responsive";
+import { updateRequestGigs } from "../../../redux/reducers/clientDataReducer";
 
 export default function ReviewPostScreen({ navigation, route }) {
     const postData = useSelector(state => state.postScreen);
@@ -73,6 +74,8 @@ export default function ReviewPostScreen({ navigation, route }) {
             duration: Toast.durations.LONG,
         });
         navigation.navigate("Home");
+        dispatch(foundGig())
+        dispatch(updateRequestGigs)
         setTimeout(() => {
             navigation.navigate("Home Stack", {
                 screen: "Client Home Screen",
@@ -205,8 +208,7 @@ const styles = StyleSheet.create({
     },
     calendarIcon: {
         fontSize: fontSize(16),
-        // paddingBottom: '3%',
-        marginBottom: verticalScale(15),
+        paddingBottom: '3%',
     },
     clockIcon: {
         fontSize: fontSize(16),

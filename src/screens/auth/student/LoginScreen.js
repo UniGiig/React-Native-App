@@ -55,8 +55,8 @@ export default function LoginScreen({ routes, navigation }) {
                     platform: Platform.OS,
                 },
                 failure: setError,
-                success: (data) => success(data),
-                action: (data) =>
+                success: data => success(data),
+                action: data =>
                     login({ isClient: false, status: data.data.status }),
             })
         );

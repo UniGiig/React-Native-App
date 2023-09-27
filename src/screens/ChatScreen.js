@@ -1,7 +1,7 @@
 // /@ts-check
 import { useState, useCallback, useEffect } from "react";
 import Svg, { G, Path, Defs, ClipPath } from "react-native-svg";
-import { View, Image, Text, Platform, Pressable } from "react-native";
+import { View, Image, Text, Platform, Pressable, Alert } from "react-native";
 import TouchableOpacity from "../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
 import {
@@ -18,7 +18,7 @@ import { apply, validateUserSetup } from "../utils/handleSetup";
 import { moderateScale } from "../constants/responsive";
 import React from "react";
 import constants from "../constants/constants";
-import { updateApplicantsForGigIfNecessary, updateGigsIfNecessary } from "../redux/reducers/clientDataReducer";
+import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 
 /**
@@ -48,16 +48,19 @@ export default function ChatScreen({ navigation, route }) {
     const authData = useSelector((state) => state.auth);
     const currentUserId = useSelector((state) => state.auth.tokenData._id);
     const profilePicture =
-        useSelector((state) => state.auth.profileInfo.profilePicture) ||
+        useSelector((state) => state.auth.profileInfo?.profilePicture) ||
         route.params.profilePicture;
 
-    const gigTitleClient = useSelector(
-        state => state.clientData.items?.[gigId]?.title
-    );
-    const userNames = useSelector(
-        state => state.clientData.applicants?.[gigId]
-    );
+    const [chatSession, setChatSession] = useState({});
 
+    // const gigTitleClient = useSelector(
+    //     state => state.clientData.items?.[gigId]?.title
+    // );
+    // const userNames = useSelector(
+    //     state => state.clientData.applicants?.[gigId]
+    // );
+
+    /*
     let userName, // This is the name of the other person
         gigTitle, // This is the title of the gig
         studentId, // This is the id of the other student
@@ -77,10 +80,30 @@ export default function ChatScreen({ navigation, route }) {
         userName = route?.params?.name;
         gigTitle = route?.params?.title;
         opposingPicture = route?.params?.profilePicture ? {uri: route?.params?.profilePicture} : constants.defaultProfilePic;
+    }*/
+
+    let userName, // This is the name of the other person
+        gigTitle = chatSession?.title, // This is the title of the gig
+        studentId, // This is the id of the other student
+        client_id, // The clients id
+        opposingPicture, // The other persons profile picture
+        opposingId; // The id of the other person
+    if (authData.isClient) {
+        opposingId = studentId = route?.params?.userId;
+        client_id = currentUserId;
+        const student = chatSession[opposingId]
+        userName = student?.name
+        opposingPicture = student?.profilePicture ? {uri: student?.profilePicture} : constants.defaultProfilePic;
+    } else {
+        opposingId = client_id = route.params.cleint_id;
+        studentId = currentUserId;
+        const client = chatSession[opposingId]
+        userName = client?.name;
+        opposingPicture = client?.profilePicture ? {uri: client?.profilePicture} : constants.defaultProfilePic;
     }
     // console.log('opposingPicture', opposingPicture);
     // This is the id of the thread
-    const theadID = client_id + '_' + studentId || client_id + '_' + gigId + '_' + studentId;
+    const theadID = client_id + '_' + gigId + '_' + studentId || client_id + '_' + studentId;
 
     const [chats, setMessages] = useState([]);
 
@@ -91,7 +114,6 @@ export default function ChatScreen({ navigation, route }) {
         if (authData.isClient) {
             dispatch(updateApplicantsForGigIfNecessary(gigId));
             dispatch(updateProfileInfoIfNessacary)
-            dispatch(updateGigsIfNecessary)
         }
     }, [])
 
@@ -115,6 +137,18 @@ export default function ChatScreen({ navigation, route }) {
                     user: doc.data().user,
                 }));
                 setMessages(newmsg);
+            });
+
+        firestore()
+            .collection("chatSession")
+            .doc(theadID)
+            .get()
+            .then((doc) => {
+                console.log('xs');
+                console.log(doc);
+                console.log(doc.data());
+                // Alert.alert(doc.data())
+                doc.exists && setChatSession(doc.data());
             });
     }
 

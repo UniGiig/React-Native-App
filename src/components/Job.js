@@ -7,8 +7,14 @@ import { subtractDateAndFormat } from "../utils/date";
 export default function Job({ data, userData, navigation }) {
     const dispatch = useDispatch()
 
-    const handleChat = () =>
-        validateUserSetup(chat(data._id, userData._id, data.title), navigation, userData, dispatch)
+    const handleChat = () => {
+        validateUserSetup(
+            chat(data._id, userData._id, data.title),
+            navigation,
+            userData,
+            dispatch
+        );
+    };
 
     return (
         <View

@@ -24,6 +24,7 @@ export default function InboxScreen({ navigation }) {
         const docRef = await firestore()
             .collection("chatSession")
             .where("client_id", "==", userId)
+            .orderBy("lastMessage", "desc")
             .get();
 
         const temp = docRef.docs.map(doc => doc.data());

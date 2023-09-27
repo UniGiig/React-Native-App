@@ -19,9 +19,8 @@ import {
 } from "../../../../utils/date";
 import useSelect from "./selector";
 import {
-    addGigs,
-    updateGigs,
-    updateGigsIfNecessary,
+    updateRequestGigs,
+    updateRequestGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
 import messaging from "@react-native-firebase/messaging";
 import { Ionicons } from "@expo/vector-icons";
@@ -32,39 +31,44 @@ export default function ClientHomeScreen({ navigation }) {
     const [page, setPage] = useState(0);
     const dispatch = useDispatch();
     const token = useSelector(state => state.auth.token);
-    const name = useSelector(state => state.auth.profileInfo.firstName + " " + state.auth.profileInfo.lastName);
+    const name = useSelector(
+        state =>
+            state.auth.profileInfo?.firstName +
+            " " +
+            state.auth.profileInfo?.lastName
+    );
 
     /**
      * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
      */
     const list = useSelect();
 
-    const tmpData = [];
+    const tmpData = Object.values(list).map(item => ({
+        ...item,
+        expiry: new Date(
+            new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
+        ),
+    }));
 
-    for (const item of Object.values(list)) {
-        tmpData.push({
-            ...item,
-            // Simulate 5 day expiry
-            expiry: new Date(
-                new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
-            ),
-        });
-    }
-
-    const data = tmpData.sort((a, b) => new Date(b.createdAt) - new Date(a.posted));
+    const data = tmpData.sort(
+        (a, b) => new Date(b.createdAt) - new Date(a.posted)
+    );
 
     // useEffect(() => {
     //     console.log("list");
     //     console.log(list);
     //     const unsubscribe = navigation.addListener("focus", () => {
-            
+
     //     });
 
     //     // Return the function to unsubscribe from the event so it gets removed on unmount
     //     return unsubscribe;
     // }, [navigation]);
 
-    useEffect(() => {dispatch(updateProfileInfoIfNessacary)})
+    useEffect(() => {
+        dispatch(updateRequestGigsIfNecessary);
+        dispatch(updateProfileInfoIfNessacary);
+    }, []);
 
     async function requestUserPermission() {
         const authStatus = await messaging().requestPermission();
@@ -73,7 +77,7 @@ export default function ClientHomeScreen({ navigation }) {
             authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
         if (!enabled) {
-            return
+            return;
         }
         console.log("Authorization status:", authStatus);
 
@@ -85,7 +89,13 @@ export default function ClientHomeScreen({ navigation }) {
             .getToken()
             .then(fcmToken => {
                 console.log(fcmToken);
-                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+                apis.postApiCall(
+                    endpoints.shared.pushNotification,
+                    { pushKey: fcmToken },
+                    token,
+                    () => {},
+                    () => {}
+                );
             });
     }
 
@@ -94,13 +104,17 @@ export default function ClientHomeScreen({ navigation }) {
         requestUserPermission();
 
         return messaging().onTokenRefresh(fcmToken => {
-            apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+            apis.postApiCall(
+                endpoints.shared.pushNotification,
+                { pushKey: fcmToken },
+                token,
+                () => {},
+                () => {}
+            );
         });
-    })
+    });
 
-    function saveToken(token) {
-
-    }
+    function saveToken(token) {}
 
     useEffect(() => {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
@@ -113,12 +127,6 @@ export default function ClientHomeScreen({ navigation }) {
         return unsubscribe;
     }, []);
 
-    const updateData = finish => {
-        const cb = finish || function () {};
-        dispatch(updateGigsIfNecessary);
-        cb();
-    };
-
     const updatePage = () => {
         console.log("OK");
         apis.getApiCallPromise(
@@ -130,7 +138,6 @@ export default function ClientHomeScreen({ navigation }) {
                     return Alert.alert("out of items");
                 }
                 console.log(res.data.data.data);
-                dispatch(addGigs(res.data.data.data));
             }
         );
         setPage(page + 1);
@@ -145,7 +152,6 @@ export default function ClientHomeScreen({ navigation }) {
             <View>
                 <View
                     style={{
-                        // borderWidth: 1,
                         borderBottomEndRadius: 20,
                         borderBottomLeftRadius: 20,
                         backgroundColor: "#FFF",
@@ -324,11 +330,11 @@ export default function ClientHomeScreen({ navigation }) {
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true);
-                    dispatch(updateGigs);
+                    dispatch(updateRequestGigs);
                     setRefreshing(false);
                 }}
                 // persistentScrollbar={true}
-                onEndReached={updatePage}
+                // onEndReached={updatePage}
             />
         </>
     );
@@ -485,7 +491,9 @@ function Job({ item, navigation }) {
                     paddingRight: "2%",
                 }}
             >
-                Posted {subtractDateAndFormat(new Date(), new Date(item.createdAt))} ago
+                Posted{" "}
+                {subtractDateAndFormat(new Date(), new Date(item.createdAt))}{" "}
+                ago
             </Text>
             <Pressable
                 onPress={() =>

@@ -9,40 +9,36 @@ import React from "react";
 import { moderateScale } from "../../constants/responsive";
 
 export default function InboxScreen({ navigation }) {
-    const token = useSelector((state) => state.auth.token);
-    const userId = useSelector((state) => state.auth.tokenData._id);
-    const userType = useSelector((state) => state.auth.isClient);
+    const userId = useSelector(state => state.auth.tokenData._id);
+    const userType = useSelector(state => state.auth.isClient);
 
     const [data, setData] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
 
     async function getChatList() {
-
         console.log(typeof userId, userId);
         const docRef = await firestore()
             .collection("chatSession")
             .where("userId", "==", userId)
             .get();
-        const temp = docRef.docs.map(doc => doc.data())
+        const temp = docRef.docs.map(doc => doc.data());
         setData(temp);
-        console.log('inbox data lookup');
+        console.log("inbox data lookup");
         console.log(temp);
         console.log("------");
     }
+
     useEffect(() => {
-        // alert("dfmlkdsmkl")
         getChatList();
     }, []);
 
     const refresh = () => {
         setRefreshing(true);
-        getChatList().then(() =>
-            setRefreshing(false)
-        );
+        getChatList().then(() => setRefreshing(false));
     };
 
     return (
-        <View>
+        <View style={{flex: 1}}>
             <Text
                 style={{
                     color: "#263238",
@@ -50,7 +46,7 @@ export default function InboxScreen({ navigation }) {
                     fontFamily: "Mazzard",
                     fontSize: 22,
                     fontStyle: "normal",
-                    fontWeight: '700',
+                    fontWeight: "700",
                     lineHeight: 34,
                     letterSpacing: 0.22,
                     marginLeft: "8%",
@@ -109,7 +105,7 @@ export default function InboxScreen({ navigation }) {
                     />
                 )}
                 style={{ marginTop: "10%" }}
-                keyExtractor={(item) => item._id}
+                keyExtractor={item => item._id}
                 contentContainerStyle={{
                     alignItems: "center",
                     marginHorizontal: moderateScale(40),

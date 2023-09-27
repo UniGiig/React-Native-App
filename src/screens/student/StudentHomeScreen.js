@@ -18,7 +18,7 @@ import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplet
 import constants from "../../constants/constants";
 import { subtractDateAndFormat } from "../../utils/date";
 import * as Location from "expo-location";
-import { updateGigs, updateGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
+import { updateGigs, updateGigsIfNecessary, updateOtherGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 
 export default function HomeScreen({ navigation, route }) {
@@ -46,8 +46,8 @@ export default function HomeScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token)
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
-    const reduxGigs = useSelector(state => state.studentData.items)
-    const DATA = Object.values(reduxGigs).map(item => ({
+    const reduxGigs = useSelector(state => state.studentData.otherGigs)
+    const DATA = reduxGigs.map(item => ({
         ...item,
         date: new Date(item.dateTime),
         duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
@@ -63,6 +63,7 @@ export default function HomeScreen({ navigation, route }) {
 
     useEffect(() => {
         dispatch(updateGigsIfNecessary);
+        dispatch(updateOtherGigsIfNecessary);
         (async () => {
             // const permission = await Location.getForegroundPermissionsAsync()
             const permission = await Location.requestForegroundPermissionsAsync()

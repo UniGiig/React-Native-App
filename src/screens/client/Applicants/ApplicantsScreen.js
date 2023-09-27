@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
-import { chat, createChatThreadIfNessacary, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
+import { chat, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -18,8 +18,6 @@ export default function ApplicantsScreen({ navigation, route }) {
     console.log(gigId);
     const data = list[gigId]?.map(item => ({
         ...item,
-        name: item.firstName,
-        aboutMe: item.aboutYourSelf,
         profilePicture: item?.profilePicture ? { uri: item.profilePicture } : constants.defaultProfilePic,
         gigId
     })) ?? []
@@ -116,18 +114,31 @@ function Job({ item, navigation, token, title }) {
                             marginLeft: "8%",
                         }}
                     >
-                        {item.name}
+                        {item.firstName}
                     </Text>
                 </Pressable>
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
                 <Pressable
                     onPress={() => {
-                        dispatch(createChatThreadIfNessacaryThunk(item.gigId, item._id, {
-                            name: item.name,
-                            profilePicture: item.profilePicture.uri
-                        }));
-                        ;(c => navigation.navigate(c.route, c.data))(
-                            chat(item.gigId, item._id, title, item.name, false)
+                        dispatch(
+                            createChatThreadIfNessacaryThunk(
+                                item.gigId,
+                                title,
+                                item._id,
+                                {
+                                    name: item.firstName,
+                                    profilePicture: item.profilePicture.uri,
+                                }
+                            )
+                        );
+                        (c => navigation.navigate(c.route, c.data))(
+                            chat(
+                                item.gigId,
+                                item._id,
+                                title,
+                                item.firstName,
+                                false
+                            )
                         );
                     }}
                     style={{
@@ -213,7 +224,7 @@ function Job({ item, navigation, token, title }) {
                         letterSpacing: -0.072,
                     }}
                 >
-                    {item.aboutMe}
+                    {item.aboutYourSelf}
                 </Text>
             </View>
 

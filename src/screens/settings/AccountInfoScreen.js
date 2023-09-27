@@ -106,9 +106,9 @@ export default function AccountInfoScreen({ navigation }) {
             },
             token,
             async res => {
-                dispatch(updateProfileInfo)
+                dispatch(updateProfileInfo);
                 console.log(res.data.data);
-                
+
                 navigation.goBack();
             }
         );
@@ -135,7 +135,12 @@ export default function AccountInfoScreen({ navigation }) {
                     }}
                     source={
                         userData.profilePicture
-                            ? { uri: userData.profilePicture + "?" + dateRef.current.getTime() }
+                            ? {
+                                  uri:
+                                      userData.profilePicture +
+                                      "?" +
+                                      dateRef.current.getTime(),
+                              }
                             : constants.defaultProfilePic
                     }
                 />
@@ -228,7 +233,7 @@ export default function AccountInfoScreen({ navigation }) {
 
             <Text style={styles.textStyle}>Phone Number</Text>
             <TextInput
-                style={styles.textInput}
+                style={[styles.textInput, styles.disabledTextInput]}
                 // placeholder="+1 4343 0054"
                 placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                 onChangeText={phoneNumber => {
@@ -320,5 +325,8 @@ const styles = StyleSheet.create({
         borderColor: "rgba(0, 0, 0, 0.22)",
         marginTop: 3,
         paddingLeft: 15,
+    },
+    disabledTextInput: {
+        backgroundColor: "rgba(25, 25, 25, .05)",
     },
 });

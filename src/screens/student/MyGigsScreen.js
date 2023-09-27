@@ -8,13 +8,12 @@ import {
     FlatList,
 } from "react-native";
 import React, { useEffect, useMemo, useState } from "react";
-import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
+import Svg, { Path, G, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
-import { chat, validateUserSetup } from "../../utils/handleSetup";
+import { chat, createChatThreadIfNessacaryThunk, validateUserSetup } from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import firestore from "@react-native-firebase/firestore";
 import {
-    updateGigs,
     updateGigsIfNecessary,
     updatePastGigs,
     updatePastGigsIfNecessary,
@@ -276,7 +275,13 @@ function GigsScheduledBottomBar({ data, navigation }) {
             <Pressable
                 onPress={e => {
                     validateUserSetup(
-                        chat(data._id, undefined, data.title),
+                        chat(
+                            data._id,
+                            data.client._id,
+                            data.title,
+                            data.client.firstName + " " + data.client.lastName,
+                            false
+                        ),
                         navigation,
                         authData,
                         dispatch
@@ -376,6 +381,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
 
 function GigsAppliedBottomBar({ data, navigation }) {
     const user_id_info = useSelector(state => state.auth);
+    const dispatch = useDispatch();
 
     return (
         <Pressable
@@ -390,7 +396,13 @@ function GigsAppliedBottomBar({ data, navigation }) {
                 alignContent: 'center',
                 paddingVertical: '2%',
             }}
-            onPress={() => createChatThread(data, user_id_info, navigation)}
+            onPress={() => {
+                // validateUserSetup(chat(data._id, data.client._id, data.title, data.client.firstName + " " + data.client.lastName, false), navigation, user_id_info, dispatch)
+                // dispatch(createChatThreadIfNessacaryThunk(data._id, data.title, data.client._id, {
+                //     name: data.client.firstName + " " + data.client.lastName,
+                //     profilePicture: data.client.profilePicture,
+                // }, false));
+            }}
         >
             <Svg
                 width={23}
