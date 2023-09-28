@@ -11,11 +11,10 @@ export const rescheduleReducer = createSlice({
     initialState,
     reducers: {
         setShowStartPicker: (state, action) => {
-            alert(action.payload)
             state.showPickerStart = action.payload
         },
         setShowEndPicker: (state, action) => {
-            state.showPickerEnd = action.payload.title
+            state.showPickerEnd = action.payload
            
         },
         clearSlice: () => initialState

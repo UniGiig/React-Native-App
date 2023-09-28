@@ -826,9 +826,7 @@ function onchatPress(data,navigation){
     alert(JSON.stringify(data))
 }
 function GigsPast({ data: contents, navigation }) {
-    console.log("past");
-
-    console.log(contents.userId);
+    
 
     return (
         <View style={styles.container}>

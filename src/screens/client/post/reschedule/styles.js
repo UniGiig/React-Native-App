@@ -7,6 +7,23 @@ import {
 import { colors } from "../../../../constants/colors";
 
 const styles = StyleSheet.create({
+  dateContainerStyle:{
+    justifyContent: "center",
+    flexDirection: "row",
+    width: "100%",
+    paddingVertical: verticalScale(10),
+},
+  dayCalenderLabelsWrapper:{
+    borderBottomWidth: 0,
+    backgroundColor: "transparent",
+
+    borderTopWidth: 0,
+    backgroundColor: "transparent",
+},
+  calenderTextStyle:{
+    fontFamily: "Cochin",
+    color: "#000000",
+},
     container: {
         flex: 1,
         justifyContent: "center",
