@@ -130,7 +130,9 @@ const Reschedule = props => {
             </View>
         );
     });
-    function onDateChanges() {}
+    function onDateChanges(date) {
+        setGigDate(date)
+    }
 
     function startDate() {
         dispatch(setShowStartPicker(true));
