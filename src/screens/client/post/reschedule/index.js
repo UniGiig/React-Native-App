@@ -87,11 +87,31 @@ const Reschedule = props => {
         }
     }
     function getNotificationData() {
-        if (!text) {
+        if (gigDate=== new Date()){
+            Toast.show("please select date", {
+                duration: Toast.durations.LONG,
+            });
+            return
+        }
+        else if (startTime =="Start Time") {
+            Toast.show("Please select start date", {
+                duration: Toast.durations.LONG,
+            });
+            return
+        } 
+        else if (endTime=="End Time") {
+            Toast.show("Please select start date", {
+                duration: Toast.durations.LONG,
+            });
+            return
+        } 
+        else if (!text) {
             Toast.show("Please enter Reason of cancelation", {
                 duration: Toast.durations.LONG,
             });
-        } else {
+            return
+        } 
+        else {
             let params = {
                 "title": item.title,
                 "description": item.description,
@@ -143,6 +163,7 @@ const Reschedule = props => {
 
     function handleConfirm(date) {
         setStartTime(moment(date).format("hh:mm A"));
+        setEndTime("End Time")
         dispatch(setShowStartPicker(false));
     }
     function hideDatePicker() {
