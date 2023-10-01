@@ -32,16 +32,13 @@ import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
  * @param {Object} params
  * @param {Object} params.route
  * @param {Object} params.route.params
- * @param {String} params.route.params.gigId Controls client side, but also used on student
- * @param {String} params.route.params.userId Used on client for the student's id
- * @param {String} params.route.params.name Used on student for the client's name
- * @param {String} params.route.params.cleint_id Used on student for the client's id
- * @param {String} params.route.params.title Used on student for the gig title
- * @param {String} params.route.params.profilePicture Used on student for the other persons profile picture
+ * @param {String} params.route.params.gigId Used to generate the thread id among other things
+ * @param {String} params.route.params.userId Opposing id
+ * @param {String} params.route.params.profilePicture Used as a backup
  * @param {Object} params.navigation
  * @param {function} params.navigation.addListener
  * @param {Function} params.navigation.navigate
- * @returns React.Component
+ * @returns {React.Component}
  */
 export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
@@ -53,37 +50,9 @@ export default function ChatScreen({ navigation, route }) {
 
     const [chatSession, setChatSession] = useState({});
 
-    // const gigTitleClient = useSelector(
-    //     state => state.clientData.items?.[gigId]?.title
-    // );
-    // const userNames = useSelector(
-    //     state => state.clientData.applicants?.[gigId]
-    // );
-
-    /*
-    let userName, // This is the name of the other person
-        gigTitle, // This is the title of the gig
-        studentId, // This is the id of the other student
-        client_id, // The clients id
-        opposingPicture, // The other persons profile picture
-        opposingId; // The id of the other person
-    if (authData.isClient) {
-        opposingId = studentId = route?.params?.userId;
-        client_id = currentUserId;
-        const student = userNames?.find((user) => user._id == studentId)
-        userName = student?.firstName + " " + student?.lastName;
-        gigTitle = gigTitleClient;
-        opposingPicture = student?.profilePicture ? {uri: student?.profilePicture} : constants.defaultProfilePic;
-    } else {
-        opposingId = client_id = route.params.cleint_id;
-        studentId = currentUserId;
-        userName = route?.params?.name;
-        gigTitle = route?.params?.title;
-        opposingPicture = route?.params?.profilePicture ? {uri: route?.params?.profilePicture} : constants.defaultProfilePic;
-    }*/
+    const gigTitle = chatSession?.title; // This is the title of the gig
 
     let userName, // This is the name of the other person
-        gigTitle = chatSession?.title, // This is the title of the gig
         studentId, // This is the id of the other student
         client_id, // The clients id
         opposingPicture, // The other persons profile picture
@@ -95,7 +64,7 @@ export default function ChatScreen({ navigation, route }) {
         userName = student?.name
         opposingPicture = student?.profilePicture ? {uri: student?.profilePicture} : constants.defaultProfilePic;
     } else {
-        opposingId = client_id = route.params.cleint_id;
+        opposingId = client_id = route?.params?.userId;
         studentId = currentUserId;
         const client = chatSession[opposingId]
         userName = client?.name;
@@ -188,7 +157,7 @@ export default function ChatScreen({ navigation, route }) {
     useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
             // Screen was focused
-            //alert(route.params.theadID)
+            console.log('focus');
             getChat();
             getSnapShot();
         });
@@ -208,7 +177,6 @@ export default function ChatScreen({ navigation, route }) {
 
     // Send the message
     const onSend = useCallback(async (messages = []) => {
-
         const { _id, createdAt, text, user } = messages[0];
 
         console.group('sendingMessage');

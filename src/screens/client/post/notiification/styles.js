@@ -75,9 +75,9 @@ const styles = StyleSheet.create({
     },
     userImageStyle: {
         backgroundColor: "gray",
-        height: verticalScale(40),
-        width: moderateScale(40),
-        borderRadius: moderateScale(40) / 2,
+        height: moderateScale(50),
+        width: moderateScale(50),
+        borderRadius: moderateScale(50) / 2,
     },
     otherContainer: { flex: 1 },
     messageTextStyle: {

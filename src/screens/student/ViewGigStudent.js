@@ -3,20 +3,21 @@ import { Text, View, ScrollView, Pressable } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop, ClipPath } from "react-native-svg"
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
-import { apply, chat, validateUserSetup } from "../../utils/handleSetup";
+import { apply, chat, createChatThreadIfNessacaryThunk, validateUserSetup } from "../../utils/handleSetup";
 import { updateGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
 import { fontSize, moderateScale } from "../../constants/responsive";
+import useGlobalState from "../../../StateContext";
 
 export default function ViewGigStudent({ route, navigation }) {
-    const gigId = route.params
-    const data = useSelector(state => state.studentData.items[gigId]) || {}
+    const data = JSON.parse(route.params)
 
     const dispatch = useDispatch()
     const authData = useSelector(state => state.auth)
+    const [, setChatFunction] = useGlobalState()
 
     useEffect(() => {
-        dispatch(updateGigsIfNecessary)
-    }, [])
+        dispatch(updateGigsIfNecessary);
+    }, []);
 
     return (
         <ScrollView
@@ -30,7 +31,6 @@ export default function ViewGigStudent({ route, navigation }) {
                     fontSize: fontSize(20),
                     fontStyle: "normal",
                     fontWeight: "700",
-                    lineHeight: 26,
                     letterSpacing: -0.102,
                     marginTop: "6%",
                 }}
@@ -147,7 +147,6 @@ export default function ViewGigStudent({ route, navigation }) {
                         lineHeight: 34,
                         letterSpacing: 0.13,
                         marginLeft: "5%",
-
                     }}
                 >
                     {new Date(data.dateTime).toLocaleTimeString(undefined, {
@@ -217,14 +216,40 @@ export default function ViewGigStudent({ route, navigation }) {
                 }}
             >
                 <Pressable
-                    onPress={() =>
+                    onPress={() => {
+                        const chatFinish = () =>
+                            dispatch(
+                                createChatThreadIfNessacaryThunk(
+                                    data._id,
+                                    data.title,
+                                    data.client._id,
+                                    {
+                                        name:
+                                            data.client.firstName +
+                                            " " +
+                                            data.client.lastName,
+                                        profilePicture:
+                                            data.client.profilePicture,
+                                    }
+                                )
+                            );
                         validateUserSetup(
-                            chat(gigId),
+                            chat(
+                                data._id,
+                                data.client._id,
+                                data.title,
+                                data.client.firstName +
+                                    " " +
+                                    data.client.lastName,
+                                false
+                            ),
                             navigation,
                             authData,
-                            dispatch
-                        )
-                    }
+                            dispatch,
+                            chatFinish
+                        );
+                        setChatFunction(chatFinish);
+                    }}
                 >
                     <Svg
                         width={125}
@@ -272,7 +297,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{ marginTop: "5%" }}
                     onPress={() =>
                         validateUserSetup(
-                            apply(gigId),
+                            apply(data._id),
                             navigation,
                             authData,
                             dispatch
@@ -293,19 +318,17 @@ export default function ViewGigStudent({ route, navigation }) {
                             r={19.5}
                             fill="url(#paint0_linear_63_445)"
                         />
-                        <Defs>
-                            <LinearGradient
-                                id="paint0_linear_63_445"
-                                x1={9.45451e-8}
-                                y1={9.62588}
-                                x2={39.0103}
-                                y2={10.4583}
-                                gradientUnits="userSpaceOnUse"
-                            >
-                                <Stop stopColor="#F26647" />
-                                <Stop offset={1} stopColor="#E91B1B" />
-                            </LinearGradient>
-                        </Defs>
+                        <LinearGradient
+                            id="paint0_linear_63_445"
+                            x1={9.45451e-8}
+                            y1={9.62588}
+                            x2={39.0103}
+                            y2={10.4583}
+                            gradientUnits="userSpaceOnUse"
+                        >
+                            <Stop stopColor="#F26647" />
+                            <Stop offset={1} stopColor="#E91B1B" />
+                        </LinearGradient>
                     </Svg>
 
                     <Svg

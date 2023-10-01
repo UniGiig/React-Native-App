@@ -8,6 +8,7 @@ import ChatScreen from "../ChatScreen"
 import ProfileScreen from "./ProfileScreen"
 import ViewGigClient from "./ViewGigClient"
 import Notification from "./post/notiification"
+import EditGigScreen from "./EditGigScreen"
 
 const Stack = createNativeStackNavigator()
 
@@ -28,7 +29,7 @@ export default function ClientHomeStack() {
                         component={ClientHomeScreen}
                         options={
                             {
-                                // headerShown: false
+                                headerShown: false
                             }
                         }
                     />
@@ -50,6 +51,13 @@ export default function ClientHomeStack() {
                         component={ViewGigClient}
                         options={{
                             title: "View Gig",
+                        }}
+                    />
+                    <Stack.Screen
+                        name="Edit Screen"
+                        component={EditGigScreen}
+                        options={{
+                            title: "Edit Gig",
                         }}
                     />
                     <Stack.Screen

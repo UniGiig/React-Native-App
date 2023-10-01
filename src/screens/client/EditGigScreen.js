@@ -1,0 +1,459 @@
+// /@ts-check
+import { useEffect, useState } from "react";
+import {
+    View,
+    Text,
+    TextInput,
+    Pressable,
+    Switch,
+    StyleSheet,
+    Alert,
+} from "react-native";
+import { ScrollView } from "react-native";
+import Svg, { G, Path } from "react-native-svg";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import {
+    fontSize,
+    verticalScale,
+    windowWidth,
+    moderateScale,
+} from "../../constants/responsive.js";
+import DropDownPicker from "react-native-dropdown-picker";
+import { useDispatch, useSelector } from "react-redux";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import constants from "../../constants/constants.js";
+import * as Location from "expo-location";
+import { colors } from "../../constants/colors.js";
+import Checkbox from "expo-checkbox";
+import React from "react";
+import Toast from "react-native-root-toast";
+
+export default function EditGigScreen({ navigation, route }) {
+    const reduxPrefill = useSelector(state => state.post) || {}
+
+    const [gigTitle, setGigTitle] = useState(reduxPrefill.title || '');
+    const [gigDescription, setGigDescription] = useState(reduxPrefill.description || '');
+    const [gigPrice, setGigPrice] = useState(reduxPrefill.price || 0);
+    const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
+    const [flexDate, setFlexDate] = useState(true)
+    const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
+    const [showNumber, setShowNumber] = useState(false)
+    const [showAddress, setShowAddress] = useState(false)
+    const [endDate, setEndDate] = useState(reduxPrefill.endDate ? new Date(reduxPrefill.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
+    const [address, setAddress] = useState(route?.params?.address || '')
+    const [changes, setChanges] = useState(0);
+
+    const [open, setOpen] = useState(false);
+    const [value, setValue] = useState("onetime");
+    const [items, setItems] = useState([
+        { label: "Monthly", value: "monthly" },
+        { label: "Weekly", value: "weekly" },
+        { label: "Daily", value: "daily" },
+        { label: "One Time", value: "onetime" },
+    ]);
+
+    const [location, setLocation] = useState(
+        /** @type {Location.LocationObject} */ ({})
+    );
+
+    const getCurrentLocation = async () => {
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== "granted") {
+            // setErrorMsg("Permission to access location was denied");
+            return;
+        }
+
+        let location = await Location.getCurrentPositionAsync({});
+        setLocation(location);
+        console.log("1");
+        console.log(JSON.stringify(location));
+    };
+
+    useEffect(() => {
+        (async () => {
+            if (location?.coords) {
+                const { coords } = location;
+                console.log(location);
+
+                // It's free, but it's slow
+                const response = await Location.reverseGeocodeAsync(coords);
+                console.log(response);
+                console.log("end api2");
+
+                console.log(response[0]);
+                setAddress(
+                    response[0].name +
+                        ", " +
+                        response[0].city +
+                        ", " +
+                        response[0].region +
+                        ", " +
+                        response[0].postalCode
+                );
+            }
+        })();
+    }, [location?.coords?.latitude, location?.coords?.longitude]);
+
+    return (
+        <>
+            <ScrollView
+                keyboardDismissMode="interactive"
+                keyboardShouldPersistTaps="handled"
+                automaticallyAdjustKeyboardInsets={true}
+                style={{
+                    flex: 1,
+                    width: windowWidth,
+                    paddingHorizontal: moderateScale(30),
+                    backgroundColor: "white",
+                }}
+            >
+                <View style={{ flex: 1 }}>
+                    <TextInput
+                        style={{
+                            fontSize: fontSize(10),
+                            width: "100%",
+                            height: verticalScale(40),
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 15,
+                            paddingLeft: 15,
+                            paddingTop: 15,
+                        }}
+                        placeholder="Gig Title"
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        multiline={true}
+                        onChangeText={setGigTitle}
+                    />
+                    <TextInput
+                        style={{
+                            fontSize: fontSize(10),
+                            width: "100%",
+                            height: verticalScale(76),
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 15,
+                            paddingLeft: 15,
+                            paddingTop: 15,
+                        }}
+                        placeholder="Gig Description"
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        multiline={true}
+                        onChangeText={setGigDescription}
+                    />
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            width: "100%",
+                            justifyContent: "space-between",
+                            marginVertical: verticalScale(10),
+                        }}
+                    >
+                        <Text
+                            style={{
+                                color: "#000000",
+                                fontSize: 13,
+                                fontStyle: "normal",
+                                fontWeight: "500",
+                                lineHeight: 34,
+                                letterSpacing: 0.13,
+                            }}
+                        >
+                            Flexible with Date and Time{" "}
+                        </Text>
+                        <Switch
+                            value={flexDate}
+                            onValueChange={() => setFlexDate(!flexDate)}
+                        />
+                    </View>
+
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            marginTop: verticalScale(10),
+                        }}
+                    >
+                        <Text
+                            style={{
+                                fontSize: fontSize(12),
+                                fontWeight: "300",
+                                alignSelf: "center",
+                            }}
+                        >
+                            Start Time
+                        </Text>
+
+                        <DateTimePicker
+                            minimumDate={new Date()}
+                            mode="date"
+                            value={date}
+                            onChange={(_, newDate) => {
+                                setDate(newDate);
+                                newDate > endDate && setEndDate(newDate);
+                            }}
+                        />
+                        <DateTimePicker
+                            minimumDate={new Date()}
+                            mode="time"
+                            value={date}
+                            onChange={(_, newDate) => {
+                                setDate(newDate);
+                                newDate > endDate && setEndDate(newDate);
+                            }}
+                        />
+                    </View>
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            marginTop: verticalScale(10),
+                        }}
+                    >
+                        <Text
+                            style={{
+                                fontSize: fontSize(12),
+                                fontWeight: "300",
+                                alignSelf: "center",
+                            }}
+                        >
+                            End Time
+                        </Text>
+                        <DateTimePicker
+                            minimumDate={date}
+                            mode="date"
+                            value={endDate}
+                            onChange={(_, newDate) => setEndDate(newDate)}
+                        />
+                        <DateTimePicker
+                            minimumDate={date}
+                            mode="time"
+                            value={endDate}
+                            onChange={(_, newDate) => setEndDate(newDate)}
+                            // Can be simplified a bit, but this works and is a clean
+                            // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                        />
+                    </View>
+                    <DropDownPicker
+                        open={open}
+                        placeholder="How often do you need this service?"
+                        value={value}
+                        items={items}
+                        setOpen={setOpen}
+                        setValue={setValue}
+                        setItems={setItems}
+                        style={{
+                            width: "100%",
+                            height: 45,
+                            flexShrink: 0,
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 15,
+                            alignSelf: "center",
+                        }}
+                        containerStyle={{ width: "100%" }}
+                    />
+                    <TextInput
+                        style={{
+                            width: 332,
+                            height: 53,
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 15,
+                            paddingLeft: 15,
+                            paddingVertical: 5,
+                        }}
+                        placeholder="Hourly Price"
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        onChangeText={setGigPrice}
+                        inputMode="decimal"
+                    />
+                    <View
+                        style={{
+                            width: "50%",
+                            flexDirection: "row",
+                            justifyContent: "flex-start",
+                            marginTop: verticalScale(20),
+                            alignItems: "center",
+                        }}
+                    >
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontSize: fontSize(12),
+                                fontStyle: "normal",
+                                fontWeight: "500",
+                                lineHeight: 34,
+                                letterSpacing: 0.13,
+                            }}
+                        >
+                            Price Negotiable{" "}
+                        </Text>
+                        <Checkbox
+                            value={isPriceNegotiable}
+                            onValueChange={() =>
+                                setIsPriceNegotiable(!isPriceNegotiable)
+                            }
+                            color={isPriceNegotiable ? "black" : undefined}
+                        />
+                    </View>
+
+                    <View style={styles.switches}>
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontSize: fontSize(12),
+                                fontStyle: "normal",
+                                fontWeight: "500",
+                                lineHeight: 34,
+                                letterSpacing: 0.13,
+                            }}
+                        >
+                            Show my number{" "}
+                        </Text>
+                        <Switch
+                            value={showNumber}
+                            onValueChange={() => setShowNumber(!showNumber)}
+                        />
+                    </View>
+
+                    <View style={styles.switches}>
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontSize: fontSize(12),
+                                fontStyle: "normal",
+                                fontWeight: "500",
+                                lineHeight: 34,
+                                letterSpacing: 0.13,
+                            }}
+                        >
+                            Show Gig Address{" "}
+                        </Text>
+
+                        <Switch
+                            value={showAddress}
+                            onValueChange={() => setShowAddress(!showAddress)}
+                        />
+                    </View>
+
+                    {showAddress && (
+                        <View
+                            style={{
+                                paddingTop: verticalScale(3),
+                                borderWidth: 1,
+                                borderRadius: moderateScale(10),
+                                borderColor: colors.BLACK,
+                                alignItems: "center",
+                                justifyContent: "center",
+                                width: undefined,
+                                alignSelf: "stretch",
+                                marginTop: verticalScale(20),
+                                flexDirection: "row",
+                            }}
+                        >
+                            <GooglePlacesAutocomplete
+                                enablePoweredByContainer={true}
+                                query={{
+                                    key: constants.googleAPIKey,
+                                    language: "en",
+                                }} // that is Aarav's API token
+                                onPress={(data, detail) => {
+                                    setAddress(data.description);
+                                    console.log(data);
+                                }}
+                                placeholder={"Address"} // text input placeholder attribute goes here
+                                textInputProps={{
+                                    value: address,
+                                    defaultValue: address,
+                                    onChangeText: newAddress => {
+                                        console.log(newAddress);
+                                        console.log(address);
+                                        changes > 0 && setAddress(newAddress);
+                                        setChanges(c => c + 1);
+                                    },
+                                }}
+                            />
+                            <Svg
+                                width={24}
+                                height={24}
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                style={{
+                                    padding: "2%",
+                                    margin: "3%",
+                                }}
+                                onPress={getCurrentLocation}
+                            >
+                                <G fill="#000" fillOpacity={0.73}>
+                                    <Path d="M12 20.25c-4.55 0-8.25-3.7-8.25-8.25S7.45 3.75 12 3.75s8.25 3.7 8.25 8.25-3.7 8.25-8.25 8.25zm0-15c-3.72 0-6.75 3.03-6.75 6.75s3.03 6.75 6.75 6.75 6.75-3.03 6.75-6.75S15.72 5.25 12 5.25z" />
+                                    <Path d="M12 15.75c-2.07 0-3.75-1.68-3.75-3.75 0-2.07 1.68-3.75 3.75-3.75 2.07 0 3.75 1.68 3.75 3.75 0 2.07-1.68 3.75-3.75 3.75zm0-6c-1.24 0-2.25 1.01-2.25 2.25s1.01 2.25 2.25 2.25 2.25-1.01 2.25-2.25S13.24 9.75 12 9.75zM12 4.75c-.41 0-.75-.34-.75-.75V2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM4 12.75H2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75zM12 22.75c-.41 0-.75-.34-.75-.75v-2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zM22 12.75h-2c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h2c.41 0 .75.34.75.75s-.34.75-.75.75z" />
+                                </G>
+                            </Svg>
+                        </View>
+                    )}
+                    <Pressable
+                        style={{
+                            paddingTop: 15,
+                            width: "80%",
+                            height: 58,
+                            backgroundColor: "#F26647",
+                            alignSelf: "center",
+                            alignItems: "center",
+                            borderRadius: 11,
+                            marginTop: "5%",
+                            marginBottom: 25,
+                        }}
+                        onPress={() => {
+                            if (
+                                !(
+                                    gigTitle &&
+                                    gigPrice &&
+                                    gigDescription &&
+                                    (!showAddress || address)
+                                )
+                            ) {
+                                Alert.alert(
+                                    "One or more required fields are missing"
+                                );
+                                return;
+                            }
+                            Toast.show("Posting gig...", {
+                                duration: Toast.durations.SHORT,
+                            });
+
+                            navigation.goBack();
+                        }}
+                    >
+                        <Text
+                            style={{
+                                fontSize: 25,
+                                alignItems: "center",
+                                color: "#FFF",
+                            }}
+                        >
+                            Update
+                        </Text>
+                    </Pressable>
+                </View>
+            </ScrollView>
+        </>
+    );
+}
+
+const styles = StyleSheet.create({
+    option: { fontSize: 20 },
+    switches: {
+        marginTop: verticalScale(10),
+        flexDirection: "row",
+        justifyContent: "space-between",
+        width: "100%",
+    },
+});

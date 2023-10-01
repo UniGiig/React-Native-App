@@ -1,19 +1,43 @@
 import { Text, View, Platform, Pressable, StyleSheet } from "react-native";
 import Svg, { Path, G, Circle, Defs, LinearGradient, Stop } from "react-native-svg"
 import { useDispatch } from "react-redux";
-import { apply, chat, validateUserSetup } from "../utils/handleSetup";
+import { apply, chat, createChatThreadIfNessacaryThunk, validateUserSetup } from "../utils/handleSetup";
 import { subtractDateAndFormat } from "../utils/date";
+import useGlobalState from "../../StateContext";
 
 export default function Job({ data, userData, navigation }) {
     const dispatch = useDispatch()
+    const [, setChatFunction] = useGlobalState()
 
     const handleChat = () => {
+        const chatFinish = () => dispatch(
+            createChatThreadIfNessacaryThunk(
+                data._id,
+                data.title,
+                data.client._id,
+                {
+                    name:
+                        data.client.firstName +
+                        " " +
+                        data.client.lastName,
+                    profilePicture: data.client.profilePicture,
+                }
+            )
+        );
         validateUserSetup(
-            chat(data._id, userData._id, data.title),
+            chat(
+                data._id,
+                data.client._id,
+                data.title,
+                data.client.firstName + " " + data.client.lastName
+            ),
             navigation,
             userData,
-            dispatch
+            dispatch,
+            chatFinish
         );
+        setChatFunction(chatFinish);
+    
     };
 
     return (
@@ -40,7 +64,7 @@ export default function Job({ data, userData, navigation }) {
             <View style={{ flexDirection: "row" }}>
                 <Pressable
                     onPress={e => {
-                        navigation.navigate("ViewGigStudent", data._id);
+                        navigation.navigate("ViewGigStudent", JSON.stringify(data));
                     }}
                     style={{ width: "60%" }}
                 >

@@ -8,7 +8,7 @@ import {
     Pressable,
     Alert,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Svg, { Path, G } from "react-native-svg";
 import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
@@ -37,13 +37,26 @@ export default function ClientHomeScreen({ navigation }) {
             " " +
             state.auth.profileInfo?.lastName
     );
+    const [query, setQuery] = useState("");
+    const [filteredData, setFilteredData] = useState([]);
+    useEffect(() => {
+        query && apis.getApiCall(
+            endpoints.client.clientRequest,
+            "?search="+query,
+            token,
+            res => {
+                console.log(res.data.data.data);
+                setFilteredData(res.data.data.data);
+            }
+        );
+    }, [query])
 
     /**
      * @type {Object<import("../../../../redux/reducers/clientDataReducer").Gig>}
      */
     const list = useSelect();
 
-    const tmpData = Object.values(list).map(item => ({
+    const tmpData = (query ? filteredData : Object.values(list)).map(item => ({
         ...item,
         expiry: new Date(
             new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
@@ -52,7 +65,7 @@ export default function ClientHomeScreen({ navigation }) {
 
     const data = tmpData.sort(
         (a, b) => new Date(b.createdAt) - new Date(a.posted)
-    );
+    )
 
     // useEffect(() => {
     //     console.log("list");
@@ -233,6 +246,8 @@ export default function ClientHomeScreen({ navigation }) {
                             marginLeft: "6.5%",
                         }}
                         placeholder="Search Services"
+                        value={query}
+                        onChangeText={setQuery}
                     />
                     <Pressable
                         style={{
@@ -364,7 +379,7 @@ function Job({ item, navigation }) {
         >
             <Text
                 onPress={() =>
-                    navigation.navigate("ViewGigClient", { gigId: item._id })
+                    navigation.navigate("ViewGigClient", { gigId: item._id, gigData: JSON.parse(JSON.stringify(item)) })
                 }
                 style={{
                     width: "80%",

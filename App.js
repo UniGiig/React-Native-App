@@ -7,20 +7,23 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import Routes from "./src/navigator/Routes";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { RootSiblingParent } from "react-native-root-siblings";
+import { StateContextProvider } from "./StateContext";
 
 function App() {
     return (
         <React.StrictMode>
             <GestureHandlerRootView style={{ flex: 1 }}>
-                {/* <BottomSheetModalProvider> */}
-                <RootSiblingParent>
-                    <Provider store={store}>
-                        <SafeAreaProvider>
-                            <Routes />
-                        </SafeAreaProvider>
-                    </Provider>
-                </RootSiblingParent>
-                {/* </BottomSheetModalProvider> */}
+                <StateContextProvider>
+                    {/* <BottomSheetModalProvider> */}
+                    <RootSiblingParent>
+                        <Provider store={store}>
+                            <SafeAreaProvider>
+                                <Routes />
+                            </SafeAreaProvider>
+                        </Provider>
+                    </RootSiblingParent>
+                    {/* </BottomSheetModalProvider> */}
+                </StateContextProvider>
             </GestureHandlerRootView>
         </React.StrictMode>
     );

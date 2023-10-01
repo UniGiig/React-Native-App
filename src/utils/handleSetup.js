@@ -1,13 +1,14 @@
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
 import constants from "../constants/constants";
-import { updateProfileData, updateProfileInfo, updateStatus } from "../redux/reducers/authReducer";
+import { appLoader, updateProfileData } from "../redux/reducers/authReducer";
 import firestore from "@react-native-firebase/firestore";
 
-export function validateUserSetup(nav, navigation, authData, dispatch) {
+export function validateUserSetup(nav, navigation, authData, dispatch, chatFunc = () => {}) {
     // if (authData.status !== "active") {
     // dispatch(updateProfileInfo)
     // Removed wrapper redux code for hopefully less false negatives in setup profiel screen.
+    dispatch(appLoader(true))
     apis.postApiCall(
         endpoints.shared.profileInfo,
         {},
@@ -15,6 +16,7 @@ export function validateUserSetup(nav, navigation, authData, dispatch) {
         res => {
             const updateAuthData = res.data
             dispatch(updateProfileData(res.data));
+            dispatch(appLoader(false))
             if (
                 !(
                     updateAuthData.firstName &&
@@ -33,9 +35,10 @@ export function validateUserSetup(nav, navigation, authData, dispatch) {
                 }
             } else {
                 navigation.navigate(nav.route, nav.data);
+                chatFunc();
             }
         },
-        console.log
+        () => dispatch(appLoader(false))
     );
     console.log(authData.profileInfo);
 }
@@ -115,6 +118,7 @@ export const createChatThreadIfNessacary = async (
             `chatSession/${dataNode.theadId}`
         );
 
+        console.log('createChatThreadIfNeccasary');
         console.log("chat data", dataNode);
 
         await chatSessionDocRef.set(dataNode, {

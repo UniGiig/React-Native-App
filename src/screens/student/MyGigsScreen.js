@@ -10,7 +10,11 @@ import {
 import React, { useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
-import { chat, createChatThreadIfNessacaryThunk, validateUserSetup } from "../../utils/handleSetup";
+import {
+    chat,
+    createChatThreadIfNessacaryThunk,
+    validateUserSetup,
+} from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import firestore from "@react-native-firebase/firestore";
 import {
@@ -24,7 +28,7 @@ import {
 } from "../../redux/reducers/studentDataReducer";
 import { subtractDateAndFormat } from "../../utils/date";
 import { fontSize } from "../../constants/responsive";
-
+import useGlobalState from "../../../StateContext";
 export default function MyGigs({ navigation }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
@@ -257,7 +261,8 @@ async function createChatThread(data, user_id_info, navigation) {
 
 function GigsScheduledBottomBar({ data, navigation }) {
     const dispatch = useDispatch()
-    const authData = useSelector(state => state.auth);
+    const authData = useSelector(state => state.auth)
+    const [_, setChatFunction] = useGlobalState()
 
     return (
         <View
@@ -274,6 +279,21 @@ function GigsScheduledBottomBar({ data, navigation }) {
         >
             <Pressable
                 onPress={e => {
+                    const chatFinish = () =>
+                        dispatch(
+                            createChatThreadIfNessacaryThunk(
+                                data._id,
+                                data.title,
+                                data.client._id,
+                                {
+                                    name:
+                                        data.client.firstName +
+                                        " " +
+                                        data.client.lastName,
+                                    profilePicture: data.client.profilePicture,
+                                }
+                            )
+                        );
                     validateUserSetup(
                         chat(
                             data._id,
@@ -284,16 +304,13 @@ function GigsScheduledBottomBar({ data, navigation }) {
                         ),
                         navigation,
                         authData,
-                        dispatch
+                        dispatch,
+                        chatFinish
                     );
+                    setChatFunction(chatFinish);
                 }}
             >
-                <Svg
-                    width={34}
-                    height={34}
-                    viewBox="0 0 34 34"
-                    fill="none"
-                >
+                <Svg width={34} height={34} viewBox="0 0 34 34" fill="none">
                     <G
                         clipPath="url(#clip0_194_1040)"
                         fill="#fff"
@@ -307,12 +324,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
             </Pressable>
 
             <View style={styles.bottom_item_group}>
-                <Svg
-                    width={24}
-                    height={24}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                >
+                <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
                     <Path
                         d="M3 20V4l14.3 6H17c-.583 0-1.133.067-1.65.2a8.093 8.093 0 00-1.5.55L5 7v3.5l6 1.5-6 1.5V17l5.4-2.3a7.42 7.42 0 00-.3 1.137c-.067.375-.1.762-.1 1.163v.05L3 20zm14 2c-1.383 0-2.563-.488-3.538-1.463-.975-.975-1.463-2.154-1.462-3.537 0-1.383.488-2.563 1.463-3.538.975-.975 2.154-1.463 3.537-1.462 1.383 0 2.563.488 3.538 1.463.975.975 1.463 2.154 1.462 3.537 0 1.383-.488 2.563-1.463 3.538-.975.975-2.154 1.463-3.537 1.462zm1.65-2.65l.7-.7-1.85-1.85V14h-1v3.2l2.15 2.15zM5 14.7V7v10-2.3z"
                         fill="#fff"
@@ -325,7 +337,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                         fontFamily: "Poppins",
                         fontSize: 16,
                         fontStyle: "normal",
-                        fontWeight: '400',
+                        fontWeight: "400",
                         lineHeight: 34,
                         letterSpacing: 0.15,
                         paddingLeft: "2%",
@@ -341,12 +353,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                     navigation.navigate("Cancel", { _id: data._id });
                 }}
             >
-                <Svg
-                    width={20}
-                    height={20}
-                    viewBox="0 0 20 20"
-                    fill="none"
-                >
+                <Svg width={20} height={20} viewBox="0 0 20 20" fill="none">
                     <G clipPath="url(#clip0_87_627)">
                         <Path
                             d="M10 0a10 10 0 100 20 10 10 0 000-20zM2 10a8 8 0 011.69-4.9L14.9 16.31A8 8 0 012 10zm14.31 4.9L5.1 3.69A8 8 0 0116.31 14.9z"
@@ -366,7 +373,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                         fontFamily: "Poppins",
                         fontSize: 15,
                         fontStyle: "normal",
-                        fontWeight: '400',
+                        fontWeight: "400",
                         lineHeight: 34,
                         letterSpacing: 0.15,
                         paddingLeft: "2%",
@@ -382,6 +389,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
 function GigsAppliedBottomBar({ data, navigation }) {
     const user_id_info = useSelector(state => state.auth);
     const dispatch = useDispatch();
+    const [, setChatFunction] = useGlobalState()
 
     return (
         <Pressable
@@ -397,11 +405,34 @@ function GigsAppliedBottomBar({ data, navigation }) {
                 paddingVertical: '2%',
             }}
             onPress={() => {
-                // validateUserSetup(chat(data._id, data.client._id, data.title, data.client.firstName + " " + data.client.lastName, false), navigation, user_id_info, dispatch)
-                // dispatch(createChatThreadIfNessacaryThunk(data._id, data.title, data.client._id, {
-                //     name: data.client.firstName + " " + data.client.lastName,
-                //     profilePicture: data.client.profilePicture,
-                // }, false));
+                const chatFinish = () => dispatch(
+                    createChatThreadIfNessacaryThunk(
+                        data._id,
+                        data.title,
+                        data.client._id,
+                        {
+                            name:
+                                data.client.firstName +
+                                " " +
+                                data.client.lastName,
+                            profilePicture: data.client.profilePicture,
+                        }
+                    )
+                );
+                validateUserSetup(
+                    chat(
+                        data._id,
+                        data.client._id,
+                        data.title,
+                        data.client.firstName + " " + data.client.lastName,
+                        false
+                    ),
+                    navigation,
+                    user_id_info,
+                    dispatch,
+                    chatFinish
+                );
+                setChatFunction(chatFinish);
             }}
         >
             <Svg
@@ -454,7 +485,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                     <View style={{ width: "70%" }}>
                         <Pressable
                             onPress={e => {
-                                navigation.navigate("View Gig", data._id);
+                                navigation.navigate("View Gig", JSON.stringify(data));
                             }}
                         >
                             <Text
@@ -509,7 +540,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                     </View>
                 </View>
 
-                <View style={{ paddingRight: "10%" }}>
+                <Pressable style={{ paddingRight: "10%" }}>
                     <Image
                         source={
                             data.profilePicture
@@ -543,7 +574,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                     >
                         {data.client.lastName}
                     </Text>
-                </View>
+                </Pressable>
             </View>
 
             <View style={styles.middle_item_group}>

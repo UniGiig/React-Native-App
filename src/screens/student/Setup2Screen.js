@@ -6,10 +6,12 @@ import { useDispatch } from "react-redux";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import { endpoints } from "../../api_services/endpoints";
 import { updateStatus } from "../../redux/reducers/authReducer";
+import useGlobalState from "../../../StateContext";
 
 export default function Setup2Screen({ navigation, route }) {
     const [description, setDescription] = useState("");
     const dispatch = useDispatch();
+    const [chatFunction, setChatFunction] = useGlobalState()
 
     const submitBio = () => {
         dispatch(
@@ -21,6 +23,8 @@ export default function Setup2Screen({ navigation, route }) {
                 action: updateStatus("active"),
                 success: () => {
                     navigation.navigate(route.params.route, route.params.data);
+                    chatFunction();
+                    setChatFunction(() => null);
                 },
             })
         );

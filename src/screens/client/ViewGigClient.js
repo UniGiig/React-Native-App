@@ -3,11 +3,11 @@ import Svg, { Path } from "react-native-svg";
 import { subtractDateAndFormat } from "../../utils/date";
 import { useSelector } from "react-redux";
 import { useState } from "react";
-import { TextInput } from "react-native-gesture-handler";
 import { moderateScale, verticalScale } from "../../constants/responsive";
+import { Pressable } from "react-native";
 
-export default function ViewGigClient({ route }) {
-    const { gigId, reduxPath } = route.params;
+export default function ViewGigClient({ route, navigation }) {
+    const { gigId, reduxPath, gigData } = route.params;
 
     // const sampleData = {
     //     title: "Help me to arrange party for my friend's birthday.",
@@ -18,10 +18,12 @@ export default function ViewGigClient({ route }) {
     //     address: "123, ABC Street, XYZ City, State, Country",
     //     description: "Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris."
     // }
+    console.log(route.params);
 
     const data = useSelector(
         reduxPath || (state => state.clientData.items[gigId])
-    );
+    ) || gigData;
+    console.log(data);
 
     const [price, setPrice] = useState(String(data.price));
     const [description, setDescription] = useState(data.description);
@@ -36,7 +38,7 @@ export default function ViewGigClient({ route }) {
                     fontFamily: "Poppins",
                     fontSize: 17,
                     fontStyle: "normal",
-                    fontWeight: '700',
+                    fontWeight: "700",
                     lineHeight: 28,
                     letterSpacing: -0.102,
                     marginTop: "6%",
@@ -51,7 +53,7 @@ export default function ViewGigClient({ route }) {
                     fontFamily: "Poppins",
                     fontSize: 13,
                     fontStyle: "normal",
-                    fontWeight: '500',
+                    fontWeight: "500",
                     lineHeight: 34,
                     letterSpacing: 0.13,
                     marginTop: "3%",
@@ -60,7 +62,7 @@ export default function ViewGigClient({ route }) {
                 Expires in {data.expires}
             </Text>
 
-            <View
+            {/* <View
                 style={{
                     flexDirection: "row",
                 }}
@@ -72,7 +74,8 @@ export default function ViewGigClient({ route }) {
                     onChangeText={setPrice}
                 />
                 <Text style={styles.price}>/hr</Text>
-            </View>
+            </View> */}
+            <Text style={styles.price}>${data.price}/hr</Text>
 
             <Text
                 style={{
@@ -80,7 +83,7 @@ export default function ViewGigClient({ route }) {
                     fontFamily: "Poppins",
                     fontSize: 13,
                     fontStyle: "normal",
-                    fontWeight: '500',
+                    fontWeight: "500",
                     lineHeight: 34,
                     letterSpacing: 0.13,
                     marginLeft: "18%",
@@ -158,7 +161,7 @@ export default function ViewGigClient({ route }) {
                         fontFamily: "Poppins",
                         fontSize: 13,
                         fontStyle: "normal",
-                        fontWeight: '400',
+                        fontWeight: "400",
                         letterSpacing: 0.13,
                         marginLeft: "7%",
                     }}
@@ -188,22 +191,35 @@ export default function ViewGigClient({ route }) {
                     />
                 </Svg>
 
-                <TextInput
+                {/* <TextInput
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 13,
                         fontStyle: "normal",
-                        fontWeight: 400,
+                        fontWeight: '400',
                         letterSpacing: 0.13,
                         marginLeft: "7%",
                     }}
                     onChangeText={setAddress}
                     value={address}
-                />
+                /> */}
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        letterSpacing: 0.13,
+                        marginLeft: "7%",
+                    }}
+                >
+                    {data.address}
+                </Text>
             </View>
 
-            <TextInput
+            {/* <TextInput
                 style={{
                     width: moderateScale(319),
                     height: verticalScale(150),
@@ -211,7 +227,7 @@ export default function ViewGigClient({ route }) {
                     fontFamily: "Poppins",
                     fontSize: 14,
                     fontStyle: "normal",
-                    fontWeight: 400,
+                    fontWeight: '400',
                     lineHeight: 20,
                     letterSpacing: -0.084,
                     marginTop: "3%",
@@ -219,15 +235,34 @@ export default function ViewGigClient({ route }) {
                 value={description}
                 onChangeText={setDescription}
                 multiline={true}
-            />
+            /> */}
+            <Text
+                style={{
+                    width: moderateScale(319),
+                    height: verticalScale(150),
+                    color: "rgba(0,0,0,0.91)",
+                    fontFamily: "Poppins",
+                    fontSize: 14,
+                    fontStyle: "normal",
+                    fontWeight: "400",
+                    lineHeight: 20,
+                    letterSpacing: -0.084,
+                    marginTop: "3%",
+                }}
+            >
+                {data.description}
+            </Text>
 
-            <View
+            <Pressable
                 style={{
                     width: 319,
                     height: 58,
                     borderRadius: 11,
                     backgroundColor: "rgba(237.5, 64.5, 49, 1)",
                     alignSelf: "center",
+                }}
+                onPress={() => {
+                    navigation.navigate("Edit Screen", route.params);
                 }}
             >
                 <Text
@@ -241,9 +276,9 @@ export default function ViewGigClient({ route }) {
                         marginTop: "5%",
                     }}
                 >
-                    Update
+                    Edit
                 </Text>
-            </View>
+            </Pressable>
         </ScrollView>
     );
 }

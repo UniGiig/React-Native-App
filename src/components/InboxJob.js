@@ -10,13 +10,13 @@ import constants from "../constants/constants";
 
 export default function Job({ data, navigation, userId, isClient }) {
     function navigateChat() {
+        const opposingId = isClient ? data.userId : data.client_id
         navigation.navigate("Chat", {
             gigId: data.gigId,
-            userId,
-            cleint_id: data.client_id,
+            userId: opposingId,
             profilePicture:
-                data[isClient ? data.userId : data.client_id].profilePicture,
-            name: data[isClient ? data.userId : data.client_id].name,
+                data[opposingId].profilePicture,
+            name: data[opposingId].name,
             theadID: data.theadId,
             title: data.title,
         });

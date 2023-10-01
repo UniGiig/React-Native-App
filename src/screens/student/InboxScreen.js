@@ -1,11 +1,10 @@
 // /@ts-check
 import { Text, TextInput, View, FlatList } from "react-native";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
 import firestore from "@react-native-firebase/firestore";
 import Job from "../../components/InboxJob";
-import React from "react";
 import { moderateScale } from "../../constants/responsive";
 
 export default function InboxScreen({ navigation }) {

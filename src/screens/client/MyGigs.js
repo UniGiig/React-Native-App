@@ -24,6 +24,7 @@ import {
 import moment from "moment";
 import Loader from "../../components/loader";
 import { moderateScale } from "../../constants/responsive";
+import useGlobalState from "../../../StateContext";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
@@ -1074,7 +1075,7 @@ function GigsPast({ data: contents, navigation }) {
                 </Text>
             </View>
 
-            <Pressable
+            <View
                 style={{
                     width: "100%",
                     paddingVertical: 10,
@@ -1090,8 +1091,8 @@ function GigsPast({ data: contents, navigation }) {
                     onPress={e => {
                         // TODO: Make this work
                         dispatch(createChatThreadIfNessacaryThunk(contents._id, contents.title, contents.students?._id, {
-                            name: contents.student.firstName,
-                            profilePicture: contents.student.profilePicture,
+                            name: contents.students.firstName,
+                            profilePicture: contents.students.profilePicture,
                         }));
                         navigation.navigate(
                             "Chat Screen",
@@ -1153,7 +1154,7 @@ function GigsPast({ data: contents, navigation }) {
                         Reschedule
                     </Text>
                 </View> */}
-            </Pressable>
+            </View>
         </View>
     );
 }

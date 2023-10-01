@@ -5,6 +5,7 @@ import ApplyScreen from "./ApplyScreen";
 import ViewGigStudent from "./ViewGigStudent";
 import Setup2Screen from './Setup2Screen'
 import Notification from "../client/post/notiification";
+import ChatScreen from "../ChatScreen";
 
 const Stack = createNativeStackNavigator()
 
@@ -37,6 +38,7 @@ export default function StudentHomeStack() {
                     title: "View Job",
                 }}
             />
+            <Stack.Screen name="Chat Screen" component={ChatScreen} />
         </Stack.Navigator>
     );
 }
