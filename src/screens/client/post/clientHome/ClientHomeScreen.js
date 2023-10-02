@@ -23,7 +23,7 @@ import {
     updateGigs,
     updateGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-import messaging from "@react-native-firebase/messaging";
+// import messaging from "@react-native-firebase/messaging";
 import { Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 
@@ -93,9 +93,9 @@ export default function ClientHomeScreen({ navigation }) {
         console.log("requesting permissions");
       //  requestUserPermission();
 
-        return messaging().onTokenRefresh(fcmToken => {
-            apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
-        });
+      //  return messaging().onTokenRefresh(fcmToken => {
+            //apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+        //});
     })
 
     function saveToken(token) {
@@ -103,12 +103,12 @@ export default function ClientHomeScreen({ navigation }) {
     }
 
     useEffect(() => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-            Alert.alert(
-                "A new FCM message arrived!",
-                JSON.stringify(remoteMessage)
-            );
-        });
+        // const unsubscribe = messaging().onMessage(async remoteMessage => {
+        //     Alert.alert(
+        //         "A new FCM message arrived!",
+        //         JSON.stringify(remoteMessage)
+        //     );
+        // });
 
         // return unsubscribe;
     }, []);

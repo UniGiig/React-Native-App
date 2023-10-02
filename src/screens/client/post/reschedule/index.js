@@ -53,6 +53,7 @@ const Reschedule = props => {
 
     const [startTime, setStartTime] = useState("Start Time");
     const [gigDate, setGigDate] = useState(new Date());
+    const [gigEndDate, setEndGigDate] = useState(new Date());
     const [endTime, setEndTime] = useState("End Time");
     const dispatch = useDispatch();
     const isStartFill = useRef();
@@ -88,19 +89,26 @@ const Reschedule = props => {
     }
     function getNotificationData() {
         if (gigDate=== new Date()){
-            Toast.show("please select date", {
+            Toast.show("please select start date", {
+                duration: Toast.durations.LONG,
+            });
+            return
+        }
+        if (gigEndDate=== null){
+            Toast.show("please select end date", {
                 duration: Toast.durations.LONG,
             });
             return
         }
         else if (startTime =="Start Time") {
-            Toast.show("Please select start date", {
+            Toast.show("Please select start time", {
                 duration: Toast.durations.LONG,
             });
             return
         } 
+        
         else if (endTime=="End Time") {
-            Toast.show("Please select start date", {
+            Toast.show("Please select end date", {
                 duration: Toast.durations.LONG,
             });
             return
@@ -112,7 +120,10 @@ const Reschedule = props => {
             return
         } 
         else {
+
+           
             let params = {
+                "gigId":item._id,
                 "title": item.title,
                 "description": item.description,
                 "category": item.category,
@@ -122,13 +133,17 @@ const Reschedule = props => {
                 "isShowMobileNo": item.isShowMobileNo,
                 "isShowLocation": item.isShowLocation,
                 "comment": text,
-                "dateTime": gigDate,
-                "endDateTime": gigDate,
+                "dateTime":` ${moment(gigDate).format('YYYY/MM/DD') } ${startTime}`,
+                "endDateTime": `${moment(gigEndDate).format('YYYY/MM/DD')} ${endTime}`,
                 "isDateTimeFlexible": true
             };
-            dispatch(makeRescheduleAPIRequest(params));
+           dispatch(makeRescheduleAPIRequest(params,()=>{
+            
+            props.navigation.pop()
+           }));
         }
     }
+ 
     function goBack() {
         props.navigation.goBack();
     }
@@ -150,8 +165,14 @@ const Reschedule = props => {
             </View>
         );
     });
-    function onDateChanges(date) {
-        setGigDate(date)
+    function onDateChanges(date, type) {
+
+        if (type === 'END_DATE') {
+            setEndGigDate(date)
+          } else {
+           setGigDate(date)
+            setEndGigDate(null)
+          }
     }
 
     function startDate() {
@@ -234,6 +255,7 @@ const Reschedule = props => {
                         onDateChange={onDateChanges}
                         yearTitleStyle={{ color: "transparent" }}
                         headerTitleFormat={"MMMM"}
+                        allowRangeSelection={true}
                         dayLabelsWrapper={styles.dayCalenderLabelsWrapper}
                     />
                 </View>
