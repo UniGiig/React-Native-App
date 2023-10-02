@@ -1,10 +1,9 @@
-import { Text, View, ScrollView } from "react-native";
+import { Text, View, ScrollView, Pressable } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { subtractDateAndFormat } from "../../utils/date";
 import { useSelector } from "react-redux";
 import { useState } from "react";
 import { moderateScale, verticalScale } from "../../constants/responsive";
-import { Pressable } from "react-native";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData } = route.params;

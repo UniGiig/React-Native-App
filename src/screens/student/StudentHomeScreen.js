@@ -20,6 +20,9 @@ import { subtractDateAndFormat } from "../../utils/date";
 import * as Location from "expo-location";
 import { updateGigs, updateGigsIfNecessary, updateOtherGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
 import { moderateScale, verticalScale } from "../../constants/responsive";
+import apis from "../../api_services/apis";
+import { endpoints } from "../../api_services/endpoints";
+import Toast from "react-native-root-toast";
 
 export default function HomeScreen({ navigation, route }) {
     const dispatch = useDispatch()
@@ -39,15 +42,18 @@ export default function HomeScreen({ navigation, route }) {
     route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
 
     if (route?.params?.message) {
-        route.params.message = null
+        route.params.message = null;
     }
 
     const [sortBestMatches, setSortBestMatches] = useState(false);
+    const [query, setQuery] = useState("");
+    const [filteredData, setFilteredData] = useState([])
+
     const token = useSelector(state => state.auth.token)
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
     const reduxGigs = useSelector(state => state.studentData.otherGigs)
-    const DATA = reduxGigs.map(item => ({
+    const DATA = (query ? filteredData : reduxGigs).map(item => ({
         ...item,
         date: new Date(item.dateTime),
         duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
@@ -56,10 +62,6 @@ export default function HomeScreen({ navigation, route }) {
 
     const [location, setLocation] = useState(null);
     const [address, setAddress] = useState("")
-
-    useEffect(() => {
-        // loadData(e=>e)
-    }, [token])
 
     useEffect(() => {
         dispatch(updateGigsIfNecessary);
@@ -75,6 +77,21 @@ export default function HomeScreen({ navigation, route }) {
             setLocation(location)
         })()
     }, [])
+
+    useEffect(() => {
+        if (query) {
+            apis.getApiCall(
+                endpoints.student.redux,
+                "?search=" + query,
+                token,
+                res => {
+                    console.log(res.data);
+                    setFilteredData(res.data.data.data)
+                },
+                e => Toast.show(e)
+            );
+        }
+    }, [query]);
 
     useEffect(() => {
         (async () => {
@@ -109,26 +126,53 @@ export default function HomeScreen({ navigation, route }) {
     return (
         <FlatList
             data={DATA}
-            renderItem={({ item }) => <Job data={item} userData={userData} navigation={navigation} />}
-            ListHeaderComponent={<Header sortBestMatches={sortBestMatches} setSortBestMatches={setSortBestMatches} rawAddress={address} setRawAddress={setAddress} getCurrentLocation={getCurrentLocation}  navigation={navigation}/>}
+            renderItem={({ item }) => (
+                <Job data={item} userData={userData} navigation={navigation} />
+            )}
+            ListHeaderComponent={
+                <Header
+                    sortBestMatches={sortBestMatches}
+                    setSortBestMatches={setSortBestMatches}
+                    rawAddress={address}
+                    setRawAddress={setAddress}
+                    getCurrentLocation={getCurrentLocation}
+                    navigation={navigation}
+                    query={query}
+                    setQuery={setQuery}
+                />
+            }
             onRefresh={() => {
-                setRefreshing(true)
-                dispatch(updateGigs)
-                setRefreshing(false)
+                setRefreshing(true);
+                dispatch(updateGigs);
+                setRefreshing(false);
             }}
             refreshing={refreshing}
         />
-    )
+    );
 }
 
 function onBellPress(){
     
 }
-export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRawAddress, getCurrentLocation,navigation }) {
+export function Header({
+    sortBestMatches,
+    setSortBestMatches,
+    rawAddress,
+    setRawAddress,
+    getCurrentLocation,
+    navigation,
+    query,
+    setQuery,
+}) {
     return (
         <>
-            <View style={{ flexDirection: 'row',marginTop:verticalScale(10),alignItems:"center" }}>
-
+            <View
+                style={{
+                    flexDirection: "row",
+                    marginTop: verticalScale(10),
+                    alignItems: "center",
+                }}
+            >
                 <Svg
                     width={24}
                     height={24}
@@ -137,7 +181,7 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     xmlns="http://www.w3.org/2000/svg"
                     style={{
                         padding: "2%",
-                        margin: "3%"
+                        margin: "3%",
                     }}
                     onPress={getCurrentLocation}
                 >
@@ -152,40 +196,79 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
                     query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
                     onPress={(data, detail) => {
                         // setAddress(data.description)
-                        console.log(data)
-                        setRawAddress(data.description)
+                        console.log(data);
+                        setRawAddress(data.description);
                     }}
                     styles={{
                         textInput: {
-                            width:undefined,alignSelf:"stretch", height: verticalScale(50), borderColor: "rgba(0, 0, 0, 0.24)", borderWidth: 1, borderRadius: 9,
-                        }
+                            width: undefined,
+                            alignSelf: "stretch",
+                            height: verticalScale(50),
+                            borderColor: "rgba(0, 0, 0, 0.24)",
+                            borderWidth: 1,
+                            borderRadius: 9,
+                        },
                     }}
                     placeholder={"Address"} // text input placeholder attribute goes here
                     textInputProps={{
                         value: rawAddress,
                         defaultValue: rawAddress,
-                        onChangeText: setRawAddress
+                        onChangeText: setRawAddress,
                     }}
                 />
-                  <TouchableOpacity style={{height:verticalScale(20),width:moderateScale(20),marginHorizontal:moderateScale(8)}} onPress={()=>navigation.navigate("Notification")}>
-                  <Image style={{height:verticalScale(20),width:moderateScale(20)}} resizeMode="contain" source={require('../../../assets/_ic_bell.png')} />
-                  </TouchableOpacity>
+                <TouchableOpacity
+                    style={{
+                        height: verticalScale(20),
+                        width: moderateScale(20),
+                        marginHorizontal: moderateScale(8),
+                    }}
+                    onPress={() => navigation.navigate("Notification")}
+                >
+                    <Image
+                        style={{
+                            height: verticalScale(20),
+                            width: moderateScale(20),
+                        }}
+                        resizeMode="contain"
+                        source={require("../../../assets/_ic_bell.png")}
+                    />
+                </TouchableOpacity>
             </View>
 
-            <View style={{ flexDirection: "row", padding:"3%", alignSelf:'center' }}>
+            <View
+                style={{
+                    flexDirection: "row",
+                    padding: "3%",
+                    alignSelf: "center",
+                }}
+            >
                 <TextInput
                     style={{
                         width: "80%",
                         fontSize: 13,
                         fontStyle: "normal",
                         fontWeight: "400",
-                      
+
                         borderWidth: 1,
                         borderColor: "black",
                         borderRadius: 12,
-                        padding: '5%',
-                    }} placeholder="Search Services" />
-                <View style={{ width: 48, height: 46, borderRadius: 8, backgroundColor: "rgba(0, 0, 0, 0.83)", position: "relative", right: "90%", top: "2.75%" }}>
+                        padding: "5%",
+                    }}
+                    placeholder="Search Services"
+                    value={query}
+                    onChangeText={setQuery}
+                />
+                <View
+                    style={{
+                        width: 48,
+                        height: 46,
+                        borderRadius: 8,
+                        backgroundColor: "rgba(0, 0, 0, 0.83)",
+                        position: "relative",
+                        right: "90%",
+                        top: "2.75%",
+                    }}
+                >
                     <Svg
                         width={25}
                         height={25}
@@ -204,30 +287,52 @@ export function Header({ sortBestMatches, setSortBestMatches, rawAddress, setRaw
 
             <Text
                 style={{
-                    color: 'rgba(0,0,0,0.71)',
+                    color: "rgba(0,0,0,0.71)",
                     fontSize: 16,
                     fontStyle: "normal",
                     fontWeight: 600,
                     lineHeight: 34,
                     letterSpacing: 0.16,
                     marginTop: "2%",
-                    marginLeft: "7%"
+                    marginLeft: "7%",
                 }}
-            >Jobs You May Like</Text>
+            >
+                Jobs You May Like
+            </Text>
 
-            <View style={{ flexDirection: "row", justifyContent: 'space-evenly',top:"2%" }}>
+            <View
+                style={{
+                    flexDirection: "row",
+                    justifyContent: "space-evenly",
+                    top: "2%",
+                }}
+            >
                 <Text
-                    style={[styles.baseSelector, sortBestMatches ? styles.inactiveSelector : styles.activeSelector]}
+                    style={[
+                        styles.baseSelector,
+                        sortBestMatches
+                            ? styles.inactiveSelector
+                            : styles.activeSelector,
+                    ]}
                     onPress={() => setSortBestMatches(false)}
-                >Most Recent</Text>
+                >
+                    Most Recent
+                </Text>
 
                 <Text
-                    style={[styles.baseSelector, sortBestMatches ? styles.activeSelector : styles.inactiveSelector]}
+                    style={[
+                        styles.baseSelector,
+                        sortBestMatches
+                            ? styles.activeSelector
+                            : styles.inactiveSelector,
+                    ]}
                     onPress={() => setSortBestMatches(true)}
-                >Best Matches</Text>
+                >
+                    Best Matches
+                </Text>
             </View>
         </>
-    )
+    );
 }
 
 const styles = StyleSheet.create({

@@ -207,10 +207,10 @@ function Job({ item, navigation, token, title }) {
 
             <View
                 style={{
-                    width: 301,
-                    height: 92,
                     marginTop: "1.5%",
+                    marginBottom: "4%",
                     marginLeft: "5%",
+                    paddingRight: "5%",
                 }}
             >
                 <Text
@@ -231,11 +231,11 @@ function Job({ item, navigation, token, title }) {
             <Pressable
                 onPress={hireStudent}
                 style={{
-                    width: 342,
-                    height: 50,
+                    width: 309,
+                    // height: 50,
+                    paddingVertical: "4%",
                     borderRadius: (0, 0, 10, 10),
                     backgroundColor: "rgba(237.5, 64.5, 49, 1)",
-                    marginTop: "-1%",
                 }}
             >
                 <Text
@@ -244,8 +244,7 @@ function Job({ item, navigation, token, title }) {
                         fontFamily: "Poppins",
                         fontSize: 17,
                         fontStyle: "normal",
-                        fontWeight: 700,
-                        lineHeight: 34,
+                        fontWeight: '700',
                         letterSpacing: 0.17,
                         marginTop: "2.25%",
                         marginLeft: "38.5%",

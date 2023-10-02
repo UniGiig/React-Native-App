@@ -44,7 +44,7 @@ export default function InboxScreen({ navigation }) {
         <View style={styles.container}>
             <Text style={styles.title}>Inbox</Text>
 
-            <View style={styles.searchContainer}>
+            {/* <View style={styles.searchContainer}>
                 <Svg
                     width={22}
                     height={20}
@@ -63,7 +63,7 @@ export default function InboxScreen({ navigation }) {
                 </Svg>
 
                 <TextInput style={styles.searchInput} placeholder="Search" />
-            </View>
+            </View> */}
 
             <FlatList
                 data={data}

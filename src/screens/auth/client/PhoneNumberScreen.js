@@ -100,7 +100,9 @@ export default function PhoneNumberScreen({ navigation }) {
                         placeholderTextColor="#858585"
                         autoComplete="tel"
                         value={phoneNumber}
-                        onChangeText={setPhoneNumber}
+                        onChangeText={text =>
+                            setPhoneNumber(text.replace(/[^0-9]/g, ""))
+                        }
                         onValidation={setIsValidNumber}
                         pattern="[0-9]{6,16}"
                     />
@@ -110,7 +112,7 @@ export default function PhoneNumberScreen({ navigation }) {
                             fontSize: 12,
                             fontFamily: "Poppins",
                             fontStyle: "normal",
-                            fontWeight: '400',
+                            fontWeight: "400",
                             lineHeight: 18,
                             paddingLeft: 30,
                             paddingRight: 30,

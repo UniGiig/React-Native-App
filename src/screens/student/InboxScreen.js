@@ -54,7 +54,7 @@ export default function InboxScreen({ navigation }) {
                 Inbox
             </Text>
 
-            <View>
+            {/* <View>
                 <TextInput
                     style={{
                         alignSelf: "center",
@@ -91,7 +91,7 @@ export default function InboxScreen({ navigation }) {
                         fillOpacity={0.4}
                     />
                 </Svg>
-            </View>
+            </View> */}
 
             <FlatList
                 data={data}
