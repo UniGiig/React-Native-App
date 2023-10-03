@@ -20,6 +20,7 @@ import Toast from "react-native-root-toast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { moderateScale, verticalScale } from "../../../constants/responsive";
 import RegexInput from "../../../components/Input";
+import messaging from "@react-native-firebase/messaging";
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
@@ -28,7 +29,7 @@ export default function PhoneNumberScreen({ navigation }) {
     const [error, setError] = useState(false);
     const dispatch = useDispatch();
 
-    function loginRequest() {
+    async function loginRequest() {
         if (!phoneNumber) {
             Toast.show("Please enter your mobile number", {
                 duration: Toast.durations.LONG,
@@ -51,6 +52,7 @@ export default function PhoneNumberScreen({ navigation }) {
                     data: {
                         countryCode: "1",
                         mobileNo: phoneNumber,
+                        deviceToken: await messaging().getToken()
                     },
                     failure: error => {
                         Toast.show(error, {

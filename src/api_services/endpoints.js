@@ -40,6 +40,7 @@ export const endpoints = {
         clientSchedule: "/gig/scheduled",
         clientRequest: "/gig/requests",
         clientPast: "/gig/past",
+        reschedule:"/gig/reschedule",
         applicantInfo: (
             /** @type {string} */ gigId,
             /** @type {string} */ studentId

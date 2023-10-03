@@ -19,17 +19,17 @@ export default function AuthScreen({ navigation }) {
         try {
             const value = await AsyncStorage.getItem("UserInfo");
 
-            if (value !== null) {
+            if (value) {
                 let tempInfo = JSON.parse(value);
 
                 if (tempInfo) {
                     dispatch(login({ isClient: tempInfo.isClient }));
                     dispatch(setToken(tempInfo.token));
-                } else {
                 }
             }
         } catch (e) {
             // error reading value
+            console.log(e);
         }
     }
 

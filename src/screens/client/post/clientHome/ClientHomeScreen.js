@@ -22,7 +22,7 @@ import {
     updateRequestGigs,
     updateRequestGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-import messaging from "@react-native-firebase/messaging";
+// import messaging from "@react-native-firebase/messaging";
 import { Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 
@@ -83,61 +83,49 @@ export default function ClientHomeScreen({ navigation }) {
         dispatch(updateProfileInfoIfNessacary);
     }, []);
 
-    async function requestUserPermission() {
-        const authStatus = await messaging().requestPermission();
-        const enabled =
-            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    // async function requestUserPermission() {
+    //     const authStatus = await messaging().requestPermission();
+    //     const enabled =
+    //         authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+    //         authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-        if (!enabled) {
-            return;
-        }
-        console.log("Authorization status:", authStatus);
+        // if (!enabled) {
+        //     return
+        // }
+        // console.log("Authorization status:", authStatus);
 
-        console.log(messaging().isDeviceRegisteredForRemoteMessages);
-        if (!messaging().isDeviceRegisteredForRemoteMessages) {
-            (async () => await messaging().registerDeviceForRemoteMessages())();
-        }
-        messaging()
-            .getToken()
-            .then(fcmToken => {
-                console.log(fcmToken);
-                apis.postApiCall(
-                    endpoints.shared.pushNotification,
-                    { pushKey: fcmToken },
-                    token,
-                    () => {},
-                    () => {}
-                );
-            });
-    }
+        // console.log(messaging().isDeviceRegisteredForRemoteMessages);
+        // if (!messaging().isDeviceRegisteredForRemoteMessages) {
+        //     (async () => await messaging().registerDeviceForRemoteMessages())();
+        // }
+        // messaging()
+        //     .getToken()
+        //     .then(fcmToken => {
+        //         console.log(fcmToken);
+        //         apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+        //     });
+    //}
 
     useEffect(() => {
         console.log("requesting permissions");
-        requestUserPermission();
+      //  requestUserPermission();
 
-        return messaging().onTokenRefresh(fcmToken => {
-            apis.postApiCall(
-                endpoints.shared.pushNotification,
-                { pushKey: fcmToken },
-                token,
-                () => {},
-                () => {}
-            );
-        });
-    });
+      //  return messaging().onTokenRefresh(fcmToken => {
+            //apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+        //});
+    })
 
     function saveToken(token) {}
 
     useEffect(() => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-            Alert.alert(
-                "A new FCM message arrived!",
-                JSON.stringify(remoteMessage)
-            );
-        });
+        // const unsubscribe = messaging().onMessage(async remoteMessage => {
+        //     Alert.alert(
+        //         "A new FCM message arrived!",
+        //         JSON.stringify(remoteMessage)
+        //     );
+        // });
 
-        return unsubscribe;
+        // return unsubscribe;
     }, []);
 
     const updatePage = () => {

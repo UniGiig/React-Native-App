@@ -258,8 +258,12 @@ export default function MyGigs({ navigation, route }) {
         </>
     );
 }
+function onReschedulePRess(data,navigation){
 
-function GigsScheduled({ data: contents, navigation }) {
+    
+navigation.navigate("Reschedule",{item:data})
+}
+function GigsScheduled({ data, navigation }) {
     const dispatch = useDispatch()
 
     console.log("scheduled");
@@ -283,8 +287,8 @@ function GigsScheduled({ data: contents, navigation }) {
                     <Pressable
                         onPress={e => {
                             navigation.navigate("ViewGigClient", {
-                                gigId: contents._id,
-                                data: contents,
+                                gigId: data._id,
+                                data: data
                             });
                         }}
                     >
@@ -300,7 +304,7 @@ function GigsScheduled({ data: contents, navigation }) {
                                 letterSpacing: -0.09,
                             }}
                         >
-                            {contents.title}
+                            {data.title}
                         </Text>
                     </Pressable>
 
@@ -316,7 +320,7 @@ function GigsScheduled({ data: contents, navigation }) {
                                 color: "rgba(238, 65, 49, 1)",
                             }}
                         >
-                            ${contents.price}/hr
+                            ${data.price}/hr
                         </Text>
 
                         <Text
@@ -333,8 +337,8 @@ function GigsScheduled({ data: contents, navigation }) {
                         >
                             {"  "}|{" "}
                             {subtractDateAndFormat(
-                                new Date(contents.endDateTime),
-                                new Date(contents.dateTime)
+                                new Date(data.endDateTime),
+                                new Date(data.dateTime)
                             )}
                         </Text>
                     </View>
@@ -347,12 +351,12 @@ function GigsScheduled({ data: contents, navigation }) {
                     }}
                     onPress={e => {
                         navigation.navigate("Profile Screen", {
-                            userId: contents.students?._id,
+                            userId: data.students?._id,
                         });
                     }}
                 >
                     <Image
-                        source={contents.students?.profilePicture ? { uri: contents.students?.profilePicture } : constants.defaultProfilePic}
+                        source={data.students?.profilePicture ? { uri: data.students?.profilePicture } : constants.defaultProfilePic}
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
                     <Text
@@ -367,7 +371,7 @@ function GigsScheduled({ data: contents, navigation }) {
                             textAlign: "center",
                         }}
                     >
-                        {contents.students?.firstName}
+                        {data.students?.firstName}
                     </Text>
                 </Pressable>
             </View>
@@ -399,7 +403,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10,
                     }}
                 >
-                    {moment(contents.endDateTime).format("L")}
+                    {moment(data.endDateTime).format("L")}
                 </Text>
             </View>
 
@@ -436,7 +440,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         paddingLeft: 10,
                     }}
                 >
-                    {moment(contents.endDateTime).format("h:mm: a")}
+                    {moment(data.endDateTime).format("h:mm: a")}
                 </Text>
             </View>
 
@@ -479,7 +483,7 @@ function GigsScheduled({ data: contents, navigation }) {
                         width: "93%",
                     }}
                 >
-                    {contents.address}
+                    {data.address}
                 </Text>
             </View>
 
@@ -499,22 +503,22 @@ function GigsScheduled({ data: contents, navigation }) {
                     onPress={e => {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
-                                contents._id,
-                                contents.title,
+                                data._id,
+                                data.title,
                                 // TODO: This has not been implemented -- also fix in past
-                                contents.students?._id,
+                                data.students?._id,
                                 {
-                                    name: contents.students?.firstName,
-                                    profilePicture: contents.students?.profilePicture,
+                                    name: data.students?.firstName,
+                                    profilePicture: data.students?.profilePicture,
                                 }
                             )
                         );
                         (c => navigation.navigate(c.route, c.data))(
                             chat(
-                                contents._id,
-                                contents.students?._id,
-                                contents.title,
-                                contents.students?.firstName,
+                                data._id,
+                                data.students?._id,
+                                data.title,
+                                data.students?.firstName,
                                 false
                             )
                         );
@@ -564,6 +568,7 @@ function GigsScheduled({ data: contents, navigation }) {
                     </Svg>
 
                     <Text
+                     onPress={()=>onReschedulePRess(data,navigation)}
                         style={{
                             color: "#FFF",
                             fontFamily: "Poppins",
@@ -846,6 +851,9 @@ function GigsRequest({ data: item, navigation }) {
     );
 }
 
+function onchatPress(data,navigation){
+    alert(JSON.stringify(data))
+}
 function GigsPast({ data: contents, navigation }) {
     console.log("past");
     console.log(contents.students);

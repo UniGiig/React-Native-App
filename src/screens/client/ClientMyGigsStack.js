@@ -5,6 +5,7 @@ import MyGigs from "./MyGigs"
 import ApplicantsScreen from "./Applicants/ApplicantsScreen"
 import RateScreen from "./RateScreen"
 import ChatScreen from "../ChatScreen"
+import Reschedule from "./post/reschedule"
 // import CancelScreen from "./CancelScreen"
 
 const Stack = createNativeStackNavigator()
@@ -18,6 +19,8 @@ export default function ClientMyGigsStack() {
             <Stack.Screen name="Applicants" component={ApplicantsScreen} />
             <Stack.Screen name="Rate Screen" component={RateScreen} />
             <Stack.Screen name="Chat Screen" component={ChatScreen} />
+            <Stack.Screen name="Reschedule" component={Reschedule} options={{ headerShown: false }}/>
+            
             {/* <Stack.Screen name="Cancel" component={CancelScreen} /> */}
         </Stack.Navigator>
     )
