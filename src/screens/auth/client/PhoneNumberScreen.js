@@ -21,6 +21,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { moderateScale, verticalScale } from "../../../constants/responsive";
 import RegexInput from "../../../components/Input";
 import messaging from "@react-native-firebase/messaging";
+import * as Application from 'expo-application';
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
@@ -52,7 +53,8 @@ export default function PhoneNumberScreen({ navigation }) {
                     data: {
                         countryCode: "1",
                         mobileNo: phoneNumber,
-                        deviceToken: await messaging().getToken()
+                        deviceToken: await messaging().getToken(),
+                        deviceId: Application.androidId || await Application.getIosIdForVendorAsync(),
                     },
                     failure: error => {
                         Toast.show(error, {
