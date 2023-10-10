@@ -16,13 +16,17 @@ export default function StudentSignUp2({ navigation, route }) {
     const dispatch = useDispatch();
 
     async function handleStudentSignUp(e) {
-        dispatch(apiPostRequest({
-            endPoint: endpoints.studentSignupFinish,
-            data: {
-                categories: selected
-            },
-            action: data => login({ isClient: false, status: data?.data?.status })
-        }))
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.studentSignupFinish,
+                data: {
+                    categories: selected,
+                },
+                action: data =>
+                    login({ isClient: false, status: data?.data?.status }),
+                success: () => messaging().requestPermission(),
+            })
+        );
     }
 
     return (

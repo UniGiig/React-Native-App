@@ -11,6 +11,7 @@ import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import TouchableOpacity from "./TouchableOpacity";
 import { fontSize, moderateScale, verticalScale } from "../constants/responsive";
 import Toast from "react-native-root-toast";
+import messaging from "@react-native-firebase/messaging";
 
 export default function OTPSheet({ number, navigation }) {
     const [isModdal, setModal] = useState(true);
@@ -22,32 +23,36 @@ export default function OTPSheet({ number, navigation }) {
     const [error, setError] = useState("");
 
     async function submitOTP(e) {
-        dispatch(apiPostRequest({
-            endPoint: endpoints.verifyOtp,
-            data: {
-                mobileNo: clientAuthData.phoneNumber,
-                countryCode: clientAuthData.countryCode,
-                otp
-            },
-            failure: (error)=>{
-                setError(error)
-                Toast.show(error.split(":")[1].toString(), {
-                    duration: Toast.durations.LONG,
-                  });
-            },
-            success: data => {
-                setModal(false)
-                data.data.userSignup && navigation.navigate("Client Sign Up 1")
-            },
-            action: data => {
-                setModal(false)
-                if (!data.data.userSignup) {
-                    return login({ isClient: true })
-                } else {
-                    return null
-                }
-            }
-        }))
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.verifyOtp,
+                data: {
+                    mobileNo: clientAuthData.phoneNumber,
+                    countryCode: clientAuthData.countryCode,
+                    otp,
+                },
+                failure: error => {
+                    setError(error);
+                    Toast.show(error.split(":")[1].toString(), {
+                        duration: Toast.durations.LONG,
+                    });
+                },
+                success: data => {
+                    setModal(false);
+                    data.data.userSignup &&
+                        navigation.navigate("Client Sign Up 1");
+                    data.data.userSignup && messaging().requestPermission();
+                },
+                action: data => {
+                    setModal(false);
+                    if (!data.data.userSignup) {
+                        return login({ isClient: true });
+                    } else {
+                        return null;
+                    }
+                },
+            })
+        );
     }
 
     return (

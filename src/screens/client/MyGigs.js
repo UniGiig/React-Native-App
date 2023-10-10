@@ -267,8 +267,8 @@ function GigsScheduled({ data, navigation }) {
     const dispatch = useDispatch()
 
     console.log("scheduled");
-    console.log(contents.students);
-    contents.students = contents.students || {}
+    console.log(data.students);
+    data.students = data.students || {}
 
     return (
         <View style={styles.container}>

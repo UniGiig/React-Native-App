@@ -126,7 +126,7 @@ function Job({ item, navigation, token, title }) {
                                 title,
                                 item._id,
                                 {
-                                    name: item.firstName,
+                                    name: item.firstName + " " + item.lastName,
                                     profilePicture: item.profilePicture.uri,
                                 }
                             )

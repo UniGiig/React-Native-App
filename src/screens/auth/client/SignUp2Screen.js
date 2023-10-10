@@ -1,3 +1,4 @@
+// /@ts-check
 import { useRef, useState } from "react";
 import { View, Text, Image, TextInput, SafeAreaView, StyleSheet, ScrollView } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
@@ -12,6 +13,7 @@ import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplet
 import constants from "../../../constants/constants";
 import React from "react";
 import { moderateScale } from "../../../constants/responsive";
+import messaging from "@react-native-firebase/messaging";
 
 export default function ClientSignUp2({navigation, route}) {
     const [firstName, setFirstName] = useState("");
@@ -29,7 +31,8 @@ export default function ClientSignUp2({navigation, route}) {
                 lastName,
                 address
             },
-            action: login({ isClient: true })
+            action: login({ isClient: true }),
+            success: () => messaging().requestPermission(),
         }))
     }
     

@@ -33,7 +33,7 @@
             },
             "package": "com.unigiig.main",
             "permissions": [
-                "android.permission.RECORD_AUDIO"
+                "POST_NOTIFICATIONS"
             ],
             "googleServicesFile": "./google-services.json"
         },
@@ -68,7 +68,6 @@
                     }
                 }
             ],
-            
             // "@react-native-firebase/crashlytics"
         ],
         "owner": "unigiig",

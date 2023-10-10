@@ -8,6 +8,8 @@ import {
     KeyboardAvoidingView,
     Keyboard,
     Platform,
+    PermissionsAndroid,
+    Alert,
 } from "react-native";
 import { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
@@ -23,6 +25,7 @@ import { useDispatch } from "react-redux";
 import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
 import { login } from "../../../redux/reducers/authReducer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import messaging from "@react-native-firebase/messaging";
 
 export default function LoginScreen({ routes, navigation }) {
     // If we were provided an email in the params, use it
@@ -55,7 +58,7 @@ export default function LoginScreen({ routes, navigation }) {
                     platform: Platform.OS,
                 },
                 failure: setError,
-                success: data => success(data),
+                success,
                 action: data =>
                     login({ isClient: false, status: data.data.status }),
             })
@@ -70,6 +73,10 @@ export default function LoginScreen({ routes, navigation }) {
         } catch (e) {
             // saving error
         }
+        console.log('a');
+        const b = await messaging().requestPermission()
+        console.log(messaging.AuthorizationStatus);
+        console.log(b);
     }
 
     return (

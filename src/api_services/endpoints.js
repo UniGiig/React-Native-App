@@ -59,6 +59,7 @@ export const endpoints = {
         updateProfileData: "/user/profile",
         notification: "/notification/list",
         pushNotification: "/user/push/add",
+        notificationEnabled: '/user/push/enable',
     },
 };
 
