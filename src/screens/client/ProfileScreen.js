@@ -172,7 +172,7 @@ const Header = ({ data, ratings }) => (
                 lineHeight: 24,
                 letterSpacing: -0.084,
                 marginLeft: "10%",
-                marginTop: "3%",
+                marginTop: "3%"
             }}
         >
             {data.description}

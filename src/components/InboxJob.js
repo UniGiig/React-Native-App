@@ -125,8 +125,8 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: 12,
         fontWeight: "700",
-        //   marginTop: "1.75%",
         marginBottom: verticalScale(10),
+        marginRight: moderateScale(56.624)
     },
     descriptionText: {
         color: "#000",

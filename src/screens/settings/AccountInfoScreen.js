@@ -296,7 +296,7 @@ export default function AccountInfoScreen({ navigation }) {
                 <Text
                     style={{
                         fontSize: 25,
-                        fontWeight: 600,
+                        fontWeight: '600',
                         alignItems: "center",
                         color: "white",
                     }}
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     textStyle: {
         color: "#E91B1B",
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: '500',
         lineHeight: 34,
         letterSpacing: 0.14,
         marginTop: 19,

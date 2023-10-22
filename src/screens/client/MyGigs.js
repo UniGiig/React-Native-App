@@ -508,7 +508,7 @@ function GigsScheduled({ data, navigation }) {
                                 // TODO: This has not been implemented -- also fix in past
                                 data.students?._id,
                                 {
-                                    name: data.students?.firstName,
+                                    name: data.students?.firstName + " " + data.students?.lastName,
                                     profilePicture: data.students?.profilePicture,
                                 }
                             )
@@ -1099,7 +1099,7 @@ function GigsPast({ data: contents, navigation }) {
                     onPress={e => {
                         // TODO: Make this work
                         dispatch(createChatThreadIfNessacaryThunk(contents._id, contents.title, contents.students?._id, {
-                            name: contents.students.firstName,
+                            name: contents.students.firstName + " " + contents.students.lastName,
                             profilePicture: contents.students.profilePicture,
                         }));
                         navigation.navigate(

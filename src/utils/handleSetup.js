@@ -153,7 +153,7 @@ export const createChatThreadIfNessacaryThunk =
             studentId = opposingId;
             clientData = {
                 profilePicture: auth.profileInfo.profilePicture,
-                name: auth.profileInfo.firstName,
+                name: auth.profileInfo.firstName + " " + auth.profileInfo.lastName,
             };
             studentData = opposingData;
         } else {
@@ -161,7 +161,7 @@ export const createChatThreadIfNessacaryThunk =
             clientId = opposingId;
             studentData = {
                 profilePicture: auth.profileInfo.profilePicture,
-                name: auth.profileInfo.firstName,
+                name: auth.profileInfo.firstName + " " + auth.profileInfo.lastName,
             };
             clientData = opposingData;
             // throw "not implemented";

@@ -71,6 +71,8 @@ export default function SettingsScreen({ navigation }) {
             return;
         }
 
+        crashlytics.log('Image upload request: ' + JSON.stringify(result))
+
         const modifiedImage = {
             uri: result.assets[0].uri,
             name: tokenData._id + ".png",
@@ -81,6 +83,7 @@ export default function SettingsScreen({ navigation }) {
             modifiedImage,
             constants.aws_s3_options
         );
+        crashlytics().log("Image upload response: " + JSON.stringify(response));
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }

@@ -27,7 +27,6 @@ export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
     const [phoneNumber, setPhoneNumber] = useState("");
     const [isValidNumber, setIsValidNumber] = useState(false);
-    const [error, setError] = useState(false);
     const dispatch = useDispatch();
 
     async function loginRequest() {
@@ -35,7 +34,6 @@ export default function PhoneNumberScreen({ navigation }) {
             Toast.show("Please enter your mobile number", {
                 duration: Toast.durations.LONG,
             });
-            return;
         } else if (!isValidNumber) {
             console.log(phoneNumber);
             Toast.show("Invalid Phone Number", {
@@ -53,7 +51,7 @@ export default function PhoneNumberScreen({ navigation }) {
                     data: {
                         countryCode: "1",
                         mobileNo: phoneNumber,
-                        deviceToken: await messaging().getToken(),
+                        // deviceToken: await messaging().getToken(),
                         deviceId: Application.androidId || await Application.getIosIdForVendorAsync(),
                     },
                     failure: error => {
@@ -105,7 +103,7 @@ export default function PhoneNumberScreen({ navigation }) {
                         autoComplete="tel"
                         value={phoneNumber}
                         onChangeText={text =>
-                            setPhoneNumber(text.replace(/[^0-9]/g, ""))
+                            setPhoneNumber(text.replace(/\D/g, ""))
                         }
                         onValidation={setIsValidNumber}
                         pattern="[0-9]{6,16}"
@@ -128,9 +126,6 @@ export default function PhoneNumberScreen({ navigation }) {
                         receive automated texts to confirm your phone number.
                         Message and data rates may apply.
                     </Text>
-                    {/* {error && (
-                        <Text style={{ color: "rgba(0, 0, 0, 0.62)", fontSize: 14, fontFamily: "Poppins", fontStyle: "normal", fontWeight: '400', lineHeight: 18, paddingLeft: 30, paddingRight: 30, marginBottom: 20 }}>{error}</Text>
-                    )} */}
                     <Pressable
                         style={styles.continueButton}
                         onPress={loginRequest}

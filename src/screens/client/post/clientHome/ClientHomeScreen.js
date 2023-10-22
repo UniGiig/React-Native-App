@@ -219,7 +219,7 @@ export default function ClientHomeScreen({ navigation }) {
                         style={{
                             paddingLeft: 20,
                             display: "flex",
-                            width: 342,
+                            width: '78%',
                             fontSize: 13,
                             fontStyle: "normal",
                             fontWeight: "400",
@@ -306,7 +306,7 @@ export default function ClientHomeScreen({ navigation }) {
                         marginTop: "5%",
                     }}
                 >
-                    Your Job Postings
+                    Your Gigs
                 </Text>
 
                 <Svg

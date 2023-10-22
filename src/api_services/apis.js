@@ -3,6 +3,7 @@ import { setToken } from "../redux/reducers/authReducer";
 import { basicEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
 import { Buffer } from 'buffer'
+import crashlytics from '@react-native-firebase/crashlytics'
 // import { errorhandlers } from "../constants///errorhandling";
 
 /**
@@ -252,6 +253,7 @@ export const boringApiPostRequest = ({
 // This is already being used.
 export const errorHandler = (error, cb) => {
     newError = 'An error occured: '
+    crashlytics().recordError(error)
     if (error.response) {
             // The request was made and the server responded with a status code
             // that falls out of the range of 2xx

@@ -30,7 +30,7 @@ export default function ApplicantsScreen({ navigation, route }) {
         <>
             <View style={{width: '85%', alignSelf: 'center'}}>
                 <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, alignSelf: 'center' }}>{route.params.gigTitle}</Text>
-                <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, alignSelf: 'center', marginTop: "4%" }}>{data.length} students are interested</Text>
+                <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, alignSelf: 'center', marginTop: "4%" }}>{data.length} applicant{data.length > 1 && 's'}</Text>
             </View>
             <FlatList
                 renderItem={({ item }) => <Job item={item} navigation={navigation} token={token} title={route.params.gigTitle} />}

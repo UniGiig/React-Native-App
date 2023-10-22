@@ -11,7 +11,7 @@ import constants from "../../../constants/constants";
 import { colors } from '../../../constants/colors'
 import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
-import { fontSize, moderateScale, verticalScale } from "../../../constants/responsive";
+import { fontSize } from "../../../constants/responsive";
 import { updatePastGigs, updateRequestGigs, updateScheduledGigs } from "../../../redux/reducers/clientDataReducer";
 
 export default function HomeScreen({ navigation }) {
@@ -182,10 +182,10 @@ export default function HomeScreen({ navigation }) {
                 </View>
             </View>
             <Text style={{ fontSize: fontSize(18), fontWeight: "bold" }}>
-                Let's Get Started
+                Let's Get Your Tasks Done!
             </Text>
 
-            <Text style={{ fontSize: 20 }}>Choose a category:</Text>
+            <Text style={{ fontSize: 20 }}>Hire a Student Today</Text>
 
             <FlatList
                 numColumns={2}
