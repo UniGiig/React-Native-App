@@ -35,6 +35,7 @@ import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Loader from "../../components/loader";
 import { LinearGradient } from "expo-linear-gradient";
+import crashlytics from '@react-native-firebase/crashlytics';
 
 export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector((state) => state.auth.tokenData);
@@ -71,7 +72,7 @@ export default function SettingsScreen({ navigation }) {
             return;
         }
 
-        crashlytics.log('Image upload request: ' + JSON.stringify(result))
+        crashlytics().log('Image upload request: ' + JSON.stringify(result))
 
         const modifiedImage = {
             uri: result.assets[0].uri,
@@ -228,6 +229,7 @@ export default function SettingsScreen({ navigation }) {
                 </Pressable>
                 <Text style={styles.userNameTextStyle}>{name} </Text>
             </LinearGradient>
+            <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable>
             <ScrollView style={styles.container}>
                 {data.map((item) => (
                     <SettingsItem item={item} key={data.indexOf(item)} />

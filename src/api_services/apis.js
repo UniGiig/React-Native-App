@@ -43,6 +43,9 @@ const postApiCall = (
         errorCallBack
 ) => {
     console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    crashlytics().log("network request")
+    crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint)
+    crashlytics().log(JSON.stringify(params))
     networkBuilder.axiosInstance
         .post(endPoint, params, {
                 headers: {
@@ -79,6 +82,11 @@ const getApiCall = (
                 endPoint +
                 paramsData
         );
+        crashlytics().log(
+            networkBuilder.axiosInstance.defaults.baseURL +
+                endPoint +
+                paramsData + ' ' + token
+        )
         networkBuilder.axiosInstance
             .get(endPoint + paramsData, {
                 headers: {
@@ -253,6 +261,7 @@ export const boringApiPostRequest = ({
 // This is already being used.
 export const errorHandler = (error, cb) => {
     newError = 'An error occured: '
+    crashlytics().log(error)
     crashlytics().recordError(error)
     if (error.response) {
             // The request was made and the server responded with a status code

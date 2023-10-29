@@ -23,7 +23,18 @@
         "UIBackgroundModes": [
           "fetch",
           "remote-notifications"
-        ]
+        ],
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSExceptionDomains": {
+            "localhost": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            },
+            "44.211.74.183": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
       }
     },
     "android": {
@@ -65,6 +76,9 @@
           "ios": {
             "useFrameworks": "static",
             "deploymentTarget": "13.0"
+          },
+          "android": {
+            "usesCleartextTraffic": true
           }
         }
       ],

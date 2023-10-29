@@ -2,12 +2,11 @@ import React, { useCallback, useEffect, useState } from "react";
 import { View, Image, Text, FlatList } from "react-native";
 import { useDispatch } from "react-redux";
 import { TouchableOpacity } from "../../../../components/TouchableOpacity";
-import { moderateScale, verticalScale } from "../../../../constants/responsive";
+import { verticalScale } from "../../../../constants/responsive";
 import styles from "./styles";
 import useSelect from "./selector";
 import Loader from "../../../../components/loader";
-import { appLoader } from "../../../../redux/reducers/authReducer";
-import { makeGetNotificationAPIRequest as makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
+import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
 import RenderItem from "./renderItem";
 
 const Notification = props => {
@@ -41,7 +40,7 @@ const Notification = props => {
                 <View style={styles.backButtonContainer2} />
             </View>
         );
-    });
+    }, []);
     function onRefresh() {
         setRefresh(true);
         dispatch(makeGetNotificationAPIRequest(false));
