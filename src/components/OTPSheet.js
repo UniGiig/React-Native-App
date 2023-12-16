@@ -53,6 +53,9 @@ export default function OTPSheet({ number, navigation }) {
                 },
             })
         );
+
+        dispatch(login({ isClient: true }));
+        navigation.navigate("Client Sign Up 1");
     }
 
     return (
