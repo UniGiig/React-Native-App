@@ -262,6 +262,7 @@ export const boringApiPostRequest = ({
 export const errorHandler = (error, cb) => {
     newError = 'An error occured: '
     crashlytics().log(error)
+    crashlytics().log(error.toJSON())
     crashlytics().recordError(error)
     if (error.response) {
             // The request was made and the server responded with a status code
