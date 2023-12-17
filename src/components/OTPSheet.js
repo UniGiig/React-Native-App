@@ -23,7 +23,7 @@ export default function OTPSheet({ number, navigation }) {
     const [error, setError] = useState("");
 
     async function submitOTP(e) {
-        /*dispatch(
+        dispatch(
             apiPostRequest({
                 endPoint: endpoints.verifyOtp,
                 data: {
@@ -52,10 +52,10 @@ export default function OTPSheet({ number, navigation }) {
                     }
                 },
             })
-        );*/
+        );
 
-        dispatch(login({ isClient: true }));
-        navigation.navigate("Client Sign Up 1");
+        // dispatch(login({ isClient: true }));
+        // navigation.navigate("Client Sign Up 1");
     }
 
     return (
