@@ -22,9 +22,9 @@ export const makeRescheduleAPIRequest =
             },
             error => {
                 dispatch(appLoader(false));
-                Toast.show(error, {
-                    duration: Toast.durations.LONG,
-                });
+                // Toast.show(error, {
+                //     duration: Toast.durations.LONG,
+                // });
             }
         );
     };

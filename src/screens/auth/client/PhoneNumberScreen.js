@@ -55,9 +55,9 @@ export default function PhoneNumberScreen({ navigation }) {
                         deviceId: Application.androidId || await Application.getIosIdForVendorAsync(),
                     },
                     failure: error => {
-                        Toast.show(error, {
-                            duration: Toast.durations.LONG,
-                        });
+                        // Toast.show(error, {
+                        //     duration: Toast.durations.LONG,
+                        // });
                         // Alert.alert(error)
                         // commonToast.showToast(error.split(":")[1].toString())
                     },

@@ -88,7 +88,7 @@ export default function HomeScreen({ navigation, route }) {
                     console.log(res.data);
                     setFilteredData(res.data.data.data)
                 },
-                e => Toast.show(e)
+                // e => Toast.show(e)
             );
         }
     }, [query]);

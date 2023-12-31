@@ -4,6 +4,7 @@ import { basicEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
 import { Buffer } from 'buffer'
 import crashlytics from '@react-native-firebase/crashlytics'
+import Toast from "react-native-root-toast";
 // import { errorhandlers } from "../constants///errorhandling";
 
 /**
@@ -43,7 +44,7 @@ const postApiCall = (
         errorCallBack
 ) => {
     console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
-    crashlytics().log("network request")
+    crashlytics().log("POST network request")
     crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint)
     crashlytics().log(JSON.stringify(params))
     networkBuilder.axiosInstance
@@ -82,11 +83,10 @@ const getApiCall = (
                 endPoint +
                 paramsData
         );
-        crashlytics().log(
-            networkBuilder.axiosInstance.defaults.baseURL +
-                endPoint +
-                paramsData + ' ' + token
-        )
+        crashlytics().log("GET network request")
+        crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint)
+        crashlytics().log(paramsData)
+        crashlytics().log(token)
         networkBuilder.axiosInstance
             .get(endPoint + paramsData, {
                 headers: {
@@ -286,5 +286,8 @@ export const errorHandler = (error, cb) => {
             console.log('Error', error.message);
             newError += error.message
     }
+    Toast.show(newError, {
+        duration: Toast.durations.LONG,
+    });
     cb(newError)
 }

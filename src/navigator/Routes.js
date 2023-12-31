@@ -26,6 +26,7 @@ import StudentMyGigsStack from '../screens/student/MyGigsStack';
 import SettingsStack from '../screens/settings/SettingsStack';
 import {createStackNavigator} from '@react-navigation/stack';
 import { colors } from '../constants/colors';
+import analytics from '@react-native-firebase/analytics';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
 const TopTabs = createMaterialTopTabNavigator();
@@ -91,6 +92,10 @@ export default function Routes() {
                         navigationRef.getCurrentRoute().name;
                     const trackScreenView = async () => {
                         // Your implementation of analytics goes here!
+                        await analytics().logScreenView({
+                            screen_name: currentRouteName,
+                            screen_class: currentRouteName,
+                        })
                     };
 
                     if (previousRouteName !== currentRouteName) {

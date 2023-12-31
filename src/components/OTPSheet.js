@@ -33,9 +33,9 @@ export default function OTPSheet({ number, navigation }) {
                 },
                 failure: error => {
                     setError(error);
-                    Toast.show(error.split(":")[1].toString(), {
-                        duration: Toast.durations.LONG,
-                    });
+                    // Toast.show(error.split(":")[1].toString(), {
+                    //     duration: Toast.durations.LONG,
+                    // });
                 },
                 success: data => {
                     setModal(false);
