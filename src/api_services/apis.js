@@ -266,12 +266,13 @@ export const errorHandler = (error, cb) => {
     crashlytics().log("error handler")
     crashlytics().log(error)
     crashlytics().log(error.toJSON())
+    crashlytics().log(JSON.stringify(error.config))
     crashlytics().log(JSON.stringify(error.toJSON()))
-    crashlytics().recordError(error)
     if (error.response) {
             // The request was made and the server responded with a status code
             // that falls out of the range of 2xx
             console.log("Read this");
+            crashlytics().log(JSON.stringify(error.response))
             console.log(error.response.data);
             console.log(error.response.status);
             console.log(error.response.headers);
@@ -281,6 +282,8 @@ export const errorHandler = (error, cb) => {
             // `error.request` is an instance of http.ClientRequest in node.js
             console.log("Serverside error");
             console.log(error.request);
+            crashlytics().log("Serverside error")
+            crashlytics().log(JSON.stringify(error.request))
             newError += "Our servers may be down. Try again in a couple minutes."
     } else {
             console.log("Our problem");
@@ -288,6 +291,7 @@ export const errorHandler = (error, cb) => {
             console.log('Error', error.message);
             newError += error.message
     }
+    crashlytics().recordError(error)
     Toast.show(newError, {
         duration: Toast.durations.LONG,
     });
