@@ -8,7 +8,7 @@ import { endpoints } from "../api_services/endpoints";
 import { login } from "../redux/reducers/authReducer";
 import OtpInputs from "react-native-otp-inputs";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
-import TouchableOpacity from "./TouchableOpacity";
+import { TouchableOpacity } from "./TouchableOpacity";
 import { fontSize, moderateScale, verticalScale } from "../constants/responsive";
 import Toast from "react-native-root-toast";
 import messaging from "@react-native-firebase/messaging";

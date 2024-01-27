@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { Animated, Pressable, Easing } from 'react-native';
 
-export default function TouchableOpacityOld({ children, onPress, ...props }) {
+export default function TouchableOpacityOld({ children, ...props }) {
     const fadeAnim = useRef(new Animated.Value(1)).current;
 
     const fadeIn = () => {
@@ -23,7 +23,6 @@ export default function TouchableOpacityOld({ children, onPress, ...props }) {
             easing: Easing.inOut(Easing.quad)
         }).start();
         // We removed on press from the list and are now manually calling it.
-        onPress && onPress()
     };
 
     return (

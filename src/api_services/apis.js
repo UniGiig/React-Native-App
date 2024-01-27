@@ -43,7 +43,9 @@ const postApiCall = (
         successCallback,
         errorCallBack
 ) => {
+    console.log("POST network request")
     console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    console.log(JSON.stringify(params))
     crashlytics().log("POST network request")
     crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint)
     crashlytics().log(JSON.stringify(params))
