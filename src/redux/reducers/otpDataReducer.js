@@ -4,6 +4,7 @@ import apis from "../../api_services/apis";
 import constants from "../../constants/constants";
 import { setToken } from "./authReducer";
 import { basicEndpoints } from "../../api_services/endpoints";
+import Toast from "react-native-root-toast";
 
 const initialState = {
   phoneNumber: '',
@@ -54,9 +55,10 @@ export default otpDataSlice.reducer
  * @param {!(Object | Function)} param0.action The action to call -> if it's a function, it will be called with the data as a parameter
  * @param {successCallback=} param0.success
  * @param {Boolean=} param0.overrideFunc If true, the action will be called even if it's a function
+ * @param {Boolean=} param0.noToast If true, the toast will not be shown
  * @returns {(dispatch: Function, getState: Function) => void} The thunk to dispatch
  */
-export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{}, overrideFunc }) => (dispatch, getState) => {
+export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{}, overrideFunc, noToast }) => (dispatch, getState) => {
     apis.postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
         (res)=>{
             console.log('good');
@@ -78,6 +80,11 @@ export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success
 
             (res?.data?.data?.token) && dispatch(setToken(res.data.data.token))
             success(res.data)
-        }, failure
+        }, (/** @type {string} */ e) => {
+            noToast || Toast.show(e, {
+                duration: Toast.durations.LONG,
+            });
+            failure(e)
+        }
     )
 }
