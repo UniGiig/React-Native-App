@@ -1,5 +1,4 @@
 import constants from "../constants/constants";
-import { setToken } from "../redux/reducers/authReducer";
 import { basicEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
 import { Buffer } from 'buffer'
@@ -220,28 +219,6 @@ export default {
     patchApiCall,
     deleteApiCall,
     headApiCall,
-}
-// This huge API will be used later.
-const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success: finish=({})=>{} }) => (dispatch, getState) => {
-    postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
-        (res)=>{
-                console.log('good');
-                // console.log(res)
-                console.log(res.data)
-                // If it's a function call it first.
-                // If it isn't, make sure it actually exists
-
-                // This code will through if the action is originally undefined. 
-                // In that case, the user is supposed to call the boring fucntion
-                const isFunc = ((typeof action) === 'function')
-                const updatedAction = isFunc ? action(res.data) : action
-
-                updatedAction && dispatch(updatedAction)
-
-                (res?.data?.data?.token) && dispatch(setToken(res.data.data.token))
-                finish(res.data)
-        }, failure
-    )
 }
 // This is not ready to go
 export const boringApiPostRequest = ({ 

@@ -61,7 +61,7 @@ export default function PhoneNumberScreen({ navigation }) {
                         // Alert.alert(error)
                         // commonToast.showToast(error.split(":")[1].toString())
                     },
-                    success: res => success(res),
+                    success,
                     action: enterPhone(data),
                 })
             );

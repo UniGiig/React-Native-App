@@ -49,7 +49,6 @@
       "googleServicesFile": "./google-services.json"
     },
     "extra": {
-      "apiURL": "http://localhost:3000",
       "eas": {
         "projectId": "46c363c9-16c4-4905-8b7b-626968c087b3"
       }

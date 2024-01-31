@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^13.0.0",
-    "@gorhom/bottom-sheet": "^4.4.7",
+    "@gorhom/bottom-sheet": "^4.6.0",
     "@react-native-async-storage/async-storage": "1.18.2",
     "@react-native-clipboard/clipboard": "^1.11.2",
     "@react-native-community/datetimepicker": "7.2.0",
@@ -46,7 +46,7 @@
     "expo-splash-screen": "~0.20.4",
     "expo-status-bar": "~1.6.0",
     "expo-system-ui": "~2.4.0",
-    "expo-updates": "~0.18.18",
+    "expo-updates": "~0.18.19",
     "expo-web-browser": "~12.3.2",
     "jwt-decode": "^3.1.2",
     "moment": "^2.29.4",
@@ -65,6 +65,7 @@
     "react-native-loading-spinner-overlay": "^3.0.1",
     "react-native-modal-datetime-picker": "^17.1.0",
     "react-native-otp-inputs": "^7.4.0",
+    "react-native-otp-textinput": "^1.1.5",
     "react-native-pager-view": "6.2.0",
     "react-native-reanimated": "~3.3.0",
     "react-native-root-toast": "^3.5.1",
@@ -74,7 +75,8 @@
     "react-native-svg": "13.9.0",
     "react-native-tab-view": "^3.5.1",
     "react-redux": "^8.1.1",
-    "redux-logger": "^3.0.6"
+    "redux-logger": "^3.0.6",
+    "expo-clipboard": "~4.3.1"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

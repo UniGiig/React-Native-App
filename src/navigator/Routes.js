@@ -26,7 +26,8 @@ import StudentMyGigsStack from '../screens/student/MyGigsStack';
 import SettingsStack from '../screens/settings/SettingsStack';
 import {createStackNavigator} from '@react-navigation/stack';
 import { colors } from '../constants/colors';
-import analytics from '@react-native-firebase/analytics';
+import { isDevice } from 'expo-device';
+import analytics from '@react-native-firebase/analytics'
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
 const TopTabs = createMaterialTopTabNavigator();
@@ -103,7 +104,7 @@ export default function Routes() {
                         routeNameRef.current = currentRouteName;
 
                         // Replace the line below to add the tracker from a mobile analytics SDK
-                        await trackScreenView(currentRouteName);
+                        isDevice && await trackScreenView(currentRouteName);
                     }
                 }}
                 theme={currentTheme === "dark" ? DarkTheme : DefaultTheme}
