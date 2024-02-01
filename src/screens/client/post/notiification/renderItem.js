@@ -9,7 +9,7 @@ const RenderItem = props => {
 
     return (
         <TouchableOpacity style={styles.cellContainer}>
-            <Image resizeMode='cover' style={styles.userImageStyle} source={{ uri: item.otherData.userData.profilePicture || constants.defaultProfilePic }} />
+            <Image resizeMode='cover' style={styles.userImageStyle} source={(item?.otherData?.userData ? { uri: item.otherData.userData.profilePicture } : constants.defaultProfilePic)} />
             <View style={styles.otherContainer}>
 
                 <Text style={styles.messageTextStyle} numberOfLines={2}>{item.message}</Text>
