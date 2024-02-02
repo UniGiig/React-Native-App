@@ -36,7 +36,7 @@ export default function RegisterScreen({ navigation }) {
             >
                 <Image
                     source={require("../../../../assets/app_logo_small.png")}
-                    style={{ width: 131, height: 145, marginBottom: 80 }}
+                    style={{ width: 131, height: 145, marginTop: 40, marginBottom: 40 }}
                 ></Image>
                 <Svg
                     width={185}
@@ -211,17 +211,6 @@ export default function RegisterScreen({ navigation }) {
                         </Svg>
                     </LinearGradient>
                 </Pressable>
-                <View flexDirection="row" style={{ marginTop: "2%" }}>
-                    <Text>Already Member? </Text>
-                    <Text
-                        style={{ color: "#EC3229", fontWeight: "bold" }}
-                        onPress={() => {
-                            navigation.navigate("Student Login")
-                        }}
-                    >
-                        Login
-                    </Text>
-                </View>
             </ScrollView>
             {emailOtp && <EmailOTPSheet navigation={navigation} />}
         </>

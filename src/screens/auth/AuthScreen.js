@@ -86,7 +86,7 @@ export default function AuthScreen({ navigation }) {
                 </TouchableOpacity>
                 <TouchableOpacity
                     onPress={e => {
-                        navigation.navigate("Student Register");
+                        navigation.navigate("Student Login");
                     }}
                     style={styles.borderButton}
                 >
@@ -105,7 +105,7 @@ export default function AuthScreen({ navigation }) {
                         </Svg>
                     </View>
                 </TouchableOpacity>
-                <Text>
+                {/* <Text>
                     Build {Updates.runtimeVersion} on channel {Updates.channel}{" "}
                     and are{" "}
                     {Updates.isEmbeddedLaunch
@@ -113,7 +113,7 @@ export default function AuthScreen({ navigation }) {
                         : "using update " + Updates.updateId}{" "}
                     we have a {Updates.checkAutomatically}. This is{" "}
                     {!Updates.isEmergencyLaunch && "not"} an emergency launch.{" "}
-                </Text>
+                </Text> */}
             </View>
         </View>
     );
