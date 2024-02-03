@@ -81,7 +81,7 @@
           }
         }
       ],
-      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/crashlytics"
           ],
     "owner": "unigiig",
     "runtimeVersion": {

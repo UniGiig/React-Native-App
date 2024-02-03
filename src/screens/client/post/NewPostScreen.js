@@ -36,7 +36,6 @@ export default function PostScreen({ navigation, route }) {
     const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
     const [flexDate, setFlexDate] = useState(true)
     const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
-    const [showNumber, setShowNumber] = useState(false)
     const [showAddress, setShowAddress] = useState(false)
     const [endDate, setEndDate] = useState(new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
     const [address, setAddress] = useState(route?.params?.address || '')
@@ -186,7 +185,7 @@ export default function PostScreen({ navigation, route }) {
                             value={date}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
-                                newDate > endDate && setEndDate(newDate);
+                                newDate && newDate > endDate && setEndDate(newDate);
                             }}
                         />
                         <DateTimePicker
@@ -278,7 +277,7 @@ export default function PostScreen({ navigation, route }) {
                             paddingLeft: 15,
                             paddingVertical: 5,
                         }}
-                        placeholder="Hourly Price"
+                        placeholder="Hourly rate in $"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         onChangeText={setGigPrice}
                         inputMode="decimal"
@@ -310,25 +309,6 @@ export default function PostScreen({ navigation, route }) {
                                 setIsPriceNegotiable(!isPriceNegotiable)
                             }
                             color={isPriceNegotiable ? "black" : undefined}
-                        />
-                    </View>
-
-                    <View style={styles.switches}>
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontSize: fontSize(12),
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                            }}
-                        >
-                            Show my number{" "}
-                        </Text>
-                        <Switch
-                            value={showNumber}
-                            onValueChange={() => setShowNumber(!showNumber)}
                         />
                     </View>
 
@@ -442,6 +422,14 @@ export default function PostScreen({ navigation, route }) {
                                     "One or more required fields are missing"
                                 );
                                 return;
+                            } else if (date > endDate) {
+                                Alert.alert(
+                                    "Start date and time must be before end date and time"
+                                );
+                                return;
+                            } else if (!Number(gigPrice)) {
+                                Alert.alert("Hourly rate must be numeric");
+                                return;
                             }
                             dispatch(
                                 updateGigInfo({
@@ -453,7 +441,7 @@ export default function PostScreen({ navigation, route }) {
                                     recurring: value,
                                     price: gigPrice,
                                     priceNegotiable: isPriceNegotiable,
-                                    showNumber: showNumber,
+                                    showNumber: false,
                                     showAddress: showAddress,
                                     address,
                                 })

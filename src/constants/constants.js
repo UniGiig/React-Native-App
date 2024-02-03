@@ -5,8 +5,8 @@ const aws_s3_options = {
     keyPrefix: "profilePics/",
     bucket: "unigiig",
     region: "us-west-1",
-    accessKey: process.env.EXPO_PUBLIC_AWS_ACCESS_KEY,
-    secretKey: process.env.EXPO_PUBLIC_AWS_SECRET_KEY,
+    accessKey: "AKIA2TKGHSWUYFNYCHJE",
+    secretKey: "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",
     successActionStatus: 201,
 }
 

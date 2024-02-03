@@ -276,6 +276,7 @@ function iconSetup(route, focused, color, size) {
         case "Post Stack":
             Component = AntDesign
             icon = "pluscircle"
+            color = !focused ? colors.PRIMARY_COLOR : color
             break;
         case "Settings":
         default:

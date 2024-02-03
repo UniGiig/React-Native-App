@@ -1,3 +1,4 @@
+// /@ts-check
 import {
     Text,
     View,
@@ -18,10 +19,20 @@ import { updateProfileInfo } from "../../redux/reducers/authReducer";
 import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
+import crashlytics from '@react-native-firebase/crashlytics'
 
 export default function AccountInfoScreen({ navigation }) {
-    const [userData, setUserData] = useState({});
+    const [userData, setUserData] = useState({
+        firstName: "",
+        lastName: "",
+        profilePicture: "",
+        aboutMe: "",
+        email: "",
+        phoneNumber: "",
+        address: "",
+    });
     const token = useSelector(state => state.auth.token);
+    const tokenData = useSelector((state) => state.auth.tokenData);
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
 
@@ -42,7 +53,7 @@ export default function AccountInfoScreen({ navigation }) {
                 phoneNumber: item.mobileNo,
                 address: item.address,
             });
-        });
+        }, err => {});
     }, [token]);
 
     const pickImage = async () => {
@@ -74,6 +85,9 @@ export default function AccountInfoScreen({ navigation }) {
             throw new Error("Failed to upload image to S3");
         }
         console.log(response.body);
+        crashlytics().log("Profile pic uploaded to S3");
+        crashlytics().log(JSON.stringify(response.body));
+        crashlytics().log(constants.aws_s3_options.accessKey);
 
         dispatch(
             apiPostRequest({
