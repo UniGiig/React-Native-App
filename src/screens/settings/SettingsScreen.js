@@ -229,7 +229,7 @@ export default function SettingsScreen({ navigation }) {
                 </Pressable>
                 <Text style={styles.userNameTextStyle}>{name} </Text>
             </LinearGradient>
-            <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable>
+            {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
                 {data.map((item) => (
                     <SettingsItem item={item} key={data.indexOf(item)} />
