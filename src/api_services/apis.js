@@ -4,7 +4,6 @@ import networkBuilder from "./network_builder";
 import { Buffer } from 'buffer'
 import crashlytics from '@react-native-firebase/crashlytics'
 import Toast from "react-native-root-toast";
-// import { errorhandlers } from "../constants///errorhandling";
 
 /**
  * for HEAD API request
@@ -23,7 +22,6 @@ const headApiCall = (
             successCallback(response);
         })
         .catch((error) => {
-        //   //errorhandlers(error);
             errorCallBack(error);
         });
 };
@@ -58,9 +56,6 @@ const postApiCall = (
             successCallback(response);
         })
         .catch((error) => {
-                // errorhandlers(error);
-                
-                // errorCallBack(error);
                 errorHandler(error, errorCallBack)
         });
 };
@@ -106,8 +101,6 @@ const getApiCall = (
                 successCallback(response);
             })
             .catch(error => {
-                //errorhandlers(error);
-                // errorCallBack(error);
                 errorHandler(error, errorCallBack);
             });
 };

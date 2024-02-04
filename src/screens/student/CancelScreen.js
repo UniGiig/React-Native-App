@@ -78,6 +78,7 @@ export default function CancelScreen({
                             borderRadius: 11,
                             marginTop: "5%",
                         }}
+                        onPress={submit}
                     >
                         <Text
                             style={{
@@ -103,7 +104,7 @@ export default function CancelScreen({
                             marginTop: "5%",
                             borderWidth: 1,
                         }}
-                        onPress={submit}
+                        onPress={() => navigation.goBack()}
                     >
                         <Text
                             style={{

@@ -22,7 +22,7 @@
       "infoPlist": {
         "UIBackgroundModes": [
           "fetch",
-          "remote-notifications"
+          "remote-notification"
         ],
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true,

@@ -11,6 +11,7 @@ import {
     Image,
     ScrollView,
     StyleSheet,
+    Linking,
 } from "react-native";
 import { memo, useEffect, useRef, useState } from "react";
 import React from "react";
@@ -36,6 +37,45 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Loader from "../../components/loader";
 import { LinearGradient } from "expo-linear-gradient";
 import crashlytics from '@react-native-firebase/crashlytics';
+
+const data = [
+    {
+        name: "Account Info",
+        destination: "Account Info",
+        iconUrl: <Ionicons name="person" size={24} color="red" />,
+    },
+    // {
+    //     name: "Saved Gigs",
+    //     destination: "",
+    //     iconUrl: <FontAwesome name="flag" size={24} color="red" />,
+    // },
+    {
+        name: "Notification Preferences",
+        destination: "",
+        iconUrl: <FontAwesome name="bell" size={24} color="red" />,
+    },
+    {
+        name: "Login & Security",
+        destination: "",
+        iconUrl: <Entypo name="lock" size={24} color="red" />,
+    },
+    {
+        name: "Data & Privacy",
+        destination: "",
+        url: "https://www.unigiig.com/privacy-policy",
+        iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
+    },
+    {
+        name: "Support",
+        destination: "",
+        iconUrl: <Foundation name="lightbulb" size={24} color="red" />,
+    },
+    {
+        name: "Close your account",
+        destination: "Close Account",
+        iconUrl: <FontAwesome name="flag" size={24} color="red" />,
+    },
+];
 
 export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector((state) => state.auth.tokenData);
@@ -145,48 +185,10 @@ export default function SettingsScreen({ navigation }) {
             }
         );
 
-    const data = [
-        {
-            name: "Account Info",
-            destination: "Account Info",
-            iconUrl: <Ionicons name="person" size={24} color="red" />,
-        },
-        {
-            name: "Saved Gigs",
-            destination: "",
-            iconUrl: <FontAwesome name="flag" size={24} color="red" />,
-        },
-        {
-            name: "Notification Preferences",
-            destination: "",
-            iconUrl: <FontAwesome name="bell" size={24} color="red" />,
-        },
-        {
-            name: "Login & Security",
-            destination: "",
-            iconUrl: <Entypo name="lock" size={24} color="red" />,
-        },
-        {
-            name: "Data & Privacy",
-            destination: "",
-            iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
-        },
-        {
-            name: "Support",
-            destination: "",
-            iconUrl: <Foundation name="lightbulb" size={24} color="red" />,
-        },
-        {
-            name: "Close your account",
-            destination: "Close Account",
-            iconUrl: <FontAwesome name="flag" size={24} color="red" />,
-        },
-    ];
-
     const SettingsItem = memo(({ item }) => (
         <Pressable
             style={styles.menuItemContainer}
-            onPress={() => navigation.navigate(item.destination)}
+            onPress={() => ((item.destination && navigation.navigate(item.destination)) || (item.url && Linking.openURL(item.url)))}
             hitSlop={10}
         >
             <View style={{ flexDirection: "row" }}>

@@ -541,37 +541,44 @@ function GigsContainer({ data, navigation, isScheduled }) {
                 <Pressable style={{ paddingRight: "10%" }}>
                     <Image
                         source={
-                            data.profilePicture
-                                ? { uri: data.profilePicture }
+                            data.client?.profilePicture
+                                ? { uri: data.client.profilePicture }
                                 : constants.defaultProfilePic
                         }
+                        style={{
+                            width: 50,
+                            height: 50,
+                            borderRadius: 25,
+                            alignSelf: "center",
+                            marginTop: "5%",
+                        }}
                     />
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "Poppins",
-                            fontSize: 13,
-                            fontStyle: "normal",
-                            fontWeight: '700',
-                            letterSpacing: -0.078,
-                            alignSelf: "center",
-                        }}
-                    >
-                        {data.client.firstName}
-                    </Text>
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "Poppins",
-                            fontSize: 13,
-                            fontStyle: "normal",
-                            fontWeight: '700',
-                            letterSpacing: -0.078,
-                            alignSelf: "center",
-                        }}
-                    >
-                        {data.client.lastName}
-                    </Text>
+                    <View style="flex: 1;">
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontFamily: "Poppins",
+                                fontSize: 13,
+                                fontStyle: "normal",
+                                fontWeight: '700',
+                                alignSelf: "center",
+                            }}
+                        >
+                            {data.client.firstName}
+                        </Text>
+                        <Text
+                            style={{
+                                color: "#000",
+                                fontFamily: "Poppins",
+                                fontSize: 13,
+                                fontStyle: "normal",
+                                fontWeight: '700',
+                                alignSelf: "center",
+                            }}
+                        >
+                            {data.client.lastName}
+                        </Text>
+                    </View>
                 </Pressable>
             </View>
 

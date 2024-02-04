@@ -20,7 +20,7 @@ export default function InboxScreen({ navigation }) {
             .collection("chatSession")
             .where("userId", "==", userId)
             .get();
-        const temp = docRef.docs.map(doc => doc.data());
+        const temp = docRef.docs.map(doc => doc.data()).filter(data => data.lastMessage);
         setData(temp);
         console.log("inbox data lookup");
         console.log(temp);
@@ -38,7 +38,7 @@ export default function InboxScreen({ navigation }) {
 
     return (
         <View style={{flex: 1}}>
-            <Text
+            {/* <Text
                 style={{
                     color: "#263238",
                     marginTop: "8%",
@@ -52,7 +52,7 @@ export default function InboxScreen({ navigation }) {
                 }}
             >
                 Inbox
-            </Text>
+            </Text> */}
 
             {/* <View>
                 <TextInput

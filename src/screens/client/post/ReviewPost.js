@@ -162,6 +162,7 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: verticalScale(10),
         paddingHorizontal: moderateScale(20),
+        alignSelf: "center",
     },
     profileImage: {
         alignSelf: "center",
