@@ -77,7 +77,7 @@ export default function OTPSheet({ number, navigation }) {
                         </View>
                         <Text style={styles.textStyle}>Please enter the 6 digit code sent to{"\n"}{"+1 " + number}</Text>
                         <OTPTextInput ref={otpRef} handleTextChange={setOtp} handleCellTextChange={handleCellTextChange} inputCount={6} textInputStyle={{borderRadius: 10, borderWidth: 4, marginTop: verticalScale(10)}} />
-                        <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text>
+                        {/* <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text> */}
                         {error && <Text style={{width: '80%', marginVertical: '4%'}}>{error}</Text>}
                         <TouchableOpacity onPress={submitOTP}>
                             <LinearGradient colors={["#F26647", "#E91B1B"]} style={styles.buttonStyle} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>

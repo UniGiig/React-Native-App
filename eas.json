@@ -31,10 +31,12 @@
       "channel": "production",
       "env": {
         "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1"
-      }
+      },
+      "autoIncrement": true
     }
   },
   "cli": {
-    "promptToConfigurePushNotifications": false
+    "promptToConfigurePushNotifications": false,
+    "appVersionSource": "local"
   }
 }
