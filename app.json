@@ -16,7 +16,7 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.unigiig.main",
       "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
