@@ -51,7 +51,7 @@ export default function PhoneNumberScreen({ navigation }) {
                     data: {
                         countryCode: "1",
                         mobileNo: phoneNumber,
-                        // deviceToken: await messaging().getToken(),
+                        deviceToken: await messaging().getToken(),
                         deviceId: Application.androidId || await Application.getIosIdForVendorAsync(),
                     },
                     failure: error => {
