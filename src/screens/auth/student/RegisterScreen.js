@@ -10,6 +10,7 @@ import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import messaging from "@react-native-firebase/messaging";
 import apis from "../../../api_services/apis";
+import constants from "../../../constants/constants";
 
 export default function RegisterScreen({ navigation }) {
     const [email, setEmail] = useState('')
@@ -77,7 +78,7 @@ export default function RegisterScreen({ navigation }) {
                     onChangeText={setEmail}
                     inputMode="email"
                     autoComplete="email"
-                    pattern="[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu"
+                    pattern={constants.studentEmailRegex}
                     onValidation={setIsEmailValid}
                 />
                 {/* {!isEmailValid && <Text>Invalid Email</Text>} */}
