@@ -132,7 +132,7 @@ export default function LoginScreen({ routes, navigation }) {
                     onChangeText={setEmail}
                     inputMode="email"
                     autoComplete="email"
-                    pattern="([A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu|abhilashajuneja@gmail.com)"
+                    pattern="([A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu)|(abhilashachugh@gmail.com)|(abhilasha_chugh@yahoo.com)"
                     onValidation={setIsValid}
                     autoCapitalize="none"
                 />
