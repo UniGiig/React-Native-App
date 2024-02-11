@@ -11,7 +11,10 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
-import { chat, createChatThreadIfNessacaryThunk } from "../../utils/handleSetup";
+import {
+    chat,
+    createChatThreadIfNessacaryThunk,
+} from "../../utils/handleSetup";
 import constants from "../../constants/constants";
 import {
     updatePastGigs,
@@ -258,17 +261,15 @@ export default function MyGigs({ navigation, route }) {
         </>
     );
 }
-function onReschedulePRess(data,navigation){
-
-    
-navigation.navigate("Reschedule",{item:data})
+function onReschedulePRess(data, navigation) {
+    navigation.navigate("Reschedule", { item: data });
 }
 function GigsScheduled({ data, navigation }) {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
     console.log("scheduled");
     console.log(data.students);
-    data.students = data.students || {}
+    data.students = data.students || {};
 
     return (
         <View style={styles.container}>
@@ -288,7 +289,7 @@ function GigsScheduled({ data, navigation }) {
                         onPress={e => {
                             navigation.navigate("ViewGigClient", {
                                 gigId: data._id,
-                                data: data
+                                gigData: data,
                             });
                         }}
                     >
@@ -356,7 +357,11 @@ function GigsScheduled({ data, navigation }) {
                     }}
                 >
                     <Image
-                        source={data.students?.profilePicture ? { uri: data.students?.profilePicture } : constants.defaultProfilePic}
+                        source={
+                            data.students?.profilePicture
+                                ? { uri: data.students?.profilePicture }
+                                : constants.defaultProfilePic
+                        }
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
                     <Text
@@ -508,8 +513,12 @@ function GigsScheduled({ data, navigation }) {
                                 // TODO: This has not been implemented -- also fix in past
                                 data.students?._id,
                                 {
-                                    name: data.students?.firstName + " " + data.students?.lastName,
-                                    profilePicture: data.students?.profilePicture,
+                                    name:
+                                        data.students?.firstName +
+                                        " " +
+                                        data.students?.lastName,
+                                    profilePicture:
+                                        data.students?.profilePicture,
                                 }
                             )
                         );
@@ -568,7 +577,7 @@ function GigsScheduled({ data, navigation }) {
                     </Svg>
 
                     <Text
-                     onPress={()=>onReschedulePRess(data,navigation)}
+                        onPress={() => onReschedulePRess(data, navigation)}
                         style={{
                             color: "#FFF",
                             fontFamily: "Poppins",
@@ -587,7 +596,7 @@ function GigsScheduled({ data, navigation }) {
                 <Pressable
                     style={styles.bottom_item_group}
                     onPress={() => {
-                        navigation.navigate("Cancel");
+                        navigation.navigate("Cancel", { _id: data._id });
                     }}
                 >
                     <Svg
@@ -841,7 +850,10 @@ function GigsRequest({ data: item, navigation }) {
                         marginTop: "-9.5%",
                     }}
                     onPress={() =>
-                        navigation.navigate("Applicants", { gigId: item._id, gigTitle: item.title })
+                        navigation.navigate("Applicants", {
+                            gigId: item._id,
+                            gigTitle: item.title,
+                        })
                     }
                 >
                     View Applicants ({item.appliedUsers})
@@ -851,9 +863,10 @@ function GigsRequest({ data: item, navigation }) {
     );
 }
 
-function onchatPress(data,navigation){
-    alert(JSON.stringify(data))
+function onchatPress(data, navigation) {
+    alert(JSON.stringify(data));
 }
+
 function GigsPast({ data: contents, navigation }) {
     console.log("past");
     console.log(contents.students);
@@ -878,6 +891,7 @@ function GigsPast({ data: contents, navigation }) {
                         onPress={e => {
                             navigation.navigate("ViewGigClient", {
                                 gigId: contents._id,
+                                gigData: contents
                             });
                         }}
                     >
@@ -945,7 +959,11 @@ function GigsPast({ data: contents, navigation }) {
                     }}
                 >
                     <Image
-                        source={contents.students?.profilePicture ? { uri: contents.students?.profilePicture } : constants.defaultProfilePic}
+                        source={
+                            contents.students?.profilePicture
+                                ? { uri: contents.students?.profilePicture }
+                                : constants.defaultProfilePic
+                        }
                         style={{ width: 58, height: 58, borderRadius: 58 }}
                     />
                     <Text
@@ -1098,10 +1116,21 @@ function GigsPast({ data: contents, navigation }) {
                 <Pressable
                     onPress={e => {
                         // TODO: Make this work
-                        dispatch(createChatThreadIfNessacaryThunk(contents._id, contents.title, contents.students?._id, {
-                            name: contents.students.firstName + " " + contents.students.lastName,
-                            profilePicture: contents.students.profilePicture,
-                        }));
+                        dispatch(
+                            createChatThreadIfNessacaryThunk(
+                                contents._id,
+                                contents.title,
+                                contents.students?._id,
+                                {
+                                    name:
+                                        contents.students.firstName +
+                                        " " +
+                                        contents.students.lastName,
+                                    profilePicture:
+                                        contents.students.profilePicture,
+                                }
+                            )
+                        );
                         navigation.navigate(
                             "Chat Screen",
                             chat(

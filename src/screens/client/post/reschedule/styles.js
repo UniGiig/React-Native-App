@@ -7,23 +7,21 @@ import {
 import { colors } from "../../../../constants/colors";
 
 const styles = StyleSheet.create({
-  dateContainerStyle:{
-    justifyContent: "center",
-    flexDirection: "row",
-    width: "100%",
-    paddingVertical: verticalScale(10),
-},
-  dayCalenderLabelsWrapper:{
-    borderBottomWidth: 0,
-    backgroundColor: "transparent",
-
-    borderTopWidth: 0,
-    backgroundColor: "transparent",
-},
-  calenderTextStyle:{
-    fontFamily: "Cochin",
-    color: "#000000",
-},
+    dateContainerStyle: {
+        justifyContent: "center",
+        flexDirection: "row",
+        width: "100%",
+        paddingVertical: verticalScale(10),
+    },
+    dayCalenderLabelsWrapper: {
+        borderBottomWidth: 0,
+        backgroundColor: "transparent",
+        borderTopWidth: 0,
+    },
+    calenderTextStyle: {
+        fontFamily: "Cochin",
+        color: "#000000",
+    },
     container: {
         flex: 1,
         justifyContent: "center",
@@ -69,121 +67,91 @@ const styles = StyleSheet.create({
         width: verticalScale(34),
         borderRadius: verticalScale(34) / 2,
     },
-  
+
     input: {
-        marginTop:verticalScale(10),
+        marginTop: verticalScale(10),
         borderWidth: 1,
-        borderColor: 'D3D3D3',
+        borderColor: "D3D3D3",
         borderRadius: 5,
         padding: 10,
         fontSize: fontSize(15),
         marginHorizontal: verticalScale(20),
-        width:undefined,alignSelf:"stretch",
-       height:verticalScale(120), // Set the minimum height to control the number of lines
-      },
-    
-    
-      container2: {
+        width: undefined,
+        alignSelf: "stretch",
+        height: verticalScale(120), // Set the minimum height to control the number of lines
+    },
+
+    container2: {
         flex: 1,
         paddingTop: verticalScale(10),
-        
-        
-      },
-      text1: {
-      
-        color: 'blck',
+    },
+    topText: {
+        color: "blck",
         fontSize: fontSize(15),
-        marginBottom:moderateScale(10),
-        textAlign: 'center',
-        fontWeight:"200"
-      },
-      row: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        width: '100%',
-        alignSelf: 'stretch',
+        marginBottom: moderateScale(10),
+        textAlign: "center",
+        fontWeight: "200",
+    },
+    row: {
+        flexDirection: "row",
+        alignItems: "center",
+        width: "100%",
+        alignSelf: "stretch",
         marginTop: verticalScale(20),
-        
+
         paddingHorizontal: verticalScale(20),
-      },
-      icon: {
+    },
+    icon: {
         height: verticalScale(20),
         width: moderateScale(20),
-      },
-      text2: {
-
-        fontWeight: 'bold',
-        color: 'black',
+    },
+    reasonText: {
+        fontWeight: "bold",
+        color: "black",
         fontSize: fontSize(15),
         width: moderateScale(200),
-    marginLeft:moderateScale(10)
-      },
- 
-      cancelButton: {
+        marginLeft: moderateScale(10),
+    },
+    rescheduleButton: {
         height: verticalScale(40),
         width: undefined,
-        alignSelf:"stretch",
-        backgroundColor: 'red',
-        alignItems: 'center',
-        justifyContent: 'center',
+        alignSelf: "stretch",
+        backgroundColor: "red",
+        alignItems: "center",
+        justifyContent: "center",
         marginTop: verticalScale(20),
         borderRadius: moderateScale(10),
-        marginHorizontal:moderateScale(20)
-      },
-      startDateButtonStyle: {
-        flexDirection:'row',
+        marginHorizontal: moderateScale(20),
+    },
+    startDateButtonStyle: {
+        flexDirection: "row",
         height: verticalScale(40),
         width: moderateScale(140),
-        alignSelf:"stretch",
-  justifyContent:"space-between",
-        alignItems: 'center',
-paddingHorizontal:moderateScale(10),
-        marginHorizontal:moderateScale(20),
+        alignSelf: "stretch",
+        justifyContent: "space-between",
+        alignItems: "center",
+        paddingHorizontal: moderateScale(10),
+        marginHorizontal: moderateScale(20),
         borderRadius: moderateScale(10),
-borderWidth:1,
-borderColor:"#857389"
-      },
-      cancelButtonText: {
-        lineHeight: verticalScale(25),
-        fontWeight: 'bold',
-        color: 'white',
-        fontSize: fontSize(15),
-        width: moderateScale(200),
-        textAlign: 'center',
-      },
-      startDateButtonText: {
-        lineHeight: verticalScale(25),
-        fontWeight: 'bold',
-        color: '#00000073',
-        fontSize: fontSize(15),
-        
-        textAlign: 'center',
-      },
-      noCancelButton: {
         borderWidth: 1,
-        borderColor: 'gray',
-        height: verticalScale(40),
-        width: '100%',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: verticalScale(12),
-        borderRadius: moderateScale(10),
-        marginHorizontal:moderateScale(30)
-      },
-      noCancelButtonText: {
+        borderColor: "#857389",
+    },
+    rescheduleButtonText: {
         lineHeight: verticalScale(25),
-        fontWeight: 'bold',
-        color: 'gray',
+        fontWeight: "bold",
+        color: "white",
         fontSize: fontSize(15),
         width: moderateScale(200),
-        textAlign: 'center',
-        marginHorizontal:moderateScale(30)
-      },
-    
-    
-    
-    
-    
+        textAlign: "center",
+    },
+    startDateButtonText: {
+        lineHeight: verticalScale(25),
+        fontWeight: "bold",
+        color: "#00000073",
+        fontSize: fontSize(15),
+
+        textAlign: "center",
+    },
 });
 
 export default styles;

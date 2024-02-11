@@ -8,6 +8,7 @@ import studentDataReducer from "./reducers/studentDataReducer";
 import notificationSlice from "./reducers/notificationReducer";
 import clientDataReducer from "./reducers/clientDataReducer";
 import rescheduleReducer  from "./reducers/reschedule";
+
 export default configureStore({
     reducer: {
         auth: authReducer,

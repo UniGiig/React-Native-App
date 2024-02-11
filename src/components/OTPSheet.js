@@ -96,37 +96,44 @@ export default function OTPSheet({ number, navigation }) {
 }
 
 const styles = StyleSheet.create({
-    buttonStyle:{ borderRadius: moderateScale(11), width: moderateScale(319), height: verticalScale(45), justifyContent: "center", alignItems: "center" },
+    buttonStyle: {
+        borderRadius: moderateScale(11),
+        width: moderateScale(319),
+        height: verticalScale(45),
+        justifyContent: "center",
+        alignItems: "center",
+        marginTop: verticalScale(20),
+    },
     modalContainer: {
         flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.3)',
+        backgroundColor: "rgba(0, 0, 0, 0.3)",
         // justifyContent: 'center',
         // alignItems: 'center',
     },
     backgroundStyle: {
         flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.3)',
+        backgroundColor: "rgba(0, 0, 0, 0.3)",
     },
     bottomSheetContainer: {
-        alignItems: 'center',
-        paddingTop: '3%',
+        alignItems: "center",
+        paddingTop: "3%",
     },
     circleContainer: {
         width: moderateScale(150),
         height: moderateScale(150),
         borderRadius: moderateScale(150),
-        backgroundColor: 'rgba(0, 0, 0, 0.05)',
-        justifyContent: 'center',
-        alignItems: 'center',
+        backgroundColor: "rgba(0, 0, 0, 0.05)",
+        justifyContent: "center",
+        alignItems: "center",
     },
     textStyle: {
-        color: 'rgba(26, 28, 31, 0.58)',
-        textAlign: 'center',
+        color: "rgba(26, 28, 31, 0.58)",
+        textAlign: "center",
         fontSize: fontSize(13),
-        fontFamily: 'PoppinsRegular',
+        fontFamily: "PoppinsRegular",
 
         paddingTop: verticalScale(10),
     },
     // Add more styles as needed
-  });
+});
   

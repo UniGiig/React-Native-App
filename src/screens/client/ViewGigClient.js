@@ -1,12 +1,13 @@
+// /@ts-check
 import { Text, View, ScrollView, Pressable } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { subtractDateAndFormat } from "../../utils/date";
 import { useSelector } from "react-redux";
-import { useState } from "react";
+import React, { useState } from "react";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 
 export default function ViewGigClient({ route, navigation }) {
-    const { gigId, reduxPath, gigData } = route.params;
+    const { gigId, reduxPath, gigData={} } = route.params;
 
     // const sampleData = {
     //     title: "Help me to arrange party for my friend's birthday.",
@@ -20,13 +21,9 @@ export default function ViewGigClient({ route, navigation }) {
     console.log(route.params);
 
     const data = useSelector(
-        reduxPath || (state => state.clientData.items[gigId])
+        reduxPath || (state => state.clientData.scheduledGigs[gigId])
     ) || gigData;
     console.log(data);
-
-    const [price, setPrice] = useState(String(data.price));
-    const [description, setDescription] = useState(data.description);
-    const [address, setAddress] = useState(data.address);
 
     return (
         <ScrollView style={{ alignSelf: "center" }}>
@@ -271,7 +268,7 @@ export default function ViewGigClient({ route, navigation }) {
                         fontFamily: "Mazzard",
                         fontSize: 18,
                         fontStyle: "normal",
-                        fontWeight: 700,
+                        fontWeight: '700',
                         marginTop: "5%",
                     }}
                 >

@@ -3,10 +3,8 @@ import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { appLoader } from "../reducers/authReducer";
 
-
-
 export const makeRescheduleAPIRequest =
-    (params,sccussCallBack) => (dispatch, getState) => {
+    (params, successCallback) => (dispatch, getState) => {
         const token = getState().auth.token;
         dispatch(appLoader(true));
         apis.postApiCall(
@@ -14,17 +12,14 @@ export const makeRescheduleAPIRequest =
             params,
             token,
             data => {
-                Toast.show("Your gig reschedule scussfully done . ", {
+                Toast.show("Your gig reschedule successfully done . ", {
                     duration: Toast.durations.LONG,
                 });
                 dispatch(appLoader(false));
-                sccussCallBack()
+                successCallback()
             },
             error => {
                 dispatch(appLoader(false));
-                // Toast.show(error, {
-                //     duration: Toast.durations.LONG,
-                // });
             }
         );
     };

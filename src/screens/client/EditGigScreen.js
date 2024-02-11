@@ -29,18 +29,22 @@ import React from "react";
 import Toast from "react-native-root-toast";
 
 export default function EditGigScreen({ navigation, route }) {
-    const reduxPrefill = useSelector(state => state.post) || {}
+    const { gigId, reduxPath, gigData={} } = route.params;
 
-    const [gigTitle, setGigTitle] = useState(reduxPrefill.title || '');
-    const [gigDescription, setGigDescription] = useState(reduxPrefill.description || '');
-    const [gigPrice, setGigPrice] = useState(reduxPrefill.price || 0);
+    const data = useSelector(
+        reduxPath || (state => state.clientData.scheduledGigs[gigId])
+    ) || gigData;
+
+    const [gigTitle, setGigTitle] = useState(data.title || '');
+    const [gigDescription, setGigDescription] = useState(data.description || '');
+    const [gigPrice, setGigPrice] = useState(data.price || 0);
     const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
     const [flexDate, setFlexDate] = useState(true)
     const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
     const [showNumber, setShowNumber] = useState(false)
     const [showAddress, setShowAddress] = useState(false)
-    const [endDate, setEndDate] = useState(reduxPrefill.endDate ? new Date(reduxPrefill.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
-    const [address, setAddress] = useState(route?.params?.address || '')
+    const [endDate, setEndDate] = useState(data.endDate ? new Date(data.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
+    const [address, setAddress] = useState(data.address || '')
     const [changes, setChanges] = useState(0);
 
     const [open, setOpen] = useState(false);

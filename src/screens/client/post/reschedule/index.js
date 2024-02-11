@@ -1,13 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+// /@ts-check
+import React, { useCallback, useRef, useState } from "react";
 import {
     View,
     Image,
     Text,
-    FlatList,
     TextInput,
     Pressable,
     TouchableOpacity,
-    Modal,
 } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -26,6 +25,7 @@ import {
     setShowEndPicker,
     setShowStartPicker,
 } from "../../../../redux/reducers/reschedule";
+
 const weekdays = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
 const months = [
     "January",
@@ -41,9 +41,10 @@ const months = [
     "November",
     "December",
 ];
-const Reschedule = props => {
-    const { item } = props.route.params;
-    console.log(JSON.stringify(item))
+
+const Reschedule = ({route, navigation}) => {
+    const { item } = route.params;
+    console.log(JSON.stringify(item));
     const showPickerStart = useSelector(
         state => state.rescheduleReducer.showPickerStart
     );
@@ -53,100 +54,96 @@ const Reschedule = props => {
 
     const [startTime, setStartTime] = useState("Start Time");
     const [gigDate, setGigDate] = useState(new Date());
-    const [gigEndDate, setEndGigDate] = useState(new Date());
+    const [gigEndDate, setGigEndDate] = useState(new Date());
+    const originalDate = useRef(new Date());
     const [endTime, setEndTime] = useState("End Time");
     const dispatch = useDispatch();
-    const isStartFill = useRef();
     const [text, setText] = useState("");
 
     function onEndTimeChange(newDate) {
         dispatch(setShowEndPicker(false));
-        const currenrtTime = moment(newDate).format("hh:mm A");
+        const currentTime = moment(newDate).format("hh:mm A");
         if (startTime == "Start Time") {
             Toast.show("Please select start time first", {
                 duration: Toast.durations.LONG,
             });
-            return;
         } else if (
-            moment(currenrtTime, "hh:mm A").isBefore(
+            moment(currentTime, "hh:mm A").isBefore(
                 moment(startTime, "hh:mm A")
             )
         ) {
             Toast.show("End Time should be grater", {
                 duration: Toast.durations.LONG,
             });
-            return;
         } else if (
-            moment(currenrtTime, "hh:mm A").isSame(moment(startTime, "hh:mm A"))
+            moment(currentTime, "hh:mm A").isSame(moment(startTime, "hh:mm A"))
         ) {
             Toast.show("End Time and Start Time could  be same", {
                 duration: Toast.durations.LONG,
             });
-            return;
         } else {
-            setEndTime(currenrtTime);
+            setEndTime(currentTime);
         }
     }
-    function getNotificationData() {
-        if (gigDate=== new Date()){
+
+    function rescheduleGig() {
+        if (gigDate === originalDate.current) {
             Toast.show("please select start date", {
                 duration: Toast.durations.LONG,
             });
-            return
-        }
-        if (gigEndDate=== null){
+            return;
+        } else if (gigEndDate === originalDate.current) {
             Toast.show("please select end date", {
                 duration: Toast.durations.LONG,
             });
-            return
-        }
-        else if (startTime =="Start Time") {
+            return;
+        } else if (startTime == "Start Time") {
             Toast.show("Please select start time", {
                 duration: Toast.durations.LONG,
             });
-            return
-        } 
-        
-        else if (endTime=="End Time") {
+            return;
+        } else if (endTime == "End Time") {
             Toast.show("Please select end date", {
                 duration: Toast.durations.LONG,
             });
-            return
-        } 
-        else if (!text) {
+            return;
+        } else if (!text) {
             Toast.show("Please enter Reason of cancelation", {
                 duration: Toast.durations.LONG,
             });
-            return
-        } 
-        else {
-
-           
-            let params = {
-                "gigId":item._id,
-                "title": item.title,
-                "description": item.description,
-                "category": item.category,
-                "address": item.address,
-                "price": item.price,
-                "isPriceNegotiable": item.isPriceNegotiable,
-                "isShowMobileNo": item.isShowMobileNo,
-                "isShowLocation": item.isShowLocation,
-                "comment": text,
-                "dateTime":` ${moment(gigDate).format('YYYY/MM/DD') } ${startTime}`,
-                "endDateTime": `${moment(gigEndDate).format('YYYY/MM/DD')} ${endTime}`,
-                "isDateTimeFlexible": true
-            };
-           dispatch(makeRescheduleAPIRequest(params,()=>{
-            
-            props.navigation.pop()
-           }));
+            return;
         }
+
+        let params = {
+            gigId: item._id,
+            title: item.title,
+            description: item.description,
+            category: item.category,
+            address: item.address,
+            price: item.price,
+            isPriceNegotiable: item.isPriceNegotiable,
+            isShowMobileNo: item.isShowMobileNo,
+            isShowLocation: item.isShowLocation,
+            comment: text,
+            dateTime: ` ${moment(gigDate).format(
+                "YYYY/MM/DD"
+            )} ${startTime}`,
+            endDateTime: `${moment(gigEndDate).format(
+                "YYYY/MM/DD"
+            )} ${endTime}`,
+            isDateTimeFlexible: true,
+        };
+        dispatch(
+            makeRescheduleAPIRequest(params, () => {
+                navigation.pop();
+            })
+        );
     }
- 
+
     function goBack() {
-        props.navigation.goBack();
+        navigation.goBack();
     }
+
     const renderHeader = useCallback(() => {
         return (
             <View style={styles.headerContainer}>
@@ -164,15 +161,19 @@ const Reschedule = props => {
                 <View style={styles.backButtonContainer2} />
             </View>
         );
-    });
-    function onDateChanges(date, type) {
+    }, []);
 
-        if (type === 'END_DATE') {
-            setEndGigDate(date)
-          } else {
-           setGigDate(date)
-            setEndGigDate(null)
-          }
+    /**
+     * @param {Date} date
+     * @param {string} type
+     */
+    function onDateChanges(date, type) {
+        if (type === "END_DATE") {
+            setGigEndDate(date);
+        } else {
+            setGigDate(date);
+            setGigEndDate(null);
+        }
     }
 
     function startDate() {
@@ -184,21 +185,23 @@ const Reschedule = props => {
 
     function handleConfirm(date) {
         setStartTime(moment(date).format("hh:mm A"));
-        setEndTime("End Time")
+        setEndTime("End Time");
         dispatch(setShowStartPicker(false));
     }
+
     function hideDatePicker() {
         dispatch(setShowStartPicker(false));
     }
+
     function hideEndDatePicker() {
         dispatch(setShowEndPicker(false));
     }
+
     const renderStartPicker = useCallback(() => {
         return (
             <DateTimePickerModal
-                minimumDate={moment(new Date(), "hh:mm A")}
-                display="inline"
                 isVisible={showPickerStart}
+                minimumDate={new Date()}
                 mode="time"
                 value={
                     startTime == "Start Time" ? new Date() : new Date(startTime)
@@ -213,7 +216,7 @@ const Reschedule = props => {
         return (
             <DateTimePickerModal
                 isVisible={showPickerEnd}
-                minimumDate={moment(startTime, "hh:mm A")}
+                minimumDate={new Date()}
                 mode="time"
                 value={endTime == "End Time" ? new Date() : new Date(endTime)}
                 onConfirm={onEndTimeChange}
@@ -232,15 +235,15 @@ const Reschedule = props => {
                     paddingBottom: verticalScale(100),
                 }}
             >
-                <Text style={styles.text1}>
+                <Text style={styles.topText}>
                     {"Please select new date and time"}
                 </Text>
                 <View style={{ paddingHorizontal: moderateScale(20) }}>
                     <CalendarPicker
-                        startFromMonday={true}
+                        startFromMonday={false}
                         style={{ padding: moderateScale(20) }}
                         minDate={new Date()}
-                        maxDate={new Date(2050, 6, 3)}
+                        maxDate={new Date(2050, 1, 1)}
                         weekdays={weekdays}
                         months={months}
                         value={gigDate}
@@ -290,7 +293,7 @@ const Reschedule = props => {
                         style={styles.icon}
                         source={require("../../../../../assets/_ic_baseline-message.png")}
                     />
-                    <Text style={styles.text2}>{"Reason of Cancellation"}</Text>
+                    <Text style={styles.reasonText}>Reason for Reschedule</Text>
                 </View>
                 <TextInput
                     style={styles.input}
@@ -301,10 +304,10 @@ const Reschedule = props => {
                 />
 
                 <Pressable
-                    onPress={getNotificationData}
-                    style={styles.cancelButton}
+                    onPress={rescheduleGig}
+                    style={styles.rescheduleButton}
                 >
-                    <Text style={styles.cancelButtonText}>{"Yes, Cancel"}</Text>
+                    <Text style={styles.rescheduleButtonText}>Reschedule</Text>
                 </Pressable>
             </KeyboardAwareScrollView>
             {renderStartPicker()}

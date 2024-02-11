@@ -44,7 +44,7 @@ export default function Job({ data, navigation, userId, isClient }) {
                 style={styles.profileImage}
             />
 
-            <View style={{paddingLeft: '2%'}}>
+            <View style={{paddingLeft: '2%', flexShrink: 1}}>
                 <Text numberOfLines={2} style={styles.nameText}>
                     {data[isClient ? data.userId : data.client_id].name}
                 </Text>

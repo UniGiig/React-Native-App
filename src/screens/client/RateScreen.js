@@ -31,6 +31,7 @@ export default function RateScreen({
     const [review, setReview] = useState("");
     const [modalVisible, setModalVisible] = useState(false);
 
+    // TODO: Make this work correctly
     const student = useSelector((state) =>
         state.clientData.applicants[gigId].find(
             (applicant) => applicant._id == studentId

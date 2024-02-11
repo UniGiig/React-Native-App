@@ -85,6 +85,7 @@ export default function CancelScreen({
                                 alignItems: "center",
                                 color: "#FFF",
                             }}
+                            onPress={submit}
                         >
                             Yes, Cancel
                         </Text>
@@ -102,7 +103,6 @@ export default function CancelScreen({
                             marginTop: "5%",
                             borderWidth: 1,
                         }}
-                        onPress={submit}
                     >
                         <Text
                             style={{

@@ -212,7 +212,7 @@ export default function ChatScreen({ navigation, route }) {
         return <GiftedChat
             messages={chats}
             onSend={onSend}
-            showUserAvatar={!!(profilePicture != "")}
+            showUserAvatar={profilePicture != ""}
             user={{
                 _id: currentUserId,
                 avatar: profilePicture || constants.defaultProfilePic
@@ -322,8 +322,6 @@ export default function ChatScreen({ navigation, route }) {
         <View style={{ flex: 1 }}>
             <View
                 style={{
-                    width: "100%",
-                    height: 75,
                     flexDirection: "row",
                     justifyContent: "flex-start",
                     alignItems: "center",
@@ -342,7 +340,7 @@ export default function ChatScreen({ navigation, route }) {
                         }}
                     />
                 </Pressable>
-                <View style={{ marginLeft: 20 }}>
+                <View style={{ marginLeft: 20, flexShrink: 1 }}>
                     <Pressable onPress={viewProfile}>
                         <Text
                             style={{
