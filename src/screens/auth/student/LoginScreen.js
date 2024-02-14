@@ -196,7 +196,7 @@ export default function LoginScreen({ routes, navigation }) {
                         </Text>
                     </View>
                 )}
-                <View
+                {/* <View
                     style={{
                         marginRight: 35,
                         marginLeft: "auto",
@@ -216,7 +216,7 @@ export default function LoginScreen({ routes, navigation }) {
                             fillOpacity={0.68}
                         />
                     </Svg>
-                </View>
+                </View> */}
                 <Pressable onPress={handleSubmit}>
                     <LinearGradient
                         colors={["#F26647", "#E91B1B"]}

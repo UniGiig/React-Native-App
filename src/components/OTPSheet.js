@@ -12,7 +12,7 @@ import BottomSheet from "@gorhom/bottom-sheet";
 import { TouchableOpacity } from "./TouchableOpacity";
 import { fontSize, moderateScale, verticalScale } from "../constants/responsive";
 import messaging from "@react-native-firebase/messaging";
-import { login } from "../redux/reducers/authReducer";
+import { appLoader, login } from "../redux/reducers/authReducer";
 
 export default function OTPSheet({ number, navigation }) {
     const [isModal, setModal] = useState(true);
@@ -24,6 +24,14 @@ export default function OTPSheet({ number, navigation }) {
     const [error, setError] = useState("");
     const otpRef = useRef(null);
 
+    const handleOTPChange = otp => {
+        if (otp.length === 6) {
+            submitOTP();
+            dispatch(appLoader(true));
+        }
+        setOtp(otp);
+    };
+
     async function submitOTP(e) {
         dispatch(
             apiPostRequest({
@@ -34,6 +42,7 @@ export default function OTPSheet({ number, navigation }) {
                     otp,
                 },
                 failure: error => {
+                    dispatch(appLoader(false));
                     setError(error);
                 },
                 success: data => {
@@ -41,9 +50,11 @@ export default function OTPSheet({ number, navigation }) {
                     data.data.userSignup &&
                         navigation.navigate("Client Sign Up 1");
                     data.data.userSignup && messaging().requestPermission();
+                    dispatch(appLoader(false));
                 },
                 action: data => {
                     setModal(false);
+                    dispatch(appLoader(false));
                     if (!data.data.userSignup) {
                         return login({ isClient: true });
                     } else {
@@ -76,7 +87,7 @@ export default function OTPSheet({ number, navigation }) {
                             </Svg>
                         </View>
                         <Text style={styles.textStyle}>Please enter the 6 digit code sent to{"\n"}{"+1 " + number}</Text>
-                        <OTPTextInput ref={otpRef} handleTextChange={setOtp} handleCellTextChange={handleCellTextChange} inputCount={6} textInputStyle={{borderRadius: 10, borderWidth: 4, marginTop: verticalScale(10)}} />
+                        <OTPTextInput ref={otpRef} handleTextChange={handleOTPChange} handleCellTextChange={handleCellTextChange} inputCount={6} textInputStyle={{borderRadius: 10, borderWidth: 4, marginTop: verticalScale(10)}} />
                         {/* <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text> */}
                         {error && <Text style={{width: '80%', marginVertical: '4%'}}>{error}</Text>}
                         <TouchableOpacity onPress={submitOTP}>

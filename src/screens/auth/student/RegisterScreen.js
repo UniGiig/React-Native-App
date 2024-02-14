@@ -80,6 +80,7 @@ export default function RegisterScreen({ navigation }) {
                     autoComplete="email"
                     pattern={constants.studentEmailRegex}
                     onValidation={setIsEmailValid}
+                    autoCapitalize="none"
                 />
                 {/* {!isEmailValid && <Text>Invalid Email</Text>} */}
                 <RegexInput
