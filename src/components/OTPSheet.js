@@ -25,21 +25,21 @@ export default function OTPSheet({ number, navigation }) {
     const otpRef = useRef(null);
 
     const handleOTPChange = otp => {
-        if (otp.length === 6) {
-            submitOTP();
-            dispatch(appLoader(true));
-        }
         setOtp(otp);
+        if (otp.length === 6) {
+            dispatch(appLoader(true));
+            submitOTP(null, otp);
+        }
     };
 
-    async function submitOTP(e) {
+    async function submitOTP(e, backupOtp) {
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.verifyOtp,
                 data: {
                     mobileNo: clientAuthData.phoneNumber,
                     countryCode: clientAuthData.countryCode,
-                    otp,
+                    otp: backupOtp || otp,
                 },
                 failure: error => {
                     dispatch(appLoader(false));
@@ -82,7 +82,7 @@ export default function OTPSheet({ number, navigation }) {
                 <BottomSheet ref={sheetRef} snapPoints={snapPoints} backgroundStyle={{ borderRadius: moderateScale(70),}} >
                     <ScrollView contentContainerStyle={styles.bottomSheetContainer}>
                         <View style={styles.circleContainer}>
-                            <Svg width={103} height={103} viewBox="0 0 103 103" fill="none">
+                            <Svg width={50} height={50} viewBox="0 0 103 103" fill="none">
                                 <Path d="M47.208 68.667a4.292 4.292 0 000 8.583h8.584a4.291 4.291 0 100-8.583h-8.584zM38.625 8.583A12.875 12.875 0 0025.75 21.458v60.084a12.875 12.875 0 0012.875 12.875h25.75A12.875 12.875 0 0077.25 81.542V21.458A12.875 12.875 0 0064.375 8.583h-25.75zm-4.292 12.875a4.292 4.292 0 014.292-4.291h25.75a4.292 4.292 0 014.292 4.291v60.084a4.292 4.292 0 01-4.292 4.291h-25.75a4.292 4.292 0 01-4.292-4.291V21.458z" fill="#EC3229" />
                             </Svg>
                         </View>
@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
         paddingTop: "3%",
     },
     circleContainer: {
-        width: moderateScale(150),
-        height: moderateScale(150),
+        width: moderateScale(75),
+        height: moderateScale(75),
         borderRadius: moderateScale(150),
         backgroundColor: "rgba(0, 0, 0, 0.05)",
         justifyContent: "center",
