@@ -12,6 +12,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Svg, { Path, G } from "react-native-svg";
 import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
+import messaging from "@react-native-firebase/messaging";
 import { useDispatch, useSelector } from "react-redux";
 import {
     subtractDateAndFormat,
@@ -108,6 +109,7 @@ export default function ClientHomeScreen({ navigation }) {
 
     useEffect(() => {
         console.log("requesting permissions");
+        messaging().requestPermission();
       //  requestUserPermission();
 
       //  return messaging().onTokenRefresh(fcmToken => {

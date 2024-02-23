@@ -26,6 +26,7 @@ import * as Application from 'expo-application';
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
     const [phoneNumber, setPhoneNumber] = useState("");
+    const [isModal, setModal] = useState(true);
     const [isValidNumber, setIsValidNumber] = useState(false);
     const dispatch = useDispatch();
 
@@ -74,6 +75,7 @@ export default function PhoneNumberScreen({ navigation }) {
         try {
             await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
             setOtpScreen(true);
+            setModal(true)
         } catch (e) {
             // saving error
         }
@@ -170,7 +172,7 @@ export default function PhoneNumberScreen({ navigation }) {
                 </KeyboardAvoidingView>
             </ScrollView>
             {otpScreen && (
-                <OTPSheet navigation={navigation} number={phoneNumber} />
+                <OTPSheet navigation={navigation} number={phoneNumber} isModal={isModal} setModal={setModal} />
             )}
         </>
     );
