@@ -28,6 +28,7 @@ import moment from "moment";
 import Loader from "../../components/loader";
 import { moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
+import FastImage from "react-native-fast-image";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
@@ -276,7 +277,7 @@ function GigsScheduled({ data, navigation }) {
             <View
                 style={{
                     flexDirection: "row",
-                    width: "80%",
+                    width: "92%",
                     borderRadius: 1,
                     marginTop: "3%",
                     marginLeft: "10%",
@@ -346,7 +347,6 @@ function GigsScheduled({ data, navigation }) {
                 </View>
                 <Pressable
                     style={{
-                        marginTop: "3%",
                         width: "30%",
                         alignItems: "center",
                     }}
@@ -356,13 +356,13 @@ function GigsScheduled({ data, navigation }) {
                         });
                     }}
                 >
-                    <Image
+                    <FastImage
                         source={
                             data.students?.profilePicture
                                 ? { uri: data.students?.profilePicture }
                                 : constants.defaultProfilePic
                         }
-                        style={{ width: 58, height: 58, borderRadius: 58 }}
+                        style={{ width: 58, height: 58, borderRadius: 58 / 2 }}
                     />
                     <Text
                         style={{
@@ -374,6 +374,7 @@ function GigsScheduled({ data, navigation }) {
                             lineHeight: 20,
                             letterSpacing: -0.078,
                             textAlign: "center",
+                            marginTop: 6,
                         }}
                     >
                         {data.students?.firstName}
