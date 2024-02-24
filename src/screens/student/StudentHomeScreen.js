@@ -64,6 +64,7 @@ export default function HomeScreen({ navigation, route }) {
     const [address, setAddress] = useState("")
 
     useEffect(() => {
+        messaging().requestPermission();
         dispatch(updateGigsIfNecessary);
         dispatch(updateOtherGigsIfNecessary);
         (async () => {
