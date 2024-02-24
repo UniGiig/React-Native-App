@@ -8,6 +8,7 @@ import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
 import { chat, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
+import FastImage from "react-native-fast-image";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -92,13 +93,13 @@ function Job({ item, navigation, token, title }) {
                         marginTop: "5%",
                     }}
                 >
-                    <Image
+                    <FastImage
                         style={{
                             alignSelf: "flex-start",
                             marginLeft: "8%",
+                            height: 68,
+                            width: 68
                         }}
-                        width={67}
-                        height={68}
                         source={item.profilePicture}
                     />
 
