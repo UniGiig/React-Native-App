@@ -98,7 +98,8 @@ function Job({ item, navigation, token, title }) {
                             alignSelf: "flex-start",
                             marginLeft: "8%",
                             height: 68,
-                            width: 68
+                            width: 68,
+                            borderRadius: 34,
                         }}
                         source={item.profilePicture}
                     />
@@ -200,7 +201,7 @@ function Job({ item, navigation, token, title }) {
                     lineHeight: 24,
                     letterSpacing: -0.084,
                     marginLeft: "-66%",
-                    marginTop: "10%",
+                    marginTop: "4%",
                 }}
             >
                 About me
@@ -232,10 +233,10 @@ function Job({ item, navigation, token, title }) {
             <Pressable
                 onPress={hireStudent}
                 style={{
-                    width: 309,
-                    // height: 50,
+                    width: '100%',
                     paddingVertical: "4%",
-                    borderRadius: (0, 0, 10, 10),
+                    borderBottomLeftRadius: 10,
+                    borderBottomRightRadius: 10,
                     backgroundColor: "rgba(237.5, 64.5, 49, 1)",
                 }}
             >
