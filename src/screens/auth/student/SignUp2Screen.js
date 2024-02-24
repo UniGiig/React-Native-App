@@ -30,7 +30,7 @@ export default function StudentSignUp2({ navigation, route }) {
     }
 
     return (
-            <View style={{ flex: 1, paddingHorizontal: 10 }}>
+            <View style={{ flex: 1, paddingHorizontal: 10, backgroundColor: '#FFF' }}>
                 <View style={{ flexDirection: "row", marginBottom: 25, marginTop: 10, alignSelf: 'center' }}>
                     <View style={{ width: (Dimensions.get("window").width - 120) / 2, height: 5, borderRadius: 11, backgroundColor: "#EC3229", marginRight: 20 }}></View>
                     <View style={{ width: (Dimensions.get("window").width - 120) / 2, height: 5, borderRadius: 11, backgroundColor: "#EC3229" }}></View>

@@ -45,7 +45,7 @@ export default function LoginScreen({ routes, navigation }) {
         server: "Error 500: Internal Server Error. \n Please report this to the owner of the site",
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = e => {
         if (!isValid) {
             setError(errors.credentials);
             return;
@@ -74,14 +74,17 @@ export default function LoginScreen({ routes, navigation }) {
         } catch (e) {
             // saving error
         }
-        console.log('a');
-        const b = await messaging().requestPermission()
+        console.log("a");
+        const b = await messaging().requestPermission();
         console.log(messaging.AuthorizationStatus);
         console.log(b);
     }
 
     return (
-        <Pressable onPress={Keyboard.dismiss}>
+        <Pressable
+            onPress={Keyboard.dismiss}
+            style={{ flex: 1, backgroundColor: "#FFF" }}
+        >
             <KeyboardAvoidingView
                 behavior="padding"
                 enabled
@@ -187,9 +190,9 @@ export default function LoginScreen({ routes, navigation }) {
                                 fontSize: 12,
                                 fontFamily: "Poppins",
                                 fontStyle: "normal",
-                                fontWeight: '400',
+                                fontWeight: "400",
                                 paddingLeft: 10,
-                                maxWidth: '95%'
+                                maxWidth: "95%",
                             }}
                         >
                             {error}
@@ -252,7 +255,7 @@ export default function LoginScreen({ routes, navigation }) {
                     <Text
                         style={{ color: "#EC3229", fontWeight: "bold" }}
                         onPress={() => {
-                            navigation.navigate("Student Register")
+                            navigation.navigate("Student Register");
                         }}
                     >
                         Register
