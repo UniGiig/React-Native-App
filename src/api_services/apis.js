@@ -183,7 +183,6 @@ const patchApiCall = (
         successCallback,
         errorCallBack
 ) => {
-    console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
         networkBuilder.axiosInstance
                 .patch(endPoint, params)
                 .then((response) => {

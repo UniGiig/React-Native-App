@@ -37,13 +37,13 @@ export default function EditGigScreen({ navigation, route }) {
 
     const [gigTitle, setGigTitle] = useState(data.title || '');
     const [gigDescription, setGigDescription] = useState(data.description || '');
-    const [gigPrice, setGigPrice] = useState(data.price || 0);
-    const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
-    const [flexDate, setFlexDate] = useState(true)
-    const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
-    const [showNumber, setShowNumber] = useState(false)
-    const [showAddress, setShowAddress] = useState(false)
-    const [endDate, setEndDate] = useState(data.endDate ? new Date(data.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
+    const [gigPrice, setGigPrice] = useState(data.price.toString() || '0');
+    const [flexDate, setFlexDate] = useState(data?.isDateTimeFlexible || false)
+    const [isPriceNegotiable, setIsPriceNegotiable] = useState(data.isPriceNegotiable || false)
+    const [showNumber, setShowNumber] = useState(data.isShowMobileNo || false)
+    const [showAddress, setShowAddress] = useState(data.isShowLocation || false)
+    const [date, setDate] = useState(data.dateTime ? new Date(data.dateTime) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
+    const [endDate, setEndDate] = useState(data.endDateTime ? new Date(data.endDateTime) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
     const [address, setAddress] = useState(data.address || '')
     const [changes, setChanges] = useState(0);
 
@@ -128,6 +128,7 @@ export default function EditGigScreen({ navigation, route }) {
                         placeholder="Gig Title"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
+                        value={gigTitle}
                         onChangeText={setGigTitle}
                     />
                     <TextInput
@@ -146,6 +147,7 @@ export default function EditGigScreen({ navigation, route }) {
                         placeholder="Gig Description"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
+                        value={gigDescription}
                         onChangeText={setGigDescription}
                     />
                     <View
@@ -274,6 +276,7 @@ export default function EditGigScreen({ navigation, route }) {
                             paddingLeft: 15,
                             paddingVertical: 5,
                         }}
+                        value={gigPrice}
                         placeholder="Hourly Price"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         onChangeText={setGigPrice}
@@ -429,7 +432,7 @@ export default function EditGigScreen({ navigation, route }) {
                                 );
                                 return;
                             }
-                            Toast.show("Posting gig...", {
+                            Toast.show("Updating gig...", {
                                 duration: Toast.durations.SHORT,
                             });
 
