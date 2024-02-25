@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
     Text,
     Image,
@@ -26,7 +26,8 @@ import * as Application from 'expo-application';
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
     const [phoneNumber, setPhoneNumber] = useState("");
-    const [isValidNumber, setIsValidNumber] = useState(false);
+    const [isModal, setModal] = useState(true);
+    const isValidNumber = useRef(false);
     const dispatch = useDispatch();
 
     async function loginRequest() {
@@ -35,8 +36,7 @@ export default function PhoneNumberScreen({ navigation }) {
                 duration: Toast.durations.LONG,
             });
         } else if (!isValidNumber) {
-            console.log(phoneNumber);
-            Toast.show("Invalid Phone Number", {
+            Toast.show("Please enter a valid Phone Number", {
                 duration: Toast.durations.LONG,
             });
             return;
@@ -74,6 +74,7 @@ export default function PhoneNumberScreen({ navigation }) {
         try {
             await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
             setOtpScreen(true);
+            setModal(true)
         } catch (e) {
             // saving error
         }
@@ -105,7 +106,7 @@ export default function PhoneNumberScreen({ navigation }) {
                         onChangeText={text =>
                             setPhoneNumber(text.replace(/\D/g, ""))
                         }
-                        onValidation={setIsValidNumber}
+                        onValidation={value => (isValidNumber.current = value)}
                         pattern="[0-9]{6,16}"
                     />
                     <Text
@@ -170,7 +171,7 @@ export default function PhoneNumberScreen({ navigation }) {
                 </KeyboardAvoidingView>
             </ScrollView>
             {otpScreen && (
-                <OTPSheet navigation={navigation} number={phoneNumber} />
+                <OTPSheet navigation={navigation} number={phoneNumber} isModal={isModal} setModal={setModal} />
             )}
         </>
     );

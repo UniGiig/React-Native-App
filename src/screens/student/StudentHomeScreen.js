@@ -22,7 +22,7 @@ import { updateGigs, updateGigsIfNecessary, updateOtherGigsIfNecessary } from ".
 import { moderateScale, verticalScale } from "../../constants/responsive";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
-import Toast from "react-native-root-toast";
+import messaging from "@react-native-firebase/messaging";
 
 export default function HomeScreen({ navigation, route }) {
     const dispatch = useDispatch()
@@ -64,6 +64,7 @@ export default function HomeScreen({ navigation, route }) {
     const [address, setAddress] = useState("")
 
     useEffect(() => {
+        messaging().requestPermission();
         dispatch(updateGigsIfNecessary);
         dispatch(updateOtherGigsIfNecessary);
         (async () => {

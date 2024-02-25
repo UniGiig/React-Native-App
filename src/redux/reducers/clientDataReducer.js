@@ -106,15 +106,11 @@ const updateGigsNew =
     ) =>
     (dispatch, getState) => {
         const token = getState().auth.token;
-        console.log("updateGigsNew");
         apis.getApiCall(endpoint, "", token, data => {
-            console.log(data);
-            console.log(JSON.stringify(data.data.data.data));
             if (data.data.data.data.length > 0) {
                 // @ts-expect-error
                 dispatch(foundGig());
             }
-            console.log(data.data.data.data);
             dispatch(thunk(data.data.data.data));
         });
     };
@@ -122,7 +118,6 @@ const updateGigsNew =
 
 export const updateApplicantsForGigIfNecessary =
     gigId => (dispatch, getState) => {
-        console.log("updateApplicantsForGigIfNecessary");
         const { clientData } = getState();
         // @ts-expect-error
         if (
@@ -136,7 +131,6 @@ export const updateApplicantsForGigIfNecessary =
 
 export const updateApplicantsForGig = gigId => (dispatch, getState) => {
     const token = getState().auth.token;
-    console.log("updateApplicantsForGig");
     apis.getApiCall(endpoints.client.applicants, gigId, token, data =>
         dispatch(
             addApplicants({

@@ -8,6 +8,7 @@ import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
 import { chat, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
+import FastImage from "react-native-fast-image";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -92,13 +93,14 @@ function Job({ item, navigation, token, title }) {
                         marginTop: "5%",
                     }}
                 >
-                    <Image
+                    <FastImage
                         style={{
                             alignSelf: "flex-start",
                             marginLeft: "8%",
+                            height: 68,
+                            width: 68,
+                            borderRadius: 34,
                         }}
-                        width={67}
-                        height={68}
                         source={item.profilePicture}
                     />
 
@@ -199,7 +201,7 @@ function Job({ item, navigation, token, title }) {
                     lineHeight: 24,
                     letterSpacing: -0.084,
                     marginLeft: "-66%",
-                    marginTop: "10%",
+                    marginTop: "4%",
                 }}
             >
                 About me
@@ -231,10 +233,10 @@ function Job({ item, navigation, token, title }) {
             <Pressable
                 onPress={hireStudent}
                 style={{
-                    width: 309,
-                    // height: 50,
+                    width: '100%',
                     paddingVertical: "4%",
-                    borderRadius: (0, 0, 10, 10),
+                    borderBottomLeftRadius: 10,
+                    borderBottomRightRadius: 10,
                     backgroundColor: "rgba(237.5, 64.5, 49, 1)",
                 }}
             >
