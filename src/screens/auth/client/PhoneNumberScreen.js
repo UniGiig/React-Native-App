@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
     Text,
     Image,
@@ -27,7 +27,7 @@ export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
     const [phoneNumber, setPhoneNumber] = useState("");
     const [isModal, setModal] = useState(true);
-    const [isValidNumber, setIsValidNumber] = useState(false);
+    const isValidNumber = useRef(false);
     const dispatch = useDispatch();
 
     async function loginRequest() {
@@ -36,8 +36,7 @@ export default function PhoneNumberScreen({ navigation }) {
                 duration: Toast.durations.LONG,
             });
         } else if (!isValidNumber) {
-            console.log(phoneNumber);
-            Toast.show("Invalid Phone Number", {
+            Toast.show("Please enter a valid Phone Number", {
                 duration: Toast.durations.LONG,
             });
             return;
@@ -107,7 +106,7 @@ export default function PhoneNumberScreen({ navigation }) {
                         onChangeText={text =>
                             setPhoneNumber(text.replace(/\D/g, ""))
                         }
-                        onValidation={setIsValidNumber}
+                        onValidation={value => (isValidNumber.current = value)}
                         pattern="[0-9]{6,16}"
                     />
                     <Text
