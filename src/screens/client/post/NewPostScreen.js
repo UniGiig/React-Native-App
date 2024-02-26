@@ -36,6 +36,8 @@ export default function PostScreen({ navigation, route }) {
     const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
     const [flexDate, setFlexDate] = useState(true)
     const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
+    const [isVirtual, setIsVirtual] = useState(false)
+    const [inPerson, setInPerson] = useState(false)
     const [showAddress, setShowAddress] = useState(false)
     const [endDate, setEndDate] = useState(new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
     const [address, setAddress] = useState(route?.params?.address || '')
@@ -239,8 +241,8 @@ export default function PostScreen({ navigation, route }) {
                             mode="time"
                             value={endDate}
                             onChange={(_, newDate) => setEndDate(newDate)}
-                            // Can be simplified a bit, but this works and is a clean
-                            // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                        // Can be simplified a bit, but this works and is a clean
+                        // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
                         />
                     </View>
                     {/* <Text>{endDate.toLocaleString()}</Text> */}
@@ -312,7 +314,66 @@ export default function PostScreen({ navigation, route }) {
                         />
                     </View>
 
-                    <View style={styles.switches}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(6), }}>
+                        <View
+                            style={{
+                                width: "30%",
+                                flexDirection: "row",
+                                justifyContent: "flex-start",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: '500',
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Virtual{" "}
+                            </Text>
+                            <Checkbox
+                                value={isVirtual}
+                                onValueChange={() =>
+                                    setIsVirtual(!isVirtual)
+                                }
+                                color={isVirtual ? "black" : undefined}
+                            />
+                        </View>
+
+                        <View
+                            style={{
+                                width: "30%",
+                                flexDirection: "row",
+                                justifyContent: "flex-start",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: '500',
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                In Person{" "}
+                            </Text>
+                            <Checkbox
+                                value={inPerson}
+                                onValueChange={() =>
+                                    setInPerson(!inPerson)
+                                }
+                                color={inPerson ? "black" : undefined}
+                            />
+                        </View>
+                    </View>
+                    {inPerson ? <View style={styles.switches}>
                         <Text
                             style={{
                                 color: "#000",
@@ -330,7 +391,7 @@ export default function PostScreen({ navigation, route }) {
                             value={showAddress}
                             onValueChange={() => setShowAddress(!showAddress)}
                         />
-                    </View>
+                    </View> : undefined}
 
                     {showAddress && (
                         <View
@@ -443,6 +504,8 @@ export default function PostScreen({ navigation, route }) {
                                     priceNegotiable: isPriceNegotiable,
                                     showNumber: false,
                                     showAddress: showAddress,
+                                    isVirtual,
+                                    isInPerson: inPerson,
                                     address,
                                 })
                             );
