@@ -667,9 +667,9 @@ function GigsRequest({ data: item, navigation }) {
                 style={{ alignSelf: "flex-start" }}
                 onPress={e => {
                     navigation.navigate("ViewGigClient", {
-                                gigId: item._id,
-                                gigData: item,
-                            });
+                        gigId: item._id,
+                        gigData: item,
+                    });
                 }}
             >
                 <Text
@@ -826,13 +826,14 @@ function GigsRequest({ data: item, navigation }) {
             </Text>
             <View
                 style={{
-                    width: undefined,
-                    alignSelf: "stretch",
+                    width: "96%",
+                    alignSelf: "center",
                     margin: moderateScale(5),
                     height: 50,
+                    flexDirection: "row",
+                    justifyContent: "center",
                     borderRadius: (0, 0, 10, 10),
                     backgroundColor: "rgba(237.5,64.5,49,1)",
-                    marginTop: "-8.5%",
                 }}
             >
                 <Svg
@@ -841,7 +842,7 @@ function GigsRequest({ data: item, navigation }) {
                     viewBox="0 0 31 31"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "25%", marginTop: "2.5%" }}
+                    style={{ alignSelf: "center" }}
                 >
                     <G clipPath="url(#clip0_390_1942)" fill="#fff">
                         <Path d="M10.333 13.898h-.749a7.467 7.467 0 00-5.537 2.17l-.206.241v7.13h3.513v-4.047l.474-.534.215-.25a9.471 9.471 0 014.056-2.462 5.674 5.674 0 01-1.766-2.248zM26.987 16.043a7.467 7.467 0 00-5.537-2.17c-.313 0-.627.018-.938.051a5.675 5.675 0 01-1.722 2.11 9.395 9.395 0 014.305 2.583l.215.241.465.534v4.056h3.393v-7.164l-.18-.241zM9.558 12.22h.267a5.554 5.554 0 012.678-5.417 3.522 3.522 0 10-2.945 5.45v-.034zM21.037 11.573c.01.198.01.397 0 .595.165.026.332.04.5.043h.163a3.521 3.521 0 10-3.212-5.322 5.623 5.623 0 012.549 4.684zM15.388 15.431a3.85 3.85 0 100-7.698 3.85 3.85 0 000 7.698z" />
@@ -857,8 +858,7 @@ function GigsRequest({ data: item, navigation }) {
                         fontWeight: "400",
                         lineHeight: 34,
                         letterSpacing: 0.15,
-                        marginLeft: "36%",
-                        marginTop: "-9.5%",
+                        alignSelf: "center",
                     }}
                     onPress={() =>
                         navigation.navigate("Applicants", {
