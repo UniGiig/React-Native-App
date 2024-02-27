@@ -143,9 +143,9 @@ export default function AccountInfoScreen({ navigation }) {
                 <Image
                     style={{
                         alignSelf: "center",
-                        width: moderateScale(187),
-                        height: moderateScale(187),
-                        borderRadius: moderateScale(187) / 2,
+                        width: moderateScale(150),
+                        height: moderateScale(150),
+                        borderRadius: moderateScale(150) / 2,
                     }}
                     source={
                         userData.profilePicture
@@ -165,8 +165,8 @@ export default function AccountInfoScreen({ navigation }) {
                             alignSelf: "center",
                             bottom: 40,
                             right: -55,
-                            width: moderateScale(40),
-                            height: moderateScale(40),
+                            width: moderateScale(30),
+                            height: moderateScale(30),
                         }}
                         source={require("../../../assets/flat-color-icons_plus.png")}
                     />
@@ -302,7 +302,7 @@ export default function AccountInfoScreen({ navigation }) {
 
                     alignItems: "center",
                     borderRadius: 11,
-                    marginTop: 50,
+                    marginTop: 20,
                     marginBottom: 25,
                 }}
                 onPress={updateProfile}
@@ -329,7 +329,6 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         lineHeight: 34,
         letterSpacing: 0.14,
-        marginTop: 19,
     },
     textInput: {
         height: 53,
@@ -337,7 +336,8 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: "rgba(0, 0, 0, 0.22)",
-        marginTop: 3,
+        marginTop: 2,
+        marginBottom: 8,
         paddingLeft: 15,
     },
     disabledTextInput: {
