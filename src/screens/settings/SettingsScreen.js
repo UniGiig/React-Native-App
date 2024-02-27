@@ -68,6 +68,7 @@ const data = [
     {
         name: "Support",
         destination: "",
+        url: "https://www.unigiig.com/contact",
         iconUrl: <Foundation name="lightbulb" size={24} color="red" />,
     },
     {
