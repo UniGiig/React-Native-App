@@ -30,6 +30,7 @@ export const endpoints = {
     },
     client: {
         myGigs: "/gig/mine",
+        cancel: "/gig/cancel",
         myGigsPage: (pageNo, limit) =>
             `/gig/mine?pageNo=${pageNo}&limit=${limit}`,
         modifiedMyGigs: "/studentGig/client/mine",
