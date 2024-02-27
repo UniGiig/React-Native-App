@@ -27,6 +27,7 @@ import { colors } from "../../constants/colors.js";
 import Checkbox from "expo-checkbox";
 import React from "react";
 import Toast from "react-native-root-toast";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function EditGigScreen({ navigation, route }) {
     const { gigId, reduxPath, gigData={} } = route.params;
@@ -100,10 +101,9 @@ export default function EditGigScreen({ navigation, route }) {
 
     return (
         <>
-            <ScrollView
+            <KeyboardAwareScrollView
                 keyboardDismissMode="interactive"
                 keyboardShouldPersistTaps="handled"
-                automaticallyAdjustKeyboardInsets={true}
                 style={{
                     flex: 1,
                     width: windowWidth,
@@ -417,8 +417,7 @@ export default function EditGigScreen({ navigation, route }) {
                             alignSelf: "center",
                             alignItems: "center",
                             borderRadius: 11,
-                            marginTop: "5%",
-                            marginBottom: 25,
+                            marginTop: "10%",
                         }}
                         onPress={() => {
                             if (
@@ -452,7 +451,7 @@ export default function EditGigScreen({ navigation, route }) {
                         </Text>
                     </Pressable>
                 </View>
-            </ScrollView>
+            </KeyboardAwareScrollView>
         </>
     );
 }
