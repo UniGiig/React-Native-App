@@ -206,6 +206,7 @@ export default function EditGigScreen({ navigation, route }) {
                             minimumDate={new Date()}
                             mode="time"
                             value={date}
+                            minuteInterval={5}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
                                 newDate > endDate && setEndDate(newDate);

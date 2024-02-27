@@ -207,6 +207,7 @@ export default function PostScreen({ navigation, route }) {
                             //         )
                             //     )
                             // }
+                            minuteInterval={5}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
                                 newDate > endDate && setEndDate(newDate);
