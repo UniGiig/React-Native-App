@@ -42,8 +42,6 @@ export default function ReviewPostScreen({ navigation, route }) {
         ? { uri: reduxProfilePic }
         : constants.defaultProfilePic;
 
-    console.log(image);
-
     function onPostPress() {
         dispatch(
             apiPostRequest({
@@ -60,6 +58,8 @@ export default function ReviewPostScreen({ navigation, route }) {
                     dateTime: postData.startDate,
                     endDateTime: postData.endDate,
                     isDateTimeFlexible: postData.dateTimeFlexible,
+                    isVirtual: postData.isVirtual,
+                    isInPerson: postData.isInPerson,
                 },
                 token: token,
                 action: foundGig(),
@@ -147,6 +147,16 @@ export default function ReviewPostScreen({ navigation, route }) {
                             {postData.address}
                         </Text>
                     )}
+
+                 { postData.isVirtual &&   <Text style={styles.addressText}>
+                            <Entypo name="browser" size={15} color="black" />{" "}
+                            Virtual
+                        </Text>}
+
+                        {postData.isInPerson &&   <Text style={styles.addressText}>
+                            <Entypo name="users" size={15} color="black" />{" "}
+                            In Person
+                        </Text>}
 
                     <Pressable style={styles.postButton} onPress={onPostPress}>
                         <Text style={styles.buttonText}>Post</Text>

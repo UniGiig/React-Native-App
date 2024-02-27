@@ -492,6 +492,9 @@ export default function PostScreen({ navigation, route }) {
                             } else if (!Number(gigPrice)) {
                                 Alert.alert("Hourly rate must be numeric");
                                 return;
+                            }  else if (!isVirtual && !inPerson) {
+                                Alert.alert("Please select at least one option, Virtual or In Person");
+                                return;
                             }
                             dispatch(
                                 updateGigInfo({

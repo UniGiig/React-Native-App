@@ -820,6 +820,8 @@ function GigsRequest({ data: item, navigation }) {
                     lineHeight: 34,
                     letterSpacing: 0.11,
                     marginBottom: "9.5%",
+                    marginLeft: "6%",
+                    alignSelf: 'flex-start'
                 }}
             >
                 Posted {moment(item.createdAt).fromNow(true)} ago

@@ -12,6 +12,7 @@ import { login, setToken } from "../../redux/reducers/authReducer";
 import crashlytics from '@react-native-firebase/crashlytics';
 import messaging from "@react-native-firebase/messaging";
 import FastImage from "react-native-fast-image";
+import * as Application from 'expo-application';
 
 export default function AuthScreen({ navigation }) {
     const dispatch = useDispatch();
@@ -21,7 +22,10 @@ export default function AuthScreen({ navigation }) {
     async function getData() {
         try {
             const value = await AsyncStorage.getItem("UserInfo");
-
+            const token = await messaging().getToken();
+            const deviceId = await Application.getIosIdForVendorAsync();
+            console.log('------>', token);
+            console.log('------>', deviceId);
             if (!messaging().isDeviceRegisteredForRemoteMessages) {
                 console.log(messaging().isDeviceRegisteredForRemoteMessages);
                 await messaging().registerDeviceForRemoteMessages();
