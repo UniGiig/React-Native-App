@@ -663,23 +663,33 @@ function GigsRequest({ data: item, navigation }) {
                 marginTop: "5%",
             }}
         >
-            <Text
-                numberOfLines={2}
-                style={{
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 15,
-                    fontStyle: "normal",
-                    fontWeight: 700,
-                    lineHeight: 24,
-                    letterSpacing: -0.09,
-                    marginTop: "4.5%",
-                    alignSelf: "flex-start",
-                    paddingLeft: "5.5%",
+            <Pressable
+                style={{ alignSelf: "flex-start" }}
+                onPress={e => {
+                    navigation.navigate("ViewGigClient", {
+                                gigId: item._id,
+                                gigData: item,
+                            });
                 }}
             >
-                {item.title}
-            </Text>
+                <Text
+                    numberOfLines={2}
+                    style={{
+                        color: "#000",
+                        fontFamily: "Poppins",
+                        fontSize: 15,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 24,
+                        letterSpacing: -0.09,
+                        marginTop: "4.5%",
+                        alignSelf: "flex-start",
+                        paddingLeft: "5.5%",
+                    }}
+                >
+                    {item.title}
+                </Text>
+            </Pressable>
             {/* <View>
                 <Svg
                     width={60}
@@ -892,7 +902,7 @@ function GigsPast({ data: contents, navigation }) {
                         onPress={e => {
                             navigation.navigate("ViewGigClient", {
                                 gigId: contents._id,
-                                gigData: contents
+                                gigData: contents,
                             });
                         }}
                     >
