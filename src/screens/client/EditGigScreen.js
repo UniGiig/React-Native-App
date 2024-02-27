@@ -411,13 +411,14 @@ export default function EditGigScreen({ navigation, route }) {
                     <Pressable
                         style={{
                             paddingTop: 15,
-                            width: "80%",
+                            width: "100%",
                             height: 58,
                             backgroundColor: "#F26647",
                             alignSelf: "center",
                             alignItems: "center",
                             borderRadius: 11,
                             marginTop: "10%",
+                            marginBottom: 30
                         }}
                         onPress={() => {
                             if (
@@ -442,9 +443,10 @@ export default function EditGigScreen({ navigation, route }) {
                     >
                         <Text
                             style={{
-                                fontSize: 25,
-                                alignItems: "center",
+                                fontSize: 22,
+                                alignSelf: "center",
                                 color: "#FFF",
+                                fontWeight: 'bold'
                             }}
                         >
                             Update

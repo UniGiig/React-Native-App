@@ -83,7 +83,7 @@ export default function ReviewPostScreen({ navigation, route }) {
         }, 100);
     }
     return (
-        <ScrollView>
+        <ScrollView style={{flex: 1}}>
             <View style={styles.container}>
                 <Image style={styles.profileImage} source={image} />
                 <Text style={styles.nameText}>{name}</Text>
@@ -169,9 +169,8 @@ export default function ReviewPostScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         padding: verticalScale(10),
-        paddingHorizontal: moderateScale(20),
+        paddingHorizontal: moderateScale(10),
         alignSelf: "center",
     },
     profileImage: {
@@ -240,8 +239,9 @@ const styles = StyleSheet.create({
         marginTop: 15,
     },
     buttonText: {
-        fontSize: 25,
-        alignItems: "center",
+        fontSize: 22,
+        alignSelf: "center",
         color: "white",
+        fontWeight: 'bold'
     },
 });
