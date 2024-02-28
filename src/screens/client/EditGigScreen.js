@@ -522,8 +522,8 @@ export default function EditGigScreen({ navigation, route }) {
                                 );
                                 return;
                             }
-                            Toast.show("Updating gig...", {
-                                duration: Toast.durations.SHORT,
+                            Toast.show("Gig successfully updated", {
+                                duration: Toast.durations.LONG,
                             });
 
                             navigation.goBack();
