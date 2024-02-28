@@ -30,22 +30,39 @@ import Toast from "react-native-root-toast";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function EditGigScreen({ navigation, route }) {
-    const { gigId, reduxPath, gigData={} } = route.params;
+    const { gigId, reduxPath, gigData = {} } = route.params;
 
-    const data = useSelector(
-        reduxPath || (state => state.clientData.scheduledGigs[gigId])
-    ) || gigData;
+    const data =
+        useSelector(
+            reduxPath || (state => state.clientData.scheduledGigs[gigId])
+        ) || gigData;
 
-    const [gigTitle, setGigTitle] = useState(data.title || '');
-    const [gigDescription, setGigDescription] = useState(data.description || '');
-    const [gigPrice, setGigPrice] = useState(data.price.toString() || '0');
-    const [flexDate, setFlexDate] = useState(data?.isDateTimeFlexible || false)
-    const [isPriceNegotiable, setIsPriceNegotiable] = useState(data.isPriceNegotiable || false)
-    const [showNumber, setShowNumber] = useState(data.isShowMobileNo || false)
-    const [showAddress, setShowAddress] = useState(data.isShowLocation || false)
-    const [date, setDate] = useState(data.dateTime ? new Date(data.dateTime) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
-    const [endDate, setEndDate] = useState(data.endDateTime ? new Date(data.endDateTime) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
-    const [address, setAddress] = useState(data.address || '')
+    const [gigTitle, setGigTitle] = useState(data.title || "");
+    const [gigDescription, setGigDescription] = useState(
+        data.description || ""
+    );
+    const [gigPrice, setGigPrice] = useState(data.price.toString() || "0");
+    const [flexDate, setFlexDate] = useState(data?.isDateTimeFlexible || false);
+    const [isVirtual, setIsVirtual] = useState(data?.isVirtual || false);
+    const [inPerson, setInPerson] = useState(data?.isInPerson || false);
+    const [isPriceNegotiable, setIsPriceNegotiable] = useState(
+        data.isPriceNegotiable || false
+    );
+    const [showNumber, setShowNumber] = useState(data.isShowMobileNo || false);
+    const [showAddress, setShowAddress] = useState(
+        data.isShowLocation || false
+    );
+    const [date, setDate] = useState(
+        data.dateTime
+            ? new Date(data.dateTime)
+            : new Date(new Date().getTime() + 2 * 60 * 60 * 1000)
+    );
+    const [endDate, setEndDate] = useState(
+        data.endDateTime
+            ? new Date(data.endDateTime)
+            : new Date(new Date().getTime() + 2 * 60 * 60 * 1000)
+    );
+    const [address, setAddress] = useState(data.address || "");
     const [changes, setChanges] = useState(0);
 
     const [open, setOpen] = useState(false);
@@ -314,6 +331,68 @@ export default function EditGigScreen({ navigation, route }) {
                         />
                     </View>
 
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            alignItems: "center",
+                            marginTop: verticalScale(6),
+                        }}
+                    >
+                        <View
+                            style={{
+                                width: "30%",
+                                flexDirection: "row",
+                                justifyContent: "flex-start",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Virtual{" "}
+                            </Text>
+                            <Checkbox
+                                value={isVirtual}
+                                onValueChange={() => setIsVirtual(!isVirtual)}
+                                color={isVirtual ? "black" : undefined}
+                            />
+                        </View>
+
+                        <View
+                            style={{
+                                width: "30%",
+                                flexDirection: "row",
+                                justifyContent: "flex-start",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                In Person{" "}
+                            </Text>
+                            <Checkbox
+                                value={inPerson}
+                                onValueChange={() => setInPerson(!inPerson)}
+                                color={inPerson ? "black" : undefined}
+                            />
+                        </View>
+                    </View>
+
                     <View style={styles.switches}>
                         <Text
                             style={{
@@ -333,25 +412,29 @@ export default function EditGigScreen({ navigation, route }) {
                         />
                     </View>
 
-                    <View style={styles.switches}>
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontSize: fontSize(12),
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                            }}
-                        >
-                            Show Gig Address{" "}
-                        </Text>
+                    {inPerson && (
+                        <View style={styles.switches}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Show Gig Address{" "}
+                            </Text>
 
-                        <Switch
-                            value={showAddress}
-                            onValueChange={() => setShowAddress(!showAddress)}
-                        />
-                    </View>
+                            <Switch
+                                value={showAddress}
+                                onValueChange={() =>
+                                    setShowAddress(!showAddress)
+                                }
+                            />
+                        </View>
+                    )}
 
                     {showAddress && (
                         <View
@@ -418,7 +501,7 @@ export default function EditGigScreen({ navigation, route }) {
                             alignItems: "center",
                             borderRadius: 11,
                             marginTop: "10%",
-                            marginBottom: 30
+                            marginBottom: 30,
                         }}
                         onPress={() => {
                             if (
@@ -431,6 +514,11 @@ export default function EditGigScreen({ navigation, route }) {
                             ) {
                                 Alert.alert(
                                     "One or more required fields are missing"
+                                );
+                                return;
+                            } else if (!isVirtual && !inPerson) {
+                                Alert.alert(
+                                    "Please select at least one option, Virtual or In Person"
                                 );
                                 return;
                             }
@@ -446,7 +534,7 @@ export default function EditGigScreen({ navigation, route }) {
                                 fontSize: 22,
                                 alignSelf: "center",
                                 color: "#FFF",
-                                fontWeight: 'bold'
+                                fontWeight: "bold",
                             }}
                         >
                             Update
