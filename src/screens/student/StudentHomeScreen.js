@@ -8,6 +8,7 @@ import {
     Image,
     Alert,
     TouchableOpacity,
+    Pressable,
 } from "react-native";
 import React, { useEffect, useMemo, useState } from 'react';
 import Svg, { Path, G } from "react-native-svg"
@@ -236,56 +237,59 @@ export function Header({
                 </TouchableOpacity>
             </View>
 
-            <View
-                style={{
-                    flexDirection: "row",
-                    padding: "3%",
-                    alignSelf: "center",
-                }}
-            >
-                <TextInput
-                    style={{
-                        width: "80%",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-
-                        borderWidth: 1,
-                        borderColor: "black",
-                        borderRadius: 12,
-                        padding: "5%",
-                    }}
-                    placeholder="Search Services"
-                    value={query}
-                    onChangeText={setQuery}
-                />
-                <View
-                    style={{
-                        width: 48,
-                        height: 46,
-                        borderRadius: 8,
-                        backgroundColor: "rgba(0, 0, 0, 0.83)",
-                        position: "relative",
-                        right: "90%",
-                        top: "2.75%",
-                    }}
-                >
-                    <Svg
-                        width={25}
-                        height={25}
-                        viewBox="0 0 25 25"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={{ right: "-25%", top: "21%" }}
+            <View style={{alignItems: 'center'}}>
+                    <TextInput
+                        style={{
+                            paddingLeft: 20,
+                            width: '80%',
+                            fontSize: 16,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            letterSpacing: -0.08,
+                            marginTop: "8%",
+                            borderWidth: 1,
+                            borderColor: "black",
+                            borderRadius: 12,
+                            padding: 5,
+                            height: 48,
+                            alignSelf: 'center'
+                        }}
+                        placeholder="Search Services"
+                        value={query}
+                        onChangeText={setQuery}
+                    />
+                    <Pressable
+                        style={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: 8,
+                            backgroundColor: "rgba(0, 0, 0, 0.83)",
+                            position: "absolute",
+                            right: "10%",
+                            top: "40%",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                        onPress={() => {}}
                     >
-                        <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
-                            <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
-                            <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
-                        </G>
-                    </Svg>
+                        <Svg
+                            width={25}
+                            height={25}
+                            viewBox="0 0 25 25"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <G
+                                fillRule="evenodd"
+                                clipRule="evenodd"
+                                fill="#fff"
+                            >
+                                <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
+                                <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
+                            </G>
+                        </Svg>
+                    </Pressable>
                 </View>
-            </View>
-
             <Text
                 style={{
                     color: "rgba(0,0,0,0.71)",
