@@ -22,7 +22,6 @@
     "preview": {
       "distribution": "internal",
       "channel": "preview",
-      "credentialsSource": "local",
       "env": {
         "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1"
       }
