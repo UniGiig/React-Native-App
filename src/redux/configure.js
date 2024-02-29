@@ -19,5 +19,5 @@ export default configureStore({
         notificationSlice: notificationSlice ,     
         rescheduleReducer:rescheduleReducer  
     },
-    middleware: current => [...current(), logger]
+    middleware: current => [...current()]
 })

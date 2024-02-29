@@ -31,7 +31,7 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
         setOtp(value);
         if (value.length === 6) {
             dispatch(appLoader(true));
-            await submitOTP(null, value);
+            await submitOTP(value);
         }
     };
 
@@ -42,7 +42,7 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
                 data: {
                     mobileNo: clientAuthData.phoneNumber,
                     countryCode: clientAuthData.countryCode,
-                    otp: backupOtp || otp,
+                    otp: val || otp,
                 },
                 failure: error => {
                     dispatch(appLoader(false));

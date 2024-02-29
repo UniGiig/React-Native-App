@@ -3,6 +3,7 @@ import { fontSize } from "../../constants/responsive";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 
 export default function CancelScreen({
     route: {
@@ -11,7 +12,7 @@ export default function CancelScreen({
     navigation,
 }) {
     const [description, setDescription] = useState("");
-
+    const token = useSelector(state => state.auth.token);
     const submit = () => {
         apis.putApiCall(endpoints.client.cancel, { Id: gigId, reason: description }, token, (res) => {
             console.log(res.data);

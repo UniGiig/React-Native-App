@@ -216,24 +216,22 @@ export default function ClientHomeScreen({ navigation }) {
                         /> */}
                     </View>
                 </View>
-                <View>
+                <View style={{alignItems: 'center'}}>
                     <TextInput
                         style={{
                             paddingLeft: 20,
-                            display: "flex",
-                            width: '78%',
-                            fontSize: 13,
+                            width: '80%',
+                            fontSize: 16,
                             fontStyle: "normal",
                             fontWeight: "400",
                             letterSpacing: -0.08,
                             marginTop: "8%",
-                            marginLeft: "10%",
                             borderWidth: 1,
                             borderColor: "black",
                             borderRadius: 12,
                             padding: 5,
                             height: 48,
-                            marginLeft: "6.5%",
+                            alignSelf: 'center'
                         }}
                         placeholder="Search Services"
                         value={query}
@@ -242,12 +240,12 @@ export default function ClientHomeScreen({ navigation }) {
                     <Pressable
                         style={{
                             width: 48,
-                            height: 46,
+                            height: 48,
                             borderRadius: 8,
                             backgroundColor: "rgba(0, 0, 0, 0.83)",
                             position: "absolute",
-                            right: "15%",
-                            top: "43%",
+                            right: "10%",
+                            top: "40%",
                             alignItems: "center",
                             justifyContent: "center",
                         }}

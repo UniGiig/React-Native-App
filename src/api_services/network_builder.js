@@ -1,7 +1,8 @@
 import Axios from "axios";
 
 const $http = Axios.create({
-    baseURL: "http://44.211.74.183:4300/api/v1",
+    baseURL: "http://api.unigiig.com:4300/api/v1/",
+    // baseURL: "http://44.211.74.183:4300/api/v1",
     // baseURL: "http://localhost:3200/api/v1",
     timeout: 30000,
     headers: {

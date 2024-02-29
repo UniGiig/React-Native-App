@@ -13,7 +13,9 @@ const initialState = {
     priceNegotiable: false,
     showNumber: false,
     showAddress: false,
-    category: ""
+    category: "",
+    isVirtual: false,
+    isInPerson: false,
 }
 
 export const postScreenSlice = createSlice({
@@ -36,6 +38,8 @@ export const postScreenSlice = createSlice({
             state.priceNegotiable = !!action.payload.priceNegotiable
             state.showNumber = !!action.payload.showNumber
             state.showAddress = !!action.payload.showAddress
+            state.isVirtual = !!action.payload.isVirtual
+            state.isInPerson = !!action.payload.isInPerson
         },
         clearSlice: () => initialState
     }
