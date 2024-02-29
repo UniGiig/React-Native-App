@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import {
     updateProfileInfo,
-    updateProfileInfoIfNessacary
+    updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
 import {
     Text,
@@ -36,7 +36,9 @@ import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Loader from "../../components/loader";
 import { LinearGradient } from "expo-linear-gradient";
-import crashlytics from '@react-native-firebase/crashlytics';
+import crashlytics from "@react-native-firebase/crashlytics";
+import apis from "../../api_services/apis";
+import Toast from "react-native-root-toast";
 
 const data = [
     {
@@ -74,15 +76,18 @@ const data = [
     {
         name: "Close your account",
         destination: "Close Account",
+        type: "close-account",
         iconUrl: <FontAwesome name="flag" size={24} color="red" />,
     },
 ];
 
 export default function SettingsScreen({ navigation }) {
-    const tokenData = useSelector((state) => state.auth.tokenData);
+    const tokenData = useSelector(state => state.auth.tokenData);
+    const token = useSelector(state => state.auth.token);
+    const userId = useSelector(state => state.auth.tokenData._id);
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(
-        (state) =>
+        state =>
             state.auth.profileInfo?.firstName +
             " " +
             state.auth.profileInfo?.lastName
@@ -113,7 +118,7 @@ export default function SettingsScreen({ navigation }) {
             return;
         }
 
-        crashlytics().log('Image upload request: ' + JSON.stringify(result))
+        crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: result.assets[0].uri,
@@ -154,10 +159,24 @@ export default function SettingsScreen({ navigation }) {
         dispatch(updateProfileInfoIfNessacary);
     }, []);
 
+    const closeAccount = async () => {
+        apis.putApiCall(
+            endpoints.closeAccount,
+            { _id: userId },
+            token,
+            async res => {
+                Toast.show("Your account successfully closed!", {
+                    duration: Toast.durations.LONG,
+                });
+                await onlogoutPress();
+            }
+        );
+    };
+
     async function onlogoutPress() {
         try {
             // await AsyncStorage.clear();
-            await AsyncStorage.removeItem("UserInfo")
+            await AsyncStorage.removeItem("UserInfo");
             dispatch(logoutAction);
         } catch (e) {
             // saving error
@@ -189,7 +208,29 @@ export default function SettingsScreen({ navigation }) {
     const SettingsItem = memo(({ item }) => (
         <Pressable
             style={styles.menuItemContainer}
-            onPress={() => ((item.destination && navigation.navigate(item.destination)) || (item.url && Linking.openURL(item.url)))}
+            onPress={() => {
+                if (item?.type) {
+                    if (item?.type === "close-account") {
+                        Alert.alert(
+                            "Close Account",
+                            "Are you sure you want to close your account?",
+                            [
+                                {
+                                    text: "Cancel",
+                                    onPress: () =>
+                                        console.log("Cancel Pressed"),
+                                    style: "cancel",
+                                },
+                                { text: "Yes", onPress: () => closeAccount() },
+                            ]
+                        );
+                    }
+                } else {
+                    (item.destination &&
+                        navigation.navigate(item.destination)) ||
+                        (item.url && Linking.openURL(item.url));
+                }
+            }}
             hitSlop={10}
         >
             <View style={{ flexDirection: "row" }}>
@@ -234,7 +275,7 @@ export default function SettingsScreen({ navigation }) {
             </LinearGradient>
             {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
-                {data.map((item) => (
+                {data.map(item => (
                     <SettingsItem item={item} key={data.indexOf(item)} />
                 ))}
 

@@ -1,6 +1,7 @@
 // @ts-check
 export const endpoints = {
     clientAuth: "/user/client/signup",
+    closeAccount: "/user/account/close",
     verifyOtp: "/user/otp/verify",
     finishClientAuth: "/user/client/signup/finish",
     studentSignup: "/user/student/signup",
