@@ -13,6 +13,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 import messaging from "@react-native-firebase/messaging";
 import FastImage from "react-native-fast-image";
 import * as Application from 'expo-application';
+import constants from "../../constants/constants";
 
 export default function AuthScreen({ navigation }) {
     const dispatch = useDispatch();
@@ -112,7 +113,7 @@ export default function AuthScreen({ navigation }) {
                         </Svg>
                     </View>
                 </TouchableOpacity>
-                {/* <Text>
+                {constants.channelName === "private" && <Text>
                     Build {Updates.runtimeVersion} on channel {Updates.channel}{" "}
                     and are{" "}
                     {Updates.isEmbeddedLaunch
@@ -120,7 +121,7 @@ export default function AuthScreen({ navigation }) {
                         : "using update " + Updates.updateId}{" "}
                     we have a {Updates.checkAutomatically}. This is{" "}
                     {!Updates.isEmergencyLaunch && "not"} an emergency launch.{" "}
-                </Text> */}
+                </Text>}
             </View>
         </View>
     );
