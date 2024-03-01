@@ -21,7 +21,7 @@ export default function ViewGigStudent({ route, navigation }) {
 
     return (
         <ScrollView
-            contentContainerStyle={{ alignSelf: "center", paddingLeft: "1%" }}
+            contentContainerStyle={{ flex: 1,  marginHorizontal: "8%" }}
         >
             <Text
                 style={{
@@ -42,12 +42,12 @@ export default function ViewGigStudent({ route, navigation }) {
                 style={{
                     color: "#000",
                     fontFamily: "Poppins",
-                    fontSize: 13,
+                    fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: 500,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginTop: "3%",
+                     marginTop: "5%",
                 }}
             >
                 Expires in 4 hours
@@ -72,7 +72,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#000",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: 500,
                         lineHeight: 34,
@@ -90,8 +90,8 @@ export default function ViewGigStudent({ route, navigation }) {
 
             <View style={styles.bottom_item_group}>
                 <Svg
-                    width={17}
-                    height={17}
+                    width={24}
+                    height={24}
                     viewBox="0 0 17 17"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -106,7 +106,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: 400,
                         lineHeight: 34,
@@ -125,8 +125,8 @@ export default function ViewGigStudent({ route, navigation }) {
 
             <View style={styles.bottom_item_group}>
                 <Svg
-                    width={19}
-                    height={19}
+                    width={24}
+                    height={24}
                     viewBox="0 0 19 19"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -141,7 +141,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: "400",
                         lineHeight: 34,
@@ -158,12 +158,12 @@ export default function ViewGigStudent({ route, navigation }) {
             </View>
 
             <Svg
-                width={19}
-                height={19}
+                width={24}
+                height={24}
                 viewBox="0 0 19 19"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                style={{ marginTop: "2%" }}
+                style={{ marginTop: "4%" }}
             >
                 <Path
                     fillRule="evenodd"
@@ -177,13 +177,13 @@ export default function ViewGigStudent({ route, navigation }) {
                 style={{
                     color: "#263238",
                     fontFamily: "Poppins",
-                    fontSize: 13,
+                    fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: "400",
                     lineHeight: 34,
                     letterSpacing: 0.13,
                     marginLeft: "10%",
-                    marginTop: "-6.5%",
+                    marginTop: "-8.5%",
                 }}
             >
                 {data.address}
@@ -194,12 +194,12 @@ export default function ViewGigStudent({ route, navigation }) {
                     width: 319,
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "Poppins",
-                    fontSize: 14,
+                    fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: 400,
                     lineHeight: 24,
                     letterSpacing: -0.084,
-                    marginTop: "3%",
+                     marginTop: "5%",
                 }}
             >
                 {data.description}
@@ -212,7 +212,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     height: 100,
                     borderRadius: 10,
                     alignSelf: "center",
-                    marginTop: "1%",
+                    marginTop: "14%",
                 }}
             >
                 <Pressable
@@ -364,5 +364,6 @@ const styles = {
         alignItems: "center",
         alignSelf: 'flex-start',
         justifyContent: "space-between",
+        marginTop: '4%'
     },
 }

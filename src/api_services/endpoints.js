@@ -1,6 +1,7 @@
 // @ts-check
 export const endpoints = {
     clientAuth: "/user/client/signup",
+    closeAccount: "/user/account/close",
     verifyOtp: "/user/otp/verify",
     finishClientAuth: "/user/client/signup/finish",
     studentSignup: "/user/student/signup",
@@ -30,6 +31,7 @@ export const endpoints = {
     },
     client: {
         myGigs: "/gig/mine",
+        cancel: "/gig/cancel",
         myGigsPage: (pageNo, limit) =>
             `/gig/mine?pageNo=${pageNo}&limit=${limit}`,
         modifiedMyGigs: "/studentGig/client/mine",

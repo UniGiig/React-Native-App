@@ -5,7 +5,8 @@
       "distribution": "internal",
       "channel": "canary",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1"
+        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1",
+        "EXPO_PUBLIC_CHANNEL_NAME": "dev"
       }
     },
     "simulator": {
@@ -16,21 +17,23 @@
       },
       "channel": "simulator",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1"
+        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1",
+        "EXPO_PUBLIC_CHANNEL_NAME": "dev"
       }
     },
     "preview": {
       "distribution": "internal",
       "channel": "preview",
-      "credentialsSource": "local",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1"
+        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1",
+        "EXPO_PUBLIC_CHANNEL_NAME": "private"
       }
     },
     "production": {
       "channel": "production",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1"
+        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1",
+        "EXPO_PUBLIC_CHANNEL_NAME": "public"
       },
       "autoIncrement": true
     }

@@ -1,11 +1,24 @@
 import Checkbox from "expo-checkbox";
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
-import { Alert, Image, Pressable, Text, View, Platform, KeyboardAvoidingView, ScrollView, PermissionsAndroid } from "react-native";
+import {
+    Alert,
+    Image,
+    Pressable,
+    Text,
+    View,
+    Platform,
+    KeyboardAvoidingView,
+    ScrollView,
+    PermissionsAndroid,
+} from "react-native";
 import Svg, { Path } from "react-native-svg";
 import RegexInput from "../../../components/Input";
 import EmailOTPSheet from "../../../components/EmailOTPSheet";
-import { apiPostRequest, enterEmail } from "../../../redux/reducers/otpDataReducer";
+import {
+    apiPostRequest,
+    enterEmail,
+} from "../../../redux/reducers/otpDataReducer";
 import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import messaging from "@react-native-firebase/messaging";
@@ -13,17 +26,17 @@ import apis from "../../../api_services/apis";
 import constants from "../../../constants/constants";
 
 export default function RegisterScreen({ navigation }) {
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-    const [isChecked, setIsChecked] = useState(false)
-    const [isEmailValid, setIsEmailValid] = useState(false)
-    const [isPasswordValid, setIsPasswordValid] = useState(false)
-    const [emailOtp, setEmailOtp] = useState(false)
-    const [error, setError] = useState("")
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [isChecked, setIsChecked] = useState(false);
+    const [isEmailValid, setIsEmailValid] = useState(false);
+    const [isPasswordValid, setIsPasswordValid] = useState(false);
+    const [emailOtp, setEmailOtp] = useState(false);
+    const [error, setError] = useState("");
 
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
-    const token = useSelector(state => state.auth.token)
+    const token = useSelector(state => state.auth.token);
 
     return (
         <>
@@ -34,10 +47,16 @@ export default function RegisterScreen({ navigation }) {
                     alignSelf: "center",
                     marginHorizontal: "auto",
                 }}
+                style={{ backgroundColor: "#FFF" }}
             >
                 <Image
                     source={require("../../../../assets/app_logo_small.png")}
-                    style={{ width: 131, height: 145, marginTop: 40, marginBottom: 40 }}
+                    style={{
+                        width: 131,
+                        height: 145,
+                        marginTop: 40,
+                        marginBottom: 40,
+                    }}
                 ></Image>
                 <Svg
                     width={185}

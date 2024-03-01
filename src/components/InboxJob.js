@@ -64,8 +64,7 @@ export default function Job({ data, navigation, userId, isClient }) {
                     <TouchableOpacity
                         style={styles.applyButton}
                         onPress={() =>{
-                            navigation.navigate("Apply Screen", data.gigId)
-                            console.log(data.gigId);}
+                            navigation.navigate("Apply Screen", data.gigId)}
                         }
                     >
                         <Text style={styles.applyText}>Apply</Text>

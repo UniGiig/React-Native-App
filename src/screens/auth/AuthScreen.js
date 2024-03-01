@@ -9,6 +9,11 @@ import TouchableOpacity from "../../components/TouchableOpacity";
 import { colors } from "../../constants/colors";
 import { verticalScale } from "../../constants/responsive";
 import { login, setToken } from "../../redux/reducers/authReducer";
+import crashlytics from '@react-native-firebase/crashlytics';
+import messaging from "@react-native-firebase/messaging";
+import FastImage from "react-native-fast-image";
+import * as Application from 'expo-application';
+import constants from "../../constants/constants";
 
 export default function AuthScreen({ navigation }) {
     const dispatch = useDispatch();
@@ -18,7 +23,10 @@ export default function AuthScreen({ navigation }) {
     async function getData() {
         try {
             const value = await AsyncStorage.getItem("UserInfo");
-
+            const token = await messaging().getToken();
+            const deviceId = await Application.getIosIdForVendorAsync();
+            console.log('------>', token);
+            console.log('------>', deviceId);
             if (!messaging().isDeviceRegisteredForRemoteMessages) {
                 console.log(messaging().isDeviceRegisteredForRemoteMessages);
                 await messaging().registerDeviceForRemoteMessages();
@@ -28,7 +36,7 @@ export default function AuthScreen({ navigation }) {
                 let tempInfo = JSON.parse(value);
 
                 if (tempInfo) {
-                    crashlytics().setUserId(tempInfo._id);
+                    crashlytics().setUserId(tempInfo?._id?.toString() || '');
                     dispatch(login({ isClient: tempInfo.isClient }));
                     dispatch(setToken(tempInfo.token));
                 }
@@ -42,7 +50,7 @@ export default function AuthScreen({ navigation }) {
     return (
         <View style={styles.container}>
             <View style={styles.logoContainer}>
-                <Image
+                <FastImage
                     source={require("../../../assets/app_logo_small.png")}
                     style={styles.logoImage}
                 />
@@ -105,7 +113,7 @@ export default function AuthScreen({ navigation }) {
                         </Svg>
                     </View>
                 </TouchableOpacity>
-                {/* <Text>
+                {constants.channelName === "private" && <Text>
                     Build {Updates.runtimeVersion} on channel {Updates.channel}{" "}
                     and are{" "}
                     {Updates.isEmbeddedLaunch
@@ -113,7 +121,7 @@ export default function AuthScreen({ navigation }) {
                         : "using update " + Updates.updateId}{" "}
                     we have a {Updates.checkAutomatically}. This is{" "}
                     {!Updates.isEmergencyLaunch && "not"} an emergency launch.{" "}
-                </Text> */}
+                </Text>}
             </View>
         </View>
     );

@@ -5,9 +5,10 @@ import { subtractDateAndFormat } from "../../utils/date";
 import { useSelector } from "react-redux";
 import React, { useState } from "react";
 import { moderateScale, verticalScale } from "../../constants/responsive";
+import { Entypo } from "@expo/vector-icons";
 
 export default function ViewGigClient({ route, navigation }) {
-    const { gigId, reduxPath, gigData={} } = route.params;
+    const { gigId, reduxPath, gigData = {} } = route.params;
 
     // const sampleData = {
     //     title: "Help me to arrange party for my friend's birthday.",
@@ -20,19 +21,20 @@ export default function ViewGigClient({ route, navigation }) {
     // }
     console.log(route.params);
 
-    const data = useSelector(
-        reduxPath || (state => state.clientData.scheduledGigs[gigId])
-    ) || gigData;
+    const data =
+        useSelector(
+            reduxPath || (state => state.clientData.scheduledGigs[gigId])
+        ) || gigData;
     console.log(data);
 
     return (
-        <ScrollView style={{ alignSelf: "center" }}>
+        <ScrollView style={{ flex: 1, marginHorizontal: '8%' }}>
             <Text
                 style={{
                     width: 289,
                     color: "#000",
                     fontFamily: "Poppins",
-                    fontSize: 17,
+                    fontSize: 22,
                     fontStyle: "normal",
                     fontWeight: "700",
                     lineHeight: 28,
@@ -47,7 +49,7 @@ export default function ViewGigClient({ route, navigation }) {
                 style={{
                     color: "#000",
                     fontFamily: "Poppins",
-                    fontSize: 13,
+                    fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: "500",
                     lineHeight: 34,
@@ -77,7 +79,7 @@ export default function ViewGigClient({ route, navigation }) {
                 style={{
                     color: "#000",
                     fontFamily: "Poppins",
-                    fontSize: 13,
+                    fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: "500",
                     lineHeight: 34,
@@ -104,8 +106,8 @@ export default function ViewGigClient({ route, navigation }) {
                 }}
             >
                 <Svg
-                    width={17}
-                    height={17}
+                    width={24}
+                    height={24}
                     viewBox="0 0 17 17"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -120,12 +122,12 @@ export default function ViewGigClient({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: 400,
                         lineHeight: 34,
                         letterSpacing: 0.13,
-                        marginLeft: "7%",
+                        marginLeft: "5%",
                     }}
                 >
                     {new Date(data.dateTime).toLocaleDateString()}
@@ -139,8 +141,8 @@ export default function ViewGigClient({ route, navigation }) {
                 }}
             >
                 <Svg
-                    width={19}
-                    height={19}
+                    width={24}
+                    height={24}
                     viewBox="0 0 19 19"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -155,11 +157,11 @@ export default function ViewGigClient({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: "400",
                         letterSpacing: 0.13,
-                        marginLeft: "7%",
+                        marginLeft: "5%",
                     }}
                 >
                     {new Date(data.dateTime).toLocaleTimeString()}
@@ -173,8 +175,8 @@ export default function ViewGigClient({ route, navigation }) {
                 }}
             >
                 <Svg
-                    width={19}
-                    height={19}
+                    width={24}
+                    height={24}
                     viewBox="0 0 19 19"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -191,7 +193,7 @@ export default function ViewGigClient({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: '400',
                         letterSpacing: 0.13,
@@ -204,11 +206,11 @@ export default function ViewGigClient({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 13,
+                        fontSize: 18,
                         fontStyle: "normal",
                         fontWeight: "400",
                         letterSpacing: 0.13,
-                        marginLeft: "7%",
+                        marginLeft: "5%",
                     }}
                 >
                     {data.address}
@@ -232,18 +234,33 @@ export default function ViewGigClient({ route, navigation }) {
                 onChangeText={setDescription}
                 multiline={true}
             /> */}
+            {data.isVirtual && (
+                <Text style={styles.descText}>
+                    <Entypo name="browser" size={20} color="black" />
+                    {"     "}
+                    Virtual
+                </Text>
+            )}
+
+            {data.isInPerson && (
+                <Text style={styles.descText}>
+                    <Entypo name="users" size={20} color="black" />
+                    {"     "}
+                    In Person
+                </Text>
+            )}
             <Text
                 style={{
                     width: moderateScale(319),
                     height: verticalScale(150),
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "Poppins",
-                    fontSize: 14,
+                    fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: "400",
                     lineHeight: 20,
                     letterSpacing: -0.084,
-                    marginTop: "3%",
+                    marginTop: "8%",
                 }}
             >
                 {data.description}
@@ -251,7 +268,7 @@ export default function ViewGigClient({ route, navigation }) {
 
             <Pressable
                 style={{
-                    width: 319,
+                    width: '100%',
                     height: 58,
                     borderRadius: 11,
                     backgroundColor: "rgba(237.5, 64.5, 49, 1)",
@@ -266,9 +283,9 @@ export default function ViewGigClient({ route, navigation }) {
                         color: "#FFF",
                         textAlign: "center",
                         fontFamily: "Mazzard",
-                        fontSize: 18,
+                        fontSize: 22,
                         fontStyle: "normal",
-                        fontWeight: '700',
+                        fontWeight: "700",
                         marginTop: "5%",
                     }}
                 >
@@ -284,8 +301,17 @@ const styles = {
         fontFamily: "Poppins",
         fontSize: 16,
         fontStyle: "normal",
-        fontWeight: '700',
+        fontWeight: "700",
         letterSpacing: 0.16,
         color: "rgba(237.5, 64.5, 49, 1)",
+    },
+    descText: {
+        color: "#263238",
+        fontFamily: "Poppins",
+        fontSize: 18,
+        fontStyle: "normal",
+        fontWeight: "400",
+        letterSpacing: 0.13,
+        marginTop: "5%",
     },
 };

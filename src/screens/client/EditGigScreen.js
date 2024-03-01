@@ -27,24 +27,42 @@ import { colors } from "../../constants/colors.js";
 import Checkbox from "expo-checkbox";
 import React from "react";
 import Toast from "react-native-root-toast";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function EditGigScreen({ navigation, route }) {
-    const { gigId, reduxPath, gigData={} } = route.params;
+    const { gigId, reduxPath, gigData = {} } = route.params;
 
-    const data = useSelector(
-        reduxPath || (state => state.clientData.scheduledGigs[gigId])
-    ) || gigData;
+    const data =
+        useSelector(
+            reduxPath || (state => state.clientData.scheduledGigs[gigId])
+        ) || gigData;
 
-    const [gigTitle, setGigTitle] = useState(data.title || '');
-    const [gigDescription, setGigDescription] = useState(data.description || '');
-    const [gigPrice, setGigPrice] = useState(data.price || 0);
-    const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
-    const [flexDate, setFlexDate] = useState(true)
-    const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
-    const [showNumber, setShowNumber] = useState(false)
-    const [showAddress, setShowAddress] = useState(false)
-    const [endDate, setEndDate] = useState(data.endDate ? new Date(data.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
-    const [address, setAddress] = useState(data.address || '')
+    const [gigTitle, setGigTitle] = useState(data.title || "");
+    const [gigDescription, setGigDescription] = useState(
+        data.description || ""
+    );
+    const [gigPrice, setGigPrice] = useState(data.price.toString() || "0");
+    const [flexDate, setFlexDate] = useState(data?.isDateTimeFlexible || false);
+    const [isVirtual, setIsVirtual] = useState(data?.isVirtual || false);
+    const [inPerson, setInPerson] = useState(data?.isInPerson || false);
+    const [isPriceNegotiable, setIsPriceNegotiable] = useState(
+        data.isPriceNegotiable || false
+    );
+    const [showNumber, setShowNumber] = useState(data.isShowMobileNo || false);
+    const [showAddress, setShowAddress] = useState(
+        data.isShowLocation || false
+    );
+    const [date, setDate] = useState(
+        data.dateTime
+            ? new Date(data.dateTime)
+            : new Date(new Date().getTime() + 2 * 60 * 60 * 1000)
+    );
+    const [endDate, setEndDate] = useState(
+        data.endDateTime
+            ? new Date(data.endDateTime)
+            : new Date(new Date().getTime() + 2 * 60 * 60 * 1000)
+    );
+    const [address, setAddress] = useState(data.address || "");
     const [changes, setChanges] = useState(0);
 
     const [open, setOpen] = useState(false);
@@ -100,10 +118,9 @@ export default function EditGigScreen({ navigation, route }) {
 
     return (
         <>
-            <ScrollView
+            <KeyboardAwareScrollView
                 keyboardDismissMode="interactive"
                 keyboardShouldPersistTaps="handled"
-                automaticallyAdjustKeyboardInsets={true}
                 style={{
                     flex: 1,
                     width: windowWidth,
@@ -128,6 +145,7 @@ export default function EditGigScreen({ navigation, route }) {
                         placeholder="Gig Title"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
+                        value={gigTitle}
                         onChangeText={setGigTitle}
                     />
                     <TextInput
@@ -146,6 +164,7 @@ export default function EditGigScreen({ navigation, route }) {
                         placeholder="Gig Description"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
+                        value={gigDescription}
                         onChangeText={setGigDescription}
                     />
                     <View
@@ -204,6 +223,7 @@ export default function EditGigScreen({ navigation, route }) {
                             minimumDate={new Date()}
                             mode="time"
                             value={date}
+                            minuteInterval={5}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
                                 newDate > endDate && setEndDate(newDate);
@@ -235,6 +255,7 @@ export default function EditGigScreen({ navigation, route }) {
                         <DateTimePicker
                             minimumDate={date}
                             mode="time"
+                            minuteInterval={5}
                             value={endDate}
                             onChange={(_, newDate) => setEndDate(newDate)}
                             // Can be simplified a bit, but this works and is a clean
@@ -274,6 +295,7 @@ export default function EditGigScreen({ navigation, route }) {
                             paddingLeft: 15,
                             paddingVertical: 5,
                         }}
+                        value={gigPrice}
                         placeholder="Hourly Price"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         onChangeText={setGigPrice}
@@ -309,6 +331,68 @@ export default function EditGigScreen({ navigation, route }) {
                         />
                     </View>
 
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            alignItems: "center",
+                            marginTop: verticalScale(6),
+                        }}
+                    >
+                        <View
+                            style={{
+                                width: "30%",
+                                flexDirection: "row",
+                                justifyContent: "flex-start",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Virtual{" "}
+                            </Text>
+                            <Checkbox
+                                value={isVirtual}
+                                onValueChange={() => setIsVirtual(!isVirtual)}
+                                color={isVirtual ? "black" : undefined}
+                            />
+                        </View>
+
+                        <View
+                            style={{
+                                width: "30%",
+                                flexDirection: "row",
+                                justifyContent: "flex-start",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                In Person{" "}
+                            </Text>
+                            <Checkbox
+                                value={inPerson}
+                                onValueChange={() => setInPerson(!inPerson)}
+                                color={inPerson ? "black" : undefined}
+                            />
+                        </View>
+                    </View>
+
                     <View style={styles.switches}>
                         <Text
                             style={{
@@ -328,25 +412,29 @@ export default function EditGigScreen({ navigation, route }) {
                         />
                     </View>
 
-                    <View style={styles.switches}>
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontSize: fontSize(12),
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                            }}
-                        >
-                            Show Gig Address{" "}
-                        </Text>
+                    {inPerson && (
+                        <View style={styles.switches}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Show Gig Address{" "}
+                            </Text>
 
-                        <Switch
-                            value={showAddress}
-                            onValueChange={() => setShowAddress(!showAddress)}
-                        />
-                    </View>
+                            <Switch
+                                value={showAddress}
+                                onValueChange={() =>
+                                    setShowAddress(!showAddress)
+                                }
+                            />
+                        </View>
+                    )}
 
                     {showAddress && (
                         <View
@@ -406,14 +494,14 @@ export default function EditGigScreen({ navigation, route }) {
                     <Pressable
                         style={{
                             paddingTop: 15,
-                            width: "80%",
+                            width: "100%",
                             height: 58,
                             backgroundColor: "#F26647",
                             alignSelf: "center",
                             alignItems: "center",
                             borderRadius: 11,
-                            marginTop: "5%",
-                            marginBottom: 25,
+                            marginTop: "10%",
+                            marginBottom: 30,
                         }}
                         onPress={() => {
                             if (
@@ -428,9 +516,14 @@ export default function EditGigScreen({ navigation, route }) {
                                     "One or more required fields are missing"
                                 );
                                 return;
+                            } else if (!isVirtual && !inPerson) {
+                                Alert.alert(
+                                    "Please select at least one option, Virtual or In Person"
+                                );
+                                return;
                             }
-                            Toast.show("Posting gig...", {
-                                duration: Toast.durations.SHORT,
+                            Toast.show("Gig successfully updated", {
+                                duration: Toast.durations.LONG,
                             });
 
                             navigation.goBack();
@@ -438,16 +531,17 @@ export default function EditGigScreen({ navigation, route }) {
                     >
                         <Text
                             style={{
-                                fontSize: 25,
-                                alignItems: "center",
+                                fontSize: 22,
+                                alignSelf: "center",
                                 color: "#FFF",
+                                fontWeight: "bold",
                             }}
                         >
                             Update
                         </Text>
                     </Pressable>
                 </View>
-            </ScrollView>
+            </KeyboardAwareScrollView>
         </>
     );
 }

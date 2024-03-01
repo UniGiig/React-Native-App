@@ -42,8 +42,6 @@ export default function ReviewPostScreen({ navigation, route }) {
         ? { uri: reduxProfilePic }
         : constants.defaultProfilePic;
 
-    console.log(image);
-
     function onPostPress() {
         dispatch(
             apiPostRequest({
@@ -60,6 +58,8 @@ export default function ReviewPostScreen({ navigation, route }) {
                     dateTime: postData.startDate,
                     endDateTime: postData.endDate,
                     isDateTimeFlexible: postData.dateTimeFlexible,
+                    isVirtual: postData.isVirtual,
+                    isInPerson: postData.isInPerson,
                 },
                 token: token,
                 action: foundGig(),
@@ -83,7 +83,7 @@ export default function ReviewPostScreen({ navigation, route }) {
         }, 100);
     }
     return (
-        <ScrollView>
+        <ScrollView style={{flex: 1}}>
             <View style={styles.container}>
                 <Image style={styles.profileImage} source={image} />
                 <Text style={styles.nameText}>{name}</Text>
@@ -148,6 +148,16 @@ export default function ReviewPostScreen({ navigation, route }) {
                         </Text>
                     )}
 
+                 { postData.isVirtual &&   <Text style={styles.addressText}>
+                            <Entypo name="browser" size={15} color="black" />{" "}
+                            Virtual
+                        </Text>}
+
+                        {postData.isInPerson &&   <Text style={styles.addressText}>
+                            <Entypo name="users" size={15} color="black" />{" "}
+                            In Person
+                        </Text>}
+
                     <Pressable style={styles.postButton} onPress={onPostPress}>
                         <Text style={styles.buttonText}>Post</Text>
                     </Pressable>
@@ -159,9 +169,8 @@ export default function ReviewPostScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         padding: verticalScale(10),
-        paddingHorizontal: moderateScale(20),
+        paddingHorizontal: moderateScale(10),
         alignSelf: "center",
     },
     profileImage: {
@@ -230,8 +239,9 @@ const styles = StyleSheet.create({
         marginTop: 15,
     },
     buttonText: {
-        fontSize: 25,
-        alignItems: "center",
+        fontSize: 22,
+        alignSelf: "center",
         color: "white",
+        fontWeight: 'bold'
     },
 });

@@ -137,6 +137,9 @@ export default function Routes() {
                         />
                         <Stack.Screen
                             name="Student Login"
+                            options={{
+                                title: ''
+                            }}
                             component={LoginScreen}
                         />
                         <Stack.Screen

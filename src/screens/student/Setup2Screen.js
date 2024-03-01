@@ -41,7 +41,7 @@ export default function Setup2Screen({ navigation, route }) {
                     letterSpacing: 0.25,
                 }}
             >
-                Why Hire You ?
+                About me
             </Text>
             <Text style={{ paddingTop: 20, color: "gray", fontSize: 15 }}>
                 Tell us about yourself, your skills etc.
