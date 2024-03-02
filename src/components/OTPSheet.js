@@ -17,7 +17,6 @@ import {
 } from "../constants/responsive";
 import messaging from "@react-native-firebase/messaging";
 import { appLoader, login } from "../redux/reducers/authReducer";
-import { getHash, removeListener, startOtpListener } from 'react-native-otp-verify';
 
 export default function OTPSheet({ number, navigation, isModal, setModal }) {
     const [otp, setOtp] = useState("");
@@ -27,20 +26,6 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
     const clientAuthData = useSelector(state => state.otpData);
     const [error, setError] = useState("");
     const otpRef = useRef(null);
-
-    useEffect(() => {
-        getHash()
-            .then(hash => {
-                // use this hash in the message.
-            })
-            .catch(console.log);
-        startOtpListener(message => {
-            // extract the otp using regex e.g. the below regex extracts 4 digit otp from message
-            const otp = /(\d{6})/g.exec(message)[1];
-            setOtp(otp);
-        });
-        return () => removeListener();
-    }, []);
 
     const handleOTPChange = async value => {
         setOtp(value);
