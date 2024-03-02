@@ -6,6 +6,7 @@ import {
     KeyboardAvoidingView,
     ScrollView,
     StyleSheet,
+    Keyboard,
 } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
@@ -102,10 +103,14 @@ export default function PhoneNumberScreen({ navigation }) {
                         placeholder="Enter number here"
                         placeholderTextColor="#858585"
                         autoComplete="tel"
+                        maxLength={10}
                         value={phoneNumber}
-                        onChangeText={text =>
+                        onChangeText={text => {
                             setPhoneNumber(text.replace(/\D/g, ""))
-                        }
+                            if(text?.length === 10) {
+                                Keyboard.dismiss();
+                            }
+                        }}
                         onValidation={value => (isValidNumber.current = value)}
                         pattern="[0-9]{6,16}"
                     />
