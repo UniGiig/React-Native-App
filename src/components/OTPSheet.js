@@ -1,15 +1,19 @@
 // /@ts-check
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { View, Text, Modal, StyleSheet, ScrollView } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import { LinearGradient } from "expo-linear-gradient";
 import { useDispatch, useSelector } from "react-redux";
 import { apiPostRequest } from "../redux/reducers/otpDataReducer";
 import { endpoints } from "../api_services/endpoints";
 import * as Clipboard from "expo-clipboard";
-import OTPTextInput from "react-native-otp-textinput";
 import BottomSheet, { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
-import { TouchableOpacity } from "./TouchableOpacity";
+import OtpInputs from "react-native-otp-inputs";
 import {
     fontSize,
     moderateScale,
@@ -84,10 +88,15 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
     };
 
     const renderBackdrop = useCallback(
-        (props) => <BottomSheetBackdrop {...props}  disappearsOnIndex={-1}
-        appearsOnIndex={0}/>,
+        props => (
+            <BottomSheetBackdrop
+                {...props}
+                disappearsOnIndex={-1}
+                appearsOnIndex={0}
+            />
+        ),
         []
-      );
+    );
 
     return (
         <Modal
@@ -109,24 +118,40 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
                         contentContainerStyle={styles.bottomSheetContainer}
                     >
                         <View style={styles.circleContainer}>
-                            <Svg width={50} height={50} viewBox="0 0 103 103" fill="none">
-                                <Path d="M47.208 68.667a4.292 4.292 0 000 8.583h8.584a4.291 4.291 0 100-8.583h-8.584zM38.625 8.583A12.875 12.875 0 0025.75 21.458v60.084a12.875 12.875 0 0012.875 12.875h25.75A12.875 12.875 0 0077.25 81.542V21.458A12.875 12.875 0 0064.375 8.583h-25.75zm-4.292 12.875a4.292 4.292 0 014.292-4.291h25.75a4.292 4.292 0 014.292 4.291v60.084a4.292 4.292 0 01-4.292 4.291h-25.75a4.292 4.292 0 01-4.292-4.291V21.458z" fill="#EC3229" />
+                            <Svg
+                                width={50}
+                                height={50}
+                                viewBox="0 0 103 103"
+                                fill="none"
+                            >
+                                <Path
+                                    d="M47.208 68.667a4.292 4.292 0 000 8.583h8.584a4.291 4.291 0 100-8.583h-8.584zM38.625 8.583A12.875 12.875 0 0025.75 21.458v60.084a12.875 12.875 0 0012.875 12.875h25.75A12.875 12.875 0 0077.25 81.542V21.458A12.875 12.875 0 0064.375 8.583h-25.75zm-4.292 12.875a4.292 4.292 0 014.292-4.291h25.75a4.292 4.292 0 014.292 4.291v60.084a4.292 4.292 0 01-4.292 4.291h-25.75a4.292 4.292 0 01-4.292-4.291V21.458z"
+                                    fill="#EC3229"
+                                />
                             </Svg>
                         </View>
                         <Text style={styles.textStyle}>
                             Please enter the 6 digit code sent to{"\n"}
                             {"+1 " + number}
                         </Text>
-                        <OTPTextInput
-                            ref={otpRef}
-                            handleTextChange={handleOTPChange}
-                            handleCellTextChange={handleCellTextChange}
-                            inputCount={6}
+                        <OtpInputs
+                            handleChange={handleOTPChange}
+                            numberOfInputs={6}
                             autoFocus={true}
-                            textInputStyle={{
-                                borderRadius: 10,
-                                borderWidth: 4,
-                                marginTop: verticalScale(10),
+                            style={{
+                                flexDirection: "row",
+                                marginTop: verticalScale(14),
+                            }}
+                            inputStyles={{
+                                textAlign: "center",
+                                width: 48,
+                                height: 48,
+                                borderRadius: 8,
+                                fontSize: 22,
+                                borderWidth: 1,
+                                borderStyle: "solid",
+                                borderColor: "rgba(0, 0, 0, 0.28)",
+                                marginHorizontal: 4,
                             }}
                         />
                         {/* <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text> */}
@@ -192,7 +217,7 @@ const styles = StyleSheet.create({
         backgroundColor: "rgba(0, 0, 0, 0.05)",
         justifyContent: "center",
         alignItems: "center",
-        marginBottom: verticalScale(10)
+        marginBottom: verticalScale(10),
     },
     textStyle: {
         color: "rgba(26, 28, 31, 0.58)",
@@ -204,4 +229,3 @@ const styles = StyleSheet.create({
     },
     // Add more styles as needed
 });
-
