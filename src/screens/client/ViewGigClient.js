@@ -167,7 +167,7 @@ export default function ViewGigClient({ route, navigation }) {
                     {new Date(data.dateTime).toLocaleTimeString()}
                 </Text>
             </View>
-            <View
+        { data?.address?.length > 0 &&    <View
                 style={{
                     marginTop: "5%",
                     flexDirection: "row",
@@ -188,20 +188,6 @@ export default function ViewGigClient({ route, navigation }) {
                         fill="#000"
                     />
                 </Svg>
-
-                {/* <TextInput
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: '400',
-                        letterSpacing: 0.13,
-                        marginLeft: "7%",
-                    }}
-                    onChangeText={setAddress}
-                    value={address}
-                /> */}
                 <Text
                     style={{
                         color: "#263238",
@@ -215,25 +201,8 @@ export default function ViewGigClient({ route, navigation }) {
                 >
                     {data.address}
                 </Text>
-            </View>
+            </View>}
 
-            {/* <TextInput
-                style={{
-                    width: moderateScale(319),
-                    height: verticalScale(150),
-                    color: "rgba(0,0,0,0.91)",
-                    fontFamily: "Poppins",
-                    fontSize: 14,
-                    fontStyle: "normal",
-                    fontWeight: '400',
-                    lineHeight: 20,
-                    letterSpacing: -0.084,
-                    marginTop: "3%",
-                }}
-                value={description}
-                onChangeText={setDescription}
-                multiline={true}
-            /> */}
             {data.isVirtual && (
                 <Text style={styles.descText}>
                     <Entypo name="browser" size={20} color="black" />
@@ -252,15 +221,29 @@ export default function ViewGigClient({ route, navigation }) {
             <Text
                 style={{
                     width: moderateScale(319),
-                    height: verticalScale(150),
+                    color: "rgba(0,0,0,0.91)",
+                    fontFamily: "PoppinsBold",
+                    fontSize: 18,
+                    fontStyle: "normal",
+                    fontWeight: "900",
+                    lineHeight: 20,
+                    letterSpacing: -0.084,
+                    marginTop: "8%",
+                }}
+            >
+                Gig Description
+            </Text>
+            <Text
+                style={{
+                    width: moderateScale(319),
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "Poppins",
                     fontSize: 18,
                     fontStyle: "normal",
                     fontWeight: "400",
-                    lineHeight: 20,
+                    lineHeight: 24,
                     letterSpacing: -0.084,
-                    marginTop: "8%",
+                    marginTop: "4%",
                 }}
             >
                 {data.description}
@@ -272,7 +255,9 @@ export default function ViewGigClient({ route, navigation }) {
                     height: 58,
                     borderRadius: 11,
                     backgroundColor: "rgba(237.5, 64.5, 49, 1)",
-                    alignSelf: "center",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginTop: '12%'
                 }}
                 onPress={() => {
                     navigation.navigate("Edit Screen", route.params);
@@ -282,11 +267,12 @@ export default function ViewGigClient({ route, navigation }) {
                     style={{
                         color: "#FFF",
                         textAlign: "center",
-                        fontFamily: "Mazzard",
-                        fontSize: 22,
+                        fontFamily: "PoppinsBold",
+                        fontSize: 20,
                         fontStyle: "normal",
                         fontWeight: "700",
-                        marginTop: "5%",
+                        alignSelf: "center",
+                        fontFamily: "PoppinsBold",
                     }}
                 >
                     Edit

@@ -61,7 +61,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                 <Text
                     style={{
                         fontSize: 17,
-                        fontWeight: "bold",
+                        fontFamily: "PoppinsBold",
                         paddingTop: "8%",
                     }}
                 >
@@ -176,7 +176,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                             fontSize: 25,
                             alignItems: "center",
                             color: "#FFF",
-                            fontWeight: "bold",
+                            fontFamily: "PoppinsBold",
                         }}
                     >
                         Hire

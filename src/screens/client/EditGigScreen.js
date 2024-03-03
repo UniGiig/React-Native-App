@@ -534,7 +534,7 @@ export default function EditGigScreen({ navigation, route }) {
                                 fontSize: 22,
                                 alignSelf: "center",
                                 color: "#FFF",
-                                fontWeight: "bold",
+                                fontFamily: "PoppinsBold",
                             }}
                         >
                             Update

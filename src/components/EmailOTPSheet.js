@@ -180,7 +180,7 @@ export default function EmailOTPSheet({ navigation }) {
                     >
                         <Text
                             style={{
-                                fontWeight: "bold",
+                                fontFamily: "PoppinsBold",
                                 fontSize: 20,
                                 color: "#fff",
                             }}

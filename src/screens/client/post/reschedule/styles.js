@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
         borderTopWidth: 0,
     },
     calenderTextStyle: {
-        fontFamily: "Cochin",
+        fontFamily: "Poppins",
         color: "#000000",
     },
     container: {
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     textStyle: {
         fontSize: fontSize(16),
         color: colors.BLACK,
-        fontWeight: "500",
+        fontFamily: "PoppinsBold",
     },
     backButtonContainer2: {
         height: verticalScale(34),
@@ -71,9 +71,10 @@ const styles = StyleSheet.create({
     input: {
         marginTop: verticalScale(10),
         borderWidth: 1,
-        borderColor: "D3D3D3",
+        borderColor: "#D3D3D3",
         borderRadius: 5,
         padding: 10,
+        fontFamily: 'Poppins',
         fontSize: fontSize(15),
         marginHorizontal: verticalScale(20),
         width: undefined,
@@ -86,7 +87,8 @@ const styles = StyleSheet.create({
         paddingTop: verticalScale(10),
     },
     topText: {
-        color: "blck",
+        color: "black",
+        fontFamily: "Poppins",
         fontSize: fontSize(15),
         marginBottom: moderateScale(10),
         textAlign: "center",
@@ -106,9 +108,9 @@ const styles = StyleSheet.create({
         width: moderateScale(20),
     },
     reasonText: {
-        fontWeight: "bold",
         color: "black",
         fontSize: fontSize(15),
+        fontFamily: "PoppinsBold",
         width: moderateScale(200),
         marginLeft: moderateScale(10),
     },
@@ -130,7 +132,7 @@ const styles = StyleSheet.create({
         alignSelf: "stretch",
         justifyContent: "space-between",
         alignItems: "center",
-        paddingHorizontal: moderateScale(10),
+        paddingHorizontal: moderateScale(14),
         marginHorizontal: moderateScale(20),
         borderRadius: moderateScale(10),
         borderWidth: 1,
@@ -138,18 +140,17 @@ const styles = StyleSheet.create({
     },
     rescheduleButtonText: {
         lineHeight: verticalScale(25),
-        fontWeight: "bold",
         color: "white",
         fontSize: fontSize(15),
         width: moderateScale(200),
         textAlign: "center",
+        fontFamily: "PoppinsBold",
     },
     startDateButtonText: {
         lineHeight: verticalScale(25),
-        fontWeight: "bold",
-        color: "#00000073",
+        color: "#000000",
         fontSize: fontSize(15),
-
+        fontFamily: "PoppinsBold",
         textAlign: "center",
     },
 });
