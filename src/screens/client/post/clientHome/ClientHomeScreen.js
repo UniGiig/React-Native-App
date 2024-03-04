@@ -26,8 +26,12 @@ import {
 // import messaging from "@react-native-firebase/messaging";
 import { Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
+import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
 
 export default function ClientHomeScreen({ navigation }) {
+    const notificationUnreadCount = useSelector(
+        state => state.notificationSlice.notificationUnreadCount
+    );
     const [refreshing, setRefreshing] = useState(false);
     const [page, setPage] = useState(0);
     const dispatch = useDispatch();
@@ -78,6 +82,14 @@ export default function ClientHomeScreen({ navigation }) {
     //     // Return the function to unsubscribe from the event so it gets removed on unmount
     //     return unsubscribe;
     // }, [navigation]);
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            // Screen was focused
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, [navigation]);
 
     useEffect(() => {
         dispatch(updateRequestGigsIfNecessary);
@@ -197,6 +209,30 @@ export default function ClientHomeScreen({ navigation }) {
                         <Pressable
                             onPress={() => navigation.navigate("Notification")}
                         >
+                            {notificationUnreadCount > 0 &&
+                            <View
+                                style={{
+                                    backgroundColor: "red",
+                                    height: 16,
+                                    width: 16,
+                                    borderRadius: 100,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    position: "absolute",
+                                    right: 0,
+                                    zIndex: 10,
+                                }}
+                            >
+                                <Text
+                                    style={{
+                                        color: "#fff",
+                                        fontSize: 8,
+                                        fontFamily: "PoppinsBold",
+                                    }}
+                                >
+                                    {notificationUnreadCount}
+                                </Text>
+                            </View>}
                             <Ionicons
                                 name="md-notifications"
                                 size={26}

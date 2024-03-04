@@ -13,6 +13,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
 import { fontSize } from "../../../constants/responsive";
 import { updatePastGigs, updateRequestGigs, updateScheduledGigs } from "../../../redux/reducers/clientDataReducer";
+import { makeGetNotificationAPIRequest } from "../../../redux/action/notificationAction";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
@@ -22,7 +23,9 @@ export default function HomeScreen({ navigation }) {
     const data = categories
     const dispatch = useDispatch();
     const hasGig = useSelector(state => state.auth.hasGigs);
-
+    const notificationUnreadCount = useSelector(
+        state => state.notificationSlice.notificationUnreadCount
+    );
     const [address, setAddress] = useState("");
 
     useEffect(() => {
@@ -38,6 +41,14 @@ export default function HomeScreen({ navigation }) {
         })()
         checkForGigs()
     }, [])
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            // Screen was focused
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, [navigation]);
 
     useEffect(() => {
         (async () => {
@@ -173,6 +184,30 @@ export default function HomeScreen({ navigation }) {
                             resizeMode="contain"
                             source={require("../../../../assets/_ic_bell.png")}
                         /> */}
+                        {notificationUnreadCount > 0 &&
+                            <View
+                                style={{
+                                    backgroundColor: "red",
+                                    height: 16,
+                                    width: 16,
+                                    borderRadius: 100,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    position: "absolute",
+                                    right: 0,
+                                    zIndex: 10,
+                                }}
+                            >
+                                <Text
+                                    style={{
+                                        color: "#fff",
+                                        fontSize: 8,
+                                        fontFamily: "PoppinsBold",
+                                    }}
+                                >
+                                    {notificationUnreadCount}
+                                </Text>
+                            </View>}
                         <Ionicons
                             name="md-notifications"
                             size={26}
