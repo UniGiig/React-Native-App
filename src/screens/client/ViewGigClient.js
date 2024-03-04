@@ -19,7 +19,6 @@ export default function ViewGigClient({ route, navigation }) {
     //     address: "123, ABC Street, XYZ City, State, Country",
     //     description: "Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris."
     // }
-    console.log(route.params);
 
     const data =
         useSelector(
@@ -73,28 +72,27 @@ export default function ViewGigClient({ route, navigation }) {
                 />
                 <Text style={styles.price}>/hr</Text>
             </View> */}
-            <Text style={styles.price}>${data.price}/hr</Text>
-
-            <Text
-                style={{
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 18,
-                    fontStyle: "normal",
-                    fontWeight: "500",
-                    lineHeight: 34,
-                    letterSpacing: 0.13,
-                    marginLeft: "18%",
-                    marginTop: "-8.25%",
-                }}
-            >
-                |{"    "}
-                {subtractDateAndFormat(
-                    new Date(data.endDateTime),
-                    new Date(data.dateTime)
-                )}
-            </Text>
-
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <Text style={styles.price}>${data.price}/hr</Text>
+                <Text
+                    style={{
+                        color: "#000",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: "500",
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        marginLeft: "5%",
+                    }}
+                >
+                    |{"    "}
+                    {subtractDateAndFormat(
+                        new Date(data.endDateTime),
+                        new Date(data.dateTime)
+                    )}
+                </Text>
+            </View>
             {/* <Text>{new Date(data.dateTime).toLocaleString()}</Text>
             <Text>{new Date(data.endDateTime).toLocaleString()}</Text> */}
 
