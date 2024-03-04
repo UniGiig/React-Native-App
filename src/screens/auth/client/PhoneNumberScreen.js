@@ -103,11 +103,10 @@ export default function PhoneNumberScreen({ navigation }) {
                         placeholder="Enter number here"
                         placeholderTextColor="#858585"
                         autoComplete="tel"
-                        maxLength={10}
                         value={phoneNumber}
                         onChangeText={text => {
                             setPhoneNumber(text.replace(/\D/g, ""))
-                            if(text?.length === 10) {
+                            if(text?.length >= 10) {
                                 Keyboard.dismiss();
                             }
                         }}
