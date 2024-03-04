@@ -384,39 +384,7 @@ function Job({ item, navigation }) {
             >
                 {item.title}
             </Text>
-            {/* <View>
-                <Svg
-                    width={60}
-                    height={60}
-                    viewBox="0 0 60 60"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "78%", marginTop: "-10%" }}
-                >
-                    <G filter="url(#filter0_d_379_1682)">
-                        <Circle cx={28} cy={28} r={16} fill="#fff" />
-                        <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
-                    </G>
-                </Svg>
-                <Svg
-                    width={16}
-                    height={17}
-                    viewBox="0 0 16 17"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "84%", marginTop: "-12%" }}
-                >
-                    <G
-                        stroke="#000"
-                        strokeWidth={1.5}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <Path d="M8 3.453c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 9.297c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 15.14c.414 0 .75-.356.75-.796 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797z" />
-                    </G>
-                </Svg>
-            </View> */}
-            <View style={styles.iconLabelGroup}>
+          {item?.address?.length > 0 &&  <View style={styles.iconLabelGroup}>
                 <Svg
                     width={19}
                     height={19}
@@ -446,7 +414,7 @@ function Job({ item, navigation }) {
                 >
                     {item.address}
                 </Text>
-            </View>
+            </View>}
             <View style={styles.iconLabelGroup}>
                 <Svg
                     width={17}

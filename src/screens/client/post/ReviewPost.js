@@ -181,14 +181,14 @@ const styles = StyleSheet.create({
         height: moderateScale(138),
     },
     nameText: {
-        fontWeight: "bold",
+        fontFamily: "PoppinsBold",
         alignSelf: "center",
         marginTop: verticalScale(10),
         fontSize: fontSize(14),
     },
     titleText: {
         fontSize: fontSize(15),
-        fontWeight: "bold",
+        fontFamily: "PoppinsBold",
         marginTop: verticalScale(20),
     },
     descriptionText: {

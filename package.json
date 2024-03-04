@@ -67,7 +67,6 @@
     "react-native-loading-spinner-overlay": "^3.0.1",
     "react-native-modal-datetime-picker": "^17.1.0",
     "react-native-otp-inputs": "^7.4.0",
-    "react-native-otp-textinput": "^1.1.5",
     "react-native-pager-view": "6.2.0",
     "react-native-reanimated": "~3.3.0",
     "react-native-root-toast": "^3.5.1",

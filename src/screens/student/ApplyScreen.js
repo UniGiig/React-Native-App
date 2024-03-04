@@ -1,17 +1,22 @@
 import { useState, useEffect } from "react";
-import { Text, View, Pressable, Image, ScrollView, Alert } from "react-native";
+import { Text, View, Pressable, Image, ScrollView, Alert, TextInput } from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
-import { fontSize, moderateScale, verticalScale } from "../../constants/responsive";
+import {
+    fontSize,
+    moderateScale,
+    verticalScale,
+} from "../../constants/responsive";
 import { AntDesign, Entypo } from "@expo/vector-icons";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const item = useSelector(state => state.studentData.items[data]) || {};
     const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
+    const [whyHireYou, setWhyHireYou] = useState("");
     // const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
     const image = profileInfo?.profilePicture
         ? { uri: profileInfo.profilePicture }
@@ -20,24 +25,15 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
     return (
         <ScrollView>
             <View style={{ marginHorizontal: 20 }}>
-                <View style={{ justifyContent: "center" }}>
+                <View style={{ justifyContent: "center", marginTop: 8 }}>
                     <Image
                         style={{
                             alignSelf: "center",
-                            width: 93,
-                            height: 93,
-                            marginTop: 100,
+                            width: '100%',
+                            height: 140,
+                            resizeMode: 'contain'
                         }}
-                        source={require("../../../assets/teenyicons_tick-circle-solid.png")}
-                    />
-                    <Image
-                        style={{
-                            position: "relative",
-                            alignSelf: "center",
-                            bottom: 150,
-                            right: -10,
-                        }}
-                        source={require("../../../assets/groupdots.png")}
+                        source={require("../../../assets/review.png")}
                     />
                 </View>
 
@@ -48,7 +44,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         fontSize: 21,
                         fontWeight: "600",
                         lineHeight: 31,
-                        marginTop: -80,
+                        marginTop: 20,
                         marginBottom: 20,
                     }}
                 >
@@ -57,7 +53,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                 <View
                     style={{
                         marginHorizontal: 25,
-                        paddingTop: "4%",
+                        paddingVertical: "4%",
                         width: "85%",
                         borderRadius: 10,
                         justifyContent: "center",
@@ -86,10 +82,10 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         </Text>
                         <Image
                             style={{
-                                width: 58,
-                                height: 58,
+                                width: 40,
+                                height: 40,
                                 padding: 10,
-                                marginRight: "3%",
+                                marginRight: "6%",
                             }}
                             source={image}
                         />
@@ -98,7 +94,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         style={{
                             flexDirection: "row",
                             marginHorizontal: 10,
-                            marginTop: 20,
+                            marginTop: 4,
                             justifyContent: "space-between",
                         }}
                     >
@@ -118,7 +114,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 new Date(item.dateTime)
                             )}
                         </Text>
-                        <View style={{alignItems: 'center' }}>
+                        <View style={{ alignItems: "center" }}>
                             <Text style={{ fontSize: 16, fontWeight: "700" }}>
                                 {profileInfo.firstName}
                             </Text>
@@ -128,10 +124,11 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         </View>
                     </View>
 
-                    <View style={{
-                        paddingLeft: moderateScale(10),
-                        marginTop: verticalScale(10)
-                    }}>
+                    <View
+                        style={{
+                            paddingLeft: moderateScale(10),
+                        }}
+                    >
                         <Text style={styles.calendarIcon}>
                             <AntDesign
                                 name="calendar"
@@ -159,10 +156,60 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 { hour: "numeric", minute: "2-digit" }
                             )}
                         </Text>
-                        <Text style={styles.addressText}>
+                       {item?.address?.length > 0 ? <Text style={styles.addressText}>
                             <Entypo name="map" size={15} color="black" />{" "}
                             {item?.address}
+                        </Text> : undefined}
+                        {item.isVirtual && (
+                            <Text style={styles.addressText}>
+                                <Entypo
+                                    name="browser"
+                                    size={15}
+                                    color="black"
+                                />
+                                {"  "}
+                                Virtual
+                            </Text>
+                        )}
+
+                        {item.isInPerson && (
+                            <Text style={styles.addressText}>
+                                <Entypo name="users" size={15} color="black" />
+                                {"  "}
+                                In Person
+                            </Text>
+                        )}
+
+                        <Text
+                            style={{
+                                fontSize: 13,
+                                fontWeight: "600",
+                                lineHeight: 24,
+                                paddingTop: 6,
+                                width: "50%",
+                            }}
+                        >
+                           Why Hire You?
                         </Text>
+                        <TextInput
+                        style={{
+                            fontSize: fontSize(10),
+                            width: "100%",
+                            height: verticalScale(76),
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "rgba(0, 0, 0, 0.22)",
+                            marginTop: 10,
+                            paddingLeft: 15,
+                            paddingTop: 15,
+                        }}
+                        placeholder="Tell us why we should hire you"
+                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                        multiline={true}
+                        value={whyHireYou}
+                        onChangeText={setWhyHireYou}
+                    />
                     </View>
                 </View>
                 <Pressable
@@ -173,7 +220,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         alignSelf: "center",
                         alignItems: "center",
                         borderRadius: 11,
-                        marginTop: "9%",
+                        marginTop: "6%",
                         marginBottom: 25,
                         paddingBottom: "4%",
                     }}
@@ -185,11 +232,14 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             },
                             token: token,
                             success: () => {
-                                Alert.alert("Applied to Gig", "You have succesfully aplied to your gig!")
+                                Alert.alert(
+                                    "Applied to Gig",
+                                    "You have succesfully aplied to your gig!"
+                                );
                                 navigation.navigate("Home");
                             },
                             failure: e => {
-                                Alert.alert("",e)
+                                Alert.alert("", e);
                                 navigation.navigate("Home");
                             },
                         })
@@ -197,7 +247,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                 >
                     <Text
                         style={{
-                            fontSize: 23,
+                            fontSize: 18,
                             color: "#FFF",
                             fontWeight: "700",
                         }}

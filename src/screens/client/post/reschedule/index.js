@@ -1,4 +1,3 @@
-// /@ts-check
 import React, { useCallback, useRef, useState } from "react";
 import {
     View,
@@ -29,7 +28,7 @@ import {
 const weekdays = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
 const months = [
     "January",
-    "Febraury",
+    "February",
     "March",
     "April",
     "May",
@@ -44,7 +43,6 @@ const months = [
 
 const Reschedule = ({route, navigation}) => {
     const { item } = route.params;
-    console.log(JSON.stringify(item));
     const showPickerStart = useSelector(
         state => state.rescheduleReducer.showPickerStart
     );
@@ -78,7 +76,7 @@ const Reschedule = ({route, navigation}) => {
         } else if (
             moment(currentTime, "hh:mm A").isSame(moment(startTime, "hh:mm A"))
         ) {
-            Toast.show("End Time and Start Time could  be same", {
+            Toast.show("End Time and Start Time could not be same", {
                 duration: Toast.durations.LONG,
             });
         } else {
@@ -206,6 +204,7 @@ const Reschedule = ({route, navigation}) => {
                 value={
                     startTime == "Start Time" ? new Date() : new Date(startTime)
                 }
+                minuteInterval={15}
                 onConfirm={handleConfirm}
                 onCancel={hideDatePicker}
             />
@@ -218,6 +217,7 @@ const Reschedule = ({route, navigation}) => {
                 isVisible={showPickerEnd}
                 minimumDate={new Date()}
                 mode="time"
+                minuteInterval={15}
                 value={endTime == "End Time" ? new Date() : new Date(endTime)}
                 onConfirm={onEndTimeChange}
                 onCancel={hideEndDatePicker}

@@ -1,28 +1,40 @@
 import { useEffect } from "react";
 import { Text, View, ScrollView, Pressable } from "react-native";
-import Svg, { Path, G, Circle, Defs, LinearGradient, Stop, ClipPath } from "react-native-svg"
+import Svg, {
+    Path,
+    G,
+    Circle,
+    Defs,
+    LinearGradient,
+    Stop,
+    ClipPath,
+} from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
-import { apply, chat, createChatThreadIfNessacaryThunk, validateUserSetup } from "../../utils/handleSetup";
+import {
+    apply,
+    chat,
+    createChatThreadIfNessacaryThunk,
+    validateUserSetup,
+} from "../../utils/handleSetup";
 import { updateGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
 import { fontSize, moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
+import { Entypo } from "@expo/vector-icons";
 
 export default function ViewGigStudent({ route, navigation }) {
-    const data = JSON.parse(route.params)
+    const data = JSON.parse(route.params);
 
-    const dispatch = useDispatch()
-    const authData = useSelector(state => state.auth)
-    const [, setChatFunction] = useGlobalState()
+    const dispatch = useDispatch();
+    const authData = useSelector(state => state.auth);
+    const [, setChatFunction] = useGlobalState();
 
     useEffect(() => {
         dispatch(updateGigsIfNecessary);
     }, []);
 
     return (
-        <ScrollView
-            contentContainerStyle={{ flex: 1,  marginHorizontal: "8%" }}
-        >
+        <ScrollView contentContainerStyle={{ flex: 1, marginHorizontal: "8%" }}>
             <Text
                 style={{
                     width: moderateScale(289),
@@ -47,7 +59,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     fontWeight: 500,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                     marginTop: "5%",
+                    marginTop: "5%",
                 }}
             >
                 Expires in 4 hours
@@ -188,7 +200,55 @@ export default function ViewGigStudent({ route, navigation }) {
             >
                 {data.address}
             </Text>
+            {data.isVirtual && (
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        letterSpacing: 0.13,
+                        marginTop: "5%",
+                    }}
+                >
+                    <Entypo name="browser" size={20} color="black" />
+                    {"     "}
+                    Virtual
+                </Text>
+            )}
 
+            {data.isInPerson && (
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        letterSpacing: 0.13,
+                        marginTop: "5%",
+                    }}
+                >
+                    <Entypo name="users" size={20} color="black" />
+                    {"     "}
+                    In Person
+                </Text>
+            )}
+           
+            <Text
+                style={{
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: 18,
+                    fontWeight: '900',
+                    lineHeight: 34,
+                    letterSpacing: 0.13,
+                    marginTop: "5%",
+                }}
+            >
+                Gig Description
+            </Text>
             <Text
                 style={{
                     width: 319,
@@ -199,7 +259,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     fontWeight: 400,
                     lineHeight: 24,
                     letterSpacing: -0.084,
-                     marginTop: "5%",
+                    marginTop: "2%",
                 }}
             >
                 {data.description}
@@ -355,15 +415,14 @@ export default function ViewGigStudent({ route, navigation }) {
             </View>
         </ScrollView>
     );
-
 }
 
 const styles = {
     bottom_item_group: {
         flexDirection: "row",
         alignItems: "center",
-        alignSelf: 'flex-start',
+        alignSelf: "flex-start",
         justifyContent: "space-between",
-        marginTop: '4%'
+        marginTop: "4%",
     },
-}
+};

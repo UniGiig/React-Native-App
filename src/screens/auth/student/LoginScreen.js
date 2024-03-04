@@ -254,7 +254,7 @@ export default function LoginScreen({ routes, navigation }) {
                 <View flexDirection="row" style={{ marginTop: "2%" }}>
                     <Text>Not already a member? </Text>
                     <Text
-                        style={{ color: "#EC3229", fontWeight: "bold" }}
+                        style={{ color: "#EC3229", fontFamily: "PoppinsBold", }}
                         onPress={() => {
                             navigation.navigate("Student Register");
                         }}

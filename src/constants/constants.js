@@ -23,7 +23,7 @@ export default {
     aws_s3_options,
     // @ts-expect-error
     defaultProfilePic: require('../../assets/bxs_user.png'),
-    studentEmailRegex: "[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu|abhilashachugh@gmail.com|abhilasha_chugh@yahoo.com|reena1892@gmail.com|go4harshil@gmail.com|caprianurag@yahoo.com",
+    studentEmailRegex: "[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,100}\.edu|abhilashachugh@gmail.com|abhilasha_chugh@yahoo.com|reena1892@gmail.com|go4harshil@gmail.com|caprianurag@yahoo.com|harshilame@gmail.com",
     // One of 'dev', 'private', or 'public'
     channelName: process.env.EXPO_PUBLIC_CHANNEL_NAME
 };
