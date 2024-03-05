@@ -85,10 +85,9 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.25,
         shadowRadius: 3.84,
         elevation: 5,
-        width: wp(80),
+        width: wp(85),
         alignSelf: "stretch",
         borderRadius: 10,
-        marginHorizontal: moderateScale(10),
         backgroundColor: "#FFF",
         flexDirection: "row",
         marginVertical: verticalScale(10),
@@ -125,7 +124,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: "700",
         marginBottom: verticalScale(10),
-        marginRight: moderateScale(56.624)
+        marginRight: moderateScale(10)
     },
     descriptionText: {
         color: "#000",

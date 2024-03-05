@@ -10,7 +10,7 @@ import {
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
-import { subtractDateAndFormat } from "../../utils/date";
+import { subtractDateAndFormat, subtractDateAndFormatNoNegative } from "../../utils/date";
 import {
     chat,
     createChatThreadIfNessacaryThunk,
@@ -800,14 +800,13 @@ function GigsRequest({ data: item, navigation }) {
                         paddingLeft: "5%",
                     }}
                 >
-                    {moment(item.endDateTime).diff(moment(item.dateTime)) == 0
-                        ? "Expired"
-                        : "Expires in " +
-                          moment(
-                              moment(item.endDateTime).diff(
-                                  moment(item.dateTime)
-                              )
-                          ).fromNow(true)}
+                    {subtractDateAndFormat(new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15), new Date()) > 0
+                        ? "Expires in " +
+                        subtractDateAndFormatNoNegative(
+                            new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15),
+                            new Date()
+                          )
+                        : "Expired"}
                 </Text>
             </View>
             <Text

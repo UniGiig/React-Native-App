@@ -358,41 +358,13 @@ export default function ChatScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontFamily: "PoppinsRegular",
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: "500",
                             }}
                         >
                             {gigTitle}
                         </Text>
                     </Pressable>
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            justifyContent: "flex-start",
-                            alignItems: "center",
-                            marginTop: 3,
-                        }}
-                    >
-                        <View
-                            style={{
-                                width: 7.302,
-                                height: 7.302,
-                                borderRadius: 7.302,
-                                backgroundColor: "#7d7d7d",
-                            }}
-                        ></View>
-                        <Text
-                            style={{
-                                color: "#6E5541",
-                                fontFamily: "Sk-Modernist",
-                                fontSize: 12,
-                                fontWeight: "400",
-                                marginLeft: 5,
-                            }}
-                        >
-                            Offline
-                        </Text>
-                    </View>
                 </View>
                 <View
                     style={{

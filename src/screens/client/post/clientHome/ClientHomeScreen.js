@@ -178,7 +178,7 @@ export default function ClientHomeScreen({ navigation }) {
                                 marginBottom: "1.5%",
                             }}
                         >
-                            Good Morning
+                            Hello
                         </Text>
                         <Text
                             style={{
