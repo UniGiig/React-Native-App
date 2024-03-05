@@ -109,9 +109,8 @@ const styles = StyleSheet.create({
     },
     reasonText: {
         color: "black",
-        fontSize: fontSize(15),
-        fontFamily: "PoppinsBold",
-        width: moderateScale(200),
+        fontSize: fontSize(14),
+        width: moderateScale(400),
         marginLeft: moderateScale(10),
     },
     rescheduleButton: {
@@ -148,9 +147,9 @@ const styles = StyleSheet.create({
     },
     startDateButtonText: {
         lineHeight: verticalScale(25),
-        color: "#000000",
-        fontSize: fontSize(15),
-        fontFamily: "PoppinsBold",
+        fontWeight: "bold",
+        color: "#00000073",
+        fontSize: fontSize(14),
         textAlign: "center",
     },
 });

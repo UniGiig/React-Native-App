@@ -39,6 +39,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
+import { colors } from "../../constants/colors";
 
 const data = [
     {
@@ -358,11 +359,14 @@ const styles = StyleSheet.create({
         alignItems: "center",
         borderRadius: 11,
         borderWidth: 1,
-        borderColor: "black",
+        borderColor: "red",
         marginBottom: verticalScale(30),
+        backgroundColor: colors.LINEAR_GRADIENT1,
     },
     logoutButtonText: {
         fontSize: fontSize(15),
         alignItems: "center",
+        color: "white",
+        fontWeight: "bold"
     },
 });
