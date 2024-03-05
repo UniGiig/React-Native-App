@@ -82,7 +82,7 @@ export default function CancelScreen({
                         <Text
                             style={{
                                 fontSize: fontSize(17),
-                                fontWeight: "bold",
+                                fontFamily: "PoppinsBold",
                                 alignItems: "center",
                                 color: "#FFF",
                             }}
@@ -108,7 +108,7 @@ export default function CancelScreen({
                         <Text
                             style={{
                                 fontSize: fontSize(17),
-                                fontWeight: "bold",
+                                fontFamily: "PoppinsBold",
                                 alignItems: "center",
                                 color: "rgba(38, 50, 56, 0.58)",
                             }}

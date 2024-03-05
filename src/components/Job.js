@@ -299,7 +299,7 @@ export default function Job({ data, userData, navigation }) {
                 </Text>
             </View>
 
-            <View
+        {data?.address?.length > 0 && <View
                 style={[
                     styles.iconLabelContainer,
                     {
@@ -336,7 +336,7 @@ export default function Job({ data, userData, navigation }) {
                 >
                     {data.address}
                 </Text>
-            </View>
+            </View>}
 
             <Text
                 style={{

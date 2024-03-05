@@ -100,7 +100,7 @@ export default function HomeScreen({ navigation }) {
             }}
         >
             <LinearGradient {...colors.LINEAR_GRADIENT} style={SharedStyles.linearGradientButton}>
-                <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF", fontWeight: "bold" }} >Next</Text>
+                <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF", fontFamily: "PoppinsBold", }} >Next</Text>
             </LinearGradient>
         </Pressable>
     )
@@ -181,7 +181,7 @@ export default function HomeScreen({ navigation }) {
                     </TouchableOpacity>
                 </View>
             </View>
-            <Text style={{ fontSize: fontSize(18), fontWeight: "bold" }}>
+            <Text style={{ fontSize: fontSize(18), fontFamily: "PoppinsBold", }}>
                 Let's Get Your Tasks Done!
             </Text>
 

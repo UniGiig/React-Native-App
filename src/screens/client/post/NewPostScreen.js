@@ -104,7 +104,8 @@ export default function PostScreen({ navigation, route }) {
                     {/* <Text style={{ color: "#263238", fontSize: 18, fontStyle: "normal", fontWeight: 600, lineHeight: 34, letterSpacing: 0.18 }}>Post a Gig</Text> */}
                     <TextInput
                         style={{
-                            fontSize: fontSize(10),
+                            fontSize: fontSize(11),
+                            fontFamily: 'Poppins',
                             width: "100%",
                             height: verticalScale(40),
                             borderRadius: 8,
@@ -122,7 +123,8 @@ export default function PostScreen({ navigation, route }) {
                     />
                     <TextInput
                         style={{
-                            fontSize: fontSize(10),
+                            fontSize: fontSize(11),
+                            fontFamily: 'Poppins',
                             width: "100%",
                             height: verticalScale(76),
                             borderRadius: 8,
@@ -149,11 +151,12 @@ export default function PostScreen({ navigation, route }) {
                         <Text
                             style={{
                                 color: "#000000",
-                                fontSize: 13,
                                 fontStyle: "normal",
                                 fontWeight: '500',
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
+                                fontSize: fontSize(12),
+                                fontFamily: 'MazzardH-Black',
                             }}
                         >
                             Flexible with Date and Time{" "}
@@ -169,13 +172,16 @@ export default function PostScreen({ navigation, route }) {
                             flexDirection: "row",
                             justifyContent: "space-between",
                             marginTop: verticalScale(10),
+                            width: '100%'
                         }}
                     >
                         <Text
                             style={{
                                 fontSize: fontSize(12),
+                                fontFamily:'Poppins',
                                 fontWeight: "300",
                                 alignSelf: "center",
+                                width: '24%'
                             }}
                         >
                             Start Time
@@ -185,6 +191,7 @@ export default function PostScreen({ navigation, route }) {
                             minimumDate={new Date()}
                             mode="date"
                             value={date}
+                            style={{width: '38%'}}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
                                 newDate && newDate > endDate && setEndDate(newDate);
@@ -194,6 +201,7 @@ export default function PostScreen({ navigation, route }) {
                             minimumDate={new Date()}
                             mode="time"
                             value={date}
+                            style={{width: '28%'}}
                             // Can be simplified a bit, but this works and is a clean
                             // onChange={(event, time) =>
                             //     setDate(
@@ -220,13 +228,16 @@ export default function PostScreen({ navigation, route }) {
                             flexDirection: "row",
                             justifyContent: "space-between",
                             marginTop: verticalScale(10),
+                            width: '100%'
                         }}
                     >
                         <Text
                             style={{
                                 fontSize: fontSize(12),
+                                fontFamily:'Poppins',
                                 fontWeight: "300",
                                 alignSelf: "center",
+                                width: '24%'
                             }}
                         >
                             End Time
@@ -235,6 +246,7 @@ export default function PostScreen({ navigation, route }) {
                             minimumDate={date}
                             mode="date"
                             value={endDate}
+                            style={{width: '38%'}}
                             onChange={(_, newDate) => setEndDate(newDate)}
                         />
                         <DateTimePicker
@@ -242,6 +254,7 @@ export default function PostScreen({ navigation, route }) {
                             mode="time"
                             minuteInterval={5}
                             value={endDate}
+                            style={{width: '28%'}}
                             onChange={(_, newDate) => setEndDate(newDate)}
                         // Can be simplified a bit, but this works and is a clean
                         // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
@@ -267,11 +280,15 @@ export default function PostScreen({ navigation, route }) {
                             marginTop: 15,
                             alignSelf: "center",
                         }}
+                        textStyle={{
+                            fontSize: fontSize(11),
+                            fontFamily: 'Poppins',
+                        }}
                         containerStyle={{ width: "100%" }}
                     />
                     <TextInput
                         style={{
-                            width: 332,
+                            width: '100%',
                             height: 53,
                             borderRadius: 8,
                             borderWidth: 1,
@@ -280,6 +297,8 @@ export default function PostScreen({ navigation, route }) {
                             marginTop: 15,
                             paddingLeft: 15,
                             paddingVertical: 5,
+                            fontSize: fontSize(11),
+                            fontFamily: 'Poppins',
                         }}
                         placeholder="Hourly rate in $"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
@@ -299,6 +318,7 @@ export default function PostScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontSize: fontSize(12),
+                                fontFamily: 'MazzardH-Black',
                                 fontStyle: "normal",
                                 fontWeight: '500',
                                 lineHeight: 34,
@@ -329,6 +349,7 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
+                                    fontFamily: 'MazzardH-Black',
                                     fontStyle: "normal",
                                     fontWeight: '500',
                                     lineHeight: 34,
@@ -358,6 +379,7 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
+                                    fontFamily: 'MazzardH-Black',
                                     fontStyle: "normal",
                                     fontWeight: '500',
                                     lineHeight: 34,
@@ -462,12 +484,12 @@ export default function PostScreen({ navigation, route }) {
                     )}
                     <Pressable
                         style={{
-                            paddingTop: 15,
                             width: "100%",
                             height: 58,
                             backgroundColor: "#F26647",
                             alignSelf: "center",
                             alignItems: "center",
+                            justifyContent: 'center',
                             borderRadius: 11,
                             marginTop: "10%",
                         }}
@@ -518,8 +540,8 @@ export default function PostScreen({ navigation, route }) {
                     >
                         <Text
                             style={{
-                                fontSize: 22,
-                                alignSelf: "center",
+                                fontSize: fontSize(20),
+                                fontFamily: 'MazzardH-Black',
                                 color: "#FFF",
                                 fontWeight: 'bold'
                             }}

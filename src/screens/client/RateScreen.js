@@ -185,7 +185,7 @@ export default function RateScreen({
                                 fontSize: fontSize(15),
                                 alignItems: "center",
                                 color: "#FFF",
-                                fontWeight: "bold",
+                                fontFamily: "PoppinsBold",
                             }}
                         >
                             Submit
@@ -222,7 +222,7 @@ export default function RateScreen({
                         <Text
                             style={{
                                 marginTop: "3%",
-                                fontWeight: "bold",
+                                fontFamily: "PoppinsBold",
                                 fontSize: fontSize(15),
                             }}
                         >
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
     },
     textStyle: {
         color: "white",
-        fontWeight: "bold",
+        fontFamily: "PoppinsBold",
         textAlign: "center",
     },
     modalText: {
@@ -298,6 +298,6 @@ const styles = StyleSheet.create({
     },
     modalTitleText: {
         fontSize: 20,
-        fontWeight: "bold",
+        fontFamily: "PoppinsBold",
     },
 });

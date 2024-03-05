@@ -1,5 +1,4 @@
 import { Dimensions, Text, View, Keyboard } from "react-native";
-import OTPInputView from '@twotalltotems/react-native-otp-input'
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { SharedStyles } from "../screens/SharedStyles";
@@ -7,33 +6,32 @@ import { useSelector } from "react-redux";
 import { endpoints } from "../api_services/endpoints";
 import { boringApiPostRequest } from "../api_services/apis";
 import React from "react";
-import TouchableOpacity from '../components/TouchableOpacity'
+import TouchableOpacity from "../components/TouchableOpacity";
 import { Circle, Path, Svg } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
 import OtpInputs from "react-native-otp-inputs";
+import { BlurView } from "expo-blur";
 
 export default function EmailOTPSheet({ navigation }) {
-    const token = useSelector(state => state.auth.token)
-    const studentAuthData = useSelector(state => state.otpData)
-    const sheetRef = useRef(null)
+    const token = useSelector(state => state.auth.token);
+    const studentAuthData = useSelector(state => state.otpData);
+    const sheetRef = useRef(null);
 
-    const [otp, setOtp] = useState('')
-    const [error, setError] = useState('')
+    const [otp, setOtp] = useState("");
+    const [error, setError] = useState("");
 
     const submitOTP = () => {
         boringApiPostRequest({
             endPoint: endpoints.verifyEmailOtp,
             data: {
                 email: studentAuthData.email,
-                otp
+                otp,
             },
             failure: setError,
-            success: () => 
-                navigation.navigate("Student Sign Up 1")
-            ,
-            token
-        })
-    }
+            success: () => navigation.navigate("Student Sign Up 1"),
+            token,
+        });
+    };
 
     Keyboard.addListener("keyboardDidShow", () => {
         sheetRef.current?.snapToIndex(1);
@@ -44,35 +42,168 @@ export default function EmailOTPSheet({ navigation }) {
     });
 
     return (
-        <BottomSheet snapPoints={["70%", "83%"]} index={0} ref={sheetRef}>
-            <View style={{ width: '100%', borderRadius: 40, backgroundColor: "#FFF", alignItems: "center", paddingTop: '1%' }}>
-                <View style={{ width: '40%', height: Dimensions.get("screen").width * .4, borderRadius: 191, backgroundColor: "rgba(0, 0, 0, 0.05)", justifyContent: "center", alignItems: "center" }}>
-                    <View>
-                        <Svg width={100} height={80} viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <Path d="M4.279 4.464V.644a3.82 3.82 0 00-3.82 3.82h3.82zm91.671 0h3.82a3.82 3.82 0 00-3.82-3.82v3.82zM4.279 8.284H95.95V.644H4.279v7.64zm87.851-3.82V65.58h7.64V4.464h-7.64zm-6.366 67.48h-71.3v7.64h71.3v-7.64zM8.098 65.58V4.464H.458V65.58h7.64zm6.366 6.366a6.368 6.368 0 01-6.366-6.366H.458a14.005 14.005 0 0014.006 14.005v-7.64zm77.666-6.366a6.368 6.368 0 01-6.366 6.366v7.639A14.005 14.005 0 0099.77 65.579h-7.64z"
-                                fill="#EC3229" />
-                            <Path d="M5.162 5.264L50.114 49.29 93.551 6.274" stroke="#EC3229" strokeWidth={8.5} strokeLinecap="round" strokeLinejoin="round" />
-                        </Svg>
-                        <Svg width={25} height={26} viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ position: "absolute", top: -10, right: -10 }}>
-                            <Circle cx={12.4419} cy={12.7674} r={12.3953} fill="#fff" />
-                        </Svg>
-                        <Svg width={6} height={11} viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ position: "absolute", top: -2.5, right: 0 }}>
-                            <Path d="M3.065 3.53l-1.59.72-.99-2.235L3.8.5h1.905V11h-2.64V3.53z" fill="#EC3229" />
-                        </Svg>
+        <BlurView
+            intensity={5}
+            style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                bottom: 0,
+                right: 0,
+                zIndex: 999999,
+                backgroundColor: "rgba(0, 0, 0, 0.6)",
+            }}
+        >
+            <BottomSheet snapPoints={["70%", "83%"]} index={0} ref={sheetRef}>
+                <View
+                    style={{
+                        width: "100%",
+                        borderRadius: 40,
+                        backgroundColor: "#FFF",
+                        alignItems: "center",
+                        paddingTop: "1%",
+                    }}
+                >
+                    <View
+                        style={{
+                            width: "40%",
+                            height: Dimensions.get("screen").width * 0.4,
+                            borderRadius: 191,
+                            backgroundColor: "rgba(0, 0, 0, 0.05)",
+                            justifyContent: "center",
+                            alignItems: "center",
+                        }}
+                    >
+                        <View>
+                            <Svg
+                                width={100}
+                                height={80}
+                                viewBox="0 0 100 80"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <Path
+                                    d="M4.279 4.464V.644a3.82 3.82 0 00-3.82 3.82h3.82zm91.671 0h3.82a3.82 3.82 0 00-3.82-3.82v3.82zM4.279 8.284H95.95V.644H4.279v7.64zm87.851-3.82V65.58h7.64V4.464h-7.64zm-6.366 67.48h-71.3v7.64h71.3v-7.64zM8.098 65.58V4.464H.458V65.58h7.64zm6.366 6.366a6.368 6.368 0 01-6.366-6.366H.458a14.005 14.005 0 0014.006 14.005v-7.64zm77.666-6.366a6.368 6.368 0 01-6.366 6.366v7.639A14.005 14.005 0 0099.77 65.579h-7.64z"
+                                    fill="#EC3229"
+                                />
+                                <Path
+                                    d="M5.162 5.264L50.114 49.29 93.551 6.274"
+                                    stroke="#EC3229"
+                                    strokeWidth={8.5}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </Svg>
+                            <Svg
+                                width={25}
+                                height={26}
+                                viewBox="0 0 25 26"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                style={{
+                                    position: "absolute",
+                                    top: -10,
+                                    right: -10,
+                                }}
+                            >
+                                <Circle
+                                    cx={12.4419}
+                                    cy={12.7674}
+                                    r={12.3953}
+                                    fill="#fff"
+                                />
+                            </Svg>
+                            <Svg
+                                width={6}
+                                height={11}
+                                viewBox="0 0 6 11"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                style={{
+                                    position: "absolute",
+                                    top: -2.5,
+                                    right: 0,
+                                }}
+                            >
+                                <Path
+                                    d="M3.065 3.53l-1.59.72-.99-2.235L3.8.5h1.905V11h-2.64V3.53z"
+                                    fill="#EC3229"
+                                />
+                            </Svg>
+                        </View>
                     </View>
+                    {error && <Text>{error}</Text>}
+                    <Text
+                        style={{
+                            color: "rgba(26, 28, 31, 0.58)",
+                            textAlign: "center",
+                            fontSize: 17,
+                            fontFamily: "PoppinsRegular",
+                            lineHeight: 27,
+                            paddingTop: 30,
+                        }}
+                    >
+                        Please enter the 6 digit code sent to{"\n"}
+                        {studentAuthData.email}
+                    </Text>
+                    <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                        <OtpInputs
+                            handleChange={setOtp}
+                            numberOfInputs={6}
+                            style={{ flexDirection: "row" }}
+                            inputStyles={{
+                                textAlign: "center",
+                                width: 46,
+                                height: 49,
+                                borderRadius: 9,
+                                borderWidth: 1,
+                                borderStyle: "solid",
+                                borderColor: "rgba(0, 0, 0, 0.28)",
+                                marginRight: 7,
+                            }}
+                        />
+                    </View>
+                    <Text
+                        style={{
+                            color: "#000",
+                            textAlign: "center",
+                            fontSize: 14,
+                            fontFamily: "PoppinsBold",
+                            fontWeight: "500",
+                            lineHeight: 27,
+                            textDecorationLine: "underline",
+                            paddingTop: 30,
+                            paddingBottom: 30,
+                        }}
+                    >
+                        Resend Code
+                    </Text>
+                    <TouchableOpacity onPress={submitOTP}>
+                        <LinearGradient
+                            colors={["#F26647", "#E91B1B"]}
+                            style={{
+                                borderRadius: 11,
+                                width: 319,
+                                height: 58.748,
+                                justifyContent: "center",
+                                alignItems: "center",
+                            }}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                        >
+                            <Text
+                                style={{
+                                    fontFamily: "PoppinsBold",
+                                    fontSize: 20,
+                                    color: "#fff",
+                                }}
+                            >
+                                Verify
+                            </Text>
+                        </LinearGradient>
+                    </TouchableOpacity>
                 </View>
-                {error && <Text>{error}</Text>}
-                <Text style={{ color: "rgba(26, 28, 31, 0.58)", textAlign: "center", fontSize: 17, fontFamily: "PoppinsRegular", lineHeight: 27, paddingTop: 30 }}>Please enter the 6 digit code sent to{"\n"}{studentAuthData.email}</Text>
-                <View style={{ flexDirection: "row", paddingTop: 30 }}>
-                    <OtpInputs handleChange={setOtp} numberOfInputs={6} style={{ flexDirection: "row" }} inputStyles={{ textAlign: "center", width: 46, height: 49, borderRadius: 9, borderWidth: 1, borderStyle: "solid", borderColor: "rgba(0, 0, 0, 0.28)", marginRight: 7 }} />
-                </View>
-                <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingTop: 30, paddingBottom: 30 }}>Resend Code</Text>
-                <TouchableOpacity onPress={submitOTP}>
-                    <LinearGradient colors={["#F26647", "#E91B1B"]} style={{ borderRadius: 11, width: 319, height: 58.748, justifyContent: "center", alignItems: "center" }} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
-                        <Text style={{fontWeight: "bold", fontSize: 20, color: "#fff"}}>Verify</Text>
-                    </LinearGradient>
-                </TouchableOpacity>
-            </View>
-        </BottomSheet>
-    )
+            </BottomSheet>
+        </BlurView>
+    );
 }

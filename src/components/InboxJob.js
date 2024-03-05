@@ -148,6 +148,6 @@ const styles = StyleSheet.create({
         textAlign: "center",
         lineHeight: 28,
         fontSize: 14,
-        fontWeight: "bold",
+        fontFamily: "PoppinsBold",
     },
 });
