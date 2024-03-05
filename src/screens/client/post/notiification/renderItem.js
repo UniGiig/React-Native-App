@@ -16,7 +16,7 @@ const RenderItem = props => {
     }
 
     return (
-        <TouchableOpacity style={styles.cellContainer} onPress={handleReadNotification}>
+        <TouchableOpacity style={[styles.cellContainer, {backgroundColor: item?.isRead ? '#fff' : '#fce0d9'}]} onPress={handleReadNotification}>
             <Image resizeMode='cover' style={styles.userImageStyle} source={(item?.otherData?.userData ? { uri: item.otherData.userData.profilePicture } : constants.defaultProfilePic)} />
             <View style={styles.otherContainer}>
 

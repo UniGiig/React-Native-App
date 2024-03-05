@@ -82,6 +82,7 @@ const styles = StyleSheet.create({
     otherContainer: { flex: 1 },
     messageTextStyle: {
         fontWeight: "400",
+        fontFamily: "Poppins",
         lineHeight: fontSize(15),
         flexShrink: 1,
         paddingHorizontal: moderateScale(20),
@@ -90,6 +91,7 @@ const styles = StyleSheet.create({
     timeTextStyle: {
         marginTop: verticalScale(6),
         fontWeight: "300",
+        fontFamily: "Poppins",
         lineHeight: fontSize(12),
         flexShrink: 1,
         paddingHorizontal: moderateScale(20),

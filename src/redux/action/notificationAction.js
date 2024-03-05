@@ -37,6 +37,7 @@ export const readNotificationAPIRequest =
             { notificationId },
             token,
             data => {
+                dispatch(makeGetNotificationAPIRequest(false));
                 dispatch(appLoader(false));
             },
             error => {
