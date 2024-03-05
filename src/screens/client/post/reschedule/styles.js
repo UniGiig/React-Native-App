@@ -108,8 +108,8 @@ const styles = StyleSheet.create({
     reasonText: {
         fontWeight: "bold",
         color: "black",
-        fontSize: fontSize(15),
-        width: moderateScale(200),
+        fontSize: fontSize(14),
+        width: moderateScale(400),
         marginLeft: moderateScale(10),
     },
     rescheduleButton: {
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
         lineHeight: verticalScale(25),
         fontWeight: "bold",
         color: "#00000073",
-        fontSize: fontSize(15),
+        fontSize: fontSize(14),
 
         textAlign: "center",
     },
