@@ -262,6 +262,22 @@ export default function LoginScreen({ routes, navigation }) {
                         Register
                     </Text>
                 </View>
+                <Text
+                    style={{
+                        marginTop: "6%",
+                        color: "#EC3229",
+                        fontFamily: "Poppins",
+                        fontSize: 16,
+                        textDecorationLine: "underline",
+                    }}
+                    onPress={() => {
+                        navigation.navigate("Reset Password", {
+                            email,
+                        });
+                    }}
+                >
+                    Reset Password
+                </Text>
                 </View>
             </Pressable>
         </KeyboardAwareScrollView>

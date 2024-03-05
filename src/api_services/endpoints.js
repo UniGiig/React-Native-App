@@ -8,6 +8,8 @@ export const endpoints = {
     verifyEmailOtp: "/user/email/verify",
     studentSignupFinish: "/user/student/signup/finish",
     studentLogin: "/user/student/login",
+    requestResetPassword: "/user/student/request-reset-password'",
+    resetPassword: '/user/student/reset-password',
     studentHomePageData: "/gig/",
     studentSchedule: "/gig/scheduled",
     studentPast: "/gig/past",
