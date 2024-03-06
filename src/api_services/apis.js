@@ -122,7 +122,6 @@ const putApiCall = (
     successCallback,
     errorCallBack = () => {}
 ) => {
-    // console.log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
     networkBuilder.axiosInstance
         .put(endPoint, paramsData, {
             headers: {
