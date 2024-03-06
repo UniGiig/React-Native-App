@@ -724,9 +724,9 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignSelf: "flex-start",
         alignItems: "center",
-        paddingLeft: "8%",
+        paddingLeft: "6%",
         justifyContent: "space-between",
-        marginBottom: '3%'
+        marginBottom: '5%'
     },
     middle_item_text: {
         color: "#263238",
