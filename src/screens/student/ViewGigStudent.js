@@ -40,7 +40,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     width: moderateScale(289),
                     color: "#000",
                     fontFamily: "Poppins",
-                    fontSize: fontSize(20),
+                    fontSize: fontSize(18),
                     fontStyle: "normal",
                     fontWeight: "700",
                     letterSpacing: -0.102,
@@ -62,14 +62,20 @@ export default function ViewGigStudent({ route, navigation }) {
                     marginTop: "5%",
                 }}
             >
-                Expires in 4 hours
+                {/* {subtractDateAndFormat(new Date(new Date(data.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15), new Date()) > 0 */}
+                        {/* ? "Expires in " + */}
+                        {/* subtractDateAndFormatNoNegative( */}
+                            {/* new Date(new Date(data.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15), */}
+                            {/* new Date() */}
+                          {/* ) */}
+                        {/* : "Expired"} */}
             </Text>
 
             <View style={{ flexDirection: "row" }}>
                 <Text
                     style={{
                         fontFamily: "Poppins",
-                        fontSize: 16,
+                        fontSize: 15,
                         fontStyle: "normal",
                         fontWeight: 700,
                         lineHeight: 34,
@@ -84,7 +90,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#000",
                         fontFamily: "Poppins",
-                        fontSize: 18,
+                        fontSize: 15,
                         fontStyle: "normal",
                         fontWeight: 500,
                         lineHeight: 34,
@@ -118,7 +124,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 18,
+                        fontSize: 15,
                         fontStyle: "normal",
                         fontWeight: 400,
                         lineHeight: 34,
@@ -153,7 +159,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 18,
+                        fontSize: 15,
                         fontStyle: "normal",
                         fontWeight: "400",
                         lineHeight: 34,
@@ -189,7 +195,7 @@ export default function ViewGigStudent({ route, navigation }) {
                 style={{
                     color: "#263238",
                     fontFamily: "Poppins",
-                    fontSize: 18,
+                    fontSize: 15,
                     fontStyle: "normal",
                     fontWeight: "400",
                     lineHeight: 34,
@@ -205,7 +211,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 18,
+                        fontSize: 15,
                         fontStyle: "normal",
                         fontWeight: "400",
                         letterSpacing: 0.13,
@@ -223,7 +229,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     style={{
                         color: "#263238",
                         fontFamily: "Poppins",
-                        fontSize: 18,
+                        fontSize: 15,
                         fontStyle: "normal",
                         fontWeight: "400",
                         letterSpacing: 0.13,
@@ -239,11 +245,10 @@ export default function ViewGigStudent({ route, navigation }) {
             <Text
                 style={{
                     color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 18,
-                    fontWeight: '900',
+                    fontFamily: "PoppinsBold",
+                    fontSize: 15,
                     lineHeight: 34,
-                    letterSpacing: 0.13,
+                    letterSpacing: 0.12,
                     marginTop: "5%",
                 }}
             >
@@ -254,7 +259,7 @@ export default function ViewGigStudent({ route, navigation }) {
                     width: 319,
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "Poppins",
-                    fontSize: 18,
+                    fontSize: 15,
                     fontStyle: "normal",
                     fontWeight: 400,
                     lineHeight: 24,

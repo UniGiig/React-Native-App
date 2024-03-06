@@ -254,7 +254,7 @@ export function Header({
                             height: 48,
                             alignSelf: 'center'
                         }}
-                        placeholder="Search Services"
+                        placeholder="Search Gigs"
                         value={query}
                         onChangeText={setQuery}
                     />
@@ -302,7 +302,7 @@ export function Header({
                     marginLeft: "7%",
                 }}
             >
-                Jobs You May Like
+                Gigs For You
             </Text>
 
             <View

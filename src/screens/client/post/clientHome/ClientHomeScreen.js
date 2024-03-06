@@ -233,7 +233,7 @@ export default function ClientHomeScreen({ navigation }) {
                             height: 48,
                             alignSelf: 'center'
                         }}
-                        placeholder="Search Services"
+                        placeholder="Search Gigs"
                         value={query}
                         onChangeText={setQuery}
                     />
