@@ -1,23 +1,34 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { View, Image, Text, FlatList } from "react-native";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity } from "../../../../components/TouchableOpacity";
 import { verticalScale } from "../../../../constants/responsive";
 import styles from "./styles";
 import useSelect from "./selector";
 import Loader from "../../../../components/loader";
-import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
+import {
+    makeGetNotificationAPIRequest,
+    readNotificationAPIRequest,
+} from "../../../../redux/action/notificationAction";
 import RenderItem from "./renderItem";
+import apis from "../../../../api_services/apis";
+import { endpoints } from "../../../../api_services/endpoints";
+import { setData } from "../../../../redux/reducers/notificationReducer";
 
 const Notification = props => {
-    const { notificationList, loader } = useSelect();
+    const { notificationList, totalRecord } = useSelect();
     const [isRefresh, setRefresh] = useState(false);
+    const [pageNumber, setPageNumber] = useState(1);
+
     const dispatch = useDispatch();
+    const token = useSelector(state => state.auth.token);
+
     useEffect(() => {
         getNotificationData();
     }, []);
 
     function getNotificationData() {
+        setPageNumber(1);
         dispatch(makeGetNotificationAPIRequest(true));
     }
     function goBack() {
@@ -43,12 +54,68 @@ const Notification = props => {
     }, []);
     function onRefresh() {
         setRefresh(true);
+        setPageNumber(1);
         dispatch(makeGetNotificationAPIRequest(false));
         setRefresh(false);
     }
-    const renderItem = useCallback(({ item, index }) => {
-        return <RenderItem item={item} index={index} />;
-    }, []);
+
+    const handleFetchMore = async () => {
+        setRefresh(true);
+        if (totalRecord <= notificationList?.length) {
+            setRefresh(false);
+            return;
+        }
+        if (totalRecord > notificationList?.length) {
+            try {
+                apis.getApiCall(
+                    `${endpoints.shared.notification}?pageNo=${
+                        pageNumber + 1
+                    }&limit=20`,
+                    "",
+                    token,
+                    data => {
+                        setRefresh(false);
+                        setPageNumber(pageNumber + 1);
+                        dispatch(
+                            setData([
+                                ...notificationList,
+                                ...data.data.data.notificationList?.data,
+                            ])
+                        );
+                    },
+                    error => {
+                        setRefresh(false);
+                    }
+                );
+            } catch (e) {
+                setRefresh(false);
+                console.log("error", e);
+            }
+        }
+    };
+    const handleReadNotification = item => {
+        if (!item?.isRead) {
+            const updatedNotificationList = notificationList?.map(val => {
+                if (val?._id === item?._id) {
+                    return {
+                        ...val,
+                        isRead: true,
+                    };
+                }
+                return val;
+            });
+            dispatch(setData(updatedNotificationList));
+            dispatch(readNotificationAPIRequest(item?._id));
+        }
+    };
+    const renderItem = ({ item }) => {
+        return (
+            <RenderItem
+                item={item}
+                handleReadNotification={() => handleReadNotification(item)}
+            />
+        );
+    };
     return (
         <View style={{ flex: 1 }}>
             {renderHeader()}
@@ -59,7 +126,9 @@ const Notification = props => {
                 data={notificationList}
                 renderItem={renderItem}
                 contentContainerStyle={{ paddingBottom: verticalScale(50) }}
-                keyExtractor={item => item.key} // Specify a unique key for each item
+                keyExtractor={item => item._id} // Specify a unique key for each item
+                onEndReached={handleFetchMore}
+                onEndReachedThreshold={0.1}
             />
             <Loader />
         </View>
