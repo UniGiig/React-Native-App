@@ -50,7 +50,7 @@ export default function HomeScreen({ navigation, route }) {
     const [query, setQuery] = useState("");
     const [filteredData, setFilteredData] = useState([])
 
-    const token = useSelector(state => state.auth.token)
+    const token = useSelector(state => state.auth.token);
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
     const reduxGigs = useSelector(state => state.studentData.otherGigs)
@@ -62,10 +62,31 @@ export default function HomeScreen({ navigation, route }) {
     const [refreshing, setRefreshing] = useState(false)
 
     const [location, setLocation] = useState(null);
-    const [address, setAddress] = useState("")
+    const [address, setAddress] = useState("");
+
+    async function requestUserPermission() {
+        const authStatus = await messaging().requestPermission();
+        const enabled =
+            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+        if (!enabled) {
+            return
+        }
+
+        console.log(messaging().isDeviceRegisteredForRemoteMessages);
+        if (!messaging().isDeviceRegisteredForRemoteMessages) {
+            (async () => await messaging().registerDeviceForRemoteMessages())();
+        }
+        messaging()
+            .getToken()
+            .then(fcmToken => {
+                console.log(fcmToken);
+                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+            });
+    }
 
     useEffect(() => {
-        messaging().requestPermission();
         dispatch(updateGigsIfNecessary);
         dispatch(updateOtherGigsIfNecessary);
         (async () => {
@@ -78,7 +99,14 @@ export default function HomeScreen({ navigation, route }) {
             const location = await Location.getCurrentPositionAsync({});
             setLocation(location)
         })()
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        if (token) {
+            requestUserPermission()
+        }
+
+    }, [token])
 
     useEffect(() => {
         if (query) {

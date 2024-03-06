@@ -84,6 +84,13 @@ export default function ClientHomeScreen({ navigation }) {
     // }, [navigation]);
 
     useEffect(() => {
+        if (token) {
+            requestUserPermission()
+        }
+
+    }, [token])
+
+    useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
             // Screen was focused
             dispatch(makeGetNotificationAPIRequest(false));
@@ -96,40 +103,27 @@ export default function ClientHomeScreen({ navigation }) {
         dispatch(updateProfileInfoIfNessacary);
     }, []);
 
-    // async function requestUserPermission() {
-    //     const authStatus = await messaging().requestPermission();
-    //     const enabled =
-    //         authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-    //         authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    async function requestUserPermission() {
+        const authStatus = await messaging().requestPermission();
+        const enabled =
+            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-        // if (!enabled) {
-        //     return
-        // }
-        // console.log("Authorization status:", authStatus);
+        if (!enabled) {
+            return
+        }
 
-        // console.log(messaging().isDeviceRegisteredForRemoteMessages);
-        // if (!messaging().isDeviceRegisteredForRemoteMessages) {
-        //     (async () => await messaging().registerDeviceForRemoteMessages())();
-        // }
-        // messaging()
-        //     .getToken()
-        //     .then(fcmToken => {
-        //         console.log(fcmToken);
-        //         apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
-        //     });
-    //}
-
-    useEffect(() => {
-        console.log("requesting permissions");
-        messaging().requestPermission();
-      //  requestUserPermission();
-
-      //  return messaging().onTokenRefresh(fcmToken => {
-            //apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
-        //});
-    })
-
-    function saveToken(token) {}
+        console.log(messaging().isDeviceRegisteredForRemoteMessages);
+        if (!messaging().isDeviceRegisteredForRemoteMessages) {
+            (async () => await messaging().registerDeviceForRemoteMessages())();
+        }
+        messaging()
+            .getToken()
+            .then(fcmToken => {
+                console.log(fcmToken);
+                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+            });
+    }
 
     useEffect(() => {
         // const unsubscribe = messaging().onMessage(async remoteMessage => {
