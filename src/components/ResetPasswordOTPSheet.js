@@ -1,4 +1,10 @@
-import { Dimensions, Text, View, Keyboard } from "react-native";
+import {
+    Dimensions,
+    Text,
+    View,
+    Keyboard,
+    ActivityIndicator,
+} from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { useDispatch } from "react-redux";
@@ -17,8 +23,10 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
 
     const [otp, setOtp] = useState("");
     const [error, setError] = useState("");
+    const [loader, setLoader] = useState(false);
 
     const submitOTP = () => {
+        setLoader(true);
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.resetPassword,
@@ -27,9 +35,17 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                     password: data?.password,
                     otp: otp,
                 },
-                action: () => {},
-                success: () => navigation.goBack(),
-                failure: setError,
+                action: () => {
+                    setLoader(false);
+                },
+                success: () => {
+                    setLoader(false);
+                    navigation.goBack();
+                },
+                failure: e => {
+                    setError(e);
+                    setLoader(false);
+                },
             })
         );
     };
@@ -178,15 +194,22 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                         >
-                            <Text
-                                style={{
-                                    fontFamily: "PoppinsBold",
-                                    fontSize: 20,
-                                    color: "#fff",
-                                }}
-                            >
-                                Verify
-                            </Text>
+                            {loader ? (
+                                <ActivityIndicator
+                                    size={"small"}
+                                    color={"#fff"}
+                                />
+                            ) : (
+                                <Text
+                                    style={{
+                                        fontFamily: "PoppinsBold",
+                                        fontSize: 20,
+                                        color: "#fff",
+                                    }}
+                                >
+                                    Verify
+                                </Text>
+                            )}
                         </LinearGradient>
                     </TouchableOpacity>
                 </View>

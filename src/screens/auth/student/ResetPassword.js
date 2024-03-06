@@ -14,34 +14,52 @@ import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
 import { ResetPasswordOTPSheet } from "../../../components/ResetPasswordOTPSheet";
 import { useDispatch } from "react-redux";
 
-export const ResetPassword = ({ navigation, routes }) => {
+export const ResetPassword = ({ navigation, route }) => {
     const dispatch = useDispatch();
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isValid, setIsValid] = useState(false);
     const [email, setEmail] = useState(
-        routes?.params?.email ? routes.params.email : ""
+        route?.params?.email ? route.params.email : ""
     );
     const [error, setError] = useState(null);
-    const [emailOtp, setEmailOtp] = useState(true);
-
-    const errors = {
-        credentials: "Incorrect Email",
-    };
+    const [emailOtp, setEmailOtp] = useState(false);
+    const [loader, setLoader] = useState(false);
 
     const handleSubmit = e => {
         if (!isValid) {
-            setError(errors.credentials);
+            setError("Incorrect Email");
+            return;
+        }
+        if (!password?.length) {
+            setError("Enter Password");
+            return;
+        }
+        if (!confirmPassword?.length) {
+            setError("Enter Confirm Password");
+            return;
+        }
+        if (password !== confirmPassword) {
+            setError("Password does not match");
             return;
         }
         setError("");
+        setLoader(true);
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.requestResetPassword,
                 data: { email },
-                action: () => {},
-                success: () => setEmailOtp(true),
-                failure: setError,
+                action: () => {
+                    setLoader(false);
+                },
+                success: () => {
+                    setLoader(false);
+                    setEmailOtp(true);
+                },
+                failure: e => {
+                    setError(e);
+                    setLoader(false);
+                },
             })
         );
     };
@@ -55,6 +73,7 @@ export const ResetPassword = ({ navigation, routes }) => {
                 onChangeText={setEmail}
                 inputMode="email"
                 autoComplete="email"
+                value={email}
                 pattern={constants.studentEmailRegex}
                 onValidation={setIsValid}
                 autoCapitalize="none"
@@ -131,7 +150,11 @@ export const ResetPassword = ({ navigation, routes }) => {
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                 >
-                    <Text style={styles.buttonText}>Submit</Text>
+                    {loader ? (
+                        <ActivityIndicator size={"small"} color={"#fff"} />
+                    ) : (
+                        <Text style={styles.buttonText}>Submit</Text>
+                    )}
                 </LinearGradient>
             </Pressable>
             {emailOtp && (
