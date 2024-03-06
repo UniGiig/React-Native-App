@@ -30,10 +30,10 @@ import messaging from "@react-native-firebase/messaging";
 import constants from "../../../constants/constants";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
-export default function LoginScreen({ routes, navigation }) {
+export default function LoginScreen({ route, navigation }) {
     // If we were provided an email in the params, use it
     const [email, setEmail] = useState(
-        routes?.params?.email ? routes.params.email : "sunil.kumar@gmail.edu"
+        route?.params?.email ? route.params.email : ""
     );
     const [password, setPassword] = useState("123456789");
 
@@ -262,6 +262,22 @@ export default function LoginScreen({ routes, navigation }) {
                         Register
                     </Text>
                 </View>
+                <Text
+                    style={{
+                        marginTop: "6%",
+                        color: "#EC3229",
+                        fontFamily: "Poppins",
+                        fontSize: 16,
+                        textDecorationLine: "underline",
+                    }}
+                    onPress={() => {
+                        navigation.navigate("Reset Password", {
+                            email,
+                        });
+                    }}
+                >
+                    Reset Password
+                </Text>
                 </View>
             </Pressable>
         </KeyboardAwareScrollView>
