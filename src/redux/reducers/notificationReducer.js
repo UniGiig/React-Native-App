@@ -4,7 +4,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
     isLoading: false,
     data: [],
-    notificationUnreadCount: 0
+    notificationUnreadCount: 0,
+    totalRecord: 0,
 };
 
 export const notificationSlice = createSlice({
@@ -20,9 +21,12 @@ export const notificationSlice = createSlice({
         setUnreadCount: (state, action) => {
             state.notificationUnreadCount = action.payload;
         },
+        setTotalRecord: (state, action) => {
+            state.totalRecord = action.payload;
+        },
     },
 });
 
-export const { loader, setData, setUnreadCount } = notificationSlice.actions;
+export const { loader, setData, setUnreadCount, setTotalRecord } = notificationSlice.actions;
 
 export default notificationSlice.reducer;
