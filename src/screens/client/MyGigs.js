@@ -800,7 +800,7 @@ function GigsRequest({ data: item, navigation }) {
                         paddingLeft: "5%",
                     }}
                 >
-                    {subtractDateAndFormat(new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15), new Date()) > 0
+                    {subtractDateAndFormat(new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15), new Date())
                         ? "Expires in " +
                         subtractDateAndFormatNoNegative(
                             new Date(new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15),

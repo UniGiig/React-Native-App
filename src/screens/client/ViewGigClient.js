@@ -56,7 +56,7 @@ export default function ViewGigClient({ route, navigation }) {
                     marginTop: "3%",
                 }}
             >
-                Expires in {data.expires}
+                {/* Expires in {data.expires} */}
             </Text>
 
             {/* <View
