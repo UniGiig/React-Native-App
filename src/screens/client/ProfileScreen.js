@@ -47,8 +47,6 @@ export default function ProfileScreen({
             data: {},
             token,
             success: data => {
-                console.log(1);
-                console.log(data);
                 setData({
                     ...data,
                     name: data.firstName + " " + data.lastName,
@@ -62,8 +60,6 @@ export default function ProfileScreen({
             userId,
             token,
             data => {
-                console.log(2);
-                console.log(data.data);
                 setRatings(data.data.data.data);
             }
         );
@@ -197,7 +193,6 @@ const Header = ({ data, ratings }) => (
 );
 
 function Profile({ data: contents }) {
-    console.log(contents);
     return (
         <View
             style={{

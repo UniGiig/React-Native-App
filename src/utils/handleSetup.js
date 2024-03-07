@@ -40,7 +40,6 @@ export function validateUserSetup(nav, navigation, authData, dispatch, chatFunc 
         },
         () => dispatch(appLoader(false))
     );
-    console.log(authData.profileInfo);
 }
 
 export const chat = (gigId, userId, gigTitle, userName, useGlobal = true) => ({
@@ -118,9 +117,6 @@ export const createChatThreadIfNessacary = async (
             `chatSession/${dataNode.theadId}`
         );
 
-        console.log('createChatThreadIfNeccasary');
-        console.log("chat data", dataNode);
-
         await chatSessionDocRef.set(dataNode, {
             merge: true,
             // I couldn't find a more effiecent way
@@ -135,7 +131,6 @@ export const createChatThreadIfNessacary = async (
             useGlobal
         );
     } catch (error) {
-        console.log(dataNode);
         console.error("Firestore Error:", error);
     }
 };

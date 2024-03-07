@@ -89,7 +89,6 @@ const Notification = props => {
                 );
             } catch (e) {
                 setRefresh(false);
-                console.log("error", e);
             }
         }
     };

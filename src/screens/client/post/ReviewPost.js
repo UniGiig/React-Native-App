@@ -73,7 +73,6 @@ export default function ReviewPostScreen({ navigation, route }) {
         Toast.show("Your gig is successfully posted", {
             duration: Toast.durations.LONG,
         });
-        navigation.navigate("Home");
         dispatch(foundGig())
         dispatch(updateRequestGigs)
         setTimeout(() => {

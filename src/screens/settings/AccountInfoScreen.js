@@ -41,8 +41,6 @@ export default function AccountInfoScreen({ navigation }) {
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
         apis.postApiCall(endpoints.shared.profileInfo, {}, token, async res => {
-            console.log("profile info");
-            console.log(res.data);
             const item = res.data;
             setUserData({
                 firstName: item.firstName,
@@ -65,8 +63,6 @@ export default function AccountInfoScreen({ navigation }) {
             quality: 1,
         });
 
-        console.log(result);
-
         if (result.canceled) {
             return;
         }
@@ -84,7 +80,7 @@ export default function AccountInfoScreen({ navigation }) {
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }
-        console.log(response.body);
+
         crashlytics().log("Profile pic uploaded to S3");
         crashlytics().log(JSON.stringify(response.body));
         crashlytics().log(constants.aws_s3_options.accessKey);
@@ -121,7 +117,6 @@ export default function AccountInfoScreen({ navigation }) {
             token,
             async res => {
                 dispatch(updateProfileInfo);
-                console.log(res.data.data);
 
                 navigation.goBack();
             }
@@ -271,7 +266,6 @@ export default function AccountInfoScreen({ navigation }) {
                         ...userData,
                         address: data.description,
                     });
-                    console.log(data);
                 }}
                 // placeholder="34 Street Nela, USA"
                 textInputProps={{

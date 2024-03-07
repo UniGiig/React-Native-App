@@ -10,21 +10,10 @@ import { Entypo } from "@expo/vector-icons";
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
 
-    // const sampleData = {
-    //     title: "Help me to arrange party for my friend's birthday.",
-    //     duration: "4 hours",
-    //     price: 10,
-    //     expires: "2 days",
-    //     dateTime: "2021-05-20T10:00:00.000Z",
-    //     address: "123, ABC Street, XYZ City, State, Country",
-    //     description: "Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris."
-    // }
-
     const data =
         useSelector(
             reduxPath || (state => state.clientData.scheduledGigs[gigId])
         ) || gigData;
-    console.log(data);
 
     return (
         <ScrollView style={{ flex: 1, marginHorizontal: '8%' }}>

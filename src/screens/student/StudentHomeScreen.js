@@ -74,14 +74,12 @@ export default function HomeScreen({ navigation, route }) {
             return
         }
 
-        console.log(messaging().isDeviceRegisteredForRemoteMessages);
         if (!messaging().isDeviceRegisteredForRemoteMessages) {
             (async () => await messaging().registerDeviceForRemoteMessages())();
         }
         messaging()
             .getToken()
             .then(fcmToken => {
-                console.log(fcmToken);
                 apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
             });
     }
@@ -115,7 +113,6 @@ export default function HomeScreen({ navigation, route }) {
                 "?search=" + query,
                 token,
                 res => {
-                    console.log(res.data);
                     setFilteredData(res.data.data.data)
                 },
                 // e => Toast.show(e)
@@ -127,14 +124,9 @@ export default function HomeScreen({ navigation, route }) {
         (async () => {
             if (location?.coords) {
                 const { coords } = location
-                console.log(location);
 
                 // It's free, but it's slow
                 const response = await Location.reverseGeocodeAsync(coords)
-                console.log(response);
-                console.log('end api2')
-
-                console.log(response[0])
                 setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
             }
         })()
@@ -149,8 +141,6 @@ export default function HomeScreen({ navigation, route }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-        console.log("1");
-        console.log(JSON.stringify(location))
     }
 
     return (
@@ -181,9 +171,6 @@ export default function HomeScreen({ navigation, route }) {
     );
 }
 
-function onBellPress(){
-    
-}
 export function Header({
     sortBestMatches,
     setSortBestMatches,
@@ -226,7 +213,6 @@ export function Header({
                     query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
                     onPress={(data, detail) => {
                         // setAddress(data.description)
-                        console.log(data);
                         setRawAddress(data.description);
                     }}
                     styles={{

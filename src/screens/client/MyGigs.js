@@ -57,18 +57,6 @@ export default function MyGigs({ navigation, route }) {
             applicants?.[item._id]?.[0]?.lastName,
     }));
 
-    // const currentDate = new Date();
-    // const scheduleData = tmpData.filter(
-    //     item =>
-    //         item.endDateTime - currentDate > 0 && item.status === "scheduled"
-    // );
-    // const pastFilter = tmpData.filter(
-    //     item =>
-    //         item.endDateTime - currentDate < 0 && item.status === "scheduled"
-    // );
-    // const pendingData = tmpData.filter(item => item.status != "scheduled");
-    // console.log(JSON.stringify(scheduleData));
-
     useEffect(() => {
         //callApi()
         onSchedulePress();
@@ -267,9 +255,6 @@ function onReschedulePRess(data, navigation) {
 }
 function GigsScheduled({ data, navigation }) {
     const dispatch = useDispatch();
-
-    console.log("scheduled");
-    console.log(data.students);
     data.students = data.students || {};
 
     return (
@@ -641,7 +626,6 @@ function GigsScheduled({ data, navigation }) {
 }
 
 function GigsRequest({ data: item, navigation }) {
-    console.log("request");
     return (
         <View
             style={{
@@ -880,8 +864,6 @@ function onchatPress(data, navigation) {
 }
 
 function GigsPast({ data: contents, navigation }) {
-    console.log("past");
-    console.log(contents.students);
 
     const dispatch = useDispatch();
 

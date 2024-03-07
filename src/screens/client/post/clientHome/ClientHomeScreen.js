@@ -23,7 +23,6 @@ import {
     updateRequestGigs,
     updateRequestGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-// import messaging from "@react-native-firebase/messaging";
 import { Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
@@ -50,7 +49,6 @@ export default function ClientHomeScreen({ navigation }) {
             "?search="+query,
             token,
             res => {
-                console.log(res.data.data.data);
                 setFilteredData(res.data.data.data);
             }
         );
@@ -71,17 +69,6 @@ export default function ClientHomeScreen({ navigation }) {
     const data = tmpData.sort(
         (a, b) => new Date(b.createdAt) - new Date(a.posted)
     )
-
-    // useEffect(() => {
-    //     console.log("list");
-    //     console.log(list);
-    //     const unsubscribe = navigation.addListener("focus", () => {
-
-    //     });
-
-    //     // Return the function to unsubscribe from the event so it gets removed on unmount
-    //     return unsubscribe;
-    // }, [navigation]);
 
     useEffect(() => {
         if (token) {
@@ -113,14 +100,12 @@ export default function ClientHomeScreen({ navigation }) {
             return
         }
 
-        console.log(messaging().isDeviceRegisteredForRemoteMessages);
         if (!messaging().isDeviceRegisteredForRemoteMessages) {
             (async () => await messaging().registerDeviceForRemoteMessages())();
         }
         messaging()
             .getToken()
             .then(fcmToken => {
-                console.log(fcmToken);
                 apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
             });
     }
@@ -137,7 +122,6 @@ export default function ClientHomeScreen({ navigation }) {
     }, []);
 
     const updatePage = () => {
-        console.log("OK");
         apis.getApiCallPromise(
             endpoints.client.myGigsPage(page + 1, 20),
             "",
@@ -146,15 +130,10 @@ export default function ClientHomeScreen({ navigation }) {
                 if (res.data.data.data.length == 0) {
                     return Alert.alert("out of items");
                 }
-                console.log(res.data.data.data);
             }
         );
         setPage(page + 1);
     };
-
-    useEffect(() => {
-        // updateData()
-    }, []);
 
     return (
         <>

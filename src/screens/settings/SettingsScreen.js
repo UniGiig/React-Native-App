@@ -113,8 +113,6 @@ export default function SettingsScreen({ navigation }) {
             quality: 1,
         });
 
-        console.log(result);
-
         if (result.canceled) {
             return;
         }
@@ -135,7 +133,6 @@ export default function SettingsScreen({ navigation }) {
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }
-        console.log(response.body);
 
         dispatch(
             apiPostRequest({
@@ -218,8 +215,7 @@ export default function SettingsScreen({ navigation }) {
                             [
                                 {
                                     text: "Cancel",
-                                    onPress: () =>
-                                        console.log("Cancel Pressed"),
+                                    onPress: () => {},
                                     style: "cancel",
                                 },
                                 { text: "Yes", onPress: () => closeAccount() },

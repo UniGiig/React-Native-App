@@ -76,10 +76,7 @@ export default function LoginScreen({ route, navigation }) {
         } catch (e) {
             // saving error
         }
-        console.log("a");
-        const b = await messaging().requestPermission();
-        console.log(messaging.AuthorizationStatus);
-        console.log(b);
+        await messaging().requestPermission();
     }
 
     return (

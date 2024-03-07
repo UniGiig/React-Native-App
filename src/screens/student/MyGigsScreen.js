@@ -236,8 +236,6 @@ async function createChatThread(data, user_id_info, navigation) {
             `chatSession/${baseChatId}`
         );
 
-        console.log(JSON.stringify(dataNode));
-
         await chatSessionDocRef.set(dataNode);
     } catch (error) {
         console.error("Firestore Error:", error);

@@ -15,16 +15,12 @@ export default function InboxScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false);
 
     async function getChatList() {
-        console.log(typeof userId, userId);
         const docRef = await firestore()
             .collection("chatSession")
             .where("userId", "==", userId)
             .get();
         const temp = docRef.docs.map(doc => doc.data()).filter(data => data.lastMessage);
         setData(temp);
-        console.log("inbox data lookup");
-        console.log(temp);
-        console.log("------");
     }
 
     useEffect(() => {

@@ -67,22 +67,15 @@ export default function PostScreen({ navigation, route }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-        console.log("1");
-        console.log(JSON.stringify(location))
     }
 
     useEffect(() => {
         (async () => {
             if (location?.coords) {
                 const { coords } = location
-                console.log(location);
-
                 // It's free, but it's slow
                 const response = await Location.reverseGeocodeAsync(coords)
-                console.log(response);
-                console.log('end api2')
 
-                console.log(response[0])
                 setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
             }
         })()
@@ -440,30 +433,18 @@ export default function PostScreen({ navigation, route }) {
                                 }} // that is Aarav's API token
                                 onPress={(data, detail) => {
                                     setAddress(data.description);
-                                    console.log(data);
                                 }}
                                 placeholder={"Address"} // text input placeholder attribute goes here
                                 textInputProps={{
                                     value: address,
                                     defaultValue: address,
                                     onChangeText: newAddress => {
-                                        console.log(newAddress);
-                                        console.log(address);
                                         changes > 0 && setAddress(newAddress);
                                         setChanges(c => c + 1);
                                     },
                                 }}
                             />
-                            {/* <TextInput {...{
-                                value: address,
-                                defaultValue: address,
-                                onChangeText: newAddress => {
-                                    console.log(newAddress)
-                                    console.log(address)
-                                    setAddress(newAddress)
-                                }
-                                }} 
-                            /> */}
+
                             <Svg
                                 width={24}
                                 height={24}

@@ -54,14 +54,8 @@ export default function HomeScreen({ navigation }) {
         (async () => {
             if (location?.coords) {
                 const { coords } = location
-                console.log(location);
-
                 // It's free, but it's slow
                 const response = await Location.reverseGeocodeAsync(coords)
-                console.log(response);
-                console.log('end api2')
-
-                console.log(response[0])
                 setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
             }
         })()
@@ -76,8 +70,6 @@ export default function HomeScreen({ navigation }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-        console.log("1");
-        console.log(JSON.stringify(location))
     }
 
     const checkForGigs = (cb = () => { }) => {
@@ -165,7 +157,6 @@ export default function HomeScreen({ navigation }) {
                         query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
                         onPress={(data, detail) => {
                             setAddress(data.description);
-                            console.log(data);
                         }}
                         placeholder={"Address"} // text input placeholder attribute goes here
                         textInputProps={{

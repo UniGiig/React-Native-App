@@ -16,11 +16,9 @@ export default function InboxScreen({ navigation }) {
     const [data, setData] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
     const userId = useSelector(state => state.auth.tokenData._id);
-    // console.log(JSON.stringify(userIds))
     const userType = useSelector(state => state.auth.isClient);
 
     async function getChatList() {
-        console.log(typeof userId, userId);
         const docRef = await firestore()
             .collection("chatSession")
             .where("client_id", "==", userId)
@@ -29,7 +27,6 @@ export default function InboxScreen({ navigation }) {
 
         const temp = docRef.docs.map(doc => doc.data());
         setData(temp);
-        console.log("------");
     }
     useEffect(() => {
         getChatList();

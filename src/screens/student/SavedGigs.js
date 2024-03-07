@@ -76,7 +76,6 @@ export default function SavedGigs(navigation, route) {
 }
 
 function Saved({ data: contents, navigation }) {
-    console.log(contents)
     return (
         <View style={{ ...Platform.select({ ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.14, shadowRadius: 5 }, android: { elevation: 5 } }), width: 342, height: 275, borderRadius: 10, backgroundColor: "#FFF", justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: '5%' }}>
             <Text style={{ width: 202, color: "#000", fontFamily: "Poppins", fontSize: 15, fontStyle: "normal", fontWeight: 700, lineHeight: 24, letterSpacing: -0.09, marginLeft: "-30%", marginTop: "5%" }}>{contents.description}</Text>

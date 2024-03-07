@@ -187,7 +187,7 @@ export default function RegisterScreen({ navigation }) {
                                 "Must accept terms and conditions"
                             );
                         }
-                        console.log(email);
+
                         dispatch(
                             apiPostRequest({
                                 endPoint: endpoints.studentSignup,
