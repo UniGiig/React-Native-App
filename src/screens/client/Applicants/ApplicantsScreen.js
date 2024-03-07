@@ -15,8 +15,6 @@ export default function ApplicantsScreen({ navigation, route }) {
     const gigId = route.params.gigId
     const list = useSelector(state => state.clientData.applicants)
     const dispatch = useDispatch()
-    console.log(list);
-    console.log(gigId);
     const data = list[gigId]?.map(item => ({
         ...item,
         profilePicture: item?.profilePicture ? { uri: item.profilePicture } : constants.defaultProfilePic,
@@ -67,7 +65,6 @@ function Job({ item, navigation, token, title }) {
                 borderRadius: 10,
                 backgroundColor: "#FFF",
                 justifyContent: "center",
-                alignItems: "center",
                 alignSelf: "center",
                 marginTop: "5%",
             }}
@@ -199,8 +196,8 @@ function Job({ item, navigation, token, title }) {
                     fontStyle: "normal",
                     fontWeight: 700,
                     lineHeight: 24,
+                    marginLeft: "5%",
                     letterSpacing: -0.084,
-                    marginLeft: "-66%",
                     marginTop: "4%",
                 }}
             >
@@ -226,7 +223,48 @@ function Job({ item, navigation, token, title }) {
                         letterSpacing: -0.072,
                     }}
                 >
-                    {item.aboutYourSelf}
+                    {item.userId.aboutYourSelf}
+                </Text>
+            </View>
+
+
+            <Text
+                style={{
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: 14,
+                    fontStyle: "normal",
+                    fontWeight: 700,
+                    lineHeight: 24,
+                    letterSpacing: -0.084,
+                    marginTop: "2%",
+                    marginLeft: "5%",
+                }}
+            >
+                Why hire you?
+            </Text>
+
+            <View
+                style={{
+                    marginTop: "1.5%",
+                    marginBottom: "4%",
+                    marginLeft: "5%",
+                    paddingRight: "5%",
+                }}
+            >
+                <Text
+                    style={{
+                        color: "#000",
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        textAlign: 'left',
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 24,
+                        letterSpacing: -0.072,
+                    }}
+                >
+                    {item.whyHireMe}
                 </Text>
             </View>
 
