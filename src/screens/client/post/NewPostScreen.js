@@ -215,7 +215,7 @@ export default function PostScreen({ navigation, route }) {
                             //         )
                             //     )
                             // }
-                            minuteInterval={5}
+                            minuteInterval={15}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
                                 newDate > endDate && setEndDate(newDate);
@@ -252,7 +252,7 @@ export default function PostScreen({ navigation, route }) {
                         <DateTimePicker
                             minimumDate={date}
                             mode="time"
-                            minuteInterval={5}
+                            minuteInterval={15}
                             value={endDate}
                             style={{width: '28%'}}
                             onChange={(_, newDate) => setEndDate(newDate)}

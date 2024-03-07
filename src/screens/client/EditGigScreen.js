@@ -223,7 +223,7 @@ export default function EditGigScreen({ navigation, route }) {
                             minimumDate={new Date()}
                             mode="time"
                             value={date}
-                            minuteInterval={5}
+                            minuteInterval={15}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
                                 newDate > endDate && setEndDate(newDate);
@@ -255,7 +255,7 @@ export default function EditGigScreen({ navigation, route }) {
                         <DateTimePicker
                             minimumDate={date}
                             mode="time"
-                            minuteInterval={5}
+                            minuteInterval={15}
                             value={endDate}
                             onChange={(_, newDate) => setEndDate(newDate)}
                             // Can be simplified a bit, but this works and is a clean
