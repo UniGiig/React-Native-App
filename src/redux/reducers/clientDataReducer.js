@@ -131,13 +131,20 @@ export const updateApplicantsForGigIfNecessary =
 
 export const updateApplicantsForGig = gigId => (dispatch, getState) => {
     const token = getState().auth.token;
-    apis.getApiCall(endpoints.client.applicants, gigId, token, data =>
+    apis.getApiCall(endpoints.client.applicants, gigId, token, data => {
         dispatch(
             addApplicants({
                 gigId,
-                applicants: data.data.map(item => item.userId),
+                applicants: data.data.map(item =>  {
+                    return {
+                        ...item.userId,
+                        whyHireMe: item?.whyHireMe
+                    }
+                }),
             })
         )
+    }
+
     );
 };
 

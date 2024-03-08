@@ -3,7 +3,11 @@ import Toast from "react-native-root-toast";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { appLoader } from "../reducers/authReducer";
-import { setData } from "../reducers/notificationReducer";
+import {
+    setData,
+    setTotalRecord,
+    setUnreadCount,
+} from "../reducers/notificationReducer";
 
 export const makeGetNotificationAPIRequest =
     isLoading => (dispatch, getState) => {
@@ -11,14 +15,15 @@ export const makeGetNotificationAPIRequest =
         dispatch(appLoader(isLoading));
 
         apis.getApiCall(
-            endpoints.shared.notification,
+            `${endpoints.shared.notification}?pageNo=1&limit=20`,
             "",
             token,
             data => {
                 dispatch(appLoader(false));
-                dispatch(setData(data.data.data.notificationList.data));
-                console.log(
-                    JSON.stringify(data.data.data.notificationList.data)
+                dispatch(setData(data.data.data.notificationList?.data));
+                dispatch(setUnreadCount(data.data.data?.unreadNotifications));
+                dispatch(
+                    setTotalRecord(data.data.data?.notificationList?.total)
                 );
             },
             error => {
@@ -27,5 +32,17 @@ export const makeGetNotificationAPIRequest =
                 //     duration: Toast.durations.LONG,
                 // });
             }
+        );
+    };
+
+export const readNotificationAPIRequest =
+    notificationId => (dispatch, getState) => {
+        const token = getState().auth.token;
+        apis.putApiCall(
+            endpoints.shared.readNotification,
+            { notificationId },
+            token,
+            data => {},
+            error => {}
         );
     };

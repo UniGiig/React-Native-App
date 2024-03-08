@@ -87,7 +87,6 @@ export const {
 export default studentDataSlice.reducer;
 
 export const updateGigsIfNecessary = (dispatch, getState) => {
-    console.log("updateGigsIfNecessary");
     const { studentData } = getState();
     if (Object.keys(studentData.items).length == 0) {
         dispatch(updateGigs);
@@ -96,9 +95,7 @@ export const updateGigsIfNecessary = (dispatch, getState) => {
 
 export const updateGigs = (dispatch, getState) => {
     const token = getState().auth.token;
-    console.log("updateGigs");
     apis.getApiCall(endpoints.student.redux, "", token, data => {
-        // console.log(JSON.stringify(data.data.data))
         dispatch(addGigs(data.data.data.data));
     });
 };
@@ -110,15 +107,11 @@ const updateGigsNew =
     ) =>
     (dispatch, getState) => {
         const token = getState().auth.token;
-        console.log("updateGigsNew");
         apis.getApiCall(endpoint, "", token, data => {
-            console.log(data);
-            console.log(JSON.stringify(data.data.data.data));
             if (data.data.data.data.length > 0) {
                 // @ts-expect-error
                 dispatch(foundGig());
             }
-            console.log(data.data.data.data);
             dispatch(thunk(data.data.data.data));
         });
     };
@@ -154,8 +147,7 @@ export const updatePastGigs = updateGigsNew(
 );
 
 export const updateOtherGigsIfNecessary = (dispatch, getState) => {
-    const { studentData } = getState();
-    studentData.otherGigs.length <= 0 && dispatch(updateOtherGigs);
+    dispatch(updateOtherGigs);
 };
 
 export const updateOtherGigs = updateGigsNew(

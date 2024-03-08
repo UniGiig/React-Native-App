@@ -39,6 +39,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
+import { colors } from "../../constants/colors";
 
 const data = [
     {
@@ -112,8 +113,6 @@ export default function SettingsScreen({ navigation }) {
             quality: 1,
         });
 
-        console.log(result);
-
         if (result.canceled) {
             return;
         }
@@ -134,7 +133,6 @@ export default function SettingsScreen({ navigation }) {
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }
-        console.log(response.body);
 
         dispatch(
             apiPostRequest({
@@ -217,8 +215,7 @@ export default function SettingsScreen({ navigation }) {
                             [
                                 {
                                     text: "Cancel",
-                                    onPress: () =>
-                                        console.log("Cancel Pressed"),
+                                    onPress: () => {},
                                     style: "cancel",
                                 },
                                 { text: "Yes", onPress: () => closeAccount() },
@@ -358,11 +355,14 @@ const styles = StyleSheet.create({
         alignItems: "center",
         borderRadius: 11,
         borderWidth: 1,
-        borderColor: "black",
+        borderColor: "red",
         marginBottom: verticalScale(30),
+        backgroundColor: colors.LINEAR_GRADIENT1,
     },
     logoutButtonText: {
         fontSize: fontSize(15),
         alignItems: "center",
+        color: "white",
+        fontWeight: "bold"
     },
 });

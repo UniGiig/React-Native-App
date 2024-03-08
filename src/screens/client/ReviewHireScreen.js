@@ -33,12 +33,6 @@ export default function ReviewHireScreen({ navigation, route }) {
 
     const data = gigInfo;
 
-    console.log("data", data);
-    console.log("applicantId", applicantId);
-    console.log("applicantInfo", applicantInfo);
-    console.log("gigId", gigId);
-    console.log("gigInfo", gigInfo);
-
     return (
         <ScrollView>
             <View

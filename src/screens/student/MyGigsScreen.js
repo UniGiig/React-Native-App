@@ -39,7 +39,7 @@ export default function MyGigs({ navigation }) {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        onSchedulePress()
+        onSchedulePress();
         dispatch(updateGigsIfNecessary);
     }, []);
 
@@ -55,28 +55,28 @@ export default function MyGigs({ navigation }) {
 
     const onSchedulePress = () => {
         setSelectedFilter("Scheduled");
-        dispatch(updateScheduledGigsIfNecessary)
-    }
+        dispatch(updateScheduledGigsIfNecessary);
+    };
 
     const onPendingPress = () => {
         setSelectedFilter("Pending");
-        dispatch(updatePendingGigsIfNecessary)
-    }
+        dispatch(updatePendingGigsIfNecessary);
+    };
 
     const onPastPress = () => {
         setSelectedFilter("Past");
-        dispatch(updatePastGigsIfNecessary)
-    }
+        dispatch(updatePastGigsIfNecessary);
+    };
 
     const onRefresh = () => {
         if (selectedFilter === "Scheduled") {
-            dispatch(updateScheduledGigs)
+            dispatch(updateScheduledGigs);
         } else if (selectedFilter === "Pending") {
-            dispatch(updatePendingGigs)
+            dispatch(updatePendingGigs);
         } else {
-            dispatch(updatePastGigs)
+            dispatch(updatePastGigs);
         }
-    }
+    };
 
     return (
         <>
@@ -177,7 +177,7 @@ export default function MyGigs({ navigation }) {
                     fontFamily: "Poppins",
                     fontSize: 15,
                     fontStyle: "normal",
-                    fontWeight: '700',
+                    fontWeight: "700",
                     lineHeight: 24,
                     letterSpacing: -0.09,
                     textDecorationLine: "underline",
@@ -201,7 +201,7 @@ export default function MyGigs({ navigation }) {
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true);
-                    onRefresh()
+                    onRefresh();
                     setRefreshing(false);
                 }}
             />
@@ -210,7 +210,7 @@ export default function MyGigs({ navigation }) {
 }
 
 async function createChatThread(data, user_id_info, navigation) {
-  const baseChatId = `${data.client._id}_${data._id}_${user_id_info.tokenData._id}`;
+    const baseChatId = `${data.client._id}_${data._id}_${user_id_info.tokenData._id}`;
 
     const dataNode = {
         gigId: data._id,
@@ -236,31 +236,28 @@ async function createChatThread(data, user_id_info, navigation) {
             `chatSession/${baseChatId}`
         );
 
-        console.log(JSON.stringify(dataNode));
-
         await chatSessionDocRef.set(dataNode);
     } catch (error) {
         console.error("Firestore Error:", error);
     }
-    navigation.navigate("Chat",{
+    navigation.navigate("Chat", {
         gigId: data._id,
         gigTitle: data.title,
-        cleint_id:data.client._id,
-        userId:user_id_info,
-        profilePicture:data.client.profilePicture,
-        name:data.client.firstName+" "+data.client.lastName,
-        des:data.description,
-        title:data.title,
-        isInBox:false,
-        theadID:baseChatId
-    
-     })
+        cleint_id: data.client._id,
+        userId: user_id_info,
+        profilePicture: data.client.profilePicture,
+        name: data.client.firstName + " " + data.client.lastName,
+        des: data.description,
+        title: data.title,
+        isInBox: false,
+        theadID: baseChatId,
+    });
 }
 
 function GigsScheduledBottomBar({ data, navigation }) {
-    const dispatch = useDispatch()
-    const authData = useSelector(state => state.auth)
-    const [_, setChatFunction] = useGlobalState()
+    const dispatch = useDispatch();
+    const authData = useSelector(state => state.auth);
+    const [_, setChatFunction] = useGlobalState();
 
     return (
         <View
@@ -295,10 +292,11 @@ function GigsScheduledBottomBar({ data, navigation }) {
                     validateUserSetup(
                         chat(
                             data._id,
-                            data.client._id,
+                            data.client?._id,
                             data.title,
-                            data.client.firstName + " " + data.client.lastName,
-                            false
+                            data.client?.firstName,
+                            false,
+                            data?.client?.pushNotificationKey
                         ),
                         navigation,
                         authData,
@@ -387,7 +385,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
 function GigsAppliedBottomBar({ data, navigation }) {
     const user_id_info = useSelector(state => state.auth);
     const dispatch = useDispatch();
-    const [, setChatFunction] = useGlobalState()
+    const [, setChatFunction] = useGlobalState();
 
     return (
         <Pressable
@@ -398,32 +396,34 @@ function GigsAppliedBottomBar({ data, navigation }) {
                 marginTop: "3%",
                 flexDirection: "row",
                 alignItems: "center",
-                justifyContent: 'center',
-                alignContent: 'center',
-                paddingVertical: '2%',
+                justifyContent: "center",
+                alignContent: "center",
+                paddingVertical: "2%",
             }}
             onPress={() => {
-                const chatFinish = () => dispatch(
-                    createChatThreadIfNessacaryThunk(
-                        data._id,
-                        data.title,
-                        data.client._id,
-                        {
-                            name:
-                                data.client.firstName +
-                                " " +
-                                data.client.lastName,
-                            profilePicture: data.client.profilePicture,
-                        }
-                    )
-                );
+                const chatFinish = () =>
+                    dispatch(
+                        createChatThreadIfNessacaryThunk(
+                            data._id,
+                            data.title,
+                            data.client._id,
+                            {
+                                name:
+                                    data.client.firstName +
+                                    " " +
+                                    data.client.lastName,
+                                profilePicture: data.client.profilePicture,
+                            }
+                        )
+                    );
                 validateUserSetup(
                     chat(
                         data._id,
                         data.client._id,
                         data.title,
                         data.client.firstName + " " + data.client.lastName,
-                        false
+                        false,
+                        data?.client?.pushNotificationKey
                     ),
                     navigation,
                     user_id_info,
@@ -433,12 +433,7 @@ function GigsAppliedBottomBar({ data, navigation }) {
                 setChatFunction(chatFinish);
             }}
         >
-            <Svg
-                width={23}
-                height={23}
-                viewBox="0 0 23 23"
-                fill="none"
-            >
+            <Svg width={23} height={23} viewBox="0 0 23 23" fill="none">
                 <G fill="#fff">
                     <Path d="M5.487 19.22l3.039-1.014.532.266c1.222.61 2.58.934 4.005.934 4.758 0 8.624-3.746 8.624-7.906s-3.866-7.906-8.625-7.906c-4.758 0-8.624 3.746-8.624 7.906 0 1.553.56 3.128 1.59 4.475l.497.647-1.04 2.596.002.001zM4.47 21.073a.719.719 0 01-.896-.949l1.311-3.277C3.69 15.28 3 13.405 3 11.5c0-4.764 4.313-9.344 10.063-9.344 5.75 0 10.062 4.58 10.062 9.344 0 4.764-4.313 9.344-10.063 9.344a10.356 10.356 0 01-4.647-1.087l-3.944 1.315v.002z" />
                     <Path d="M12.463 12.65a1.15 1.15 0 110-2.3 1.15 1.15 0 010 2.3zm4.312 0a1.15 1.15 0 110-2.3 1.15 1.15 0 010 2.3zm-8.625 0a1.15 1.15 0 110-2.3 1.15 1.15 0 010 2.3z" />
@@ -483,7 +478,10 @@ function GigsContainer({ data, navigation, isScheduled }) {
                     <View style={{ width: "70%" }}>
                         <Pressable
                             onPress={e => {
-                                navigation.navigate("View Gig", JSON.stringify(data));
+                                navigation.navigate(
+                                    "View Gig",
+                                    JSON.stringify(data)
+                                );
                             }}
                         >
                             <Text
@@ -492,7 +490,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                     fontFamily: "Poppins",
                                     fontSize: 15,
                                     fontStyle: "normal",
-                                    fontWeight: '700',
+                                    fontWeight: "700",
                                     lineHeight: 24,
                                     letterSpacing: -0.09,
                                 }}
@@ -507,7 +505,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                     fontFamily: "Poppins",
                                     fontSize: fontSize(12),
                                     fontStyle: "normal",
-                                    fontWeight: '700',
+                                    fontWeight: "700",
                                     lineHeight: 28,
                                     letterSpacing: 0.16,
                                     color: "rgba(238, 65, 49, 1)",
@@ -522,7 +520,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                     fontFamily: "Poppins",
                                     fontSize: fontSize(12),
                                     fontStyle: "normal",
-                                    fontWeight: '400',
+                                    fontWeight: "400",
                                     lineHeight: 28,
                                     letterSpacing: 0.15,
                                     paddingLeft: "2%",
@@ -560,7 +558,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                 fontFamily: "Poppins",
                                 fontSize: 13,
                                 fontStyle: "normal",
-                                fontWeight: '700',
+                                fontWeight: "700",
                                 alignSelf: "center",
                             }}
                         >
@@ -572,7 +570,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                 fontFamily: "Poppins",
                                 fontSize: 13,
                                 fontStyle: "normal",
-                                fontWeight: '700',
+                                fontWeight: "700",
                                 alignSelf: "center",
                             }}
                         >
@@ -583,76 +581,67 @@ function GigsContainer({ data, navigation, isScheduled }) {
             </View>
 
             <View style={styles.middle_item_group}>
-                <Svg
-                    width={17}
-                    height={17}
-                    viewBox="0 0 17 17"
-                    fill="none"
-                >
+                <Svg width={17} height={17} viewBox="0 0 17 17" fill="none">
                     <Path
                         d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
                         fill="#000"
                     />
                 </Svg>
 
-                <Text
-                    style={styles.middle_item_text}
-                >
+                <Text style={styles.middle_item_text}>
                     {new Date(data.dateTime).toLocaleDateString()}
                 </Text>
             </View>
 
             <View style={styles.middle_item_group}>
-                <Svg
-                    width={19}
-                    height={19}
-                    viewBox="0 0 19 19"
-                    fill="none"
-                >
+                <Svg width={19} height={19} viewBox="0 0 19 19" fill="none">
                     <Path
                         d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
                         fill="#000"
                     />
                 </Svg>
 
-                <Text
-                    style={styles.middle_item_text}
-                >
+                <Text style={styles.middle_item_text}>
                     {new Date(data.dateTime).toLocaleTimeString()}
                 </Text>
             </View>
 
-            <View
-                style={[
-                    styles.middle_item_group,
-                    {
-                        alignItems: "flex-start",
-                    },
-                ]}
-            >
-                <Svg
-                    width={19}
-                    height={19}
-                    viewBox="0 0 19 19"
-                    fill="none"
-                    style={{ marginTop: "1%" }}
+            {data.address?.length > 0 && (
+                <View
+                    style={[
+                        styles.middle_item_group,
+                        {
+                            alignItems: "flex-start",
+                        },
+                    ]}
                 >
-                    <Path
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
-                        fill="#000"
-                    />
-                </Svg>
+                    <Svg
+                        width={19}
+                        height={19}
+                        viewBox="0 0 19 19"
+                        fill="none"
+                        style={{ marginTop: "1%" }}
+                    >
+                        <Path
+                            fillRule="evenodd"
+                            clipRule="evenodd"
+                            d="M14.14 2.504l.127.043.951.316c.367.123.689.23.943.349.276.128.528.293.721.561.194.268.27.56.305.861.032.28.032.619.032 1.006v6.501c0 .553 0 1.019-.043 1.388-.044.383-.144.761-.423 1.067a1.781 1.781 0 01-.591.426c-.378.168-.769.142-1.146.064-.365-.076-.806-.223-1.33-.398l-.034-.011c-.887-.296-1.192-.388-1.486-.378a1.78 1.78 0 00-.35.047c-.287.067-.556.236-1.334.755l-1.094.73-.111.074c-.841.56-1.425.95-2.11 1.042-.682.092-1.349-.13-2.307-.451l-.127-.042-.951-.317c-.367-.122-.689-.23-.943-.348-.276-.128-.528-.293-.721-.562-.193-.268-.27-.559-.305-.861-.032-.28-.032-.618-.032-1.005V6.86c0-.554 0-1.02.043-1.388.044-.383.144-.762.424-1.067.165-.181.366-.326.59-.426.379-.169.77-.143 1.146-.064.365.075.806.223 1.33.398l.034.011c.887.295 1.192.388 1.487.378a1.78 1.78 0 00.349-.047c.287-.068.556-.238 1.334-.755l1.094-.73.111-.075c.841-.56 1.425-.95 2.108-1.041.684-.092 1.351.13 2.309.45zm-1.671.747v9.875c.424.046.87.195 1.459.39l.099.034c.567.19.943.314 1.23.374.283.058.378.032.422.013a.596.596 0 00.197-.142c.032-.035.087-.118.12-.404.034-.291.035-.688.035-1.286V5.671c0-.428 0-.697-.023-.901-.023-.19-.057-.26-.09-.303-.03-.042-.085-.099-.257-.179-.187-.087-.444-.172-.847-.308l-.923-.307c-.702-.234-1.118-.367-1.422-.422zM11.28 13.268V3.51c-.246.143-.562.35-1.01.648l-1.094.73-.087.058c-.545.364-.95.634-1.371.786v9.759c.246-.143.562-.35 1.01-.649l1.094-.729.087-.058c.545-.364.95-.635 1.371-.787zm-4.75 2.482V5.874c-.424-.046-.87-.195-1.459-.39l-.099-.034c-.567-.19-.943-.314-1.232-.374-.28-.058-.376-.032-.42-.013a.594.594 0 00-.197.142c-.032.034-.087.117-.12.403-.034.291-.035.689-.035 1.287v6.434c0 .428 0 .697.024.901.022.19.057.26.088.303.031.042.086.099.258.178.187.088.444.173.847.309l.923.307c.702.233 1.117.366 1.422.422v.001z"
+                            fill="#000"
+                        />
+                    </Svg>
 
-                <Text
-                    style={[styles.middle_item_text, {
-                        paddingLeft: "2%",
-                    }]}
-                >
-                    {data.address}
-                </Text>
-            </View>
+                    <Text
+                        style={[
+                            styles.middle_item_text,
+                            {
+                                paddingLeft: "2%",
+                            },
+                        ]}
+                    >
+                        {data.address}
+                    </Text>
+                </View>
+            )}
 
             {isScheduled ? (
                 <GigsScheduledBottomBar data={data} navigation={navigation} />
@@ -666,11 +655,11 @@ function GigsContainer({ data, navigation, isScheduled }) {
 const styles = StyleSheet.create({
     activefilterText: {
         color: "#FFF",
-        fontWeight: '700',
+        fontWeight: "700",
     },
     inactiveFilterText: {
         color: "#263238",
-        fontWeight: '400',
+        fontWeight: "400",
     },
     baseFilterText: {
         lineHeight: 34,
@@ -724,17 +713,17 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignSelf: "flex-start",
         alignItems: "center",
-        paddingLeft: "8%",
+        paddingLeft: "6%",
         justifyContent: "space-between",
-        marginBottom: '3%'
+        marginBottom: "5%",
     },
     middle_item_text: {
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: fontSize(14),
         fontStyle: "normal",
-        fontWeight: '400',
+        fontWeight: "400",
         letterSpacing: 0.13,
         paddingLeft: "3%",
-    }
+    },
 });

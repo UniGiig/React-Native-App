@@ -20,6 +20,7 @@ import React from "react";
 import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
+import axios from "axios";
 
 /**
  * @function ChatScreen
@@ -70,7 +71,6 @@ export default function ChatScreen({ navigation, route }) {
         userName = client?.name;
         opposingPicture = client?.profilePicture ? {uri: client?.profilePicture} : constants.defaultProfilePic;
     }
-    // console.log('opposingPicture', opposingPicture);
     // This is the id of the thread
     const theadID = client_id + '_' + gigId + '_' + studentId || client_id + '_' + studentId;
 
@@ -93,9 +93,7 @@ export default function ChatScreen({ navigation, route }) {
             .orderBy("createdAt", "desc")
             .get()
             .then((querySnapShot) => {
-                console.log('initialData');
                 dataDump()
-                console.log('querySnapShot', querySnapShot)
                 const newmsg = querySnapShot.docs.map((doc) => ({
                     data: doc.data(),
                     _id: doc.data()._id,
@@ -113,24 +111,18 @@ export default function ChatScreen({ navigation, route }) {
             .doc(theadID)
             .get()
             .then((doc) => {
-                console.log('xs');
-                console.log(doc);
-                console.log(doc.data());
                 // Alert.alert(doc.data())
                 doc.exists && setChatSession(doc.data());
             });
     }
 
     async function getSnapShot() {
-        console.log('snapshot');
         firestore()
             .collection("chats")
             .where("thredID", "==", theadID)
             .orderBy("createdAt", "desc")
             .limit(1)
             .onSnapshot((docs) => {
-                console.log('newData');
-                console.log('docs', docs);
                 const snapMessages = docs.docs.map((doc) => ({
                     data: doc.data(),
                     _id: doc.data()._id,
@@ -138,8 +130,6 @@ export default function ChatScreen({ navigation, route }) {
                     text: doc.data().text,
                     user: doc.data().user,
                 }));
-                console.log('snapMessages', snapMessages);
-                console.log(chats)
                 setMessages(messages => [...snapMessages, ...messages]);
             });
     }
@@ -157,32 +147,40 @@ export default function ChatScreen({ navigation, route }) {
     useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
             // Screen was focused
-            console.log('focus');
             getChat();
             getSnapShot();
         });
-
         return unsubscribe;
     }, [navigation]);
 
-    const dataDump = () => {
-        console.log("chats", chats);
-        console.log("gigId", gigId);
-        console.log("gigTitle", gigTitle);
-        console.log("userName", userName);
-        console.log("studentId", studentId);
-        console.log("theadID", theadID);
-        console.log("client_id", client_id);
-    };
+    const dataDump = () => {};
+
+    const sendPushNotification = async (message) => {
+        try {
+          const toValue = route.params?.fcmToken;
+          const response = await axios.post('https://fcm.googleapis.com/fcm/send', {
+            to: toValue,
+            notification: {
+              title: 'New Notification',
+              body: message || 'You have received a new chat message.',
+            },
+          }, {
+            headers: {
+              Authorization: 'key=AAAA0eNjvQA:APA91bGuWqqolZglC8sPpsitCPtCcKbUrbtyuRbLtsoguIgvwcJAmE2NfeKpeqKVrOE5ZEPjpH0up5hEOelNS_MqLVRQL18kjnoOka_u4GDD_ccvsx_temQ_2G9A_EeTrT4yLLFZFmvg'
+            },
+          });
+          console.log('Push notification response:', response.data);
+        } catch (error) {
+          console.log('Error sending push notification: ', error);
+        }
+      };
 
     // Send the message
     const onSend = useCallback(async (messages = []) => {
         const { _id, createdAt, text, user } = messages[0];
-
-        console.group('sendingMessage');
+        sendPushNotification(text)
+        console.group('sendingMessage', text);
         dataDump()
-        console.groupEnd('sendingMessage')
-
         firestore().collection("chats").add({
             _id,
             createdAt,
@@ -203,9 +201,7 @@ export default function ChatScreen({ navigation, route }) {
                 createdAt: new Date(),
                 isRead: false,
             })
-            .then(() => {
-                console.log("User updated!");
-            });
+            .then(() => {});
     }, []);
 
     const renderChat = useCallback(() => {
@@ -358,41 +354,13 @@ export default function ChatScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontFamily: "PoppinsRegular",
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: "500",
                             }}
                         >
                             {gigTitle}
                         </Text>
                     </Pressable>
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            justifyContent: "flex-start",
-                            alignItems: "center",
-                            marginTop: 3,
-                        }}
-                    >
-                        <View
-                            style={{
-                                width: 7.302,
-                                height: 7.302,
-                                borderRadius: 7.302,
-                                backgroundColor: "#7d7d7d",
-                            }}
-                        ></View>
-                        <Text
-                            style={{
-                                color: "#6E5541",
-                                fontFamily: "Sk-Modernist",
-                                fontSize: 12,
-                                fontWeight: "400",
-                                marginLeft: 5,
-                            }}
-                        >
-                            Offline
-                        </Text>
-                    </View>
                 </View>
                 <View
                     style={{

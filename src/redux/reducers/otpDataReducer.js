@@ -61,19 +61,9 @@ export default otpDataSlice.reducer
 export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success=()=>{}, overrideFunc, noToast }) => (dispatch, getState) => {
     apis.postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : getState().auth.token,
         (res)=>{
-            console.log('good');
-            // console.log(res)
-            console.log(res.data)
-            // If it's a function call it first.
-            // If it isn't, make sure it actually exists
-            console.log('a');
-            console.log(action);
             if (action) {
-                console.log('b');
                 const isFunc = ((typeof action) === 'function')
-                console.log(isFunc)
                 const updatedAction = isFunc && !overrideFunc ? action(res.data) : action
-                console.log(updatedAction);
 
                 updatedAction && dispatch(updatedAction)
             }

@@ -14,9 +14,7 @@ export default function CancelScreen({
     const [description, setDescription] = useState("");
     const token = useSelector(state => state.auth.token);
     const submit = () => {
-        apis.putApiCall(endpoints.client.cancel, { Id: gigId, reason: description }, token, (res) => {
-            console.log(res.data);
-        })
+        apis.putApiCall(endpoints.client.cancel, { Id: gigId, reason: description }, token, (res) => {})
         navigation.goBack();
     };
 

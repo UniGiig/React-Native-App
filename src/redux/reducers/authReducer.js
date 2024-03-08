@@ -41,7 +41,6 @@ export const authSlice = createSlice({
         login: (state, action) => {
             // alert(action.payload.isClient)
             state.isLogin = true
-            console.log(action)
             state.isClient = action.payload.isClient
             state.status = action.payload.status ? "active" : "inactive"
         },

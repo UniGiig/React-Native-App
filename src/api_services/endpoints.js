@@ -8,6 +8,8 @@ export const endpoints = {
     verifyEmailOtp: "/user/email/verify",
     studentSignupFinish: "/user/student/signup/finish",
     studentLogin: "/user/student/login",
+    requestResetPassword: "/user/student/request-reset-password",
+    resetPassword: '/user/student/reset-password',
     studentHomePageData: "/gig/",
     studentSchedule: "/gig/scheduled",
     studentPast: "/gig/past",
@@ -60,6 +62,7 @@ export const endpoints = {
         profileInfo: "/user/profileInfo",
         updateProfileData: "/user/profile",
         notification: "/notification/list",
+        readNotification: "notification/read-notification",
         pushNotification: "/user/push/add",
         notificationEnabled: '/user/push/enable',
     },
@@ -69,4 +72,6 @@ export const basicEndpoints = [
     endpoints.clientAuth,
     endpoints.studentSignup,
     endpoints.studentLogin,
+    endpoints.requestResetPassword,
+    endpoints.resetPassword,
 ];

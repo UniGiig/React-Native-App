@@ -1,5 +1,13 @@
 import { useState, useEffect } from "react";
-import { Text, View, Pressable, Image, ScrollView, Alert, TextInput } from "react-native";
+import {
+    Text,
+    View,
+    Pressable,
+    Image,
+    ScrollView,
+    Alert,
+    TextInput,
+} from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useSelector } from "react-redux";
@@ -29,9 +37,9 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                     <Image
                         style={{
                             alignSelf: "center",
-                            width: '100%',
+                            width: "100%",
                             height: 140,
-                            resizeMode: 'contain'
+                            resizeMode: "contain",
                         }}
                         source={require("../../../assets/review.png")}
                     />
@@ -156,10 +164,12 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 { hour: "numeric", minute: "2-digit" }
                             )}
                         </Text>
-                       {item?.address?.length > 0 ? <Text style={styles.addressText}>
-                            <Entypo name="map" size={15} color="black" />{" "}
-                            {item?.address}
-                        </Text> : undefined}
+                        {item?.address?.length > 0 ? (
+                            <Text style={styles.addressText}>
+                                <Entypo name="map" size={15} color="black" />{" "}
+                                {item?.address}
+                            </Text>
+                        ) : undefined}
                         {item.isVirtual && (
                             <Text style={styles.addressText}>
                                 <Entypo
@@ -189,27 +199,37 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 width: "50%",
                             }}
                         >
-                           Why Hire You?
+                            Why Hire You?
                         </Text>
                         <TextInput
-                        style={{
-                            fontSize: fontSize(10),
-                            width: "100%",
-                            height: verticalScale(76),
-                            borderRadius: 8,
-                            borderWidth: 1,
-                            borderStyle: "solid",
-                            borderColor: "rgba(0, 0, 0, 0.22)",
-                            marginTop: 10,
-                            paddingLeft: 15,
-                            paddingTop: 15,
-                        }}
-                        placeholder="Tell us why we should hire you"
-                        placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                        multiline={true}
-                        value={whyHireYou}
-                        onChangeText={setWhyHireYou}
-                    />
+                            style={{
+                                fontSize: fontSize(12),
+                                width: "100%",
+                                height: verticalScale(76),
+                                borderRadius: 8,
+                                borderWidth: 1,
+                                borderStyle: "solid",
+                                borderColor: "rgba(0, 0, 0, 0.22)",
+                                marginTop: 10,
+                                paddingLeft: 15,
+                                paddingTop: 15,
+                            }}
+                            maxLength={160}
+                            placeholder="Tell us why we should hire you"
+                            placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                            multiline={true}
+                            value={whyHireYou}
+                            onChangeText={setWhyHireYou}
+                        />
+                         <Text
+                            style={{
+                                fontSize: 10,
+                                padding: 6,
+                            }}
+                        >
+                            
+                        {whyHireYou.length}/160
+                        </Text>
                     </View>
                 </View>
                 <Pressable
@@ -224,11 +244,17 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         marginBottom: 25,
                         paddingBottom: "4%",
                     }}
-                    onPress={() =>
+                    onPress={() => {
+                        if (!whyHireYou.length) {
+                            Alert.alert("Error", "Please enter why hire you");
+                            return;
+                        }
+
                         boringApiPostRequest({
                             endPoint: endpoints.applyGig,
                             data: {
                                 gigId: data,
+                                whyHireMe: whyHireYou,
                             },
                             token: token,
                             success: () => {
@@ -242,8 +268,8 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 Alert.alert("", e);
                                 navigation.navigate("Home");
                             },
-                        })
-                    }
+                        });
+                    }}
                 >
                     <Text
                         style={{

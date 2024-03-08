@@ -23,11 +23,14 @@ import {
     updateRequestGigs,
     updateRequestGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-// import messaging from "@react-native-firebase/messaging";
 import { Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
+import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
 
 export default function ClientHomeScreen({ navigation }) {
+    const notificationUnreadCount = useSelector(
+        state => state.notificationSlice.notificationUnreadCount
+    );
     const [refreshing, setRefreshing] = useState(false);
     const [page, setPage] = useState(0);
     const dispatch = useDispatch();
@@ -46,7 +49,6 @@ export default function ClientHomeScreen({ navigation }) {
             "?search="+query,
             token,
             res => {
-                console.log(res.data.data.data);
                 setFilteredData(res.data.data.data);
             }
         );
@@ -68,56 +70,45 @@ export default function ClientHomeScreen({ navigation }) {
         (a, b) => new Date(b.createdAt) - new Date(a.posted)
     )
 
-    // useEffect(() => {
-    //     console.log("list");
-    //     console.log(list);
-    //     const unsubscribe = navigation.addListener("focus", () => {
+    useEffect(() => {
+        if (token) {
+            requestUserPermission()
+        }
 
-    //     });
+    }, [token])
 
-    //     // Return the function to unsubscribe from the event so it gets removed on unmount
-    //     return unsubscribe;
-    // }, [navigation]);
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            // Screen was focused
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, [navigation]);
 
     useEffect(() => {
         dispatch(updateRequestGigsIfNecessary);
         dispatch(updateProfileInfoIfNessacary);
     }, []);
 
-    // async function requestUserPermission() {
-    //     const authStatus = await messaging().requestPermission();
-    //     const enabled =
-    //         authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-    //         authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    async function requestUserPermission() {
+        const authStatus = await messaging().requestPermission();
+        const enabled =
+            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-        // if (!enabled) {
-        //     return
-        // }
-        // console.log("Authorization status:", authStatus);
+        if (!enabled) {
+            return
+        }
 
-        // console.log(messaging().isDeviceRegisteredForRemoteMessages);
-        // if (!messaging().isDeviceRegisteredForRemoteMessages) {
-        //     (async () => await messaging().registerDeviceForRemoteMessages())();
-        // }
-        // messaging()
-        //     .getToken()
-        //     .then(fcmToken => {
-        //         console.log(fcmToken);
-        //         apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
-        //     });
-    //}
-
-    useEffect(() => {
-        console.log("requesting permissions");
-        messaging().requestPermission();
-      //  requestUserPermission();
-
-      //  return messaging().onTokenRefresh(fcmToken => {
-            //apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
-        //});
-    })
-
-    function saveToken(token) {}
+        if (!messaging().isDeviceRegisteredForRemoteMessages) {
+            (async () => await messaging().registerDeviceForRemoteMessages())();
+        }
+        messaging()
+            .getToken()
+            .then(fcmToken => {
+                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+            });
+    }
 
     useEffect(() => {
         // const unsubscribe = messaging().onMessage(async remoteMessage => {
@@ -131,7 +122,6 @@ export default function ClientHomeScreen({ navigation }) {
     }, []);
 
     const updatePage = () => {
-        console.log("OK");
         apis.getApiCallPromise(
             endpoints.client.myGigsPage(page + 1, 20),
             "",
@@ -140,15 +130,10 @@ export default function ClientHomeScreen({ navigation }) {
                 if (res.data.data.data.length == 0) {
                     return Alert.alert("out of items");
                 }
-                console.log(res.data.data.data);
             }
         );
         setPage(page + 1);
     };
-
-    useEffect(() => {
-        // updateData()
-    }, []);
 
     return (
         <>
@@ -178,7 +163,7 @@ export default function ClientHomeScreen({ navigation }) {
                                 marginBottom: "1.5%",
                             }}
                         >
-                            Good Morning
+                            Hello
                         </Text>
                         <Text
                             style={{
@@ -197,6 +182,30 @@ export default function ClientHomeScreen({ navigation }) {
                         <Pressable
                             onPress={() => navigation.navigate("Notification")}
                         >
+                            {notificationUnreadCount > 0 &&
+                            <View
+                                style={{
+                                    backgroundColor: "red",
+                                    height: 16,
+                                    width: 16,
+                                    borderRadius: 100,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    position: "absolute",
+                                    right: 0,
+                                    zIndex: 10,
+                                }}
+                            >
+                                <Text
+                                    style={{
+                                        color: "#fff",
+                                        fontSize: 8,
+                                        fontFamily: "PoppinsBold",
+                                    }}
+                                >
+                                    {notificationUnreadCount}
+                                </Text>
+                            </View>}
                             <Ionicons
                                 name="md-notifications"
                                 size={26}
@@ -233,7 +242,7 @@ export default function ClientHomeScreen({ navigation }) {
                             height: 48,
                             alignSelf: 'center'
                         }}
-                        placeholder="Search Services"
+                        placeholder="Search Gigs"
                         value={query}
                         onChangeText={setQuery}
                     />

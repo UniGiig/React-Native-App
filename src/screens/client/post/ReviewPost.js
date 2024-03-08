@@ -73,17 +73,21 @@ export default function ReviewPostScreen({ navigation, route }) {
         Toast.show("Your gig is successfully posted", {
             duration: Toast.durations.LONG,
         });
-        navigation.navigate("Home");
-        dispatch(foundGig())
-        dispatch(updateRequestGigs)
-        setTimeout(() => {
-            navigation.navigate("Home Stack", {
-                screen: "Client Home Screen",
-            });
-        }, 100);
+        dispatch(foundGig());
+        dispatch(updateRequestGigs);
+        navigation.reset({
+            index: 0,
+            routes: [
+                {
+                    name: "Home Stack",
+                    params: { screen: "Client Home Screen" },
+                },
+            ],
+        });
     }
+
     return (
-        <ScrollView style={{flex: 1}}>
+        <ScrollView style={{ flex: 1 }}>
             <View style={styles.container}>
                 <Image style={styles.profileImage} source={image} />
                 <Text style={styles.nameText}>{name}</Text>
@@ -148,15 +152,19 @@ export default function ReviewPostScreen({ navigation, route }) {
                         </Text>
                     )}
 
-                 { postData.isVirtual &&   <Text style={styles.addressText}>
+                    {postData.isVirtual && (
+                        <Text style={styles.addressText}>
                             <Entypo name="browser" size={15} color="black" />{" "}
                             Virtual
-                        </Text>}
+                        </Text>
+                    )}
 
-                        {postData.isInPerson &&   <Text style={styles.addressText}>
-                            <Entypo name="users" size={15} color="black" />{" "}
-                            In Person
-                        </Text>}
+                    {postData.isInPerson && (
+                        <Text style={styles.addressText}>
+                            <Entypo name="users" size={15} color="black" /> In
+                            Person
+                        </Text>
+                    )}
 
                     <Pressable style={styles.postButton} onPress={onPostPress}>
                         <Text style={styles.buttonText}>Post</Text>
@@ -218,7 +226,7 @@ const styles = StyleSheet.create({
     },
     calendarIcon: {
         fontSize: fontSize(16),
-        paddingBottom: '3%',
+        paddingBottom: "3%",
     },
     clockIcon: {
         fontSize: fontSize(16),
@@ -242,6 +250,6 @@ const styles = StyleSheet.create({
         fontSize: 22,
         alignSelf: "center",
         color: "white",
-        fontWeight: 'bold'
+        fontWeight: "bold",
     },
 });

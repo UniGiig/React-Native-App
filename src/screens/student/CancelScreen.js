@@ -14,9 +14,7 @@ export default function CancelScreen({
     const [description, setDescription] = useState("");
 
     const submit = () => {
-        apis.postApiCall(endpoints.student.cancel, { Id: gigId, reason: description }, token, (res) => {
-            console.log(res.data);
-        })
+        apis.postApiCall(endpoints.student.cancel, { Id: gigId, reason: description }, token, (res) => {})
         navigation.goBack();
     };
 

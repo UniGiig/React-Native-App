@@ -1,56 +1,102 @@
-import { Text, View, FlatList, Pressable, } from "react-native";
-import { useEffect, useState } from 'react';
-import Svg, { Path, G, Rect, Circle, Defs, Ellipse, LinearGradient, Stop } from "react-native-svg"
+import { Text, View, FlatList, Pressable } from "react-native";
+import { useEffect, useState } from "react";
+import Svg, {
+    Path,
+    G,
+    Rect,
+    Circle,
+    Defs,
+    Ellipse,
+    LinearGradient,
+    Stop,
+} from "react-native-svg";
 import apis, { boringApiPostRequest } from "../../../api_services/apis";
 import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
-import { chat, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
+import {
+    chat,
+    createChatThreadIfNessacaryThunk,
+} from "../../../utils/handleSetup";
 import FastImage from "react-native-fast-image";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
-    const gigId = route.params.gigId
-    const list = useSelector(state => state.clientData.applicants)
-    const dispatch = useDispatch()
-    console.log(list);
-    console.log(gigId);
-    const data = list[gigId]?.map(item => ({
-        ...item,
-        profilePicture: item?.profilePicture ? { uri: item.profilePicture } : constants.defaultProfilePic,
-        gigId
-    })) ?? []
+    const gigId = route.params.gigId;
+    const list = useSelector(state => state.clientData.applicants);
+    const dispatch = useDispatch();
+    const data =
+        list[gigId]?.map(item => ({
+            ...item,
+            profilePicture: item?.profilePicture
+                ? { uri: item.profilePicture }
+                : constants.defaultProfilePic,
+            gigId,
+        })) ?? [];
 
     useEffect(() => {
-        dispatch(updateApplicantsForGigIfNecessary(gigId))
-    }, [gigId])
+        dispatch(updateApplicantsForGigIfNecessary(gigId));
+    }, [gigId]);
 
     return (
         <>
-            <View style={{width: '85%', alignSelf: 'center'}}>
-                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, alignSelf: 'center' }}>{route.params.gigTitle}</Text>
-                <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, alignSelf: 'center', marginTop: "4%" }}>{data.length} applicant{data.length > 1 && 's'}</Text>
+            <View style={{ width: "85%", alignSelf: "center" }}>
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 34,
+                        letterSpacing: 0.18,
+                        alignSelf: "center",
+                    }}
+                >
+                    {route.params.gigTitle}
+                </Text>
+                <Text
+                    style={{
+                        color: "#E91B1B",
+                        fontFamily: "Poppins",
+                        fontSize: 16,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 34,
+                        letterSpacing: 0.16,
+                        alignSelf: "center",
+                        marginTop: "4%",
+                    }}
+                >
+                    {data.length} applicant{data.length > 1 && "s"}
+                </Text>
             </View>
             <FlatList
-                renderItem={({ item }) => <Job item={item} navigation={navigation} token={token} title={route.params.gigTitle} />}
+                renderItem={({ item }) => (
+                    <Job
+                        item={item}
+                        navigation={navigation}
+                        token={token}
+                        title={route.params.gigTitle}
+                    />
+                )}
                 data={data}
             />
         </>
-    )
-
+    );
 }
 
 function Job({ item, navigation, token, title }) {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
     const hireStudent = () => {
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
-            applicantId: item._id
-        })
-    }
+            applicantId: item._id,
+        });
+    };
 
     return (
         <View
@@ -67,7 +113,6 @@ function Job({ item, navigation, token, title }) {
                 borderRadius: 10,
                 backgroundColor: "#FFF",
                 justifyContent: "center",
-                alignItems: "center",
                 alignSelf: "center",
                 marginTop: "5%",
             }}
@@ -97,8 +142,8 @@ function Job({ item, navigation, token, title }) {
                         style={{
                             alignSelf: "flex-start",
                             marginLeft: "8%",
-                            height: 68,
-                            width: 68,
+                            height: 58,
+                            width: 58,
                             borderRadius: 34,
                         }}
                         source={item.profilePicture}
@@ -116,7 +161,7 @@ function Job({ item, navigation, token, title }) {
                             marginLeft: "8%",
                         }}
                     >
-                        {item.firstName}
+                        {item.firstName} {item.lastName}
                     </Text>
                 </Pressable>
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
@@ -199,9 +244,9 @@ function Job({ item, navigation, token, title }) {
                     fontStyle: "normal",
                     fontWeight: 700,
                     lineHeight: 24,
+                    marginLeft: "5%",
                     letterSpacing: -0.084,
-                    marginLeft: "-66%",
-                    marginTop: "4%",
+                    marginTop: "2%",
                 }}
             >
                 About me
@@ -230,10 +275,50 @@ function Job({ item, navigation, token, title }) {
                 </Text>
             </View>
 
+            <Text
+                style={{
+                    color: "#000",
+                    fontFamily: "Poppins",
+                    fontSize: 14,
+                    fontStyle: "normal",
+                    fontWeight: 700,
+                    lineHeight: 24,
+                    letterSpacing: -0.084,
+                    marginTop: "2%",
+                    marginLeft: "5%",
+                }}
+            >
+                Why hire you?
+            </Text>
+
+            <View
+                style={{
+                    marginTop: "1.5%",
+                    marginBottom: "4%",
+                    marginLeft: "5%",
+                    paddingRight: "5%",
+                }}
+            >
+                <Text
+                    style={{
+                        color: "#000",
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        textAlign: "left",
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 24,
+                        letterSpacing: -0.072,
+                    }}
+                >
+                    {item.whyHireMe}
+                </Text>
+            </View>
+
             <Pressable
                 onPress={hireStudent}
                 style={{
-                    width: '100%',
+                    width: "100%",
                     paddingVertical: "4%",
                     borderBottomLeftRadius: 10,
                     borderBottomRightRadius: 10,
@@ -246,7 +331,7 @@ function Job({ item, navigation, token, title }) {
                         fontFamily: "Poppins",
                         fontSize: 17,
                         fontStyle: "normal",
-                        fontWeight: '700',
+                        fontWeight: "700",
                         letterSpacing: 0.17,
                         marginTop: "2.25%",
                         marginLeft: "38.5%",

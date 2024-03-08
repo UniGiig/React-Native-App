@@ -50,7 +50,7 @@ export default function HomeScreen({ navigation, route }) {
     const [query, setQuery] = useState("");
     const [filteredData, setFilteredData] = useState([])
 
-    const token = useSelector(state => state.auth.token)
+    const token = useSelector(state => state.auth.token);
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
     const reduxGigs = useSelector(state => state.studentData.otherGigs)
@@ -62,10 +62,29 @@ export default function HomeScreen({ navigation, route }) {
     const [refreshing, setRefreshing] = useState(false)
 
     const [location, setLocation] = useState(null);
-    const [address, setAddress] = useState("")
+    const [address, setAddress] = useState("");
+
+    async function requestUserPermission() {
+        const authStatus = await messaging().requestPermission();
+        const enabled =
+            authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+            authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+        if (!enabled) {
+            return
+        }
+
+        if (!messaging().isDeviceRegisteredForRemoteMessages) {
+            (async () => await messaging().registerDeviceForRemoteMessages())();
+        }
+        messaging()
+            .getToken()
+            .then(fcmToken => {
+                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+            });
+    }
 
     useEffect(() => {
-        messaging().requestPermission();
         dispatch(updateGigsIfNecessary);
         dispatch(updateOtherGigsIfNecessary);
         (async () => {
@@ -78,7 +97,14 @@ export default function HomeScreen({ navigation, route }) {
             const location = await Location.getCurrentPositionAsync({});
             setLocation(location)
         })()
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        if (token) {
+            requestUserPermission()
+        }
+
+    }, [token])
 
     useEffect(() => {
         if (query) {
@@ -87,7 +113,6 @@ export default function HomeScreen({ navigation, route }) {
                 "?search=" + query,
                 token,
                 res => {
-                    console.log(res.data);
                     setFilteredData(res.data.data.data)
                 },
                 // e => Toast.show(e)
@@ -99,14 +124,9 @@ export default function HomeScreen({ navigation, route }) {
         (async () => {
             if (location?.coords) {
                 const { coords } = location
-                console.log(location);
 
                 // It's free, but it's slow
                 const response = await Location.reverseGeocodeAsync(coords)
-                console.log(response);
-                console.log('end api2')
-
-                console.log(response[0])
                 setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
             }
         })()
@@ -121,8 +141,6 @@ export default function HomeScreen({ navigation, route }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-        console.log("1");
-        console.log(JSON.stringify(location))
     }
 
     return (
@@ -145,7 +163,7 @@ export default function HomeScreen({ navigation, route }) {
             }
             onRefresh={() => {
                 setRefreshing(true);
-                dispatch(updateGigs);
+                dispatch(updateOtherGigsIfNecessary);
                 setRefreshing(false);
             }}
             refreshing={refreshing}
@@ -153,9 +171,6 @@ export default function HomeScreen({ navigation, route }) {
     );
 }
 
-function onBellPress(){
-    
-}
 export function Header({
     sortBestMatches,
     setSortBestMatches,
@@ -198,7 +213,6 @@ export function Header({
                     query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
                     onPress={(data, detail) => {
                         // setAddress(data.description)
-                        console.log(data);
                         setRawAddress(data.description);
                     }}
                     styles={{
@@ -254,7 +268,7 @@ export function Header({
                             height: 48,
                             alignSelf: 'center'
                         }}
-                        placeholder="Search Services"
+                        placeholder="Search Gigs"
                         value={query}
                         onChangeText={setQuery}
                     />
@@ -302,7 +316,7 @@ export function Header({
                     marginLeft: "7%",
                 }}
             >
-                Jobs You May Like
+                Gigs For You
             </Text>
 
             <View
