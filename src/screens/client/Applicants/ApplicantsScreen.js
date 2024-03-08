@@ -91,8 +91,6 @@ export default function ApplicantsScreen({ navigation, route }) {
 function Job({ item, navigation, token, title }) {
     const dispatch = useDispatch();
 
-    console.log("=-=-=-=-=->", item);
-
     const hireStudent = () => {
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
@@ -144,8 +142,8 @@ function Job({ item, navigation, token, title }) {
                         style={{
                             alignSelf: "flex-start",
                             marginLeft: "8%",
-                            height: 68,
-                            width: 68,
+                            height: 58,
+                            width: 58,
                             borderRadius: 34,
                         }}
                         source={item.profilePicture}
@@ -163,7 +161,7 @@ function Job({ item, navigation, token, title }) {
                             marginLeft: "8%",
                         }}
                     >
-                        {item.firstName}
+                        {item.firstName} {item.lastName}
                     </Text>
                 </Pressable>
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
@@ -248,7 +246,7 @@ function Job({ item, navigation, token, title }) {
                     lineHeight: 24,
                     marginLeft: "5%",
                     letterSpacing: -0.084,
-                    marginTop: "4%",
+                    marginTop: "2%",
                 }}
             >
                 About me
