@@ -40,7 +40,9 @@ export default function Job({ data, userData, navigation }) {
                 data._id,
                 data.client._id,
                 data.title,
-                data.client.firstName + " " + data.client.lastName
+                data.client.firstName + " " + data.client.lastName,
+                false,
+                data.client.pushNotificationKey
             ),
             navigation,
             userData,

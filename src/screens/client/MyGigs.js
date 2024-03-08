@@ -519,18 +519,10 @@ function GigsScheduled({ data, navigation }) {
                                 data.students?._id,
                                 data.title,
                                 data.students?.firstName,
-                                false
+                                false,
+                                data?.students?.pushNotificationKey
                             )
                         );
-                        // navigation.navigate(
-                        //     "Inbox Stack",
-                        //     chat(
-                        //         contents._id,
-                        //         contents.students?._id,
-                        //         contents.title,
-                        //         contents.students?.firstName
-                        //     ).data
-                        // );
                     }}
                 >
                     <Svg width={34} height={34} viewBox="0 0 34 34" fill="none">
@@ -1145,7 +1137,8 @@ function GigsPast({ data: contents, navigation }) {
                                 contents.students?._id,
                                 contents.title,
                                 contents.students?.firstName,
-                                false
+                                false,
+                                data?.students?.pushNotificationKey
                             ).data
                         );
                     }}

@@ -20,6 +20,7 @@ import React from "react";
 import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
+import axios from "axios";
 
 /**
  * @function ChatScreen
@@ -149,20 +150,37 @@ export default function ChatScreen({ navigation, route }) {
             getChat();
             getSnapShot();
         });
-
         return unsubscribe;
     }, [navigation]);
 
     const dataDump = () => {};
 
+    const sendPushNotification = async (message) => {
+        try {
+          const toValue = route.params?.fcmToken;
+          const response = await axios.post('https://fcm.googleapis.com/fcm/send', {
+            to: toValue,
+            notification: {
+              title: 'New Notification',
+              body: message || 'You have received a new chat message.',
+            },
+          }, {
+            headers: {
+              Authorization: 'key=AAAA0eNjvQA:APA91bGuWqqolZglC8sPpsitCPtCcKbUrbtyuRbLtsoguIgvwcJAmE2NfeKpeqKVrOE5ZEPjpH0up5hEOelNS_MqLVRQL18kjnoOka_u4GDD_ccvsx_temQ_2G9A_EeTrT4yLLFZFmvg'
+            },
+          });
+          console.log('Push notification response:', response.data);
+        } catch (error) {
+          console.log('Error sending push notification: ', error);
+        }
+      };
+
     // Send the message
     const onSend = useCallback(async (messages = []) => {
         const { _id, createdAt, text, user } = messages[0];
-
-        console.group('sendingMessage');
+        sendPushNotification(text)
+        console.group('sendingMessage', text);
         dataDump()
-        console.groupEnd('sendingMessage')
-
         firestore().collection("chats").add({
             _id,
             createdAt,

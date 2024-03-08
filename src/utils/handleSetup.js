@@ -42,7 +42,7 @@ export function validateUserSetup(nav, navigation, authData, dispatch, chatFunc 
     );
 }
 
-export const chat = (gigId, userId, gigTitle, userName, useGlobal = true) => ({
+export const chat = (gigId, userId, gigTitle, userName, useGlobal = true, pushNotificationKey) => ({
     route: useGlobal ? "Inbox Stack" : "Chat Screen",
     data: useGlobal
         ? {
@@ -52,6 +52,7 @@ export const chat = (gigId, userId, gigTitle, userName, useGlobal = true) => ({
                   userId,
                   title: gigTitle,
                   name: userName,
+                  fcmToken: pushNotificationKey
               },
               initial: false,
           }
@@ -60,6 +61,7 @@ export const chat = (gigId, userId, gigTitle, userName, useGlobal = true) => ({
               userId,
               title: gigTitle,
               name: userName,
+              fcmToken: pushNotificationKey
           },
 });
 

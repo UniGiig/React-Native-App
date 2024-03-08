@@ -163,7 +163,7 @@ export default function HomeScreen({ navigation, route }) {
             }
             onRefresh={() => {
                 setRefreshing(true);
-                dispatch(updateGigs);
+                dispatch(updateOtherGigsIfNecessary);
                 setRefreshing(false);
             }}
             refreshing={refreshing}

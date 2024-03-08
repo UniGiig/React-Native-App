@@ -147,8 +147,7 @@ export const updatePastGigs = updateGigsNew(
 );
 
 export const updateOtherGigsIfNecessary = (dispatch, getState) => {
-    const { studentData } = getState();
-    studentData.otherGigs.length <= 0 && dispatch(updateOtherGigs);
+    dispatch(updateOtherGigs);
 };
 
 export const updateOtherGigs = updateGigsNew(

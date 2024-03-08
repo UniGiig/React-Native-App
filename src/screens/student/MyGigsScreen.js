@@ -292,10 +292,11 @@ function GigsScheduledBottomBar({ data, navigation }) {
                     validateUserSetup(
                         chat(
                             data._id,
-                            data.client._id,
+                            data.client?._id,
                             data.title,
-                            data.client.firstName + " " + data.client.lastName,
-                            false
+                            data.client?.firstName,
+                            false,
+                            data?.client?.pushNotificationKey
                         ),
                         navigation,
                         authData,
@@ -421,7 +422,8 @@ function GigsAppliedBottomBar({ data, navigation }) {
                         data.client._id,
                         data.title,
                         data.client.firstName + " " + data.client.lastName,
-                        false
+                        false,
+                        data?.client?.pushNotificationKey
                     ),
                     navigation,
                     user_id_info,
