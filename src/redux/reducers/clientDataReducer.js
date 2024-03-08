@@ -135,7 +135,12 @@ export const updateApplicantsForGig = gigId => (dispatch, getState) => {
         dispatch(
             addApplicants({
                 gigId,
-                applicants: data.data.map(item => item),
+                applicants: data.data.map(item =>  {
+                    return {
+                        ...item.userId,
+                        whyHireMe: item?.whyHireMe
+                    }
+                }),
             })
         )
     }

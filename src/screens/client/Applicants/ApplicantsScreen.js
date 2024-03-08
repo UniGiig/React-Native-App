@@ -1,54 +1,104 @@
-import { Text, View, FlatList, Pressable, } from "react-native";
-import { useEffect, useState } from 'react';
-import Svg, { Path, G, Rect, Circle, Defs, Ellipse, LinearGradient, Stop } from "react-native-svg"
+import { Text, View, FlatList, Pressable } from "react-native";
+import { useEffect, useState } from "react";
+import Svg, {
+    Path,
+    G,
+    Rect,
+    Circle,
+    Defs,
+    Ellipse,
+    LinearGradient,
+    Stop,
+} from "react-native-svg";
 import apis, { boringApiPostRequest } from "../../../api_services/apis";
 import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
 import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
-import { chat, createChatThreadIfNessacaryThunk } from "../../../utils/handleSetup";
+import {
+    chat,
+    createChatThreadIfNessacaryThunk,
+} from "../../../utils/handleSetup";
 import FastImage from "react-native-fast-image";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
-    const gigId = route.params.gigId
-    const list = useSelector(state => state.clientData.applicants)
-    const dispatch = useDispatch()
-    const data = list[gigId]?.map(item => ({
-        ...item,
-        profilePicture: item?.profilePicture ? { uri: item.profilePicture } : constants.defaultProfilePic,
-        gigId
-    })) ?? []
+    const gigId = route.params.gigId;
+    const list = useSelector(state => state.clientData.applicants);
+    const dispatch = useDispatch();
+    const data =
+        list[gigId]?.map(item => ({
+            ...item,
+            profilePicture: item?.profilePicture
+                ? { uri: item.profilePicture }
+                : constants.defaultProfilePic,
+            gigId,
+        })) ?? [];
 
     useEffect(() => {
-        dispatch(updateApplicantsForGigIfNecessary(gigId))
-    }, [gigId])
+        dispatch(updateApplicantsForGigIfNecessary(gigId));
+    }, [gigId]);
 
     return (
         <>
-            <View style={{width: '85%', alignSelf: 'center'}}>
-                <Text style={{ color: "#263238", fontFamily: "Poppins", fontSize: 18, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.18, alignSelf: 'center' }}>{route.params.gigTitle}</Text>
-                <Text style={{ color: "#E91B1B", fontFamily: "Poppins", fontSize: 16, fontStyle: "normal", fontWeight: 700, lineHeight: 34, letterSpacing: 0.16, alignSelf: 'center', marginTop: "4%" }}>{data.length} applicant{data.length > 1 && 's'}</Text>
+            <View style={{ width: "85%", alignSelf: "center" }}>
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 34,
+                        letterSpacing: 0.18,
+                        alignSelf: "center",
+                    }}
+                >
+                    {route.params.gigTitle}
+                </Text>
+                <Text
+                    style={{
+                        color: "#E91B1B",
+                        fontFamily: "Poppins",
+                        fontSize: 16,
+                        fontStyle: "normal",
+                        fontWeight: 700,
+                        lineHeight: 34,
+                        letterSpacing: 0.16,
+                        alignSelf: "center",
+                        marginTop: "4%",
+                    }}
+                >
+                    {data.length} applicant{data.length > 1 && "s"}
+                </Text>
             </View>
             <FlatList
-                renderItem={({ item }) => <Job item={item} navigation={navigation} token={token} title={route.params.gigTitle} />}
+                renderItem={({ item }) => (
+                    <Job
+                        item={item}
+                        navigation={navigation}
+                        token={token}
+                        title={route.params.gigTitle}
+                    />
+                )}
                 data={data}
             />
         </>
-    )
-
+    );
 }
 
 function Job({ item, navigation, token, title }) {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
+
+    console.log("=-=-=-=-=->", item);
 
     const hireStudent = () => {
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
-            applicantId: item._id
-        })
-    }
+            applicantId: item._id,
+        });
+    };
 
     return (
         <View
@@ -223,10 +273,9 @@ function Job({ item, navigation, token, title }) {
                         letterSpacing: -0.072,
                     }}
                 >
-                    {item.userId.aboutYourSelf}
+                    {item.aboutYourSelf}
                 </Text>
             </View>
-
 
             <Text
                 style={{
@@ -257,7 +306,7 @@ function Job({ item, navigation, token, title }) {
                         color: "#000",
                         fontFamily: "Poppins",
                         fontSize: 12,
-                        textAlign: 'left',
+                        textAlign: "left",
                         fontStyle: "normal",
                         fontWeight: 400,
                         lineHeight: 24,
@@ -271,7 +320,7 @@ function Job({ item, navigation, token, title }) {
             <Pressable
                 onPress={hireStudent}
                 style={{
-                    width: '100%',
+                    width: "100%",
                     paddingVertical: "4%",
                     borderBottomLeftRadius: 10,
                     borderBottomRightRadius: 10,
@@ -284,7 +333,7 @@ function Job({ item, navigation, token, title }) {
                         fontFamily: "Poppins",
                         fontSize: 17,
                         fontStyle: "normal",
-                        fontWeight: '700',
+                        fontWeight: "700",
                         letterSpacing: 0.17,
                         marginTop: "2.25%",
                         marginLeft: "38.5%",
