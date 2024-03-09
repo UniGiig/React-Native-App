@@ -221,14 +221,14 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             value={whyHireYou}
                             onChangeText={setWhyHireYou}
                         />
-                         <Text
+                        <Text
                             style={{
                                 fontSize: 10,
                                 padding: 6,
                             }}
                         >
-                            
-                        {whyHireYou.length}/160
+
+                            {whyHireYou.length}/160
                         </Text>
                     </View>
                 </View>
@@ -265,7 +265,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 navigation.navigate("Home");
                             },
                             failure: e => {
-                                Alert.alert("", e);
                                 navigation.navigate("Home");
                             },
                         });
