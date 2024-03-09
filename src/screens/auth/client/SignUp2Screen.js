@@ -5,9 +5,7 @@ import {
     Text,
     Image,
     TextInput,
-    SafeAreaView,
     StyleSheet,
-    ScrollView,
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import TouchableOpacity from "../../../components/TouchableOpacity";
@@ -20,13 +18,14 @@ import { endpoints } from "../../../api_services/endpoints";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../../constants/constants";
 import React from "react";
-import { moderateScale } from "../../../constants/responsive";
+import { moderateScale, verticalScale } from "../../../constants/responsive";
 import messaging from "@react-native-firebase/messaging";
 
 export default function ClientSignUp2({ navigation, route }) {
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [address, setAddress] = useState("");
+    const [changes, setChanges] = useState(0);
 
     const dispatch = useDispatch();
 
@@ -49,8 +48,9 @@ export default function ClientSignUp2({ navigation, route }) {
     return (
         <KeyboardAwareScrollView
             behavior={"padding"}
-            style={{ flex: 1 }}
+            style={{ flex: 1, backgroundColor: "white" }}
             enabled
+            keyboardShouldPersistTaps="always"
             contentContainerStyle={{
                 alignItems: "center",
                 alignSelf: "center",
@@ -95,50 +95,55 @@ export default function ClientSignUp2({ navigation, route }) {
                 }}
             ></View>
             <TextInput
-                style={styles.textInput}
+                style={[styles.textInput, { marginBottom: 25 }]}
                 placeholder="First Name"
                 placeholderTextColor={"rgba(0, 0, 0, 0.74)"}
                 onChangeText={setFirstName}
             />
             <TextInput
-                style={styles.textInput}
+                style={[styles.textInput, { marginBottom: 25 }]}
                 placeholder="Last Name"
                 placeholderTextColor={"rgba(0, 0, 0, 0.74)"}
                 onChangeText={setLastName}
             />
-            <GooglePlacesAutocomplete
-                enablePoweredByContainer={false}
-                query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
-                onPress={(data, detail) => {
-                    setAddress(data.description);
-                }}
-                placeholder={"Address"} // text input placeholder attribute goes here
-                textInputProps={{
-                    value: address,
-                    defaultValue: address,
-                    onChangeText: setAddress,
-                    style: styles.textInput,
-                    placeholderTextColor: "rgba(0, 0, 0, 0.74)",
-                }}
-                styles={{
-                    // alignSelf: "center",
-                    // alignItems: "center",
-                    // alignContent: "center",
-                    // justifyContent: "center",
-                    width: 319,
-                }}
-            />
+            <View
+                style={[styles.textInput, {
+                    alignSelf: "stretch",
+                    flexDirection: "row",
+                    paddingVertical: 4,
+                    paddingLeft: 10,
+                }]}
+            >
+                <GooglePlacesAutocomplete
+                    enablePoweredByContainer={true}
+                    query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                    onPress={(data, detail) => {
+                        setAddress(data.description);
+                    }}
+                    placeholder={"Address"} // text input placeholder attribute goes here
+                    textInputProps={{
+                        value: address,
+                        defaultValue: address,
+                        // style: styles.textInput,
+                        placeholderTextColor: "rgba(0, 0, 0, 0.74)",
+                        onChangeText: newAddress => {
+                            changes > 0 && setAddress(newAddress);
+                            setChanges(c => c + 1);
+                        },
+                    }}
+                />
+            </View>
             <TouchableOpacity onPress={finishClientSignUp}>
                 <LinearGradient
                     colors={["#F26647", "#E91B1B"]}
                     style={{
                         alignSelf: "center",
                         borderRadius: 11,
-                        width: 319,
+                        width: moderateScale(280),
                         height: 58.748,
                         justifyContent: "center",
                         alignItems: "center",
-                        marginTop: 15,
+                        marginTop: 25,
                     }}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
@@ -165,7 +170,6 @@ const styles = StyleSheet.create({
         width: moderateScale(280),
         paddingVertical: 20,
         paddingLeft: 20,
-        marginBottom: 25,
         alignSelf: "center",
     },
 });
