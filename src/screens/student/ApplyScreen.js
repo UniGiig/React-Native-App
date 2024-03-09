@@ -19,6 +19,7 @@ import {
     verticalScale,
 } from "../../constants/responsive";
 import { AntDesign, Entypo } from "@expo/vector-icons";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const item = useSelector(state => state.studentData.items[data]) || {};
@@ -31,7 +32,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
         : constants.defaultProfilePic;
 
     return (
-        <ScrollView>
+        <KeyboardAwareScrollView>
             <View style={{ marginHorizontal: 20 }}>
                 <View style={{ justifyContent: "center", marginTop: 8 }}>
                     <Image
@@ -221,14 +222,14 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             value={whyHireYou}
                             onChangeText={setWhyHireYou}
                         />
-                         <Text
+                        <Text
                             style={{
                                 fontSize: 10,
                                 padding: 6,
                             }}
                         >
-                            
-                        {whyHireYou.length}/160
+
+                            {whyHireYou.length}/160
                         </Text>
                     </View>
                 </View>
@@ -265,7 +266,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 navigation.navigate("Home");
                             },
                             failure: e => {
-                                Alert.alert("", e);
                                 navigation.navigate("Home");
                             },
                         });
@@ -282,7 +282,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                     </Text>
                 </Pressable>
             </View>
-        </ScrollView>
+        </KeyboardAwareScrollView>
     );
 }
 

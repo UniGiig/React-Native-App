@@ -1,20 +1,35 @@
 // /@ts-check
-import { useEffect, useState } from 'react';
-import { View, Text, TextInput, Pressable, Switch, StyleSheet, Image, Alert, KeyboardAvoidingView } from 'react-native';
-import { ScrollView } from 'react-native';
+import { useEffect, useState } from "react";
+import {
+    View,
+    Text,
+    TextInput,
+    Pressable,
+    Switch,
+    StyleSheet,
+    Image,
+    Alert,
+    KeyboardAvoidingView,
+} from "react-native";
+import { ScrollView } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { fontSize, verticalScale, windowWidth, moderateScale } from '../../../constants/responsive.js';
-import DropDownPicker from 'react-native-dropdown-picker';
-import { updateGigInfo } from '../../../redux/reducers/postScreenReducer.js';
-import { useDispatch } from 'react-redux';
+import DateTimePicker from "@react-native-community/datetimepicker";
+import {
+    fontSize,
+    verticalScale,
+    windowWidth,
+    moderateScale,
+} from "../../../constants/responsive.js";
+import DropDownPicker from "react-native-dropdown-picker";
+import { updateGigInfo } from "../../../redux/reducers/postScreenReducer.js";
+import { useDispatch } from "react-redux";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
-import constants from '../../../constants/constants.js';
+import constants from "../../../constants/constants.js";
 import * as Location from "expo-location";
-import { colors } from '../../../constants/colors.js';
-import Checkbox from 'expo-checkbox';
-import React from 'react';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { colors } from "../../../constants/colors.js";
+import Checkbox from "expo-checkbox";
+import React from "react";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function PostScreen({ navigation, route }) {
     // const reduxPrefill = useSelector(state => state.post) || {}
@@ -30,33 +45,37 @@ export default function PostScreen({ navigation, route }) {
     // const [endDate, setEndDate] = useState(reduxPrefill.endDate ? new Date(reduxPrefill.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
     // const [address, setAddress] = useState(route?.params?.address || '')
 
-
-    const [gigTitle, setGigTitle] = useState('');
-    const [gigDescription, setGigDescription] = useState('');
+    const [gigTitle, setGigTitle] = useState("");
+    const [gigDescription, setGigDescription] = useState("");
     const [gigPrice, setGigPrice] = useState(0);
-    const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
-    const [flexDate, setFlexDate] = useState(true)
-    const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
-    const [isVirtual, setIsVirtual] = useState(false)
-    const [inPerson, setInPerson] = useState(false)
-    const [showAddress, setShowAddress] = useState(false)
-    const [endDate, setEndDate] = useState(new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
-    const [address, setAddress] = useState(route?.params?.address || '')
+    const [date, setDate] = useState(
+        new Date(new Date().getTime() + 24 * 60 * 60 * 1000)
+    );
+    const [flexDate, setFlexDate] = useState(true);
+    const [isPriceNegotiable, setIsPriceNegotiable] = useState(false);
+    const [isVirtual, setIsVirtual] = useState(false);
+    const [inPerson, setInPerson] = useState(false);
+    const [showAddress, setShowAddress] = useState(false);
+    const [endDate, setEndDate] = useState(
+        new Date(new Date().getTime() + 25 * 60 * 60 * 1000)
+    );
+    const [address, setAddress] = useState(route?.params?.address || "");
 
-    const [changes, setChanges] = useState(0)
-    const dispatch = useDispatch()
-
+    const [changes, setChanges] = useState(0);
+    const dispatch = useDispatch();
 
     const [open, setOpen] = useState(false);
-    const [value, setValue] = useState('onetime');
+    const [value, setValue] = useState("onetime");
     const [items, setItems] = useState([
-        { label: 'Monthly', value: 'monthly' },
-        { label: 'Weekly', value: 'weekly' },
-        { label: 'Daily', value: 'daily' },
-        { label: 'One Time', value: 'onetime' }
+        { label: "Monthly", value: "monthly" },
+        { label: "Weekly", value: "weekly" },
+        { label: "Daily", value: "daily" },
+        { label: "One Time", value: "onetime" },
     ]);
 
-    const [location, setLocation] = useState(/** @type {Location.LocationObject} */({}))
+    const [location, setLocation] = useState(
+        /** @type {Location.LocationObject} */ ({})
+    );
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -67,19 +86,27 @@ export default function PostScreen({ navigation, route }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-    }
+    };
 
     useEffect(() => {
         (async () => {
             if (location?.coords) {
-                const { coords } = location
+                const { coords } = location;
                 // It's free, but it's slow
-                const response = await Location.reverseGeocodeAsync(coords)
+                const response = await Location.reverseGeocodeAsync(coords);
 
-                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
+                setAddress(
+                    response[0].name +
+                        ", " +
+                        response[0].city +
+                        ", " +
+                        response[0].region +
+                        ", " +
+                        response[0].postalCode
+                );
             }
-        })()
-    }, [location?.coords?.latitude, location?.coords?.longitude])
+        })();
+    }, [location?.coords?.latitude, location?.coords?.longitude]);
 
     return (
         <>
@@ -98,7 +125,7 @@ export default function PostScreen({ navigation, route }) {
                     <TextInput
                         style={{
                             fontSize: fontSize(11),
-                            fontFamily: 'Poppins',
+                            fontFamily: "Poppins",
                             width: "100%",
                             height: verticalScale(40),
                             borderRadius: 8,
@@ -117,7 +144,7 @@ export default function PostScreen({ navigation, route }) {
                     <TextInput
                         style={{
                             fontSize: fontSize(11),
-                            fontFamily: 'Poppins',
+                            fontFamily: "Poppins",
                             width: "100%",
                             height: verticalScale(76),
                             borderRadius: 8,
@@ -145,11 +172,11 @@ export default function PostScreen({ navigation, route }) {
                             style={{
                                 color: "#000000",
                                 fontStyle: "normal",
-                                fontWeight: '500',
+                                fontWeight: "500",
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                                 fontSize: fontSize(12),
-                                fontFamily: 'MazzardH-Black',
+                                fontFamily: "MazzardH-Black",
                             }}
                         >
                             Flexible with Date and Time{" "}
@@ -165,16 +192,16 @@ export default function PostScreen({ navigation, route }) {
                             flexDirection: "row",
                             justifyContent: "space-between",
                             marginTop: verticalScale(10),
-                            width: '100%'
+                            width: "100%",
                         }}
                     >
                         <Text
                             style={{
                                 fontSize: fontSize(12),
-                                fontFamily:'Poppins',
+                                fontFamily: "Poppins",
                                 fontWeight: "300",
                                 alignSelf: "center",
-                                width: '24%'
+                                width: "24%",
                             }}
                         >
                             Start Time
@@ -184,17 +211,23 @@ export default function PostScreen({ navigation, route }) {
                             minimumDate={new Date()}
                             mode="date"
                             value={date}
-                            style={{width: '38%'}}
+                            style={{ width: "38%" }}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
-                                newDate && newDate > endDate && setEndDate(newDate);
+                                newDate &&
+                                    newDate > endDate &&
+                                    setEndDate(
+                                        new Date(
+                                            newDate.getTime() + 60 * 60 * 1000
+                                        )
+                                    );
                             }}
                         />
                         <DateTimePicker
                             minimumDate={new Date()}
                             mode="time"
                             value={date}
-                            style={{width: '28%'}}
+                            style={{ width: "28%" }}
                             // Can be simplified a bit, but this works and is a clean
                             // onChange={(event, time) =>
                             //     setDate(
@@ -211,7 +244,13 @@ export default function PostScreen({ navigation, route }) {
                             minuteInterval={15}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
-                                newDate > endDate && setEndDate(newDate);
+                                newDate &&
+                                    newDate > endDate &&
+                                    setEndDate(
+                                        new Date(
+                                            newDate.getTime() + 60 * 60 * 1000
+                                        )
+                                    );
                             }}
                         />
                     </View>
@@ -221,16 +260,16 @@ export default function PostScreen({ navigation, route }) {
                             flexDirection: "row",
                             justifyContent: "space-between",
                             marginTop: verticalScale(10),
-                            width: '100%'
+                            width: "100%",
                         }}
                     >
                         <Text
                             style={{
                                 fontSize: fontSize(12),
-                                fontFamily:'Poppins',
+                                fontFamily: "Poppins",
                                 fontWeight: "300",
                                 alignSelf: "center",
-                                width: '24%'
+                                width: "24%",
                             }}
                         >
                             End Time
@@ -239,7 +278,7 @@ export default function PostScreen({ navigation, route }) {
                             minimumDate={date}
                             mode="date"
                             value={endDate}
-                            style={{width: '38%'}}
+                            style={{ width: "38%" }}
                             onChange={(_, newDate) => setEndDate(newDate)}
                         />
                         <DateTimePicker
@@ -247,10 +286,10 @@ export default function PostScreen({ navigation, route }) {
                             mode="time"
                             minuteInterval={15}
                             value={endDate}
-                            style={{width: '28%'}}
+                            style={{ width: "28%" }}
                             onChange={(_, newDate) => setEndDate(newDate)}
-                        // Can be simplified a bit, but this works and is a clean
-                        // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                            // Can be simplified a bit, but this works and is a clean
+                            // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
                         />
                     </View>
                     {/* <Text>{endDate.toLocaleString()}</Text> */}
@@ -275,13 +314,13 @@ export default function PostScreen({ navigation, route }) {
                         }}
                         textStyle={{
                             fontSize: fontSize(11),
-                            fontFamily: 'Poppins',
+                            fontFamily: "Poppins",
                         }}
                         containerStyle={{ width: "100%" }}
                     />
                     <TextInput
                         style={{
-                            width: '100%',
+                            width: "100%",
                             height: 53,
                             borderRadius: 8,
                             borderWidth: 1,
@@ -291,7 +330,7 @@ export default function PostScreen({ navigation, route }) {
                             paddingLeft: 15,
                             paddingVertical: 5,
                             fontSize: fontSize(11),
-                            fontFamily: 'Poppins',
+                            fontFamily: "Poppins",
                         }}
                         placeholder="Hourly rate in $"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
@@ -311,9 +350,9 @@ export default function PostScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontSize: fontSize(12),
-                                fontFamily: 'MazzardH-Black',
+                                fontFamily: "MazzardH-Black",
                                 fontStyle: "normal",
-                                fontWeight: '500',
+                                fontWeight: "500",
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                             }}
@@ -329,7 +368,13 @@ export default function PostScreen({ navigation, route }) {
                         />
                     </View>
 
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(6), }}>
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            alignItems: "center",
+                            marginTop: verticalScale(6),
+                        }}
+                    >
                         <View
                             style={{
                                 width: "30%",
@@ -342,9 +387,9 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontFamily: 'MazzardH-Black',
+                                    fontFamily: "MazzardH-Black",
                                     fontStyle: "normal",
-                                    fontWeight: '500',
+                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -353,9 +398,7 @@ export default function PostScreen({ navigation, route }) {
                             </Text>
                             <Checkbox
                                 value={isVirtual}
-                                onValueChange={() =>
-                                    setIsVirtual(!isVirtual)
-                                }
+                                onValueChange={() => setIsVirtual(!isVirtual)}
                                 color={isVirtual ? "black" : undefined}
                             />
                         </View>
@@ -372,9 +415,9 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontFamily: 'MazzardH-Black',
+                                    fontFamily: "MazzardH-Black",
                                     fontStyle: "normal",
-                                    fontWeight: '500',
+                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -383,32 +426,34 @@ export default function PostScreen({ navigation, route }) {
                             </Text>
                             <Checkbox
                                 value={inPerson}
-                                onValueChange={() =>
-                                    setInPerson(!inPerson)
-                                }
+                                onValueChange={() => setInPerson(!inPerson)}
                                 color={inPerson ? "black" : undefined}
                             />
                         </View>
                     </View>
-                    {inPerson ? <View style={styles.switches}>
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontSize: fontSize(12),
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                            }}
-                        >
-                            Show Gig Address{" "}
-                        </Text>
+                    {inPerson ? (
+                        <View style={styles.switches}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontSize: fontSize(12),
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Show Gig Address{" "}
+                            </Text>
 
-                        <Switch
-                            value={showAddress}
-                            onValueChange={() => setShowAddress(!showAddress)}
-                        />
-                    </View> : undefined}
+                            <Switch
+                                value={showAddress}
+                                onValueChange={() =>
+                                    setShowAddress(!showAddress)
+                                }
+                            />
+                        </View>
+                    ) : undefined}
 
                     {showAddress && (
                         <View
@@ -470,7 +515,7 @@ export default function PostScreen({ navigation, route }) {
                             backgroundColor: "#F26647",
                             alignSelf: "center",
                             alignItems: "center",
-                            justifyContent: 'center',
+                            justifyContent: "center",
                             borderRadius: 11,
                             marginTop: "10%",
                         }}
@@ -495,8 +540,10 @@ export default function PostScreen({ navigation, route }) {
                             } else if (!Number(gigPrice)) {
                                 Alert.alert("Hourly rate must be numeric");
                                 return;
-                            }  else if (!isVirtual && !inPerson) {
-                                Alert.alert("Please select at least one option, Virtual or In Person");
+                            } else if (!isVirtual && !inPerson) {
+                                Alert.alert(
+                                    "Please select at least one option, Virtual or In Person"
+                                );
                                 return;
                             }
                             dispatch(
@@ -522,9 +569,9 @@ export default function PostScreen({ navigation, route }) {
                         <Text
                             style={{
                                 fontSize: fontSize(20),
-                                fontFamily: 'MazzardH-Black',
+                                fontFamily: "MazzardH-Black",
                                 color: "#FFF",
-                                fontWeight: 'bold'
+                                fontWeight: "bold",
                             }}
                         >
                             Next
@@ -540,8 +587,8 @@ const styles = StyleSheet.create({
     option: { fontSize: 20 },
     switches: {
         marginTop: verticalScale(10),
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: "100%"
-    }
-})
+        flexDirection: "row",
+        justifyContent: "space-between",
+        width: "100%",
+    },
+});
