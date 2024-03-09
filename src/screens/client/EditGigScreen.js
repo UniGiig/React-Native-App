@@ -209,7 +209,12 @@ export default function EditGigScreen({ navigation, route }) {
                             value={date}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
-                                newDate > endDate && setEndDate(newDate);
+                                newDate > endDate &&
+                                    setEndDate(
+                                        new Date(
+                                            newDate.getTime() + 60 * 60 * 1000
+                                        )
+                                    );
                             }}
                         />
                         <DateTimePicker
@@ -219,7 +224,12 @@ export default function EditGigScreen({ navigation, route }) {
                             minuteInterval={15}
                             onChange={(_, newDate) => {
                                 setDate(newDate);
-                                newDate > endDate && setEndDate(newDate);
+                                newDate > endDate &&
+                                    setEndDate(
+                                        new Date(
+                                            newDate.getTime() + 60 * 60 * 1000
+                                        )
+                                    );
                             }}
                         />
                     </View>

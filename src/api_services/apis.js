@@ -218,7 +218,7 @@ export const boringApiPostRequest = ({
 }
 // This is already being used.
 export const errorHandler = (error, cb) => {
-    newError = 'An error occured: '
+    newError = 'Sorry: '
     crashlytics().log("error handler")
     crashlytics().log(error)
     crashlytics().log(error.toJSON())
