@@ -45,6 +45,7 @@ export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
     const authData = useSelector((state) => state.auth);
     const currentUserId = useSelector((state) => state.auth.tokenData._id);
+    const loginUser = useSelector((state) => state.auth);
     const profilePicture =
         useSelector((state) => state.auth.profileInfo?.profilePicture) ||
         route.params.profilePicture;
@@ -161,7 +162,7 @@ export default function ChatScreen({ navigation, route }) {
           const response = await axios.post('https://fcm.googleapis.com/fcm/send', {
             to: toValue,
             notification: {
-              title: 'New Notification',
+              title: `${loginUser?.profileInfo?.firstName} ${loginUser?.profileInfo?.lastName}`,
               body: message || 'You have received a new chat message.',
             },
           }, {
