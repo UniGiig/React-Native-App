@@ -86,6 +86,7 @@ export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector(state => state.auth.tokenData);
     const token = useSelector(state => state.auth.token);
     const userId = useSelector(state => state.auth.tokenData._id);
+
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(
         state =>
