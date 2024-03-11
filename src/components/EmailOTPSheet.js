@@ -11,6 +11,7 @@ import { Circle, Path, Svg } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
 import OtpInputs from "react-native-otp-inputs";
 import { BlurView } from "expo-blur";
+import { moderateScale } from "../constants/responsive";
 
 export default function EmailOTPSheet({ navigation }) {
     const token = useSelector(state => state.auth.token);
@@ -66,8 +67,8 @@ export default function EmailOTPSheet({ navigation }) {
                 >
                     <View
                         style={{
-                            width: "40%",
-                            height: Dimensions.get("screen").width * 0.4,
+                            width: moderateScale(100),
+                            height: moderateScale(100),
                             borderRadius: 191,
                             backgroundColor: "rgba(0, 0, 0, 0.05)",
                             justifyContent: "center",
@@ -76,8 +77,8 @@ export default function EmailOTPSheet({ navigation }) {
                     >
                         <View>
                             <Svg
-                                width={100}
-                                height={80}
+                                width={60}
+                                height={40}
                                 viewBox="0 0 100 80"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"

@@ -115,7 +115,6 @@ const updateGigsNew =
         });
     };
 
-
 export const updateApplicantsForGigIfNecessary =
     gigId => (dispatch, getState) => {
         const { clientData } = getState();
@@ -131,21 +130,19 @@ export const updateApplicantsForGigIfNecessary =
 
 export const updateApplicantsForGig = gigId => (dispatch, getState) => {
     const token = getState().auth.token;
-    apis.getApiCall(endpoints.client.applicants, gigId, token, data => {
+        apis.getApiCall(endpoints.client.applicants, gigId, token, data => {
         dispatch(
             addApplicants({
                 gigId,
-                applicants: data.data.map(item =>  {
+                applicants: data.data.map(item => {
                     return {
                         ...item.userId,
-                        whyHireMe: item?.whyHireMe
-                    }
+                        whyHireMe: item?.whyHireMe,
+                    };
                 }),
             })
-        )
-    }
-
-    );
+        );
+    });
 };
 
 export const updateScheduledGigsIfNecessary = (dispatch, getState) => {

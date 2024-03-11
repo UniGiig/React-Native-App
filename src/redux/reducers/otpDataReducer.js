@@ -72,7 +72,28 @@ export const apiPostRequest = ({ endPoint, data, failure=()=>{}, action, success
             success(res.data)
         }, (/** @type {string} */ e) => {
             noToast || Toast.show(e, {
-                duration: Toast.durations.LONG,
+                duration: 5000,
+            });
+            failure(e)
+        }
+    )
+}
+
+export const resetPasswordPostRequest = ({ endPoint, data, token, failure=()=>{}, action, success=()=>{}, overrideFunc, noToast }) => (dispatch, getState) => {
+    apis.postApiCall(endPoint, data, token,
+        (res)=>{
+            if (action) {
+                const isFunc = ((typeof action) === 'function')
+                const updatedAction = isFunc && !overrideFunc ? action(res.data) : action
+
+                updatedAction && dispatch(updatedAction)
+            }
+
+            (res?.data?.data?.token) && dispatch(setToken(res.data.data.token))
+            success(res.data)
+        }, (/** @type {string} */ e) => {
+            noToast || Toast.show(e, {
+                duration: 5000,
             });
             failure(e)
         }

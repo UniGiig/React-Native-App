@@ -2,19 +2,19 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { View, Text, Image, TextInput, Pressable, Dimensions, Keyboard, StyleSheet, ScrollView } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
-import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Path } from "react-native-svg";
 import { BlurView } from "expo-blur";
-import { TouchableOpacity } from '../../components/TouchableOpacity';
 import OtpInputs from "react-native-otp-inputs";
 import { useSelector } from 'react-redux';
 import { endpoints } from '../../api_services/endpoints';
 import { boringApiPostRequest } from '../../api_services/apis';
 import { moderateScale } from '../../constants/responsive';
+import RegexInput from '../../components/Input';
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {}
     const [blurDisplay, setBlurDisplay] = useState(-999999);
+    const isValidNumber = useRef(false);
     const [bottomSheetOpen, setBottomSheetOpen] = useState(false);
     const [otp, setOtp] = useState("");
     const [firstName, setFirstName] = useState(profileInfo.firstName);
@@ -171,15 +171,22 @@ export default function SetupScreen({ navigation, route }) {
                     inputMode="numeric"
                 />
 
-                <TextInput
-                    style={styles.textInput}
-                    placeholder="Phone Number"
-                    placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                    value={phone}
-                    onChangeText={setPhone}
-                    autoComplete="tel"
-                    inputMode="tel"
-                />
+<RegexInput
+                        style={styles.textInput}
+                        keyboardType="phone-pad"
+                        placeholder="Phone Number"
+                        placeholderTextColor="#858585"
+                        autoComplete="tel"
+                        value={phone}
+                        onChangeText={text => {
+                            setPhone(text.replace(/\D/g, ""))
+                            if(text.replace(/\D/g, "")?.length >= 10) {
+                                Keyboard.dismiss();
+                            }
+                        }}
+                        onValidation={value => (isValidNumber.current = value)}
+                        pattern="[0-9]{6,16}"
+                    />
 
                 {error && <Text>{error}</Text>}
 

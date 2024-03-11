@@ -9,7 +9,8 @@ export const endpoints = {
     studentSignupFinish: "/user/student/signup/finish",
     studentLogin: "/user/student/login",
     requestResetPassword: "/user/student/request-reset-password",
-    resetPassword: '/user/student/reset-password',
+    verifyResetPasswordOTP: "/user/student/verify-reset-password-otp",
+    resetPassword: "/user/student/reset-password",
     studentHomePageData: "/gig/",
     studentSchedule: "/gig/scheduled",
     studentPast: "/gig/past",
@@ -18,6 +19,7 @@ export const endpoints = {
 
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
+    putGig: "/gig?id=",
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
@@ -44,7 +46,7 @@ export const endpoints = {
         clientSchedule: "/gig/scheduled",
         clientRequest: "/gig/requests",
         clientPast: "/gig/past",
-        reschedule:"/gig/reschedule",
+        reschedule: "/gig/reschedule",
         applicantInfo: (
             /** @type {string} */ gigId,
             /** @type {string} */ studentId
@@ -64,7 +66,7 @@ export const endpoints = {
         notification: "/notification/list",
         readNotification: "notification/read-notification",
         pushNotification: "/user/push/add",
-        notificationEnabled: '/user/push/enable',
+        notificationEnabled: "/user/push/enable",
     },
 };
 
@@ -73,5 +75,6 @@ export const basicEndpoints = [
     endpoints.studentSignup,
     endpoints.studentLogin,
     endpoints.requestResetPassword,
+    endpoints.verifyResetPasswordOTP,
     endpoints.resetPassword,
 ];

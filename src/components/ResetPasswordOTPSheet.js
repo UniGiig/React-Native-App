@@ -4,6 +4,7 @@ import {
     View,
     Keyboard,
     ActivityIndicator,
+    Platform,
 } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
@@ -16,6 +17,7 @@ import OtpInputs from "react-native-otp-inputs";
 import { BlurView } from "expo-blur";
 import { endpoints } from "../api_services/endpoints";
 import { apiPostRequest } from "../redux/reducers/otpDataReducer";
+import { moderateScale } from "../constants/responsive";
 
 export const ResetPasswordOTPSheet = ({ navigation, data }) => {
     const dispatch = useDispatch();
@@ -29,18 +31,21 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
         setLoader(true);
         dispatch(
             apiPostRequest({
-                endPoint: endpoints.resetPassword,
+                endPoint: endpoints.verifyResetPasswordOTP,
                 data: {
                     email: data?.email,
-                    password: data?.password,
+                    platform: Platform.OS,
                     otp: otp,
                 },
                 action: () => {
                     setLoader(false);
                 },
-                success: () => {
+                success: (response) => {
                     setLoader(false);
-                    navigation.goBack();
+                    navigation.navigate("New Password", {
+                        email: data?.email,
+                        jwt: response?.data?.jwt
+                    });
                 },
                 failure: e => {
                     setError(e);
@@ -71,7 +76,7 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                 backgroundColor: "rgba(0, 0, 0, 0.6)",
             }}
         >
-            <BottomSheet snapPoints={["70%", "83%"]} index={0} ref={sheetRef}>
+            <BottomSheet snapPoints={["80%", "93%"]} index={0} ref={sheetRef}>
                 <View
                     style={{
                         width: "100%",
@@ -83,8 +88,8 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                 >
                     <View
                         style={{
-                            width: "40%",
-                            height: Dimensions.get("screen").width * 0.4,
+                            width: moderateScale(100),
+                            height: moderateScale(100),
                             borderRadius: 191,
                             backgroundColor: "rgba(0, 0, 0, 0.05)",
                             justifyContent: "center",
@@ -93,8 +98,8 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                     >
                         <View>
                             <Svg
-                                width={100}
-                                height={80}
+                                width={60}
+                                height={40}
                                 viewBox="0 0 100 80"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -149,7 +154,6 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                             </Svg>
                         </View>
                     </View>
-                    {error && <Text>{error}</Text>}
                     <Text
                         style={{
                             color: "rgba(26, 28, 31, 0.58)",
@@ -177,7 +181,7 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                                 borderStyle: "solid",
                                 borderColor: "rgba(0, 0, 0, 0.28)",
                                 marginRight: 7,
-                                marginBottom: 60,
+                                marginBottom: 30,
                             }}
                         />
                     </View>

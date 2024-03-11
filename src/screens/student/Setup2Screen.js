@@ -1,4 +1,4 @@
-import { Text, View, Pressable, Image, ScrollView } from "react-native";
+import { Text, Pressable, Image, KeyboardAvoidingView, Keyboard } from "react-native";
 import { useState } from "react";
 import { TextInput } from "react-native";
 import React from "react";
@@ -7,6 +7,7 @@ import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import { endpoints } from "../../api_services/endpoints";
 import { updateStatus } from "../../redux/reducers/authReducer";
 import useGlobalState from "../../../StateContext";
+import { verticalScale } from "../../constants/responsive";
 
 export default function Setup2Screen({ navigation, route }) {
     const [description, setDescription] = useState("");
@@ -31,7 +32,8 @@ export default function Setup2Screen({ navigation, route }) {
     };
 
     return (
-        <ScrollView style={{ marginLeft: 20 }}>
+        <KeyboardAvoidingView behavior={'position'} enabled={true} style={{  flex: 1 }}>
+        <Pressable onPress={() => Keyboard.dismiss()} style={{ marginLeft: 20, marginBottom: 20,}}>
             <Text
                 style={{
                     fontSize: 25,
@@ -53,7 +55,7 @@ export default function Setup2Screen({ navigation, route }) {
             <TextInput
                 style={{
                     width: "80%",
-                    height: "50%",
+                    height: verticalScale(180),
                     paddingLeft: 10,
                     borderRadius: 9,
                     borderWidth: 1,
@@ -84,7 +86,7 @@ export default function Setup2Screen({ navigation, route }) {
             >
                 <Text
                     style={{
-                        fontSize: 25,
+                        fontSize: 22,
                         alignItems: "center",
                         color: "white",
                     }}
@@ -92,6 +94,7 @@ export default function Setup2Screen({ navigation, route }) {
                     Finish Setup
                 </Text>
             </Pressable>
-        </ScrollView>
+            </Pressable>
+        </KeyboardAvoidingView>
     );
 }

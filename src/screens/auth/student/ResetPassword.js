@@ -1,4 +1,4 @@
-import { View, Text, TextInput, StyleSheet, Pressable } from "react-native";
+import { View, Text, StyleSheet, Pressable, ActivityIndicator } from "react-native";
 import React, { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import RegexInput from "../../../components/Input";
@@ -16,12 +16,8 @@ import { useDispatch } from "react-redux";
 
 export const ResetPassword = ({ navigation, route }) => {
     const dispatch = useDispatch();
-    const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
     const [isValid, setIsValid] = useState(false);
-    const [email, setEmail] = useState(
-        route?.params?.email ? route.params.email : ""
-    );
+    const [email, setEmail] = useState("");
     const [error, setError] = useState(null);
     const [emailOtp, setEmailOtp] = useState(false);
     const [loader, setLoader] = useState(false);
@@ -29,18 +25,6 @@ export const ResetPassword = ({ navigation, route }) => {
     const handleSubmit = e => {
         if (!isValid) {
             setError("Incorrect Email");
-            return;
-        }
-        if (!password?.length) {
-            setError("Enter Password");
-            return;
-        }
-        if (!confirmPassword?.length) {
-            setError("Enter Confirm Password");
-            return;
-        }
-        if (password !== confirmPassword) {
-            setError("Password does not match");
             return;
         }
         setError("");
@@ -66,6 +50,9 @@ export const ResetPassword = ({ navigation, route }) => {
 
     return (
         <View style={styles.container}>
+           <Text style={styles.hintText}>
+                Enter your email to get started!
+            </Text>
             <RegexInput
                 style={styles.inputStyles}
                 placeholder="Enter edu email here"
@@ -78,29 +65,6 @@ export const ResetPassword = ({ navigation, route }) => {
                 onValidation={setIsValid}
                 autoCapitalize="none"
             />
-            <TextInput
-                style={styles.inputStyles}
-                value={password}
-                secureTextEntry={true}
-                placeholder="Enter new password"
-                placeholderTextColor={"#000"}
-                onChangeText={setPassword}
-                inputMode="text"
-                autoComplete="current-password"
-            />
-            <TextInput
-                style={styles.inputStyles}
-                value={confirmPassword}
-                secureTextEntry={true}
-                placeholder="Enter confirm password"
-                placeholderTextColor={"#000"}
-                onChangeText={setConfirmPassword}
-                inputMode="text"
-                autoComplete="current-password"
-            />
-            <Text style={styles.hintText}>
-                We will send you OTP to your email to verify.
-            </Text>
             {error && (
                 <View style={{ flexDirection: "row", marginTop: 15 }}>
                     <Svg
@@ -153,14 +117,14 @@ export const ResetPassword = ({ navigation, route }) => {
                     {loader ? (
                         <ActivityIndicator size={"small"} color={"#fff"} />
                     ) : (
-                        <Text style={styles.buttonText}>Submit</Text>
+                        <Text style={styles.buttonText}>Next</Text>
                     )}
                 </LinearGradient>
             </Pressable>
             {emailOtp && (
                 <ResetPasswordOTPSheet
                     navigation={navigation}
-                    data={{ email, password }}
+                    data={{ email }}
                 />
             )}
         </View>
