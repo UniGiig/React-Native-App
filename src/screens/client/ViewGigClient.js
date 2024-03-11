@@ -9,7 +9,7 @@ import { Entypo } from "@expo/vector-icons";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
-
+    
     const data =
         useSelector(
             reduxPath || (state => state.clientData.scheduledGigs[gigId])
@@ -249,7 +249,10 @@ export default function ViewGigClient({ route, navigation }) {
                     marginTop: "12%",
                 }}
                 onPress={() => {
-                    navigation.navigate("Edit Screen", route.params);
+                    navigation.navigate("Edit Screen", {
+                        gigId: route.params.gigId,
+                        ...route.params,
+                    });
                 }}
             >
                 <Text

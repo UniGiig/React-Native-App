@@ -209,6 +209,30 @@ export default function ViewGigStudent({ route, navigation }) {
                     </Text>
                 </View>
             )}
+            <View>
+                <Entypo
+                    name="users"
+                    size={20}
+                    color="black"
+                    style={{ marginTop: "4%" }}
+                />
+
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 15,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        marginLeft: "13%",
+                        marginTop: "-8%",
+                    }}
+                >
+                    Posted by : {data.client.firstName} {data.client.lastName}
+                </Text>
+            </View>
 
             {data.isVirtual && (
                 <Text
