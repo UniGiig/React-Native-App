@@ -25,7 +25,10 @@ export default function ReviewHireScreen({ navigation, route }) {
     const allApplicants = useSelector(
         state => state.clientData.applicants[gigId]
     );
-    const gigInfo = useSelector(state => state.clientData.requestsGigs.find(val => val._id === gigId)) || {};
+    const gigInfo =
+        useSelector(state =>
+            state.clientData.requestsGigs.find(val => val._id === gigId)
+        ) || {};
 
     const applicantInfo = allApplicants.find(
         applicant => applicant._id === applicantId
@@ -71,7 +74,6 @@ export default function ReviewHireScreen({ navigation, route }) {
                     {data.title}
                 </Text>
 
-
                 <View
                     style={{
                         alignSelf: "flex-start",
@@ -90,7 +92,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         <Text
                             style={{
                                 fontSize: 20,
-                                fontWeight: '700',
+                                fontWeight: "700",
                                 letterSpacing: 0.16,
                                 color: "rgba(242,101,72,1)",
                             }}
@@ -123,10 +125,12 @@ export default function ReviewHireScreen({ navigation, route }) {
                         />{" "}
                         {new Date(data.dateTime).toLocaleTimeString()}{" "}
                     </Text>
-                    <Text style={styles.middle_item_group}>
-                        <Entypo name="map" size={24} color="black" />{" "}
-                        {data.address}
-                    </Text>
+                    {data?.address?.length > 0 && (
+                        <Text style={styles.middle_item_group}>
+                            <Entypo name="map" size={24} color="black" />{" "}
+                            {data.address}
+                        </Text>
+                    )}
                 </View>
 
                 {error && <Text>{error}</Text>}
@@ -158,7 +162,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                         " for " +
                                         data.title +
                                         "."
-                                )
+                                );
                                 navigation.navigate("Client Home Screen");
                             },
                             failure: setError,

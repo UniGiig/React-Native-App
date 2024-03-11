@@ -12,6 +12,7 @@ import {
     ScrollView,
     StyleSheet,
     Linking,
+    ActivityIndicator,
 } from "react-native";
 import { memo, useEffect, useRef, useState } from "react";
 import React from "react";
@@ -40,6 +41,7 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
+import FastImage from "react-native-fast-image";
 
 const data = [
     {
@@ -86,7 +88,6 @@ export default function SettingsScreen({ navigation }) {
     const tokenData = useSelector(state => state.auth.tokenData);
     const token = useSelector(state => state.auth.token);
     const userId = useSelector(state => state.auth.tokenData._id);
-
     // const [image, setImage] = useState(require('../../../assets/Ellipse11392-removebg-preview.png'))
     const name = useSelector(
         state =>
@@ -99,8 +100,12 @@ export default function SettingsScreen({ navigation }) {
         state => state.auth.profileInfo?.profilePicture
     );
     const [tmpState, setTmpState] = useState(0);
+    const [profileImageUri, setProfileImageUri] = useState(null);
+    const [imageLoader, setImageLoader] = useState(false);
+
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
+
     const image = reduxProfilePic
         ? { uri: reduxProfilePic + "?" + dateRef.current.getTime() }
         : require("../../../assets/white_user.png");
@@ -114,10 +119,10 @@ export default function SettingsScreen({ navigation }) {
             quality: 1,
         });
 
-        if (result.canceled) {
+        if (!result?.assets?.length) {
             return;
         }
-
+        setProfileImageUri({ uri: result.assets[0].uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
@@ -125,7 +130,6 @@ export default function SettingsScreen({ navigation }) {
             name: tokenData._id + ".png",
             type: "image/png",
         };
-
         const response = await RNS3.put(
             modifiedImage,
             constants.aws_s3_options
@@ -246,8 +250,7 @@ export default function SettingsScreen({ navigation }) {
                 style={styles.headerContainer}
             >
                 <Pressable onPress={pickImage}>
-                    <Image
-                        key={tmpState}
+                    <FastImage
                         style={{
                             alignSelf: "center",
                             marginTop: "10%",
@@ -255,9 +258,30 @@ export default function SettingsScreen({ navigation }) {
                             height: moderateScale(100),
                             borderRadius: moderateScale(100) / 2,
                         }}
-                        source={image}
-                    />
-                    <Image
+                        onLoadStart={() => setImageLoader(true)}
+                        onLoadEnd={() => setImageLoader(false)}
+                        source={profileImageUri ? profileImageUri : image}
+                    >
+                        {imageLoader && (
+                            <View
+                                style={{
+                                    alignSelf: "center",
+                                    width: moderateScale(100),
+                                    height: moderateScale(100),
+                                    borderRadius: moderateScale(100) / 2,
+                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
+                                    justifyContent: "center",
+                                }}
+                            >
+                                <ActivityIndicator
+                                    size={"small"}
+                                    color={"#fff"}
+                                />
+                            </View>
+                        )}
+                    </FastImage>
+
+                    <FastImage
                         style={{
                             position: "relative",
                             alignSelf: "center",
@@ -364,6 +388,6 @@ const styles = StyleSheet.create({
         fontSize: fontSize(15),
         alignItems: "center",
         color: "white",
-        fontWeight: "bold"
+        fontWeight: "bold",
     },
 });

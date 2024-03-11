@@ -1,8 +1,8 @@
 import constants from "../constants/constants";
 import { basicEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
-import { Buffer } from 'buffer'
-import crashlytics from '@react-native-firebase/crashlytics'
+import { Buffer } from "buffer";
+import crashlytics from "@react-native-firebase/crashlytics";
 import Toast from "react-native-root-toast";
 
 /**
@@ -11,17 +11,13 @@ import Toast from "react-native-root-toast";
  * @param successCallback
  * @param errorCallBAck
  */
-const headApiCall = (
-    endPoint,
-    successCallback,
-    errorCallBack
-) => {
+const headApiCall = (endPoint, successCallback, errorCallBack) => {
     networkBuilder.axiosInstance
         .head(endPoint)
-        .then((response) => {
+        .then(response => {
             successCallback(response);
         })
-        .catch((error) => {
+        .catch(error => {
             errorCallBack(error);
         });
 };
@@ -34,26 +30,34 @@ const headApiCall = (
  * @param errorCallBAck
  */
 const postApiCall = (
-        endPoint,
-        params,
-        token,
-        successCallback,
-        errorCallBack
+    endPoint,
+    params,
+    token,
+    successCallback,
+    errorCallBack
 ) => {
-    crashlytics().log("POST network request")
-    crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint)
-    crashlytics().log(JSON.stringify(params))
+    crashlytics().log("POST network request");
+    crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    crashlytics().log(JSON.stringify(params));
     networkBuilder.axiosInstance
         .post(endPoint, params, {
-                headers: {
-                        'Authorization': token !== constants.basicRequest ? `Bearer ${token}` : 'Basic ' + Buffer.from(constants.basicUsername + ':' + constants.basicPassword).toString('base64')
-                }
+            headers: {
+                Authorization:
+                    token !== constants.basicRequest
+                        ? `Bearer ${token}`
+                        : "Basic " +
+                          Buffer.from(
+                              constants.basicUsername +
+                                  ":" +
+                                  constants.basicPassword
+                          ).toString("base64"),
+            },
         })
-        .then((response) => {
+        .then(response => {
             successCallback(response);
         })
-        .catch((error) => {
-                errorHandler(error, errorCallBack)
+        .catch(error => {
+            errorHandler(error, errorCallBack);
         });
 };
 
@@ -71,41 +75,45 @@ const getApiCall = (
     successCallback,
     errorCallBack = () => {}
 ) => {
-        crashlytics().log("GET network request")
-        crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint)
-        crashlytics().log(paramsData)
-        crashlytics().log(token)
-        networkBuilder.axiosInstance
-            .get(endPoint + paramsData, {
-                headers: {
-                    Authorization:
-                        token !== constants.basicRequest
-                            ? `Bearer ${token}`
-                            : "Basic " +
-                              Buffer.from(
-                                  constants.basicUsername +
-                                      ":" +
-                                      constants.basicPassword
-                              ).toString("base64"),
-                },
-            })
-            .then(response => {
-                successCallback(response);
-            })
-            .catch(error => {
-                errorHandler(error, errorCallBack);
-            });
+    crashlytics().log("GET network request");
+    crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
+    crashlytics().log(paramsData);
+    crashlytics().log(token);
+    networkBuilder.axiosInstance
+        .get(endPoint + paramsData, {
+            headers: {
+                Authorization:
+                    token !== constants.basicRequest
+                        ? `Bearer ${token}`
+                        : "Basic " +
+                          Buffer.from(
+                              constants.basicUsername +
+                                  ":" +
+                                  constants.basicPassword
+                          ).toString("base64"),
+            },
+        })
+        .then(response => {
+            successCallback(response);
+        })
+        .catch(error => {
+            errorHandler(error, errorCallBack);
+        });
 };
 
 const getApiCallPromise = (...args) => {
     return new Promise((resolve, reject) => {
-        getApiCall(...args, e => {
-            resolve(e)
-        }, e => {
-            reject(e)
-        })
-    })
-}
+        getApiCall(
+            ...args,
+            e => {
+                resolve(e);
+            },
+            e => {
+                reject(e);
+            }
+        );
+    });
+};
 
 /**
  * for PUT API request
@@ -137,10 +145,10 @@ const putApiCall = (
             },
         })
         .then(response => {
-            successCallback(response);
+                        successCallback(response);
         })
         .catch(error => {
-            //errorhandlers(error);
+                        //errorhandlers(error);
             // errorCallBack(error);
             errorHandler(error, errorCallBack);
         });
@@ -153,17 +161,13 @@ const putApiCall = (
  * @param successCallback
  * @param errorCallBack
  */
-const deleteApiCall = (
-    endPoint,
-    successCallback,
-    errorCallBack
-) => {
+const deleteApiCall = (endPoint, successCallback, errorCallBack) => {
     networkBuilder.axiosInstance
         .delete(endPoint, {})
-        .then((response) => {
+        .then(response => {
             successCallback(response);
         })
-        .catch((error) => {
+        .catch(error => {
             //errorhandlers(error);
             errorCallBack(error);
         });
@@ -176,21 +180,16 @@ const deleteApiCall = (
  * @param successCallback
  * @param errorCallBack
  */
-const patchApiCall = (
-        endPoint,
-        params,
-        successCallback,
-        errorCallBack
-) => {
-        networkBuilder.axiosInstance
-                .patch(endPoint, params)
-                .then((response) => {
-                        successCallback(response);
-                })
-                .catch((error) => {
-                        //errorhandlers(error);
-                        errorCallBack(error);
-                });
+const patchApiCall = (endPoint, params, successCallback, errorCallBack) => {
+    networkBuilder.axiosInstance
+        .patch(endPoint, params)
+        .then(response => {
+            successCallback(response);
+        })
+        .catch(error => {
+            //errorhandlers(error);
+            errorCallBack(error);
+        });
 };
 
 export default {
@@ -201,21 +200,25 @@ export default {
     patchApiCall,
     deleteApiCall,
     headApiCall,
-}
+};
 // This is not ready to go
-export const boringApiPostRequest = ({ 
-    endPoint, 
-    data, 
-    failure=e=>{}, 
-    success=({})=>{},
-    token
+export const boringApiPostRequest = ({
+    endPoint,
+    data,
+    failure = e => {},
+    success = ({}) => {},
+    token,
 }) => {
-    postApiCall(endPoint, data, basicEndpoints.includes(endPoint) ? constants.basicRequest : token,
-        (res)=>{
-                success(res.data)
-        }, failure
-    )
-}
+    postApiCall(
+        endPoint,
+        data,
+        basicEndpoints.includes(endPoint) ? constants.basicRequest : token,
+        res => {
+            success(res.data);
+        },
+        failure
+    );
+};
 // This is already being used.
 export const errorHandler = (error, cb) => {
     newError = 'Sorry: '
@@ -225,23 +228,25 @@ export const errorHandler = (error, cb) => {
     crashlytics().log(JSON.stringify(error.config))
     crashlytics().log(JSON.stringify(error.toJSON()))
     if (error.response) {
-            // The request was made and the server responded with a status code
-            // that falls out of the range of 2xx
-            crashlytics().log(JSON.stringify(error.response))
-            newError += error.response.data.message ? error.response.data.message : error.response.data
+        // The request was made and the server responded with a status code
+        // that falls out of the range of 2xx
+        crashlytics().log(JSON.stringify(error.response));
+        newError += error.response.data.message
+            ? error.response.data.message
+            : error.response.data;
     } else if (error.request) {
-            // The request was made but no response was received
-            // `error.request` is an instance of http.ClientRequest in node.js
-            crashlytics().log("Serverside error")
-            crashlytics().log(JSON.stringify(error.request))
-            newError += "Our servers may be down. Try again in a couple minutes."
+        // The request was made but no response was received
+        // `error.request` is an instance of http.ClientRequest in node.js
+        crashlytics().log("Serverside error");
+        crashlytics().log(JSON.stringify(error.request));
+        newError += "Our servers may be down. Try again in a couple minutes.";
     } else {
-            // Something happened in setting up the request that triggered an Error
-            newError += error.message
+        // Something happened in setting up the request that triggered an Error
+        newError += error.message;
     }
-    crashlytics().recordError(error)
+    crashlytics().recordError(error);
     Toast.show(newError, {
         duration: Toast.durations.LONG,
     });
-    cb(newError)
-}
+    cb(newError);
+};

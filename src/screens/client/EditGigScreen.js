@@ -9,7 +9,6 @@ import {
     StyleSheet,
     Alert,
 } from "react-native";
-import { ScrollView } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import {
@@ -28,9 +27,14 @@ import Checkbox from "expo-checkbox";
 import React from "react";
 import Toast from "react-native-root-toast";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { endpoints } from "../../api_services/endpoints";
+import { foundGig } from "../../redux/reducers/authReducer";
+import apis from "../../api_services/apis.js";
 
 export default function EditGigScreen({ navigation, route }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
+    const dispatch = useDispatch();
+    const token = useSelector(state => state.auth.token);
 
     const data =
         useSelector(
@@ -88,6 +92,45 @@ export default function EditGigScreen({ navigation, route }) {
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
     };
+
+    const onPostPress = () => {
+        apis.putApiCall(
+            `${endpoints.putGig}${data._id}`,
+            {
+                title: gigTitle,
+                description: gigDescription,
+                category: gigData.category,
+                address: address,
+                price: gigPrice,
+                isPriceNegotiable: isPriceNegotiable,
+                isShowMobileNo: showNumber,
+                isShowLocation: showAddress,
+                dateTime: date,
+                endDateTime: endDate,
+                isDateTimeFlexible: flexDate,
+                isVirtual: isVirtual,
+                isInPerson: inPerson,
+            },
+            token,
+            handleNavigation,
+        );
+    };
+
+    function handleNavigation() {
+        Toast.show("Your gig is successfully posted", {
+            duration: Toast.durations.LONG,
+        });
+        dispatch(foundGig());
+        navigation.reset({
+            index: 0,
+            routes: [
+                {
+                    name: "Home Stack",
+                    params: { screen: "Client Home Screen" },
+                },
+            ],
+        });
+    }
 
     useEffect(() => {
         (async () => {
@@ -525,8 +568,7 @@ export default function EditGigScreen({ navigation, route }) {
                             Toast.show("Gig successfully updated", {
                                 duration: Toast.durations.LONG,
                             });
-
-                            navigation.goBack();
+                            onPostPress();
                         }}
                     >
                         <Text
