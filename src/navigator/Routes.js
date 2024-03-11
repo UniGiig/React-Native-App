@@ -29,6 +29,7 @@ import { colors } from '../constants/colors';
 import { isDevice } from 'expo-device';
 import analytics from '@react-native-firebase/analytics'
 import { ResetPassword } from '../screens/auth/student/ResetPassword';
+import { NewPassword } from '../screens/auth/student/NewPassword';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator()
 const TopTabs = createMaterialTopTabNavigator();
@@ -146,9 +147,18 @@ export default function Routes() {
                         <Stack.Screen
                             name="Reset Password"
                             options={{
-                                title: 'Reset Password'
+                                title: 'Reset Password',
+                                headerBackTitleVisible: false
                             }}
                             component={ResetPassword}
+                        />
+                          <Stack.Screen
+                            name="New Password"
+                            options={{
+                                title: 'New Password',
+                                headerBackTitleVisible: false
+                            }}
+                            component={NewPassword}
                         />
                         <Stack.Screen
                             name="Student Sign Up 1"

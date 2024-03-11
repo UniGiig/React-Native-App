@@ -9,6 +9,7 @@ export const endpoints = {
     studentSignupFinish: "/user/student/signup/finish",
     studentLogin: "/user/student/login",
     requestResetPassword: "/user/student/request-reset-password",
+    verifyResetPasswordOTP: "/user/student/verify-reset-password-otp",
     resetPassword: "/user/student/reset-password",
     studentHomePageData: "/gig/",
     studentSchedule: "/gig/scheduled",
@@ -74,5 +75,6 @@ export const basicEndpoints = [
     endpoints.studentSignup,
     endpoints.studentLogin,
     endpoints.requestResetPassword,
+    endpoints.verifyResetPasswordOTP,
     endpoints.resetPassword,
 ];
