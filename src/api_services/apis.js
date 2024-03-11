@@ -241,7 +241,7 @@ export const errorHandler = (error, cb) => {
     }
     crashlytics().recordError(error)
     Toast.show(newError, {
-        duration: Toast.durations.LONG,
+        duration: 5000,
     });
     cb(newError)
 }

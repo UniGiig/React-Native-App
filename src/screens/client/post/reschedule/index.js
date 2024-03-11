@@ -63,7 +63,7 @@ const Reschedule = ({route, navigation}) => {
         const currentTime = moment(newDate).format("hh:mm A");
         if (startTime == "Start Time") {
             Toast.show("Please select start time first", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
         } else if (
             moment(currentTime, "hh:mm A").isBefore(
@@ -71,13 +71,13 @@ const Reschedule = ({route, navigation}) => {
             )
         ) {
             Toast.show("End Time should be grater", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
         } else if (
             moment(currentTime, "hh:mm A").isSame(moment(startTime, "hh:mm A"))
         ) {
             Toast.show("End Time and Start Time could not be same", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
         } else {
             setEndTime(currentTime);
@@ -87,27 +87,27 @@ const Reschedule = ({route, navigation}) => {
     function rescheduleGig() {
         if (gigDate === originalDate.current) {
             Toast.show("please select start date", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
             return;
         } else if (gigEndDate === originalDate.current) {
             Toast.show("please select end date", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
             return;
         } else if (startTime == "Start Time") {
             Toast.show("Please select start time", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
             return;
         } else if (endTime == "End Time") {
             Toast.show("Please select end date", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
             return;
         } else if (!text) {
             Toast.show("Please enter Reason of cancelation", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
             return;
         }

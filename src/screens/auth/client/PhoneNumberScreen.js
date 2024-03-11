@@ -34,11 +34,11 @@ export default function PhoneNumberScreen({ navigation }) {
     async function loginRequest() {
         if (!phoneNumber) {
             Toast.show("Please enter your mobile number", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
         } else if (!isValidNumber) {
             Toast.show("Please enter a valid Phone Number", {
-                duration: Toast.durations.LONG,
+                duration: 5000,
             });
             return;
         } else {
