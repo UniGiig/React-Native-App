@@ -130,6 +130,8 @@ const Reschedule = ({route, navigation}) => {
                 "YYYY/MM/DD"
             )} ${endTime}`,
             isDateTimeFlexible: true,
+            isVirtual: item?.isVirtual,
+            isInPerson: item?.isInPerson,
         };
         dispatch(
             makeRescheduleAPIRequest(params, () => {

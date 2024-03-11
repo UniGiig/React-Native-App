@@ -141,7 +141,6 @@ function Job({ item, navigation, token, title }) {
                     <FastImage
                         style={{
                             alignSelf: "flex-start",
-                            marginLeft: "8%",
                             height: 58,
                             width: 58,
                             borderRadius: 34,
@@ -157,8 +156,8 @@ function Job({ item, navigation, token, title }) {
                             fontStyle: "normal",
                             fontWeight: 700,
                             lineHeight: 24,
-                            letterSpacing: -0.102,
-                            marginLeft: "8%",
+                            width: '52%',
+                            marginLeft: "6%",
                         }}
                     >
                         {item.firstName} {item.lastName}
