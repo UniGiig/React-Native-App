@@ -137,7 +137,7 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
                         <OtpInputs
                             handleChange={handleOTPChange}
                             numberOfInputs={6}
-                            autoFocus={true}
+                            selectTextOnFocus={true}
                             style={{
                                 flexDirection: "row",
                                 marginTop: verticalScale(14),
