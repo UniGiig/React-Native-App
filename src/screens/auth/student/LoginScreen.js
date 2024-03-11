@@ -29,6 +29,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import messaging from "@react-native-firebase/messaging";
 import constants from "../../../constants/constants";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { verticalScale } from "../../../constants/responsive";
 
 export default function LoginScreen({ route, navigation }) {
     // If we were provided an email in the params, use it
@@ -78,10 +79,9 @@ export default function LoginScreen({ route, navigation }) {
         }
         await messaging().requestPermission();
     }
-
     return (
         <KeyboardAwareScrollView
-            extraHeight={200}
+            extraHeight={verticalScale(140)}
             style={{ flex: 1, backgroundColor: "#FFF" }}
         >
             <Pressable onPress={Keyboard.dismiss}>

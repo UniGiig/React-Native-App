@@ -230,7 +230,7 @@ export default function ViewGigStudent({ route, navigation }) {
                         marginTop: "-8%",
                     }}
                 >
-                    {data.client.firstName} {data.client.lastName}
+                    Posted by : {data.client.firstName} {data.client.lastName}
                 </Text>
             </View>
 

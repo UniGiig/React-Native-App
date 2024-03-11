@@ -9,24 +9,11 @@ import { Entypo } from "@expo/vector-icons";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
-
+    
     const data =
         useSelector(
             reduxPath || (state => state.clientData.scheduledGigs[gigId])
         ) || gigData;
-
-    const currentUserID = useSelector(state => state.auth.profileInfo._id);
-    const clientID = data.client._id;
-
-    const isOwner = currentUserID === clientID;
-
-    const handleEditPress = () => {
-        if (isOwner) {
-            navigation.navigate("Edit Screen", route.params);
-        } else {
-            console.log("You are not allowed to edit this gig.");
-        }
-    };
 
     return (
         <ScrollView style={{ flex: 1, marginHorizontal: "8%" }}>
@@ -251,35 +238,38 @@ export default function ViewGigClient({ route, navigation }) {
                 {data.description}
             </Text>
 
-            {isOwner && (
-                <Pressable
+            <Pressable
+                style={{
+                    width: "100%",
+                    height: 58,
+                    borderRadius: 11,
+                    backgroundColor: "rgba(237.5, 64.5, 49, 1)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginTop: "12%",
+                }}
+                onPress={() => {
+                    navigation.navigate("Edit Screen", {
+                        gigId: route.params.gigId,
+                        ...route.params,
+                    });
+                }}
+            >
+                <Text
                     style={{
-                        width: "100%",
-                        height: 58,
-                        borderRadius: 11,
-                        backgroundColor: "rgba(237.5, 64.5, 49, 1)",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginTop: "12%",
+                        color: "#FFF",
+                        textAlign: "center",
+                        fontFamily: "PoppinsBold",
+                        fontSize: 20,
+                        fontStyle: "normal",
+                        fontWeight: "700",
+                        alignSelf: "center",
+                        fontFamily: "PoppinsBold",
                     }}
-                    onPress={handleEditPress}
                 >
-                    <Text
-                        style={{
-                            color: "#FFF",
-                            textAlign: "center",
-                            fontFamily: "PoppinsBold",
-                            fontSize: 20,
-                            fontStyle: "normal",
-                            fontWeight: "700",
-                            alignSelf: "center",
-                            fontFamily: "PoppinsBold",
-                        }}
-                    >
-                        Edit
-                    </Text>
-                </Pressable>
-            )}
+                    Edit
+                </Text>
+            </Pressable>
         </ScrollView>
     );
 }
