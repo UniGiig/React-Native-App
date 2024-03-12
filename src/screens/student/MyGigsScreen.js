@@ -606,7 +606,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 && (
+            {!data.isVirtual && data?.address?.length > 0 && (
                 <View
                     style={[
                         styles.middle_item_group,

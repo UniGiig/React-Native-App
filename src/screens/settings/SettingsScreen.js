@@ -98,7 +98,7 @@ export default function SettingsScreen({ navigation }) {
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
     );
-    const [tmpState, setTmpState] = useState(0);
+        const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [imageLoader, setImageLoader] = useState(false);
 
@@ -158,7 +158,12 @@ export default function SettingsScreen({ navigation }) {
 
     // Get the image from the S3 bucket based on the user's id and set it as the profile picture if it exists
     useEffect(() => {
-        dispatch(updateProfileInfoIfNessacary);
+        const unsubscribe = navigation.addListener("focus", () => {
+            setProfileImageUri("");
+            dispatch(updateProfileInfoIfNessacary);
+            dispatch(updateProfileInfo);
+        });
+        return unsubscribe;
     }, []);
 
     const closeAccount = async () => {

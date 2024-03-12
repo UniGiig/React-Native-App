@@ -44,7 +44,7 @@ export default function StudentSignUp2({ navigation, route }) {
                     style={styles.flatListStyle}
                     keyExtractor={item => item.id}
                 />
-                <View style={{ alignSelf: "center", flexDirection: "row", marginTop: '2%', justifyContent: 'space-between', width: '68%' }}>
+                <View style={{ alignSelf: "center", flexDirection: "row", marginTop: '2%', justifyContent: 'space-between', width: '70%' }}>
                     <Pressable onPress={(e) => alert("Terms & Conditions")}>
                         <Text style={{ color: "#000", fontFamily: "PoppinsBold", fontSize: 13, fontStyle: "normal", fontWeight: '500', textDecorationLine: "underline" }}>Terms & Conditions</Text>
                     </Pressable>

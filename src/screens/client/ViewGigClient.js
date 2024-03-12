@@ -9,7 +9,7 @@ import { Entypo } from "@expo/vector-icons";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
-    
+
     const data =
         useSelector(
             reduxPath || (state => state.clientData.scheduledGigs[gigId])
@@ -154,7 +154,7 @@ export default function ViewGigClient({ route, navigation }) {
                     {new Date(data.dateTime).toLocaleTimeString()}
                 </Text>
             </View>
-            {data?.address?.length > 0 && (
+            {!data.isVirtual && data?.address?.length > 0 && (
                 <View
                     style={{
                         marginTop: "5%",

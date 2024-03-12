@@ -1,52 +1,76 @@
 // /@ts-check
-import React, { useState, useRef, useMemo } from 'react';
-import { View, Text, Image, TextInput, Pressable, Dimensions, Keyboard, StyleSheet, ScrollView } from "react-native";
+import React, { useState, useRef, useMemo } from "react";
+import {
+    View,
+    Text,
+    Image,
+    TextInput,
+    Pressable,
+    Dimensions,
+    Keyboard,
+    StyleSheet,
+    ScrollView,
+    ActivityIndicator,
+} from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
 import { BlurView } from "expo-blur";
 import OtpInputs from "react-native-otp-inputs";
-import { useSelector } from 'react-redux';
-import { endpoints } from '../../api_services/endpoints';
-import { boringApiPostRequest } from '../../api_services/apis';
-import { moderateScale } from '../../constants/responsive';
-import RegexInput from '../../components/Input';
+import { useDispatch, useSelector } from "react-redux";
+import { endpoints } from "../../api_services/endpoints";
+import { boringApiPostRequest } from "../../api_services/apis";
+import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
+import { moderateScale } from "../../constants/responsive";
+import RegexInput from "../../components/Input";
+import * as ImagePicker from "expo-image-picker";
+import constants from "../../constants/constants";
+import { RNS3 } from "react-native-aws3";
+import crashlytics from "@react-native-firebase/crashlytics";
+import { updateProfileInfo } from "../../redux/reducers/authReducer";
+import FastImage from "react-native-fast-image";
 
 export default function SetupScreen({ navigation, route }) {
-    const profileInfo = useSelector(state => state.auth.profileInfo) || {}
+    const profileInfo = useSelector(state => state.auth.profileInfo) || {};
     const [blurDisplay, setBlurDisplay] = useState(-999999);
     const isValidNumber = useRef(false);
     const [bottomSheetOpen, setBottomSheetOpen] = useState(false);
     const [otp, setOtp] = useState("");
     const [firstName, setFirstName] = useState(profileInfo.firstName);
-    const [lastName, setLastName] = useState(profileInfo.lastName)
-    const [zipcode, setZipcode] = useState(profileInfo.zipcode)
-    const [phone, setPhone] = useState(profileInfo.mobileNo)
-    const token = useSelector(state => state.auth.token)
-    const [error, setError] = useState(false)
-    const [otpError, setOtpError] = useState(false)
+    const [lastName, setLastName] = useState(profileInfo.lastName);
+    const [zipcode, setZipcode] = useState(profileInfo.zipcode);
+    const [phone, setPhone] = useState(profileInfo.mobileNo);
+    const token = useSelector(state => state.auth.token);
+    const [error, setError] = useState(false);
+    const [otpError, setOtpError] = useState(false);
+    const [imageLoader, setImageLoader] = useState(false);
+
+    const dateRef = useRef(new Date());
+    const dispatch = useDispatch();
 
     const handleOTPChange = async value => {
         setOtp(value);
         if (value.length === 6) {
-            Keyboard.dismiss()
+            Keyboard.dismiss();
             await submitOTP(value);
         }
     };
+
+    const tokenData = useSelector(state => state.auth.tokenData);
 
     async function submitOTP(e) {
         boringApiPostRequest({
             endPoint: endpoints.auth.student.studentSetupOtp,
             token,
             data: {
-                countryCode: '1',
+                countryCode: "1",
                 mobileNo: String(phone),
-                otp: e
+                otp: e,
             },
             success: () => {
-                navigation.navigate("Set Up 2", route.params)
+                navigation.navigate("Set Up 2", route.params);
             },
-            failure: setOtpError
-        })
+            failure: setOtpError,
+        });
     }
 
     const sheetRef = useRef(null);
@@ -82,18 +106,63 @@ export default function SetupScreen({ navigation, route }) {
             data: {
                 firstName,
                 lastName,
-                countryCode: '1',
+                countryCode: "1",
                 mobileNo: String(phone),
-                zipcode: String(zipcode)
+                zipcode: String(zipcode),
             },
             success: () => {
-                setBottomSheetOpen(true)
+                setBottomSheetOpen(true);
                 sheetRef.current?.snapToIndex(0);
                 setBlurDisplay(999999);
             },
-            failure: setError
-        })
+            failure: setError,
+        });
     }
+
+    const pickImage = async () => {
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 1,
+        });
+
+        if (result.canceled) {
+            return;
+        }
+
+        const modifiedImage = {
+            uri: result.assets[0].uri,
+            name: tokenData._id + ".png",
+            type: "image/png",
+        };
+
+        const response = await RNS3.put(
+            modifiedImage,
+            constants.aws_s3_options
+        );
+        if (response.status !== 201) {
+            throw new Error("Failed to upload image to S3");
+        }
+
+        crashlytics().log("Profile pic uploaded to S3");
+        crashlytics().log(JSON.stringify(response.body));
+        crashlytics().log(constants.aws_s3_options.accessKey);
+
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.shared.uploadProfilePic,
+                data: {
+                    profilePicURL: response.body.postResponse.location,
+                },
+                action: updateProfileInfo,
+                success: () => {
+                    dateRef.current = new Date();
+                },
+                overrideFunc: true,
+            })
+        );
+    };
 
     return (
         <>
@@ -108,7 +177,7 @@ export default function SetupScreen({ navigation, route }) {
                     style={{
                         color: "#263238",
                         fontSize: 25,
-                        fontWeight: '600',
+                        fontWeight: "600",
                         lineHeight: 34,
                         letterSpacing: 0.25,
                         paddingTop: 25,
@@ -120,27 +189,65 @@ export default function SetupScreen({ navigation, route }) {
                     style={{
                         color: "rgba(26,28,31,0.58)",
                         fontSize: 13,
-                        fontWeight: '400',
+                        fontWeight: "400",
                         lineHeight: 27,
                     }}
                 >
                     This information needs to be accurate
                 </Text>
 
-                <View>
-                    <Image
-                        style={{ alignSelf: "center", marginTop: 50 }}
-                        source={require("../../../assets/bxs_user.png")}
-                    />
-                    <Image
-                        style={{
-                            position: "relative",
-                            alignSelf: "center",
-                            bottom: 20,
-                            right: -20,
-                        }}
-                        source={require("../../../assets/flat-color-icons_plus.png")}
-                    />
+                <View style={{ justifyContent: "center" }}>
+                    <Pressable onPress={pickImage}>
+                        <FastImage
+                            style={{
+                                alignSelf: "center",
+                                width: moderateScale(150),
+                                height: moderateScale(150),
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                            onLoadStart={() => setImageLoader(true)}
+                            onLoadEnd={() => setImageLoader(false)}
+                            source={
+                                profileInfo?.profilePicture
+                                    ? {
+                                          uri:
+                                              profileInfo?.profilePicture +
+                                              "?" +
+                                              dateRef.current.getTime(),
+                                      }
+                                    : constants.defaultProfilePic
+                            }
+                        >
+                            {imageLoader && (
+                                <View
+                                    style={{
+                                        alignSelf: "center",
+                                        width: moderateScale(150),
+                                        height: moderateScale(150),
+                                        borderRadius: moderateScale(150) / 2,
+                                        backgroundColor: "rgba(0, 0, 0, 0.2)",
+                                        justifyContent: "center",
+                                    }}
+                                >
+                                    <ActivityIndicator
+                                        size={"small"}
+                                        color={"#000"}
+                                    />
+                                </View>
+                            )}
+                        </FastImage>
+                        <FastImage
+                            style={{
+                                position: "relative",
+                                alignSelf: "center",
+                                bottom: 40,
+                                right: -45,
+                                width: moderateScale(40),
+                                height: moderateScale(40),
+                            }}
+                            source={require("../../../assets/flat-color-icons_plus.png")}
+                        />
+                    </Pressable>
                 </View>
 
                 <TextInput
@@ -171,39 +278,48 @@ export default function SetupScreen({ navigation, route }) {
                     inputMode="numeric"
                 />
 
-<RegexInput
-                        style={styles.textInput}
-                        keyboardType="phone-pad"
-                        placeholder="Phone Number"
-                        placeholderTextColor="#858585"
-                        autoComplete="tel"
-                        value={phone}
-                        onChangeText={text => {
-                            setPhone(text.replace(/\D/g, ""))
-                            if(text.replace(/\D/g, "")?.length >= 10) {
-                                Keyboard.dismiss();
-                            }
-                        }}
-                        onValidation={value => (isValidNumber.current = value)}
-                        pattern="[0-9]{6,16}"
-                    />
+                <RegexInput
+                    style={styles.textInput}
+                    keyboardType="phone-pad"
+                    placeholder="Phone Number"
+                    placeholderTextColor="#858585"
+                    autoComplete="tel"
+                    value={phone}
+                    onChangeText={text => {
+                        setPhone(text.replace(/\D/g, ""));
+                        if (text.replace(/\D/g, "")?.length >= 10) {
+                            Keyboard.dismiss();
+                        }
+                    }}
+                    onValidation={value => (isValidNumber.current = value)}
+                    pattern="[0-9]{6,16}"
+                />
 
                 {error && <Text>{error}</Text>}
 
                 <Pressable
                     style={{
-                        width: '80%',
+                        width: "80%",
                         height: 58,
                         backgroundColor: "#F26647",
                         alignItems: "center",
-                        justifyContent: 'center',
+                        justifyContent: "center",
                         borderRadius: 11,
                         marginTop: 15,
                         marginBottom: 25,
                     }}
                     onPress={handleNext}
+                    // onPress={navigation.navigate("Set Up 2", route.params)}
                 >
-                    <Text style={{ fontSize: 22, alignSelf: "center", color: '#FFFFFF', fontFamily: 'Poppins', fontWeight: 'bold' }}>
+                    <Text
+                        style={{
+                            fontSize: 22,
+                            alignSelf: "center",
+                            color: "#FFFFFF",
+                            fontFamily: "Poppins",
+                            fontWeight: "bold",
+                        }}
+                    >
                         Next
                     </Text>
                 </Pressable>
@@ -235,7 +351,7 @@ export default function SetupScreen({ navigation, route }) {
                             borderRadius: 40,
                             backgroundColor: "#FFF",
                             alignItems: "center",
-                            paddingTop: '4%',
+                            paddingTop: "4%",
                         }}
                     >
                         <View
@@ -272,7 +388,13 @@ export default function SetupScreen({ navigation, route }) {
                             Please enter the 6 digit code sent to{"\n"}
                             {phone}
                         </Text>
-                        <View style={{ flexDirection: "row", paddingTop: 30, width: '8%0' }}>
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                paddingTop: 30,
+                                width: "8%0",
+                            }}
+                        >
                             <OtpInputs
                                 handleChange={handleOTPChange}
                                 numberOfInputs={6}
@@ -295,7 +417,7 @@ export default function SetupScreen({ navigation, route }) {
                                 color: "#000",
                                 textAlign: "center",
                                 fontSize: 14,
-                                fontWeight: '500',
+                                fontWeight: "500",
                                 lineHeight: 27,
                                 textDecorationLine: "underline",
                                 paddingTop: 30,
@@ -350,5 +472,5 @@ const styles = StyleSheet.create({
         paddingLeft: 15,
         paddingTop: 10,
         paddingBottom: 20,
-    }
-})
+    },
+});

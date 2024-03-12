@@ -1,65 +1,72 @@
-import { DarkTheme, DefaultTheme, NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef } from '@react-navigation/native';
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { useReduxDevToolsExtension } from "@react-navigation/devtools"
-import { useCallback, useEffect, useRef } from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import ClientInboxStack from '../screens/client/inbox/InboxStack';
-import { Ionicons, FontAwesome5, AntDesign } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import StudentHomeStack from '../screens/student/StudentHomeStack';
-import StudentInboxStack from '../screens/student/StudentInboxStack';
-import ClientPostStack from '../screens/client/post/ClientPostStack'
-import { SafeAreaView, StatusBar, View, useColorScheme } from 'react-native';
-import * as SplashScreen from 'expo-splash-screen';
-import { useFonts } from 'expo-font';
-import { useSelector } from 'react-redux';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import AuthScreen from '../screens/auth/AuthScreen';
-import ClientAuthScreen from '../screens/auth/client/PhoneNumberScreen'
-import RegisterScreen from '../screens/auth/student/RegisterScreen';
-import LoginScreen from '../screens/auth/student/LoginScreen';
-import ClientSignUp1Screen from '../screens/auth/client/SignUp2Screen';
-import StudentSignUp1Screen from '../screens/auth/student/SignUp2Screen'
-import ClientMyGigsStack from '../screens/client/ClientMyGigsStack';
-import ClientHomeStack from '../screens/client/ClientHomeStack';
-import StudentMyGigsStack from '../screens/student/MyGigsStack';
-import SettingsStack from '../screens/settings/SettingsStack';
-import {createStackNavigator} from '@react-navigation/stack';
-import { colors } from '../constants/colors';
-import { isDevice } from 'expo-device';
-import analytics from '@react-native-firebase/analytics'
-import { ResetPassword } from '../screens/auth/student/ResetPassword';
-import { NewPassword } from '../screens/auth/student/NewPassword';
+import {
+    DarkTheme,
+    DefaultTheme,
+    NavigationContainer,
+    getFocusedRouteNameFromRoute,
+    useNavigationContainerRef,
+} from "@react-navigation/native";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { useReduxDevToolsExtension } from "@react-navigation/devtools";
+import { useCallback, useEffect, useRef } from "react";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import ClientInboxStack from "../screens/client/inbox/InboxStack";
+import { Ionicons, FontAwesome5, AntDesign } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import StudentHomeStack from "../screens/student/StudentHomeStack";
+import StudentInboxStack from "../screens/student/StudentInboxStack";
+import ClientPostStack from "../screens/client/post/ClientPostStack";
+import { SafeAreaView, StatusBar, View, useColorScheme } from "react-native";
+import * as SplashScreen from "expo-splash-screen";
+import { useFonts } from "expo-font";
+import { useSelector } from "react-redux";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import AuthScreen from "../screens/auth/AuthScreen";
+import ClientAuthScreen from "../screens/auth/client/PhoneNumberScreen";
+import RegisterScreen from "../screens/auth/student/RegisterScreen";
+import LoginScreen from "../screens/auth/student/LoginScreen";
+import ClientSignUp1Screen from "../screens/auth/client/SignUp2Screen";
+import StudentSignUp1Screen from "../screens/auth/student/SignUp2Screen";
+import ClientMyGigsStack from "../screens/client/ClientMyGigsStack";
+import ClientHomeStack from "../screens/client/ClientHomeStack";
+import StudentMyGigsStack from "../screens/student/MyGigsStack";
+import SettingsStack from "../screens/settings/SettingsStack";
+import { createStackNavigator } from "@react-navigation/stack";
+import { colors } from "../constants/colors";
+import { isDevice } from "expo-device";
+import analytics from "@react-native-firebase/analytics";
+import { ResetPassword } from "../screens/auth/student/ResetPassword";
+import { NewPassword } from "../screens/auth/student/NewPassword";
+import StudentSignUp2 from "../screens/auth/student/SignUp2Screen";
 const Tab = createBottomTabNavigator();
-const Stack = createNativeStackNavigator()
+const Stack = createNativeStackNavigator();
 const TopTabs = createMaterialTopTabNavigator();
 const RootStack = createStackNavigator();
-SplashScreen.preventAutoHideAsync()
+SplashScreen.preventAutoHideAsync();
 
 export default function Routes() {
-    const insets = useSafeAreaInsets()
+    const insets = useSafeAreaInsets();
 
-    const loggedIn = useSelector(state => state.auth.isLogin)
-    const isClient = useSelector(state => state.auth.isClient)
+    const loggedIn = useSelector(state => state.auth.isLogin);
+    const isClient = useSelector(state => state.auth.isClient);
 
-    const navigationRef = useNavigationContainerRef()
-    const routeNameRef = useRef()
-    
-    const currentTheme = useColorScheme()
+    const navigationRef = useNavigationContainerRef();
+    const routeNameRef = useRef();
+
+    const currentTheme = useColorScheme();
 
     // useReduxDevToolsExtension(ref)
-    
+
     // Fonts
     const [fontsLoaded, error] = useFonts({
-        'Poppins': require('../../assets/Poppins-Regular.ttf'),
-        "MazzardRegular": require("../../assets/MazzardRegular.otf"),
-        "MazzardBold1": require("../../assets/MazzardBold1.otf"),
-        "MazzardBold2": require("../../assets/MazzardBold2.otf"),
-        "MazzardBold3": require("../../assets/MazzardBold3.otf"),
-        "PoppinsRegular": require("../../assets/PoppinsRegular.ttf"),
-        "PoppinsBold": require("../../assets/PoppinsBold.ttf"),
-        "Sk-Modernist": require("../../assets/Sk-Modernist-Regular.otf")
-      });
+        Poppins: require("../../assets/Poppins-Regular.ttf"),
+        MazzardRegular: require("../../assets/MazzardRegular.otf"),
+        MazzardBold1: require("../../assets/MazzardBold1.otf"),
+        MazzardBold2: require("../../assets/MazzardBold2.otf"),
+        MazzardBold3: require("../../assets/MazzardBold3.otf"),
+        PoppinsRegular: require("../../assets/PoppinsRegular.ttf"),
+        PoppinsBold: require("../../assets/PoppinsBold.ttf"),
+        "Sk-Modernist": require("../../assets/Sk-Modernist-Regular.otf"),
+    });
 
     const onLayoutRootView = useCallback(async () => {
         if (fontsLoaded) {
@@ -69,15 +76,14 @@ export default function Routes() {
 
     useEffect(() => {
         if (error) {
-            console.error(error)
+            console.error(error);
         }
-    }, [error])
+    }, [error]);
 
     if (!fontsLoaded) {
         return null;
     }
 
-    
     return (
         <View
             style={{ flex: 1, paddingTop: insets.top }}
@@ -98,7 +104,7 @@ export default function Routes() {
                         await analytics().logScreenView({
                             screen_name: currentRouteName,
                             screen_class: currentRouteName,
-                        })
+                        });
                     };
 
                     if (previousRouteName !== currentRouteName) {
@@ -106,7 +112,7 @@ export default function Routes() {
                         routeNameRef.current = currentRouteName;
 
                         // Replace the line below to add the tracker from a mobile analytics SDK
-                        isDevice && await trackScreenView(currentRouteName);
+                        isDevice && (await trackScreenView(currentRouteName));
                     }
                 }}
                 theme={currentTheme === "dark" ? DarkTheme : DefaultTheme}
@@ -136,27 +142,30 @@ export default function Routes() {
                         <Stack.Screen
                             name="Student Register"
                             component={RegisterScreen}
+                            options={{
+                                title: "",
+                            }}
                         />
                         <Stack.Screen
                             name="Student Login"
                             options={{
-                                title: ''
+                                title: "",
                             }}
                             component={LoginScreen}
-                        /> 
+                        />
                         <Stack.Screen
                             name="Reset Password"
                             options={{
-                                title: 'Reset Password',
-                                headerBackTitleVisible: false
+                                title: "Reset Password",
+                                headerBackTitleVisible: false,
                             }}
                             component={ResetPassword}
                         />
-                          <Stack.Screen
+                        <Stack.Screen
                             name="New Password"
                             options={{
-                                title: 'New Password',
-                                headerBackTitleVisible: false
+                                title: "New Password",
+                                headerBackTitleVisible: false,
                             }}
                             component={NewPassword}
                         />
@@ -279,30 +288,30 @@ function iconSetup(route, focused, color, size) {
     switch (route.name) {
         case "Home":
         case "Home Stack":
-            Component = Ionicons
-            icon = "home"
+            Component = Ionicons;
+            icon = "home";
             break;
         case "Gigs":
         case "Gigs Stack":
         case "My Gigs Stack":
-            Component = FontAwesome5
-            icon = "tasks"
+            Component = FontAwesome5;
+            icon = "tasks";
             break;
         case "Inbox":
         case "Inbox Stack":
-            Component = FontAwesome5
-            icon = "inbox"
+            Component = FontAwesome5;
+            icon = "inbox";
             break;
         case "Post":
         case "Post Stack":
-            Component = AntDesign
-            icon = "pluscircle"
-            color = !focused ? colors.PRIMARY_COLOR : color
+            Component = AntDesign;
+            icon = "pluscircle";
+            color = !focused ? colors.PRIMARY_COLOR : color;
             break;
         case "Settings":
         default:
-            Component = Ionicons
-            icon = "settings"
+            Component = Ionicons;
+            icon = "settings";
     }
-    return <Component name={icon} size={size} color={color} />
+    return <Component name={icon} size={size} color={color} />;
 }

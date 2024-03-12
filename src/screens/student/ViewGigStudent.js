@@ -174,7 +174,7 @@ export default function ViewGigStudent({ route, navigation }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 && (
+            {!data.isVirtual && data?.address?.length > 0 && (
                 <View>
                     <Svg
                         width={24}
