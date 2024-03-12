@@ -125,7 +125,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         />{" "}
                         {new Date(data.dateTime).toLocaleTimeString()}{" "}
                     </Text>
-                    {data?.address?.length > 0 && (
+                    {!data.isVirtual && data?.address?.length > 0 && (
                         <Text style={styles.middle_item_group}>
                             <Entypo name="map" size={24} color="black" />{" "}
                             {data.address}

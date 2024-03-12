@@ -438,7 +438,7 @@ function GigsScheduled({ data, navigation }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 && (
+            {!data.isVirtual && data?.address?.length > 0 && (
                 <View
                     style={{
                         flexDirection: "row",

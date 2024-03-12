@@ -314,7 +314,7 @@ export default function Job({ data, userData, navigation }) {
                 </Text>
             </View>
 
-            {data?.address?.length > 0 && (
+            {!data.isVirtual && data?.address?.length > 0 && (
                 <View
                     style={[
                         styles.iconLabelContainer,

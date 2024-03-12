@@ -1,4 +1,11 @@
-import { View, Text, StyleSheet, Pressable, ActivityIndicator } from "react-native";
+import {
+    View,
+    Text,
+    StyleSheet,
+    Pressable,
+    ActivityIndicator,
+    Keyboard,
+} from "react-native";
 import React, { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import RegexInput from "../../../components/Input";
@@ -39,6 +46,7 @@ export const ResetPassword = ({ navigation, route }) => {
                 success: () => {
                     setLoader(false);
                     setEmailOtp(true);
+                    Keyboard.dismiss();
                 },
                 failure: e => {
                     setError(e);
@@ -50,7 +58,7 @@ export const ResetPassword = ({ navigation, route }) => {
 
     return (
         <View style={styles.container}>
-           <Text style={styles.hintText}>
+            <Text style={styles.hintText}>
                 Enter your email to get started!
             </Text>
             <RegexInput
