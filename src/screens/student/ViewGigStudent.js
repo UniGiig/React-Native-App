@@ -33,7 +33,7 @@ export default function ViewGigStudent({ route, navigation }) {
     }, []);
 
     return (
-        <ScrollView contentContainerStyle={{ flex: 1, marginHorizontal: "8%" }}>
+        <ScrollView style={{ flex: 1, marginHorizontal: "8%",  marginBottom: 20  }} showsVerticalScrollIndicator={false}>
             <Text
                 style={{
                     width: moderateScale(289),
@@ -58,7 +58,6 @@ export default function ViewGigStudent({ route, navigation }) {
                     fontWeight: 500,
                     lineHeight: 34,
                     letterSpacing: 0.13,
-                    marginTop: "5%",
                 }}
             >
                 {/* {subtractDateAndFormat(new Date(new Date(data.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15), new Date()) > 0 */}

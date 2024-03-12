@@ -36,7 +36,6 @@ import { isDevice } from "expo-device";
 import analytics from "@react-native-firebase/analytics";
 import { ResetPassword } from "../screens/auth/student/ResetPassword";
 import { NewPassword } from "../screens/auth/student/NewPassword";
-import StudentSignUp2 from "../screens/auth/student/SignUp2Screen";
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 const TopTabs = createMaterialTopTabNavigator();
@@ -176,7 +175,7 @@ export default function Routes() {
                                 title: "Welcome to Unigiig",
                             }}
                         />
-                    </Stack.Navigator>
+                                            </Stack.Navigator>
                 ) : !isClient ? (
                     <Tab.Navigator
                         initialRouteName="Home Stack"
