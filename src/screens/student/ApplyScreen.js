@@ -23,7 +23,7 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const item = useSelector(state => state.studentData.items[data]) || {};
-    const token = useSelector(state => state.auth.token);
+        const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
     const [whyHireYou, setWhyHireYou] = useState("");
     // const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
@@ -165,12 +165,22 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 { hour: "numeric", minute: "2-digit" }
                             )}
                         </Text>
-                        {item?.address?.length > 0 ? (
+
+                        {item.isVirtual &&
+                        item.isInPerson &&
+                        item?.address?.length > 0 ? (
                             <Text style={styles.addressText}>
                                 <Entypo name="map" size={15} color="black" />{" "}
                                 {item?.address}
                             </Text>
                         ) : undefined}
+                        {!item.isVirtual && item?.address?.length > 0 ? (
+                            <Text style={styles.addressText}>
+                                <Entypo name="map" size={15} color="black" />{" "}
+                                {item?.address}
+                            </Text>
+                        ) : undefined}
+
                         {item.isVirtual && (
                             <Text style={styles.addressText}>
                                 <Entypo
@@ -228,7 +238,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 padding: 6,
                             }}
                         >
-
                             {whyHireYou.length}/160
                         </Text>
                     </View>
@@ -250,7 +259,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             Alert.alert("Error", "Please enter why hire you");
                             return;
                         }
-
+                        
                         boringApiPostRequest({
                             endPoint: endpoints.applyGig,
                             data: {
