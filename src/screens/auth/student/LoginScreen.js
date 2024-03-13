@@ -64,7 +64,8 @@ export default function LoginScreen({ route, navigation }) {
                 failure: setError,
                 success,
                 action: data =>
-                    login({ isClient: false, status: data.data.status }),
+                login({ isClient: false, status: data.data.status }),
+                noToast: true,
             })
         );
     };
