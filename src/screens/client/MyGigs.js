@@ -518,6 +518,8 @@ function GigsScheduled({ data, navigation }) {
                                         data.students?.lastName,
                                     profilePicture:
                                         data.students?.profilePicture,
+                                    pushNotificationKey:
+                                        data?.students?.pushNotificationKey,
                                 }
                             )
                         );
@@ -1135,6 +1137,8 @@ function GigsPast({ data: contents, navigation }) {
                                         contents.students.lastName,
                                     profilePicture:
                                         contents.students.profilePicture,
+                                    pushNotificationKey:
+                                        contents?.students?.pushNotificationKey,
                                 }
                             )
                         );
@@ -1146,7 +1150,7 @@ function GigsPast({ data: contents, navigation }) {
                                 contents.title,
                                 contents.students?.firstName,
                                 false,
-                                data?.students?.pushNotificationKey
+                                contents?.students?.pushNotificationKey
                             ).data
                         );
                     }}

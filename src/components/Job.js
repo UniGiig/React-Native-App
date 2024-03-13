@@ -32,6 +32,7 @@ export default function Job({ data, userData, navigation }) {
                         name:
                             data.client.firstName + " " + data.client.lastName,
                         profilePicture: data.client.profilePicture,
+                        pushNotificationKey: data?.client?.pushNotificationKey,
                     }
                 )
             );
@@ -42,7 +43,7 @@ export default function Job({ data, userData, navigation }) {
                 data.title,
                 data.client.firstName + " " + data.client.lastName,
                 false,
-                data.client.pushNotificationKey
+                data?.client?.pushNotificationKey
             ),
             navigation,
             userData,

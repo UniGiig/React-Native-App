@@ -350,6 +350,8 @@ export default function ViewGigStudent({ route, navigation }) {
                                             data.client.lastName,
                                         profilePicture:
                                             data.client.profilePicture,
+                                        pushNotificationKey:
+                                            data?.client?.pushNotificationKey,
                                     }
                                 )
                             );
@@ -361,7 +363,8 @@ export default function ViewGigStudent({ route, navigation }) {
                                 data.client.firstName +
                                     " " +
                                     data.client.lastName,
-                                false
+                                false,
+                                data.client.pushNotificationKey
                             ),
                             navigation,
                             authData,

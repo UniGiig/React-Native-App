@@ -286,6 +286,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                                         " " +
                                         data.client.lastName,
                                     profilePicture: data.client.profilePicture,
+                                    pushNotificationKey: data?.client?.pushNotificationKey,
                                 }
                             )
                         );
