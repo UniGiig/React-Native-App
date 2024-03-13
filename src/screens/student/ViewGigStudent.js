@@ -213,11 +213,9 @@ export default function ViewGigStudent({ route, navigation }) {
                 </Text>
             </View>
 
-            {data.isVirtual && data.isInPerson && data.address?.length > 0 && (
+            {!data.isVirtual || (data.isVirtual && data.isInPerson && data.address?.length > 0) ? (
                 <AddressView />
-            )}
-
-            {!data.isVirtual && <AddressView />}
+            ): null}
 
             <View>
                 <Entypo

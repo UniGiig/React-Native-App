@@ -439,11 +439,9 @@ function Job({ item, navigation }) {
                 {item.title}
             </Text>
 
-            {item.isVirtual && item.isInPerson && item.address?.length > 0 && (
+            {!item.isVirtual || (item.isVirtual && item.isInPerson && item.address?.length > 0) ? (
                 <AddressView />
-            )}
-
-            {!item.isVirtual && <AddressView />}
+            ) : null}
 
             <View style={styles.iconLabelGroup}>
                 <Svg

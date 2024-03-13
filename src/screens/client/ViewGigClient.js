@@ -195,11 +195,10 @@ export default function ViewGigClient({ route, navigation }) {
                 </Text>
             </View>
 
-            {data.isVirtual && data.isInPerson && data.address?.length > 0 && (
+            {!data.isVirtual || (data.isVirtual && data.isInPerson && data.address?.length > 0) ? (
                 <AddressView />
-            )}
+            ): null}
 
-            {!data.isVirtual && <AddressView />}
 
             {data.isVirtual && (
                 <Text style={styles.descText}>
