@@ -28,6 +28,8 @@ export const endpoints = {
             getAll: "/review?userId=",
         },
         redux: "/gig/",
+        isInPerson: "isInPerson=",
+        isVirtual: "isVirtual=",
         cancel: "/gig/cancel",
         scheduled: "/gig/scheduled",
         pending: "/gig/requests",
