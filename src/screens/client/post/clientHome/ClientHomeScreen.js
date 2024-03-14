@@ -1,7 +1,6 @@
 import {
     Text,
     View,
-    Image,
     FlatList,
     TextInput,
     StyleSheet,
@@ -79,7 +78,6 @@ export default function ClientHomeScreen({ navigation }) {
 
     useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
-            // Screen was focused
             dispatch(updateRequestGigs);
             dispatch(makeGetNotificationAPIRequest(false));
         });
@@ -118,13 +116,10 @@ export default function ClientHomeScreen({ navigation }) {
     }
 
     useEffect(() => {
-        // const unsubscribe = messaging().onMessage(async remoteMessage => {
-        //     Alert.alert(
-        //         "A new FCM message arrived!",
-        //         JSON.stringify(remoteMessage)
-        //     );
-        // });
-        // return unsubscribe;
+        const unsubscribe = messaging().onMessage(async => {
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
     }, []);
 
     const updatePage = () => {
@@ -439,7 +434,8 @@ function Job({ item, navigation }) {
                 {item.title}
             </Text>
 
-            {!item.isVirtual || (item.isVirtual && item.isInPerson && item.address?.length > 0) ? (
+            {!item.isVirtual ||
+            (item.isVirtual && item.isInPerson && item.address?.length > 0) ? (
                 <AddressView />
             ) : null}
 

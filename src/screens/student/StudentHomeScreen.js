@@ -7,11 +7,10 @@ import {
     FlatList,
     Image,
     Alert,
-    TouchableOpacity,
     Pressable,
 } from "react-native";
-import React, { useEffect, useMemo, useState } from 'react';
-import Svg, { Path, G } from "react-native-svg"
+import React, { useEffect, useMemo, useState } from "react";
+import Svg, { Path, G } from "react-native-svg";
 import Job from "../../components/Job";
 import { useDispatch, useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
@@ -19,28 +18,36 @@ import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplet
 import constants from "../../constants/constants";
 import { subtractDateAndFormat } from "../../utils/date";
 import * as Location from "expo-location";
-import { updateGigs, updateGigsIfNecessary, updateOtherGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
+import {
+    updateGigsIfNecessary,
+    updateOtherGigsIfNecessary,
+} from "../../redux/reducers/studentDataReducer";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import messaging from "@react-native-firebase/messaging";
+import { makeGetNotificationAPIRequest } from "../../redux/action/notificationAction";
 
 export default function HomeScreen({ navigation, route }) {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
-    const userDataSelector = createSelector([
-        state => state.auth.tokenData,
-        state => state.auth.status,
-        state => state.auth.token,
-        state => state.auth.profileInfo,
-    ], (tokenData, status, token, profileInfo) => ({
-        ...tokenData,
-        status,
-        token,
-        profileInfo,
-    }))
+    const userDataSelector = createSelector(
+        [
+            state => state.auth.tokenData,
+            state => state.auth.status,
+            state => state.auth.token,
+            state => state.auth.profileInfo,
+        ],
+        (tokenData, status, token, profileInfo) => ({
+            ...tokenData,
+            status,
+            token,
+            profileInfo,
+        })
+    );
 
-    route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
+    route?.params?.message &&
+        Alert.alert(route.params.message.title, route.params.message.body);
 
     if (route?.params?.message) {
         route.params.message = null;
@@ -48,18 +55,21 @@ export default function HomeScreen({ navigation, route }) {
 
     const [sortBestMatches, setSortBestMatches] = useState(false);
     const [query, setQuery] = useState("");
-    const [filteredData, setFilteredData] = useState([])
+    const [filteredData, setFilteredData] = useState([]);
 
     const token = useSelector(state => state.auth.token);
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
-    const reduxGigs = useSelector(state => state.studentData.otherGigs)
+    const reduxGigs = useSelector(state => state.studentData.otherGigs);
     const DATA = (query ? filteredData : reduxGigs).map(item => ({
         ...item,
         date: new Date(item.dateTime),
-        duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
-    }))
-    const [refreshing, setRefreshing] = useState(false)
+        duration: subtractDateAndFormat(
+            new Date(item.endDateTime),
+            new Date(item.dateTime)
+        ),
+    }));
+    const [refreshing, setRefreshing] = useState(false);
 
     const [location, setLocation] = useState(null);
     const [address, setAddress] = useState("");
@@ -71,7 +81,7 @@ export default function HomeScreen({ navigation, route }) {
             authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
         if (!enabled) {
-            return
+            return;
         }
 
         if (!messaging().isDeviceRegisteredForRemoteMessages) {
@@ -80,7 +90,13 @@ export default function HomeScreen({ navigation, route }) {
         messaging()
             .getToken()
             .then(fcmToken => {
-                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+                apis.postApiCall(
+                    endpoints.shared.pushNotification,
+                    { pushKey: fcmToken },
+                    token,
+                    () => {},
+                    () => {}
+                );
             });
     }
 
@@ -89,22 +105,22 @@ export default function HomeScreen({ navigation, route }) {
         dispatch(updateOtherGigsIfNecessary);
         (async () => {
             // const permission = await Location.getForegroundPermissionsAsync()
-            const permission = await Location.requestForegroundPermissionsAsync()
+            const permission =
+                await Location.requestForegroundPermissionsAsync();
             if (!permission.granted) {
                 // Don't ask for permissions on screen navigation.
-                return
+                return;
             }
             const location = await Location.getCurrentPositionAsync({});
-            setLocation(location)
-        })()
+            setLocation(location);
+        })();
     }, []);
 
     useEffect(() => {
         if (token) {
-            requestUserPermission()
+            requestUserPermission();
         }
-
-    }, [token])
+    }, [token]);
 
     useEffect(() => {
         if (query) {
@@ -113,8 +129,8 @@ export default function HomeScreen({ navigation, route }) {
                 "?search=" + query,
                 token,
                 res => {
-                    setFilteredData(res.data.data.data)
-                },
+                    setFilteredData(res.data.data.data);
+                }
                 // e => Toast.show(e)
             );
         }
@@ -123,14 +139,22 @@ export default function HomeScreen({ navigation, route }) {
     useEffect(() => {
         (async () => {
             if (location?.coords) {
-                const { coords } = location
+                const { coords } = location;
 
                 // It's free, but it's slow
-                const response = await Location.reverseGeocodeAsync(coords)
-                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
+                const response = await Location.reverseGeocodeAsync(coords);
+                setAddress(
+                    response[0].name +
+                        ", " +
+                        response[0].city +
+                        ", " +
+                        response[0].region +
+                        ", " +
+                        response[0].postalCode
+                );
             }
-        })()
-    }, [location?.coords?.latitude, location?.coords?.longitude])
+        })();
+    }, [location?.coords?.latitude, location?.coords?.longitude]);
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -141,7 +165,21 @@ export default function HomeScreen({ navigation, route }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-    }
+    };
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, [navigation]);
+
+    useEffect(() => {
+        const unsubscribe = messaging().onMessage(async  => {
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, []);
 
     return (
         <FlatList
@@ -181,6 +219,9 @@ export function Header({
     query,
     setQuery,
 }) {
+    const notificationUnreadCount = useSelector(
+        state => state.notificationSlice.notificationUnreadCount
+    );
     return (
         <>
             <View
@@ -232,78 +273,102 @@ export function Header({
                         onChangeText: setRawAddress,
                     }}
                 />
-                <TouchableOpacity
+                <View
                     style={{
                         height: verticalScale(20),
                         width: moderateScale(20),
                         marginHorizontal: moderateScale(8),
                     }}
-                    onPress={() => navigation.navigate("Notification")}
                 >
-                    <Image
-                        style={{
-                            height: verticalScale(20),
-                            width: moderateScale(20),
-                        }}
-                        resizeMode="contain"
-                        source={require("../../../assets/_ic_bell.png")}
-                    />
-                </TouchableOpacity>
-            </View>
-
-            <View style={{alignItems: 'center'}}>
-                    <TextInput
-                        style={{
-                            paddingLeft: 20,
-                            width: '80%',
-                            fontSize: 16,
-                            fontStyle: "normal",
-                            fontWeight: "400",
-                            letterSpacing: -0.08,
-                            marginTop: "8%",
-                            borderWidth: 1,
-                            borderColor: "black",
-                            borderRadius: 12,
-                            padding: 5,
-                            height: 48,
-                            alignSelf: 'center'
-                        }}
-                        placeholder="Search Gigs"
-                        value={query}
-                        onChangeText={setQuery}
-                    />
                     <Pressable
-                        style={{
-                            width: 48,
-                            height: 48,
-                            borderRadius: 8,
-                            backgroundColor: "rgba(0, 0, 0, 0.83)",
-                            position: "absolute",
-                            right: "10%",
-                            top: "40%",
-                            alignItems: "center",
-                            justifyContent: "center",
-                        }}
-                        onPress={() => {}}
+                        onPress={() => navigation.navigate("Notification")}
                     >
-                        <Svg
-                            width={25}
-                            height={25}
-                            viewBox="0 0 25 25"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <G
-                                fillRule="evenodd"
-                                clipRule="evenodd"
-                                fill="#fff"
+                        {notificationUnreadCount > 0 && (
+                            <View
+                                style={{
+                                    backgroundColor: "red",
+                                    height: 16,
+                                    width: 16,
+                                    borderRadius: 100,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    position: "absolute",
+                                    right: -5,
+                                    zIndex: 10,
+                                }}
                             >
-                                <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
-                                <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
-                            </G>
-                        </Svg>
+                                <Text
+                                    style={{
+                                        color: "#fff",
+                                        fontSize: 8,
+                                        fontFamily: "PoppinsBold",
+                                    }}
+                                >
+                                    {notificationUnreadCount}
+                                </Text>
+                            </View>
+                        )}
+                        <Image
+                            style={{
+                                height: verticalScale(25),
+                                width: moderateScale(25),
+                            }}
+                            resizeMode="contain"
+                            source={require("../../../assets/_ic_bell.png")}
+                        />
                     </Pressable>
                 </View>
+            </View>
+
+            <View style={{ alignItems: "center" }}>
+                <TextInput
+                    style={{
+                        paddingLeft: 20,
+                        width: "80%",
+                        fontSize: 16,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        letterSpacing: -0.08,
+                        marginTop: "8%",
+                        borderWidth: 1,
+                        borderColor: "black",
+                        borderRadius: 12,
+                        padding: 5,
+                        height: 48,
+                        alignSelf: "center",
+                    }}
+                    placeholder="Search Gigs"
+                    value={query}
+                    onChangeText={setQuery}
+                />
+                <Pressable
+                    style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 8,
+                        backgroundColor: "rgba(0, 0, 0, 0.83)",
+                        position: "absolute",
+                        right: "10%",
+                        top: "40%",
+                        alignItems: "center",
+                        justifyContent: "center",
+                    }}
+                    onPress={() => {}}
+                >
+                    <Svg
+                        width={25}
+                        height={25}
+                        viewBox="0 0 25 25"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <G fillRule="evenodd" clipRule="evenodd" fill="#fff">
+                            <Path d="M10.417 4.167a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5zm-8.334 6.25a8.333 8.333 0 1116.667 0 8.333 8.333 0 01-16.667 0z" />
+                            <Path d="M14.063 10.417a3.646 3.646 0 00-3.646-3.646V4.688a5.73 5.73 0 015.729 5.729h-2.084zM16.362 14.888l6.25 6.25-1.474 1.474-6.25-6.25 1.474-1.474z" />
+                        </G>
+                    </Svg>
+                </Pressable>
+            </View>
             <Text
                 style={{
                     color: "rgba(0,0,0,0.71)",
@@ -356,32 +421,32 @@ export function Header({
 
 const styles = StyleSheet.create({
     inactiveSelector: {
-        color: 'rgba(0, 0, 0, 1)',
+        color: "rgba(0, 0, 0, 1)",
         // marginTop: "-11.56%",
         // marginLeft: "52.5%",
-        borderColor: 'black'
+        borderColor: "black",
     },
     activeSelector: {
-        color: 'white',
+        color: "white",
         // marginTop: "4%",
         // marginLeft: "6.5%",
-        borderColor: 'rgba(273.5,64.5,49,1)',
+        borderColor: "rgba(273.5,64.5,49,1)",
         overflow: "hidden",
-        backgroundColor: 'rgba(273.5, 64.5, 49, 1)',
+        backgroundColor: "rgba(273.5, 64.5, 49, 1)",
         ...Platform.select({
             ios: {
                 shadowColor: "#000",
                 shadowOffset: {
                     width: 0,
-                    height: 0
+                    height: 0,
                 },
                 shadowOpacity: 0.14,
-                shadowRadius: 5
+                shadowRadius: 5,
             },
             android: {
-                elevation: 5
-            }
-        })
+                elevation: 5,
+            },
+        }),
     },
     baseSelector: {
         borderWidth: 1,
@@ -395,5 +460,5 @@ const styles = StyleSheet.create({
         textAlign: "center",
         lineHeight: 34,
         fontWeight: 600,
-    }
-})
+    },
+});
