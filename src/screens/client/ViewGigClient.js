@@ -191,7 +191,11 @@ export default function ViewGigClient({ route, navigation }) {
                         marginLeft: "5%",
                     }}
                 >
-                    {new Date(data.dateTime).toLocaleTimeString()}
+         {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                        hour: "numeric",
+                        minute: "numeric",
+                        dayPeriod: "short",
+                    })}
                 </Text>
             </View>
 
