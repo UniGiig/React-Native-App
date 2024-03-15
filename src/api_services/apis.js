@@ -1,5 +1,5 @@
 import constants from "../constants/constants";
-import { basicEndpoints } from "./endpoints";
+import { basicEndpoints, endpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
 import { Buffer } from "buffer";
 import crashlytics from "@react-native-firebase/crashlytics";
@@ -58,7 +58,7 @@ const postApiCall = (
         })
         .catch(error => {
             errorHandler(error, errorCallBack);
-        });
+                    });
 };
 
 /**
@@ -145,10 +145,10 @@ const putApiCall = (
             },
         })
         .then(response => {
-                        successCallback(response);
+            successCallback(response);
         })
         .catch(error => {
-                        //errorhandlers(error);
+            //errorhandlers(error);
             // errorCallBack(error);
             errorHandler(error, errorCallBack);
         });
@@ -220,13 +220,13 @@ export const boringApiPostRequest = ({
     );
 };
 // This is already being used.
-export const errorHandler = (error, cb) => {
-    newError = 'Sorry: '
-    crashlytics().log("error handler")
-    crashlytics().log(error)
-    crashlytics().log(error.toJSON())
-    crashlytics().log(JSON.stringify(error.config))
-    crashlytics().log(JSON.stringify(error.toJSON()))
+export const errorHandler = (error, cb, endPoint) => {
+    newError = "Sorry: ";
+    crashlytics().log("error handler");
+    crashlytics().log(error);
+    crashlytics().log(error.toJSON());
+    crashlytics().log(JSON.stringify(error.config));
+    crashlytics().log(JSON.stringify(error.toJSON()));
     if (error.response) {
         // The request was made and the server responded with a status code
         // that falls out of the range of 2xx
@@ -245,8 +245,11 @@ export const errorHandler = (error, cb) => {
         newError += error.message;
     }
     crashlytics().recordError(error);
-    Toast.show(newError, {
-        duration: 5000,
-    });
+    if (endPoint === endpoints.studentLogin) {
+    } else {
+        Toast.show(newError, {
+            duration: 5000,
+        });
+    }
     cb(newError);
 };

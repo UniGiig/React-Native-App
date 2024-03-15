@@ -7,11 +7,12 @@ import {
     FlatList,
     Image,
     Alert,
-    TouchableOpacity,
     Pressable,
+    TouchableOpacity,
+    Modal,
 } from "react-native";
-import React, { useEffect, useMemo, useState } from 'react';
-import Svg, { Path, G } from "react-native-svg"
+import React, { useEffect, useMemo, useState } from "react";
+import Svg, { Path, G } from "react-native-svg";
 import Job from "../../components/Job";
 import { useDispatch, useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
@@ -19,28 +20,36 @@ import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplet
 import constants from "../../constants/constants";
 import { subtractDateAndFormat } from "../../utils/date";
 import * as Location from "expo-location";
-import { updateGigs, updateGigsIfNecessary, updateOtherGigsIfNecessary } from "../../redux/reducers/studentDataReducer";
+import {
+    updateGigsIfNecessary,
+    updateOtherGigsIfNecessary,
+} from "../../redux/reducers/studentDataReducer";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import messaging from "@react-native-firebase/messaging";
+import { makeGetNotificationAPIRequest } from "../../redux/action/notificationAction";
 
 export default function HomeScreen({ navigation, route }) {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
-    const userDataSelector = createSelector([
-        state => state.auth.tokenData,
-        state => state.auth.status,
-        state => state.auth.token,
-        state => state.auth.profileInfo,
-    ], (tokenData, status, token, profileInfo) => ({
-        ...tokenData,
-        status,
-        token,
-        profileInfo,
-    }))
+    const userDataSelector = createSelector(
+        [
+            state => state.auth.tokenData,
+            state => state.auth.status,
+            state => state.auth.token,
+            state => state.auth.profileInfo,
+        ],
+        (tokenData, status, token, profileInfo) => ({
+            ...tokenData,
+            status,
+            token,
+            profileInfo,
+        })
+    );
 
-    route?.params?.message && Alert.alert(route.params.message.title, route.params.message.body);
+    route?.params?.message &&
+        Alert.alert(route.params.message.title, route.params.message.body);
 
     if (route?.params?.message) {
         route.params.message = null;
@@ -48,18 +57,51 @@ export default function HomeScreen({ navigation, route }) {
 
     const [sortBestMatches, setSortBestMatches] = useState(false);
     const [query, setQuery] = useState("");
-    const [filteredData, setFilteredData] = useState([])
+    const [filteredData, setFilteredData] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    const [selectedItem, setSelectedItem] = useState('');
+    const [isPerson, setIsPerson] = useState(false);
+    const [virtual, setVirtual] = useState(false);
+
+    const handleItemSelect = itemName => {
+        setShowModal(false);
+        if (itemName === "InPerson") {
+            setIsPerson(true);
+            setVirtual(false);
+            setSelectedItem("In Person");
+        } else if (itemName === "Virtual") {
+            setIsPerson(false);
+            setVirtual(true);
+            setSelectedItem("Virtual");
+        } else if (itemName === "Both") {
+            setIsPerson(true);
+            setVirtual(true);
+            setSelectedItem("In Person And Virtual");
+        }
+    };
+
+    const clearSelectedItem = () => {
+        setIsPerson(false);
+        setVirtual(false);
+        setSelectedItem(null);
+    };
 
     const token = useSelector(state => state.auth.token);
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
-    const reduxGigs = useSelector(state => state.studentData.otherGigs)
-    const DATA = (query ? filteredData : reduxGigs).map(item => ({
-        ...item,
-        date: new Date(item.dateTime),
-        duration: subtractDateAndFormat(new Date(item.endDateTime), new Date(item.dateTime)),
-    }))
-    const [refreshing, setRefreshing] = useState(false)
+    const reduxGigs = useSelector(state => state.studentData.otherGigs);
+
+    const DATA = (query || selectedItem ? filteredData : reduxGigs).map(
+        item => ({
+            ...item,
+            date: new Date(item.dateTime),
+            duration: subtractDateAndFormat(
+                new Date(item.endDateTime),
+                new Date(item.dateTime)
+            ),
+        })
+    );
+    const [refreshing, setRefreshing] = useState(false);
 
     const [location, setLocation] = useState(null);
     const [address, setAddress] = useState("");
@@ -71,7 +113,7 @@ export default function HomeScreen({ navigation, route }) {
             authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
         if (!enabled) {
-            return
+            return;
         }
 
         if (!messaging().isDeviceRegisteredForRemoteMessages) {
@@ -80,57 +122,73 @@ export default function HomeScreen({ navigation, route }) {
         messaging()
             .getToken()
             .then(fcmToken => {
-                apis.postApiCall(endpoints.shared.pushNotification, { pushKey: fcmToken }, token, () => {}, () => {});
+                apis.postApiCall(
+                    endpoints.shared.pushNotification,
+                    { pushKey: fcmToken },
+                    token,
+                    () => {},
+                    () => {}
+                );
             });
     }
-
     useEffect(() => {
         dispatch(updateGigsIfNecessary);
         dispatch(updateOtherGigsIfNecessary);
         (async () => {
             // const permission = await Location.getForegroundPermissionsAsync()
-            const permission = await Location.requestForegroundPermissionsAsync()
+            const permission =
+                await Location.requestForegroundPermissionsAsync();
             if (!permission.granted) {
                 // Don't ask for permissions on screen navigation.
-                return
+                return;
             }
             const location = await Location.getCurrentPositionAsync({});
-            setLocation(location)
-        })()
+            setLocation(location);
+        })();
     }, []);
 
     useEffect(() => {
         if (token) {
-            requestUserPermission()
+            requestUserPermission();
         }
-
-    }, [token])
+    }, [token]);
 
     useEffect(() => {
-        if (query) {
+        if (query || selectedItem) {
+            const url = query
+                ? `?search=${query}&isInPerson=${isPerson}&isVirtual=${virtual}`
+                : `?isInPerson=${isPerson}&isVirtual=${virtual}`;
             apis.getApiCall(
-                endpoints.student.redux,
-                "?search=" + query,
+                `${endpoints.student.redux}`,
+                url,
                 token,
                 res => {
-                    setFilteredData(res.data.data.data)
-                },
+                    setFilteredData(res.data.data.data);
+                }
                 // e => Toast.show(e)
             );
         }
-    }, [query]);
+    }, [query, selectedItem]);
 
     useEffect(() => {
         (async () => {
             if (location?.coords) {
-                const { coords } = location
+                const { coords } = location;
 
                 // It's free, but it's slow
-                const response = await Location.reverseGeocodeAsync(coords)
-                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
+                const response = await Location.reverseGeocodeAsync(coords);
+                setAddress(
+                    response[0].name +
+                        ", " +
+                        response[0].city +
+                        ", " +
+                        response[0].region +
+                        ", " +
+                        response[0].postalCode
+                );
             }
-        })()
-    }, [location?.coords?.latitude, location?.coords?.longitude])
+        })();
+    }, [location?.coords?.latitude, location?.coords?.longitude]);
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -141,7 +199,21 @@ export default function HomeScreen({ navigation, route }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-    }
+    };
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, [navigation]);
+
+    useEffect(() => {
+        const unsubscribe = messaging().onMessage(async => {
+            dispatch(makeGetNotificationAPIRequest(false));
+        });
+        return unsubscribe;
+    }, []);
 
     return (
         <FlatList
@@ -159,6 +231,11 @@ export default function HomeScreen({ navigation, route }) {
                     navigation={navigation}
                     query={query}
                     setQuery={setQuery}
+                    setShowModal={setShowModal}
+                    showModal={showModal}
+                    selectedItem={selectedItem}
+                    handleItemSelect={handleItemSelect}
+                    clearSelectedItem={clearSelectedItem}
                 />
             }
             onRefresh={() => {
@@ -180,7 +257,15 @@ export function Header({
     navigation,
     query,
     setQuery,
+    setShowModal,
+    showModal,
+    selectedItem,
+    handleItemSelect,
+    clearSelectedItem,
 }) {
+    const notificationUnreadCount = useSelector(
+        state => state.notificationSlice.notificationUnreadCount
+    );
     return (
         <>
             <View
@@ -232,30 +317,64 @@ export function Header({
                         onChangeText: setRawAddress,
                     }}
                 />
-                <TouchableOpacity
+                <View
                     style={{
                         height: verticalScale(20),
                         width: moderateScale(20),
                         marginHorizontal: moderateScale(8),
                     }}
-                    onPress={() => navigation.navigate("Notification")}
                 >
-                    <Image
-                        style={{
-                            height: verticalScale(20),
-                            width: moderateScale(20),
-                        }}
-                        resizeMode="contain"
-                        source={require("../../../assets/_ic_bell.png")}
-                    />
-                </TouchableOpacity>
+                    <Pressable
+                        onPress={() => navigation.navigate("Notification")}
+                    >
+                        {notificationUnreadCount > 0 && (
+                            <View
+                                style={{
+                                    backgroundColor: "red",
+                                    height: 16,
+                                    width: 16,
+                                    borderRadius: 100,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    position: "absolute",
+                                    right: -5,
+                                    zIndex: 10,
+                                }}
+                            >
+                                <Text
+                                    style={{
+                                        color: "#fff",
+                                        fontSize: 8,
+                                        fontFamily: "PoppinsBold",
+                                    }}
+                                >
+                                    {notificationUnreadCount}
+                                </Text>
+                            </View>
+                        )}
+                        <Image
+                            style={{
+                                height: verticalScale(25),
+                                width: moderateScale(25),
+                            }}
+                            resizeMode="contain"
+                            source={require("../../../assets/_ic_bell.png")}
+                        />
+                    </Pressable>
+                </View>
             </View>
 
-            <View style={{alignItems: 'center'}}>
+            <View
+                style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                }}
+            >
+                <View style={{ width: "90%", marginLeft: "3%" }}>
                     <TextInput
                         style={{
                             paddingLeft: 20,
-                            width: '80%',
+                            width: "80%",
                             fontSize: 16,
                             fontStyle: "normal",
                             fontWeight: "400",
@@ -266,7 +385,7 @@ export function Header({
                             borderRadius: 12,
                             padding: 5,
                             height: 48,
-                            alignSelf: 'center'
+                            alignSelf: "center",
                         }}
                         placeholder="Search Gigs"
                         value={query}
@@ -280,7 +399,7 @@ export function Header({
                             backgroundColor: "rgba(0, 0, 0, 0.83)",
                             position: "absolute",
                             right: "10%",
-                            top: "40%",
+                            top: "35%",
                             alignItems: "center",
                             justifyContent: "center",
                         }}
@@ -304,20 +423,204 @@ export function Header({
                         </Svg>
                     </Pressable>
                 </View>
-            <Text
+
+                <View>
+                    <TouchableOpacity
+                        onPress={() => setShowModal(true)}
+                        style={{
+                            alignSelf: "center",
+                            position: "absolute",
+                        }}
+                    >
+                        <Svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            version="1.1"
+                            width="30"
+                            height="30"
+                            viewBox="0 0 256 256"
+                        >
+                            <G
+                                style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"
+                                transform="translate(45.02412451361867 209.97976653696497) rotate(-90) scale(1.83 1.83)"
+                            >
+                                <Path
+                                    d="M 15.205 90 c -1.104 0 -2 -0.896 -2 -2 V 55.115 c 0 -1.104 0.896 -2 2 -2 s 2 0.896 2 2 V 88 C 17.205 89.104 16.31 90 15.205 90 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 74.795 59.357 c -1.104 0 -2 -0.896 -2 -2 V 2 c 0 -1.104 0.896 -2 2 -2 s 2 0.896 2 2 v 55.357 C 76.795 58.462 75.899 59.357 74.795 59.357 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 45 90 c -1.104 0 -2 -0.896 -2 -2 V 27.922 c 0 -1.104 0.896 -2 2 -2 s 2 0.896 2 2 V 88 C 47 89.104 46.104 90 45 90 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 45 29.922 c -5.464 0 -9.91 -4.445 -9.91 -9.91 s 4.445 -9.91 9.91 -9.91 c 5.465 0 9.91 4.445 9.91 9.91 S 50.465 29.922 45 29.922 z M 45 14.103 c -3.259 0 -5.91 2.651 -5.91 5.91 s 2.651 5.91 5.91 5.91 s 5.91 -2.651 5.91 -5.91 S 48.259 14.103 45 14.103 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 15.205 57.115 c -5.464 0 -9.91 -4.445 -9.91 -9.91 c 0 -5.464 4.445 -9.91 9.91 -9.91 s 9.91 4.445 9.91 9.91 C 25.115 52.67 20.669 57.115 15.205 57.115 z M 15.205 41.295 c -3.259 0 -5.91 2.651 -5.91 5.91 s 2.651 5.91 5.91 5.91 s 5.91 -2.651 5.91 -5.91 S 18.464 41.295 15.205 41.295 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 74.795 75.177 c -5.464 0 -9.909 -4.445 -9.909 -9.91 c 0 -5.464 4.445 -9.909 9.909 -9.909 c 5.465 0 9.91 4.445 9.91 9.909 C 84.705 70.731 80.26 75.177 74.795 75.177 z M 74.795 59.357 c -3.259 0 -5.909 2.65 -5.909 5.909 s 2.65 5.91 5.909 5.91 s 5.91 -2.651 5.91 -5.91 S 78.054 59.357 74.795 59.357 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 15.205 41.295 c -1.104 0 -2 -0.896 -2 -2 V 2 c 0 -1.104 0.896 -2 2 -2 s 2 0.896 2 2 v 37.295 C 17.205 40.4 16.31 41.295 15.205 41.295 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 45 14.103 c -1.104 0 -2 -0.896 -2 -2 V 2 c 0 -1.104 0.896 -2 2 -2 s 2 0.896 2 2 v 10.103 C 47 13.207 46.104 14.103 45 14.103 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                                <Path
+                                    d="M 74.795 90 c -1.104 0 -2 -0.896 -2 -2 V 73.177 c 0 -1.104 0.896 -2 2 -2 s 2 0.896 2 2 V 88 C 76.795 89.104 75.899 90 74.795 90 z"
+                                    style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                    transform=" matrix(1 0 0 1 0 0) "
+                                    stroke-linecap="round"
+                                />
+                            </G>
+                        </Svg>
+                    </TouchableOpacity>
+                    <Modal
+                        visible={showModal}
+                        transparent={true}
+                        animationType="fade"
+                        onRequestClose={() => setShowModal(false)}
+                    >
+                        <View
+                            style={{
+                                position: "absolute",
+                                right: "3%",
+                                top: "28%",
+                            }}
+                        >
+                            <View
+                                style={{
+                                    backgroundColor: "white",
+                                    padding: 20,
+                                }}
+                            >
+                                <TouchableOpacity
+                                    onPress={() => handleItemSelect("InPerson")}
+                                >
+                                    <Text style={{ marginBottom: 10 }}>
+                                        In Person
+                                    </Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    onPress={() => handleItemSelect("Virtual")}
+                                >
+                                    <Text style={{ marginBottom: 10 }}>
+                                        Virtual
+                                    </Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    onPress={() => handleItemSelect("Both")}
+                                >
+                                    <Text>Both</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </Modal>
+                </View>
+            </View>
+
+            <View
                 style={{
-                    color: "rgba(0,0,0,0.71)",
-                    fontSize: 16,
-                    fontStyle: "normal",
-                    fontWeight: 600,
-                    lineHeight: 34,
-                    letterSpacing: 0.16,
-                    marginTop: "2%",
-                    marginLeft: "7%",
+                    flexDirection: "row",
+                    alignItems: "center",
                 }}
             >
-                Gigs For You
-            </Text>
+                <Text
+                    style={{
+                        color: "rgba(0,0,0,0.71)",
+                        fontSize: 16,
+                        fontStyle: "normal",
+                        fontWeight: 600,
+                        lineHeight: 34,
+                        letterSpacing: 0.16,
+                        marginTop: "2%",
+                        marginLeft: "7%",
+                    }}
+                >
+                    Gigs For You
+                </Text>
+
+                {selectedItem?.length > 0 && (
+                    <View
+                        style={{
+                            marginTop: 10,
+                            marginLeft: "8%",
+                            borderWidth: 1,
+                            padding: 8,
+                            flexDirection: "row",
+                            borderRadius: 20,
+                            justifyContent: "center",
+                            alignItems: "center",
+                        }}
+                    >
+                        <Text
+                            style={{
+                                color: "rgba(0,0,0,0.71)",
+                                fontSize: 16,
+                                fontStyle: "normal",
+                                fontWeight: 600,
+                            }}
+                        >
+                            {selectedItem}
+                        </Text>
+                        <TouchableOpacity
+                            onPress={clearSelectedItem}
+                            style={{ marginLeft: "8%" }}
+                        >
+                            <Svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                version="1.1"
+                                width="15"
+                                height="15"
+                                viewBox="0 0 256 256"
+                            >
+                                <G
+                                    style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"
+                                    transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)"
+                                >
+                                    <Path
+                                        d="M 3 90 c -0.768 0 -1.536 -0.293 -2.121 -0.879 c -1.172 -1.171 -1.172 -3.071 0 -4.242 l 84 -84 c 1.172 -1.172 3.07 -1.172 4.242 0 c 1.172 1.171 1.172 3.071 0 4.242 l -84 84 C 4.536 89.707 3.768 90 3 90 z"
+                                        style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                        transform=" matrix(1 0 0 1 0 0) "
+                                        stroke-linecap="round"
+                                    />
+                                    <Path
+                                        d="M 87 90 c -0.768 0 -1.535 -0.293 -2.121 -0.879 l -84 -84 c -1.172 -1.171 -1.172 -3.071 0 -4.242 c 1.171 -1.172 3.071 -1.172 4.242 0 l 84 84 c 1.172 1.171 1.172 3.071 0 4.242 C 88.535 89.707 87.768 90 87 90 z"
+                                        style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"
+                                        transform=" matrix(1 0 0 1 0 0) "
+                                        stroke-linecap="round"
+                                    />
+                                </G>
+                            </Svg>
+                        </TouchableOpacity>
+                    </View>
+                )}
+            </View>
 
             <View
                 style={{
@@ -356,32 +659,32 @@ export function Header({
 
 const styles = StyleSheet.create({
     inactiveSelector: {
-        color: 'rgba(0, 0, 0, 1)',
+        color: "rgba(0, 0, 0, 1)",
         // marginTop: "-11.56%",
         // marginLeft: "52.5%",
-        borderColor: 'black'
+        borderColor: "black",
     },
     activeSelector: {
-        color: 'white',
+        color: "white",
         // marginTop: "4%",
         // marginLeft: "6.5%",
-        borderColor: 'rgba(273.5,64.5,49,1)',
+        borderColor: "rgba(273.5,64.5,49,1)",
         overflow: "hidden",
-        backgroundColor: 'rgba(273.5, 64.5, 49, 1)',
+        backgroundColor: "rgba(273.5, 64.5, 49, 1)",
         ...Platform.select({
             ios: {
                 shadowColor: "#000",
                 shadowOffset: {
                     width: 0,
-                    height: 0
+                    height: 0,
                 },
                 shadowOpacity: 0.14,
-                shadowRadius: 5
+                shadowRadius: 5,
             },
             android: {
-                elevation: 5
-            }
-        })
+                elevation: 5,
+            },
+        }),
     },
     baseSelector: {
         borderWidth: 1,
@@ -395,5 +698,5 @@ const styles = StyleSheet.create({
         textAlign: "center",
         lineHeight: 34,
         fontWeight: 600,
-    }
-})
+    },
+});

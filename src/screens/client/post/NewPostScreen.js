@@ -59,6 +59,8 @@ export default function PostScreen({ navigation, route }) {
     const [endDate, setEndDate] = useState(
         new Date(new Date().getTime() + 25 * 60 * 60 * 1000)
     );
+    const [startTimeChanged, setStartTimeChanged] = useState(false);
+    const [endTimeChanged, setEndTimeChanged] = useState(false);
     const [address, setAddress] = useState(route?.params?.address || "");
 
     const [changes, setChanges] = useState(0);
@@ -87,6 +89,26 @@ export default function PostScreen({ navigation, route }) {
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
     };
+
+    const roundToLast15Minutes = (date) => {
+        // Copy the date to avoid modifying the original
+        let roundedDate = new Date(date);
+    
+        // Get current minutes
+        let minutes = roundedDate.getMinutes();
+    
+        // Calculate the remainder when dividing minutes by 15
+        let remainder = minutes % 15;
+    
+        // Subtract the remainder from the minutes to get the closest last 15-minute interval
+        roundedDate.setMinutes(minutes - remainder);
+    
+        // Reset seconds and milliseconds to zero for precision
+        roundedDate.setSeconds(0);
+        roundedDate.setMilliseconds(0);
+    
+        return JSON.stringify(roundedDate);
+    }
 
     useEffect(() => {
         (async () => {
@@ -243,6 +265,7 @@ export default function PostScreen({ navigation, route }) {
                             // }
                             minuteInterval={15}
                             onChange={(_, newDate) => {
+                                setStartTimeChanged(true);
                                 setDate(newDate);
                                 newDate &&
                                     newDate > endDate &&
@@ -287,7 +310,9 @@ export default function PostScreen({ navigation, route }) {
                             minuteInterval={15}
                             value={endDate}
                             style={{ width: "28%" }}
-                            onChange={(_, newDate) => setEndDate(newDate)}
+                            onChange={(_, newDate) =>{
+                                setEndTimeChanged(true);
+                                 setEndDate(newDate)}}
                             // Can be simplified a bit, but this works and is a clean
                             // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
                         />
@@ -551,8 +576,8 @@ export default function PostScreen({ navigation, route }) {
                                     title: gigTitle,
                                     description: gigDescription,
                                     dateTimeFlexible: flexDate,
-                                    startDate: JSON.stringify(date),
-                                    endDate: JSON.stringify(endDate),
+                                    startDate: startTimeChanged ? JSON.stringify(date) : roundToLast15Minutes(date),
+                                    endDate: endTimeChanged ? JSON.stringify(endDate) : roundToLast15Minutes(endDate),
                                     recurring: value,
                                     price: gigPrice,
                                     priceNegotiable: isPriceNegotiable,

@@ -2,14 +2,16 @@
 import { Text, TextInput, View, FlatList } from "react-native";
 import React, { useEffect, useState } from "react";
 import Svg, { Path } from "react-native-svg";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import firestore from "@react-native-firebase/firestore";
 import Job from "../../components/InboxJob";
 import { moderateScale } from "../../constants/responsive";
+import { updateProfileInfo, updateProfileInfoIfNessacary } from "../../redux/reducers/authReducer";
 
 export default function InboxScreen({ navigation }) {
     const userId = useSelector(state => state.auth.tokenData._id);
     const userType = useSelector(state => state.auth.isClient);
+    const dispatch = useDispatch();
 
     const [data, setData] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
@@ -31,6 +33,14 @@ export default function InboxScreen({ navigation }) {
         setRefreshing(true);
         getChatList().then(() => setRefreshing(false));
     };
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            dispatch(updateProfileInfo);
+            dispatch(updateProfileInfoIfNessacary);
+        });
+        return unsubscribe;
+    }, [navigation]);
 
     return (
         <View style={{flex: 1}}>

@@ -11,7 +11,7 @@ import constants from "../constants/constants";
 export default function Job({ data, navigation, userId, isClient }) {
     function navigateChat() {
         const opposingId = isClient ? data.userId : data.client_id
-        navigation.navigate("Chat", {
+                navigation.navigate("Chat", {
             gigId: data.gigId,
             userId: opposingId,
             profilePicture:
@@ -19,6 +19,7 @@ export default function Job({ data, navigation, userId, isClient }) {
             name: data[opposingId].name,
             theadID: data.theadId,
             title: data.title,
+            fcmToken: data[opposingId]?.pushNotificationKey,
         });
     }
 

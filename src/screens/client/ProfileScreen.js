@@ -138,7 +138,7 @@ const Header = ({ data, ratings }) => (
                 }}
             >
                 {" "}
-                {Math.round(data.stars*10) /10 ?? "N/A"}
+                {Math.round(data.stars*10) /10 || "0"}
             </Text>
         </View>
         <Text
@@ -168,10 +168,10 @@ const Header = ({ data, ratings }) => (
                 lineHeight: 24,
                 letterSpacing: -0.084,
                 marginLeft: "10%",
-                marginTop: "3%"
+                // marginTop: "3%"
             }}
         >
-            {data.description}
+            {data.description || "No Data Found"}
         </Text>
 
         <Text
@@ -184,7 +184,7 @@ const Header = ({ data, ratings }) => (
                 lineHeight: 24,
                 letterSpacing: -0.102,
                 marginLeft: "10%",
-                marginTop: "1%",
+                marginTop: "3%"
             }}
         >
             Reviews({ratings.length})

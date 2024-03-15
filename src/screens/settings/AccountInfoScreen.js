@@ -6,6 +6,7 @@ import {
     Image,
     ScrollView,
     StyleSheet,
+    ActivityIndicator,
 } from "react-native";
 import { TextInput } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
@@ -19,7 +20,8 @@ import { updateProfileInfo } from "../../redux/reducers/authReducer";
 import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
-import crashlytics from '@react-native-firebase/crashlytics'
+import crashlytics from "@react-native-firebase/crashlytics";
+import { ImageBackground } from "react-native";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -31,27 +33,38 @@ export default function AccountInfoScreen({ navigation }) {
         phoneNumber: "",
         address: "",
     });
+    const [imageLoader, setImageLoader] = useState(false);
+    const [profileImageUri, setProfileImageUri] = useState(null);
+
+    const reduxProfilePic = useSelector(
+        state => state.auth.profileInfo?.profilePicture
+    );
+
     const token = useSelector(state => state.auth.token);
-    const tokenData = useSelector((state) => state.auth.tokenData);
+    const tokenData = useSelector(state => state.auth.tokenData);
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
-
     const dispatch = useDispatch();
+
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
-        apis.postApiCall(endpoints.shared.profileInfo, {}, token, async res => {
-            const item = res.data;
-            setUserData({
-                firstName: item.firstName,
-                lastName: item.lastName,
-                profilePicture: item.profilePicture,
-                aboutMe: item.aboutYourSelf,
-                email: item.email,
-                phoneNumber: item.mobileNo,
-                address: item.address,
-            });
-        }, err => {});
+        apis.postApiCall(
+            endpoints.shared.profileInfo,
+            {},
+            token,
+            async res => {
+                const item = res.data;
+                setUserData({
+                    firstName: item.firstName,
+                    lastName: item.lastName,
+                    profilePicture: item.profilePicture,
+                    aboutMe: item.aboutYourSelf,
+                    email: item.email,
+                    phoneNumber: item.mobileNo,
+                    address: item.address,
+                });
+            }, err => {});
     }, [token]);
 
     const pickImage = async () => {
@@ -63,9 +76,11 @@ export default function AccountInfoScreen({ navigation }) {
             quality: 1,
         });
 
-        if (result.canceled) {
+        if (!result?.assets?.length) {
             return;
         }
+        setProfileImageUri({ uri: result.assets[0].uri });
+        crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: result.assets[0].uri,
@@ -77,6 +92,7 @@ export default function AccountInfoScreen({ navigation }) {
             modifiedImage,
             constants.aws_s3_options
         );
+        crashlytics().log("Image upload response: " + JSON.stringify(response));
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }
@@ -135,25 +151,42 @@ export default function AccountInfoScreen({ navigation }) {
             automaticallyAdjustKeyboardInsets
         >
             <View style={{ justifyContent: "center" }}>
-                <Image
-                    style={{
-                        alignSelf: "center",
-                        width: moderateScale(150),
-                        height: moderateScale(150),
-                        borderRadius: moderateScale(150) / 2,
-                    }}
-                    source={
-                        userData.profilePicture
-                            ? {
-                                  uri:
-                                      userData.profilePicture +
-                                      "?" +
-                                      dateRef.current.getTime(),
-                              }
-                            : constants.defaultProfilePic
-                    }
-                />
                 <Pressable onPress={pickImage}>
+                    <ImageBackground
+                        style={{
+                            alignSelf: "center",
+                            width: moderateScale(150),
+                            height: moderateScale(150),
+                        }}
+                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
+                        onLoadStart={() => setImageLoader(true)}
+                        onLoadEnd={() => setImageLoader(false)}
+                        source={
+                            profileImageUri
+                                ? profileImageUri
+                                : reduxProfilePic
+                                ? { uri: reduxProfilePic }
+                                : require("../../../assets/white_user.png")
+                        }
+                    >
+                        {imageLoader && (
+                            <View
+                                style={{
+                                    alignSelf: "center",
+                                    width: moderateScale(150),
+                                    height: moderateScale(150),
+                                    borderRadius: moderateScale(150) / 2,
+                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
+                                    justifyContent: "center",
+                                }}
+                            >
+                                <ActivityIndicator
+                                    size={"small"}
+                                    color={"#fff"}
+                                />
+                            </View>
+                        )}
+                    </ImageBackground>
                     <Image
                         style={{
                             position: "relative",
@@ -304,7 +337,7 @@ export default function AccountInfoScreen({ navigation }) {
                 <Text
                     style={{
                         fontSize: 25,
-                        fontWeight: '600',
+                        fontWeight: "600",
                         alignItems: "center",
                         color: "white",
                     }}
@@ -320,7 +353,7 @@ const styles = StyleSheet.create({
     textStyle: {
         color: "#E91B1B",
         fontSize: 14,
-        fontWeight: '500',
+        fontWeight: "500",
         lineHeight: 34,
         letterSpacing: 0.14,
     },

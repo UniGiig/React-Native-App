@@ -3,6 +3,7 @@ import { endpoints } from "../api_services/endpoints";
 import constants from "../constants/constants";
 import { appLoader, updateProfileData } from "../redux/reducers/authReducer";
 import firestore from "@react-native-firebase/firestore";
+import messaging from "@react-native-firebase/messaging";
 
 export function validateUserSetup(nav, navigation, authData, dispatch, chatFunc = () => {}) {
     // if (authData.status !== "active") {
@@ -76,9 +77,11 @@ export const chat = (gigId, userId, gigTitle, userName, useGlobal = true, pushNo
  * @param {Object} data.studentData
  * @param {string} data.studentData.profilePicture Unsure
  * @param {string} data.studentData.name // Unsure
+ * @param {string} data.studentData.pushNotificationKey // Unsure
  * @param {Object} data.clientData
  * @param {string=} data.clientData.profilePicture // Unsure
  * @param {string=} data.clientData.name // Unsure
+ * @param {string} data.clientData.pushNotificationKey // Unsure
  */
 export const createChatThreadIfNessacary = async (
     gigId,
@@ -89,10 +92,12 @@ export const createChatThreadIfNessacary = async (
         studentData: {
             profilePicture: studentProfilePicture = constants.defaultProfilePic,
             name: studentName,
+            pushNotificationKey: studentFcmToken,
         },
         clientData: {
             profilePicture: clientProfilePicture = constants.defaultProfilePic,
             name: clientName,
+            pushNotificationKey: clientFcmToken,
         },
     },
     { isClient, useGlobal }
@@ -106,14 +111,16 @@ export const createChatThreadIfNessacary = async (
         [studentId]: {
             profilePicture: studentProfilePicture,
             name: studentName,
+            ...(studentFcmToken && { pushNotificationKey: studentFcmToken }),
         },
         [clientId]: {
             profilePicture: clientProfilePicture,
             name: clientName,
+            ...(clientFcmToken && { pushNotificationKey: clientFcmToken }),
         },
         theadId: `${clientId}_${gigId}_${studentId}`,
     };
-
+    
     try {
         const chatSessionDocRef = firestore().doc(
             `chatSession/${dataNode.theadId}`
@@ -139,8 +146,14 @@ export const createChatThreadIfNessacary = async (
 
 export const createChatThreadIfNessacaryThunk =
     (gigId, gigTitle, opposingId, opposingData, useGlobal = false) =>
-    (_, getState) => {
+    async (_, getState) => {
         const { auth } = getState();
+        let pushNotificationKey = null;
+        await messaging()
+            .getToken()
+            .then(fcmToken => {
+                pushNotificationKey = fcmToken;
+            });
         const { isClient, tokenData } = auth;
         const { _id: userId } = tokenData;
 
@@ -150,7 +163,11 @@ export const createChatThreadIfNessacaryThunk =
             studentId = opposingId;
             clientData = {
                 profilePicture: auth.profileInfo.profilePicture,
-                name: auth.profileInfo.firstName + " " + auth.profileInfo.lastName,
+                name:
+                    auth.profileInfo.firstName +
+                    " " +
+                    auth.profileInfo.lastName,
+                pushNotificationKey: pushNotificationKey,
             };
             studentData = opposingData;
         } else {
@@ -158,7 +175,11 @@ export const createChatThreadIfNessacaryThunk =
             clientId = opposingId;
             studentData = {
                 profilePicture: auth.profileInfo.profilePicture,
-                name: auth.profileInfo.firstName + " " + auth.profileInfo.lastName,
+                name:
+                    auth.profileInfo.firstName +
+                    " " +
+                    auth.profileInfo.lastName,
+                pushNotificationKey: pushNotificationKey,
             };
             clientData = opposingData;
             // throw "not implemented";

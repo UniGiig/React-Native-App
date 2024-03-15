@@ -112,7 +112,7 @@ export default function EditGigScreen({ navigation, route }) {
                 isInPerson: inPerson,
             },
             token,
-            handleNavigation,
+            handleNavigation
         );
     };
 
@@ -437,25 +437,6 @@ export default function EditGigScreen({ navigation, route }) {
                                 color={inPerson ? "black" : undefined}
                             />
                         </View>
-                    </View>
-
-                    <View style={styles.switches}>
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontSize: fontSize(12),
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                            }}
-                        >
-                            Show my number{" "}
-                        </Text>
-                        <Switch
-                            value={showNumber}
-                            onValueChange={() => setShowNumber(!showNumber)}
-                        />
                     </View>
 
                     {inPerson && (

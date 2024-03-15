@@ -35,7 +35,7 @@ export default function ApplicantsScreen({ navigation, route }) {
                 : constants.defaultProfilePic,
             gigId,
         })) ?? [];
-
+        
     useEffect(() => {
         dispatch(updateApplicantsForGigIfNecessary(gigId));
     }, [gigId]);
@@ -156,7 +156,7 @@ function Job({ item, navigation, token, title }) {
                             fontStyle: "normal",
                             fontWeight: 700,
                             lineHeight: 24,
-                            width: '52%',
+                            width: "52%",
                             marginLeft: "6%",
                         }}
                     >
@@ -174,6 +174,7 @@ function Job({ item, navigation, token, title }) {
                                 {
                                     name: item.firstName + " " + item.lastName,
                                     profilePicture: item.profilePicture.uri,
+                                    pushNotificationKey: item?.pushNotificationKey,
                                 }
                             )
                         );
@@ -183,7 +184,8 @@ function Job({ item, navigation, token, title }) {
                                 item._id,
                                 title,
                                 item.firstName,
-                                false
+                                false,
+                                item?.pushNotificationKey
                             )
                         );
                     }}

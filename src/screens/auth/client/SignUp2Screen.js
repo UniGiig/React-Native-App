@@ -13,7 +13,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Path } from "react-native-svg";
 import { useDispatch } from "react-redux";
 import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
-import { login } from "../../../redux/reducers/authReducer";
+import { login, updateProfileInfo } from "../../../redux/reducers/authReducer";
 import { endpoints } from "../../../api_services/endpoints";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../../constants/constants";
@@ -40,7 +40,9 @@ export default function ClientSignUp2({ navigation, route }) {
                     address,
                 },
                 action: login({ isClient: true }),
-                success: () => messaging().requestPermission(),
+                success: (res) => {
+                    dispatch(updateProfileInfo)
+                    messaging().requestPermission()},
             })
         );
     }
