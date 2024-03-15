@@ -179,8 +179,8 @@ export default function SetupScreen({ navigation, route }) {
     return (
         <>
             <ScrollView
-                style={{ zIndex: 999999 }}
-                contentContainerStyle={{ alignItems: "center" }}
+                style={{ zIndex: 999999}}
+                contentContainerStyle={{ alignItems: "center", justifyContent: "center" }}
                 keyboardDismissMode="interactive"
                 keyboardShouldPersistTaps="handled"
                 automaticallyAdjustKeyboardInsets={true}
@@ -192,7 +192,7 @@ export default function SetupScreen({ navigation, route }) {
                         fontWeight: "600",
                         lineHeight: 34,
                         letterSpacing: 0.25,
-                        paddingTop: 25,
+                        paddingTop: 40,
                     }}
                 >
                     Setup Profile

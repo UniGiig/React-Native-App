@@ -21,7 +21,7 @@ import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
-import FastImage from "react-native-fast-image";
+import { ImageBackground } from "react-native";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -152,13 +152,13 @@ export default function AccountInfoScreen({ navigation }) {
         >
             <View style={{ justifyContent: "center" }}>
                 <Pressable onPress={pickImage}>
-                    <FastImage
+                    <ImageBackground
                         style={{
                             alignSelf: "center",
                             width: moderateScale(150),
                             height: moderateScale(150),
-                            borderRadius: moderateScale(150) / 2,
                         }}
+                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
                         onLoadStart={() => setImageLoader(true)}
                         onLoadEnd={() => setImageLoader(false)}
                         source={
@@ -186,8 +186,8 @@ export default function AccountInfoScreen({ navigation }) {
                                 />
                             </View>
                         )}
-                    </FastImage>
-                    <FastImage
+                    </ImageBackground>
+                    <Image
                         style={{
                             position: "relative",
                             alignSelf: "center",

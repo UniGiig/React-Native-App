@@ -362,9 +362,10 @@ export default function Job({ data, userData, navigation }) {
                 </Text>
             </View>
 
-            { !data.isVirtual || (data.isVirtual && data.isInPerson && data.address?.length > 0) ? (
+            {data.address?.length > 0 &&
+            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
                 <AddressView />
-            ): null}
+            ) : null}
 
             <Text
                 style={{
