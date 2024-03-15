@@ -31,10 +31,10 @@ import { fontSize } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
 export default function MyGigs({ navigation }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
-        const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
-        const pendingGigs = useSelector(state => state.studentData.pendingGigs);
-        const pastGigs = useSelector(state => state.studentData.pastGigs);
-    
+    const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
+    const pendingGigs = useSelector(state => state.studentData.pendingGigs);
+    const pastGigs = useSelector(state => state.studentData.pastGigs);
+
     const [refreshing, setRefreshing] = useState(false);
     const dispatch = useDispatch();
 
@@ -286,7 +286,8 @@ function GigsScheduledBottomBar({ data, navigation }) {
                                         " " +
                                         data.client.lastName,
                                     profilePicture: data.client.profilePicture,
-                                    pushNotificationKey: data?.client?.pushNotificationKey,
+                                    pushNotificationKey:
+                                        data?.client?.pushNotificationKey,
                                 }
                             )
                         );
@@ -642,15 +643,18 @@ function GigsContainer({ data, navigation, isScheduled }) {
                 </Svg>
 
                 <Text style={styles.middle_item_text}>
-                    {new Date(data.dateTime).toLocaleTimeString()}
+                    {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                        hour: "numeric",
+                        minute: "numeric",
+                        dayPeriod: "short",
+                    })}
                 </Text>
             </View>
 
-            {!data.isVirtual || (data.isVirtual && data.isInPerson && data.address?.length > 0) ? (
+            {data.address?.length > 0 &&
+            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
                 <AddressView />
-            ): null}
-
-            {!data.isVirtual && <AddressView />}
+            ) : null}
 
             {isScheduled ? (
                 <GigsScheduledBottomBar data={data} navigation={navigation} />

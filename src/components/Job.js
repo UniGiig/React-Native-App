@@ -354,13 +354,18 @@ export default function Job({ data, userData, navigation }) {
                         paddingLeft: "3%",
                     }}
                 >
-                    {data.date.toLocaleTimeString()}
+                    {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                        hour: "numeric",
+                        minute: "numeric",
+                        dayPeriod: "short",
+                    })}
                 </Text>
             </View>
 
-            { !data.isVirtual || (data.isVirtual && data.isInPerson && data.address?.length > 0) ? (
+            {data.address?.length > 0 &&
+            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
                 <AddressView />
-            ): null}
+            ) : null}
 
             <Text
                 style={{

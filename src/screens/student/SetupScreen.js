@@ -1,5 +1,5 @@
 // /@ts-check
-import React, { useState, useRef, useMemo } from "react";
+import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
     View,
     Text,
@@ -26,7 +26,7 @@ import * as ImagePicker from "expo-image-picker";
 import constants from "../../constants/constants";
 import { RNS3 } from "react-native-aws3";
 import crashlytics from "@react-native-firebase/crashlytics";
-import { updateProfileInfo } from "../../redux/reducers/authReducer";
+import { updateProfileInfo, updateProfileInfoIfNessacary } from "../../redux/reducers/authReducer";
 import FastImage from "react-native-fast-image";
 
 export default function SetupScreen({ navigation, route }) {
@@ -43,6 +43,7 @@ export default function SetupScreen({ navigation, route }) {
     const [error, setError] = useState(false);
     const [otpError, setOtpError] = useState(false);
     const [imageLoader, setImageLoader] = useState(false);
+    const [profileImageUri, setProfileImageUri] = useState(null);
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -56,6 +57,9 @@ export default function SetupScreen({ navigation, route }) {
     };
 
     const tokenData = useSelector(state => state.auth.tokenData);
+    const reduxProfilePic = useSelector(
+        state => state.auth.profileInfo?.profilePicture
+    );
 
     async function submitOTP(e) {
         boringApiPostRequest({
@@ -127,27 +131,25 @@ export default function SetupScreen({ navigation, route }) {
             quality: 1,
         });
 
-        if (result.canceled) {
+        if (!result?.assets?.length) {
             return;
         }
+        setProfileImageUri({ uri: result.assets[0].uri });
+        crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: result.assets[0].uri,
             name: tokenData._id + ".png",
             type: "image/png",
         };
-
         const response = await RNS3.put(
             modifiedImage,
             constants.aws_s3_options
         );
+        crashlytics().log("Image upload response: " + JSON.stringify(response));
         if (response.status !== 201) {
             throw new Error("Failed to upload image to S3");
         }
-
-        crashlytics().log("Profile pic uploaded to S3");
-        crashlytics().log(JSON.stringify(response.body));
-        crashlytics().log(constants.aws_s3_options.accessKey);
 
         dispatch(
             apiPostRequest({
@@ -157,6 +159,7 @@ export default function SetupScreen({ navigation, route }) {
                 },
                 action: updateProfileInfo,
                 success: () => {
+                    setTmpState(tmpState + 1);
                     dateRef.current = new Date();
                 },
                 overrideFunc: true,
@@ -164,11 +167,20 @@ export default function SetupScreen({ navigation, route }) {
         );
     };
 
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            setProfileImageUri("");
+            dispatch(updateProfileInfoIfNessacary);
+            dispatch(updateProfileInfo);
+        });
+        return unsubscribe;
+    }, []);
+
     return (
         <>
             <ScrollView
-                style={{ zIndex: 999999, marginTop: 30 }}
-                contentContainerStyle={{ alignItems: "center" }}
+                style={{ zIndex: 999999}}
+                contentContainerStyle={{ alignItems: "center", justifyContent: "center" }}
                 keyboardDismissMode="interactive"
                 keyboardShouldPersistTaps="handled"
                 automaticallyAdjustKeyboardInsets={true}
@@ -180,7 +192,7 @@ export default function SetupScreen({ navigation, route }) {
                         fontWeight: "600",
                         lineHeight: 34,
                         letterSpacing: 0.25,
-                        paddingTop: 25,
+                        paddingTop: 40,
                     }}
                 >
                     Setup Profile
@@ -197,57 +209,56 @@ export default function SetupScreen({ navigation, route }) {
                 </Text>
 
                 <View style={{ justifyContent: "center" }}>
-                    <Pressable onPress={pickImage}>
-                        <FastImage
-                            style={{
-                                alignSelf: "center",
-                                width: moderateScale(150),
-                                height: moderateScale(150),
-                                borderRadius: moderateScale(150) / 2,
-                            }}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
-                            source={
-                                profileInfo?.profilePicture
-                                    ? {
-                                          uri:
-                                              profileInfo?.profilePicture +
-                                              "?" +
-                                              dateRef.current.getTime(),
-                                      }
-                                    : constants.defaultProfilePic
-                            }
-                        >
-                            {imageLoader && (
-                                <View
-                                    style={{
-                                        alignSelf: "center",
-                                        width: moderateScale(150),
-                                        height: moderateScale(150),
-                                        borderRadius: moderateScale(150) / 2,
-                                        backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                        justifyContent: "center",
-                                    }}
-                                >
-                                    <ActivityIndicator
-                                        size={"small"}
-                                        color={"#000"}
-                                    />
-                                </View>
-                            )}
-                        </FastImage>
-                        <FastImage
-                            style={{
-                                position: "relative",
-                                alignSelf: "center",
-                                bottom: 40,
-                                right: -45,
-                                width: moderateScale(40),
-                                height: moderateScale(40),
-                            }}
-                            source={require("../../../assets/flat-color-icons_plus.png")}
-                        />
-                    </Pressable>
+                <Pressable onPress={pickImage}>
+                    <FastImage
+                        style={{
+                            alignSelf: "center",
+                            marginTop: "10%",
+                            width: moderateScale(140),
+                            height: moderateScale(140),
+                            borderRadius: moderateScale(140) / 2,
+                        }}
+                        onLoadStart={() => setImageLoader(true)}
+                        onLoadEnd={() => setImageLoader(false)}
+                        source={
+                            profileImageUri
+                                ? profileImageUri
+                                : reduxProfilePic
+                                ? { uri: reduxProfilePic }
+                                : require("../../../assets/white_user.png")
+                        }
+                    >
+                        {imageLoader && (
+                            <View
+                                style={{
+                                    alignSelf: "center",
+                                    width: moderateScale(140),
+                                    height: moderateScale(140),
+                                    borderRadius: moderateScale(140) / 2,
+                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
+                                    justifyContent: "center",
+                                }}
+                            >
+                                <ActivityIndicator
+                                    size={"small"}
+                                    color={"#fff"}
+                                />
+                            </View>
+                        )}
+                    </FastImage>
+
+                    <FastImage
+                        style={{
+                            position: "relative",
+                            alignSelf: "center",
+                            bottom: 40,
+                            right: -45,
+                            width: moderateScale(40),
+                            height: moderateScale(40),
+                        }}
+                        source={require("../../../assets/flat-color-icons_plus.png")}
+                    />
+                </Pressable>
                 </View>
 
                 <TextInput
@@ -471,6 +482,6 @@ const styles = StyleSheet.create({
         marginTop: 15,
         paddingLeft: 15,
         paddingTop: 10,
-        paddingBottom: 20,
+        paddingBottom: 10,
     },
 });

@@ -41,7 +41,7 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
-import FastImage from "react-native-fast-image";
+import { ImageBackground } from "react-native";
 
 const data = [
     {
@@ -100,14 +100,10 @@ export default function SettingsScreen({ navigation }) {
     );
         const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
-    const [imageLoader, setImageLoader] = useState(false);
+        const [imageLoader, setImageLoader] = useState(false);
 
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-
-    const image = reduxProfilePic
-        ? { uri: reduxProfilePic + "?" + dateRef.current.getTime() }
-        : require("../../../assets/white_user.png");
 
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
@@ -254,25 +250,26 @@ export default function SettingsScreen({ navigation }) {
                 style={styles.headerContainer}
             >
                 <Pressable onPress={pickImage}>
-                    <FastImage
-                        style={{
-                            alignSelf: "center",
-                            marginTop: "10%",
-                            width: moderateScale(100),
-                            height: moderateScale(100),
-                            borderRadius: moderateScale(100) / 2,
-                        }}
+                    <ImageBackground
+                        style={styles.imageBackgroundContainer}
                         onLoadStart={() => setImageLoader(true)}
                         onLoadEnd={() => setImageLoader(false)}
-                        source={profileImageUri ? profileImageUri : image}
+                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
+                        source={
+                            profileImageUri
+                                ? profileImageUri
+                                : reduxProfilePic
+                                ? { uri: reduxProfilePic }
+                                : require("../../../assets/white_user.png")
+                        }
                     >
                         {imageLoader && (
                             <View
                                 style={{
                                     alignSelf: "center",
-                                    width: moderateScale(100),
-                                    height: moderateScale(100),
-                                    borderRadius: moderateScale(100) / 2,
+                                    width: moderateScale(150),
+                                    height: moderateScale(150),
+                                    borderRadius: moderateScale(150) / 2,
                                     backgroundColor: "rgba(0, 0, 0, 0.2)",
                                     justifyContent: "center",
                                 }}
@@ -283,14 +280,14 @@ export default function SettingsScreen({ navigation }) {
                                 />
                             </View>
                         )}
-                    </FastImage>
+                    </ImageBackground>
 
-                    <FastImage
+                    <Image
                         style={{
                             position: "relative",
                             alignSelf: "center",
                             bottom: 40,
-                            right: -45,
+                            right: -50,
                             width: moderateScale(40),
                             height: moderateScale(40),
                         }}
@@ -319,7 +316,6 @@ const styles = StyleSheet.create({
         color: "white",
         fontSize: fontSize(17),
         fontWeight: "700",
-        marginTop: verticalScale(30),
         marginBottom: verticalScale(20),
         alignSelf: "center",
     },
@@ -393,5 +389,11 @@ const styles = StyleSheet.create({
         alignItems: "center",
         color: "white",
         fontWeight: "bold",
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        marginTop: "10%",
+        width: moderateScale(150),
+        height: moderateScale(150),
     },
 });
