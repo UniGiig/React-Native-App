@@ -98,16 +98,12 @@ export default function SettingsScreen({ navigation }) {
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
     );
-        const [tmpState, setTmpState] = useState(0);
+    const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [imageLoader, setImageLoader] = useState(false);
 
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-
-    const image = reduxProfilePic
-        ? { uri: reduxProfilePic + "?" + dateRef.current.getTime() }
-        : require("../../../assets/white_user.png");
 
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
@@ -264,7 +260,13 @@ export default function SettingsScreen({ navigation }) {
                         }}
                         onLoadStart={() => setImageLoader(true)}
                         onLoadEnd={() => setImageLoader(false)}
-                        source={profileImageUri ? profileImageUri : image}
+                        source={
+                            profileImageUri
+                                ? profileImageUri
+                                : reduxProfilePic
+                                ? { uri: reduxProfilePic }
+                                : require("../../../assets/white_user.png")
+                        }
                     >
                         {imageLoader && (
                             <View

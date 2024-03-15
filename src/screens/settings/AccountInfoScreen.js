@@ -67,11 +67,6 @@ export default function AccountInfoScreen({ navigation }) {
             }, err => {});
     }, [token]);
 
-
-    const image = reduxProfilePic
-    ? { uri: reduxProfilePic + "?" + dateRef.current.getTime() }
-    : require("../../../assets/white_user.png");
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -166,7 +161,13 @@ export default function AccountInfoScreen({ navigation }) {
                         }}
                         onLoadStart={() => setImageLoader(true)}
                         onLoadEnd={() => setImageLoader(false)}
-                        source={profileImageUri ? profileImageUri : image}
+                        source={
+                            profileImageUri
+                                ? profileImageUri
+                                : reduxProfilePic
+                                ? { uri: reduxProfilePic }
+                                : require("../../../assets/white_user.png")
+                        }
                     >
                         {imageLoader && (
                             <View
