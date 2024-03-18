@@ -46,8 +46,8 @@ export const NewPassword = ({ navigation, route }) => {
                 },
                 success: () => {
                     setLoader(false);
-                    Toast.show('Your password has been reset successfully', 4000)
                     navigation.pop(2);
+                    Toast.show('Your password has been reset successfully', 5000)
                 },
                 failure: e => {
                     setError(e);

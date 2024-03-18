@@ -5,6 +5,7 @@ import {
     Keyboard,
     ActivityIndicator,
     Platform,
+    Pressable,
 } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
@@ -76,6 +77,7 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                 backgroundColor: "rgba(0, 0, 0, 0.6)",
             }}
         >
+                <Pressable style={{flex: 1}} onPress={() => Keyboard.dismiss()}>
             <BottomSheet snapPoints={["80%", "93%"]} index={0} ref={sheetRef}>
                 <View
                     style={{
@@ -218,6 +220,7 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                     </TouchableOpacity>
                 </View>
             </BottomSheet>
+            </Pressable>
         </BlurView>
     );
 };

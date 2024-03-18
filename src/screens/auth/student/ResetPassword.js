@@ -36,6 +36,7 @@ export const ResetPassword = ({ navigation, route }) => {
         }
         setError("");
         setLoader(true);
+        Keyboard.dismiss();
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.requestResetPassword,
@@ -46,7 +47,6 @@ export const ResetPassword = ({ navigation, route }) => {
                 success: () => {
                     setLoader(false);
                     setEmailOtp(true);
-                    Keyboard.dismiss();
                 },
                 failure: e => {
                     setError(e);
