@@ -102,7 +102,7 @@ export const ResetPassword = ({ navigation, route }) => {
                     </Svg>
                     <Text
                         style={{
-                            color: "#000",
+                            color: "#E91B1B",
                             fontSize: 12,
                             fontFamily: "Poppins",
                             fontStyle: "normal",

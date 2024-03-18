@@ -191,7 +191,7 @@ export default function LoginScreen({ route, navigation }) {
                             </Svg>
                             <Text
                                 style={{
-                                    color: "#000",
+                                    color: "#E91B1B",
                                     fontSize: 12,
                                     fontFamily: "Poppins",
                                     fontStyle: "normal",
@@ -273,8 +273,8 @@ export default function LoginScreen({ route, navigation }) {
                         style={{
                             marginTop: "6%",
                             color: "#EC3229",
-                            fontFamily: "Poppins",
-                            fontSize: 16,
+                            fontFamily: "PoppinsBold",
+                            fontSize: 14,
                             textDecorationLine: "underline",
                         }}
                         onPress={() => {

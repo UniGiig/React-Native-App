@@ -80,7 +80,7 @@ export default function RegisterScreen({ navigation }) {
                         marginBottom: 25,
                     }}
                 ></View>
-                <Text>{error}</Text>
+                <Text style={{color: '#E91B1B'}}>{error}</Text>
                 <RegexInput
                     style={{
                         borderRadius: 9,

@@ -315,7 +315,7 @@ export default function SetupScreen({ navigation, route }) {
                     pattern="[0-9]{6,16}"
                 />
 
-                {error && <Text>{error}</Text>}
+                {error && <Text style={{color: '#E91B1B'}}>{error}</Text>}
 
                 <Pressable
                     style={{

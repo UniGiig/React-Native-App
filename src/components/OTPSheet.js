@@ -157,7 +157,7 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
                         {/* <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text> */}
                         {error && (
                             <Text
-                                style={{ width: "80%", marginVertical: "4%" }}
+                                style={{ width: "80%", marginVertical: "4%", color: '#E91B1B' }}
                             >
                                 {error}
                             </Text>

@@ -133,7 +133,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                     )}
                 </View>
 
-                {error && <Text>{error}</Text>}
+                {error && <Text style={{color: '#E91B1B'}}>{error}</Text>}
 
                 <Pressable
                     style={{

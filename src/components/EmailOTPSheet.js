@@ -133,7 +133,7 @@ export default function EmailOTPSheet({ navigation }) {
                             </Svg>
                         </View>
                     </View>
-                    {error && <Text>{error}</Text>}
+                    {error && <Text style={{color: '#EC3229'}}>{error}</Text>}
                     <Text
                         style={{
                             color: "rgba(26, 28, 31, 0.58)",
