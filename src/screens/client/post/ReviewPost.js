@@ -96,12 +96,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                     {postData.description}
                 </Text>
 
-                <View
-                    style={{
-                        alignSelf: "flex-start",
-                        justifyContent: "space-between",
-                    }}
-                >
                     <View style={styles.priceContainer}>
                         <Text style={styles.priceText}>
                             ${postData.price}/hr{" "}
@@ -170,7 +164,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                         <Text style={styles.buttonText}>Post</Text>
                     </Pressable>
                 </View>
-            </View>
         </ScrollView>
     );
 }
@@ -178,8 +171,7 @@ export default function ReviewPostScreen({ navigation, route }) {
 const styles = StyleSheet.create({
     container: {
         padding: verticalScale(10),
-        paddingHorizontal: moderateScale(10),
-        alignSelf: "center",
+        marginHorizontal: moderateScale(10),
     },
     profileImage: {
         alignSelf: "center",
@@ -238,13 +230,13 @@ const styles = StyleSheet.create({
     },
     postButton: {
         paddingVertical: 10,
-        width: 300,
+        width: '98%',
         height: 50,
         backgroundColor: "#F26647",
         alignSelf: "center",
         alignItems: "center",
         borderRadius: 11,
-        marginTop: 15,
+        marginTop: verticalScale(16),
     },
     buttonText: {
         fontSize: 22,
