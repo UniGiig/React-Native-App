@@ -57,7 +57,7 @@ const postApiCall = (
             successCallback(response);
         })
         .catch(error => {
-            errorHandler(error, errorCallBack);
+            errorHandler(error, errorCallBack, endPoint);
                     });
 };
 
@@ -97,7 +97,7 @@ const getApiCall = (
             successCallback(response);
         })
         .catch(error => {
-            errorHandler(error, errorCallBack);
+            errorHandler(error, errorCallBack, endPoint);
         });
 };
 
@@ -148,9 +148,7 @@ const putApiCall = (
             successCallback(response);
         })
         .catch(error => {
-            //errorhandlers(error);
-            // errorCallBack(error);
-            errorHandler(error, errorCallBack);
+            errorHandler(error, errorCallBack, endPoint);
         });
 };
 
@@ -168,7 +166,6 @@ const deleteApiCall = (endPoint, successCallback, errorCallBack) => {
             successCallback(response);
         })
         .catch(error => {
-            //errorhandlers(error);
             errorCallBack(error);
         });
 };
@@ -187,7 +184,6 @@ const patchApiCall = (endPoint, params, successCallback, errorCallBack) => {
             successCallback(response);
         })
         .catch(error => {
-            //errorhandlers(error);
             errorCallBack(error);
         });
 };
@@ -245,11 +241,10 @@ export const errorHandler = (error, cb, endPoint) => {
         newError += error.message;
     }
     crashlytics().recordError(error);
-    if (endPoint === endpoints.studentLogin) {
-    } else {
+    if (endPoint !== endpoints.studentLogin) {
         Toast.show(newError, {
             duration: 5000,
         });
-    }
+    } 
     cb(newError);
 };
