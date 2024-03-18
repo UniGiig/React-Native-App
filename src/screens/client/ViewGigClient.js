@@ -15,6 +15,8 @@ export default function ViewGigClient({ route, navigation }) {
             reduxPath || (state => state.clientData.scheduledGigs[gigId])
         ) || gigData;
 
+        const showAddress = data?.isShowLocation && data?.address?.length > 0;
+
     const AddressView = () => {
         return (
             <View
@@ -199,8 +201,7 @@ export default function ViewGigClient({ route, navigation }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 &&
-            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
+            {showAddress ? (
                 <AddressView />
             ) : null}
 

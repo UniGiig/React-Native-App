@@ -21,6 +21,8 @@ export default function Job({ data, userData, navigation }) {
     const dispatch = useDispatch();
     const [, setChatFunction] = useGlobalState();
 
+    const showAddress = data?.isShowLocation && data?.address?.length > 0;
+
     const handleChat = () => {
         const chatFinish = () =>
             dispatch(
@@ -362,8 +364,7 @@ export default function Job({ data, userData, navigation }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 &&
-            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
+            {showAddress ? (
                 <AddressView />
             ) : null}
 

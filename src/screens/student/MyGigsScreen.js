@@ -461,6 +461,7 @@ function GigsAppliedBottomBar({ data, navigation }) {
 }
 
 function GigsContainer({ data, navigation, isScheduled }) {
+    const showAddress = data?.isShowLocation && data?.address?.length > 0;
     const AddressView = () => {
         return (
             <View
@@ -651,8 +652,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 &&
-            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
+            {showAddress ? (
                 <AddressView />
             ) : null}
 

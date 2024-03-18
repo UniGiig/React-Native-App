@@ -451,7 +451,11 @@ export default function PostScreen({ navigation, route }) {
                             </Text>
                             <Checkbox
                                 value={inPerson}
-                                onValueChange={() => setInPerson(!inPerson)}
+                                onValueChange={(val) => {
+                                    if (!val) {
+                                        setShowAddress(false)
+                                    }
+                                    setInPerson(!inPerson)}}
                                 color={inPerson ? "black" : undefined}
                             />
                         </View>
@@ -480,7 +484,7 @@ export default function PostScreen({ navigation, route }) {
                         </View>
                     ) : undefined}
 
-                    {showAddress && (
+                    {(showAddress && inPerson ) ? (
                         <View
                             style={{
                                 paddingTop: verticalScale(3),
@@ -532,7 +536,7 @@ export default function PostScreen({ navigation, route }) {
                                 </G>
                             </Svg>
                         </View>
-                    )}
+                    ):  null}
                     <Pressable
                         style={{
                             width: "100%",

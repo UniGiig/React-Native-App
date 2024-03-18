@@ -23,7 +23,7 @@ import { LinearGradient } from "expo-linear-gradient";
 
 export default function ViewGigStudent({ route, navigation }) {
     const data = JSON.parse(route.params);
-
+    const showAddress = data?.isShowLocation && data?.address?.length > 0;
     const dispatch = useDispatch();
     const authData = useSelector(state => state.auth);
     const [, setChatFunction] = useGlobalState();
@@ -213,8 +213,7 @@ export default function ViewGigStudent({ route, navigation }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 &&
-            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
+            {showAddress ? (
                 <AddressView />
             ) : null}
 

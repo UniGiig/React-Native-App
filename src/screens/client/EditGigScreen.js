@@ -433,7 +433,11 @@ export default function EditGigScreen({ navigation, route }) {
                             </Text>
                             <Checkbox
                                 value={inPerson}
-                                onValueChange={() => setInPerson(!inPerson)}
+                                onValueChange={(val) => {
+                                    if(!val) {
+                                        setShowAddress(false)
+                                    }
+                                    setInPerson(!inPerson)}}
                                 color={inPerson ? "black" : undefined}
                             />
                         </View>
@@ -463,7 +467,7 @@ export default function EditGigScreen({ navigation, route }) {
                         </View>
                     )}
 
-                    {showAddress && (
+                    {(showAddress && inPerson) ? (
                         <View
                             style={{
                                 paddingTop: verticalScale(3),
@@ -514,7 +518,7 @@ export default function EditGigScreen({ navigation, route }) {
                                 </G>
                             </Svg>
                         </View>
-                    )}
+                    ) : null}
                     <Pressable
                         style={{
                             paddingTop: 15,

@@ -260,6 +260,8 @@ function GigsScheduled({ data, navigation }) {
     const dispatch = useDispatch();
     data.students = data.students || {};
 
+    const showAddress1 = data?.isShowLocation && data?.address?.length > 0;
+
     const AddressView = () => {
         return (
             <View
@@ -485,8 +487,7 @@ function GigsScheduled({ data, navigation }) {
                 </Text>
             </View>
 
-            {data.address?.length > 0 &&
-            (!data.isVirtual || (data.isVirtual && data.isInPerson)) ? (
+            {showAddress1 ? (
                 <AddressView />
             ) : null}
 
@@ -632,6 +633,8 @@ function GigsScheduled({ data, navigation }) {
 }
 
 function GigsRequest({ data: item, navigation }) {
+
+    const showAddress = item?.isShowLocation && item?.address?.length > 0;
     const AddressView = () => {
         return (
             <View
@@ -762,8 +765,7 @@ function GigsRequest({ data: item, navigation }) {
                 </Svg>
             </View> */}
 
-            {item.address?.length > 0 &&
-            (!item.isVirtual || (item.isVirtual && item.isInPerson)) ? (
+            {showAddress ? (
                 <AddressView />
             ) : null}
 

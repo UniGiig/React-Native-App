@@ -355,6 +355,9 @@ export default function ClientHomeScreen({ navigation }) {
 }
 
 function Job({ item, navigation }) {
+
+    const showAddress = item?.isShowLocation && item?.address?.length > 0;
+    
     const AddressView = () => {
         return (
             <View style={styles.iconLabelGroup}>
@@ -434,8 +437,7 @@ function Job({ item, navigation }) {
                 {item.title}
             </Text>
 
-            {!item.isVirtual ||
-            (item.isVirtual && item.isInPerson && item.address?.length > 0) ? (
+            {showAddress ? (
                 <AddressView />
             ) : null}
 

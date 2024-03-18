@@ -31,6 +31,8 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
         ? { uri: profileInfo.profilePicture }
         : constants.defaultProfilePic;
 
+        const showAddress = item?.isShowLocation && item?.address?.length > 0;
+
     return (
         <KeyboardAwareScrollView>
             <View style={{ marginHorizontal: 20 }}>
@@ -174,7 +176,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 {item?.address}
                             </Text>
                         ) : undefined}
-                        {!item.isVirtual && item?.address?.length > 0 ? (
+                        {showAddress? (
                             <Text style={styles.addressText}>
                                 <Entypo name="map" size={15} color="black" />{" "}
                                 {item?.address}
