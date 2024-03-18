@@ -11,6 +11,7 @@ import {
     StyleSheet,
     ScrollView,
     ActivityIndicator,
+    ImageBackground,
 } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
@@ -26,7 +27,10 @@ import * as ImagePicker from "expo-image-picker";
 import constants from "../../constants/constants";
 import { RNS3 } from "react-native-aws3";
 import crashlytics from "@react-native-firebase/crashlytics";
-import { updateProfileInfo, updateProfileInfoIfNessacary } from "../../redux/reducers/authReducer";
+import {
+    updateProfileInfo,
+    updateProfileInfoIfNessacary,
+} from "../../redux/reducers/authReducer";
 import FastImage from "react-native-fast-image";
 
 export default function SetupScreen({ navigation, route }) {
@@ -176,11 +180,20 @@ export default function SetupScreen({ navigation, route }) {
         return unsubscribe;
     }, []);
 
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : reduxProfilePic
+        ? { uri: reduxProfilePic }
+        : require("../../../assets/white_user.png");
+
     return (
         <>
             <ScrollView
-                style={{ zIndex: 999999}}
-                contentContainerStyle={{ alignItems: "center", justifyContent: "center" }}
+                style={{ zIndex: 999999 }}
+                contentContainerStyle={{
+                    alignItems: "center",
+                    justifyContent: "center",
+                }}
                 keyboardDismissMode="interactive"
                 keyboardShouldPersistTaps="handled"
                 automaticallyAdjustKeyboardInsets={true}
@@ -209,56 +222,52 @@ export default function SetupScreen({ navigation, route }) {
                 </Text>
 
                 <View style={{ justifyContent: "center" }}>
-                <Pressable onPress={pickImage}>
-                    <FastImage
-                        style={{
-                            alignSelf: "center",
-                            marginTop: "10%",
-                            width: moderateScale(140),
-                            height: moderateScale(140),
-                            borderRadius: moderateScale(140) / 2,
-                        }}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
-                        source={
-                            profileImageUri
-                                ? profileImageUri
-                                : reduxProfilePic
-                                ? { uri: reduxProfilePic }
-                                : require("../../../assets/white_user.png")
-                        }
-                    >
-                        {imageLoader && (
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(140),
-                                    height: moderateScale(140),
-                                    borderRadius: moderateScale(140) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        )}
-                    </FastImage>
+                    <Pressable onPress={pickImage}>
+                        <ImageBackground
+                            style={{
+                                alignSelf: "center",
+                                marginTop: "10%",
+                                width: moderateScale(140),
+                                height: moderateScale(140),
+                            }}
+                            imageStyle={{
+                                borderRadius: moderateScale(140) / 2,
+                            }}
+                            onLoadStart={() => setImageLoader(true)}
+                            onLoadEnd={() => setImageLoader(false)}
+                            source={imageUrl}
+                        >
+                            {imageLoader && (
+                                <View
+                                    style={{
+                                        alignSelf: "center",
+                                        width: moderateScale(140),
+                                        height: moderateScale(140),
+                                        borderRadius: moderateScale(140) / 2,
+                                        backgroundColor: "rgba(0, 0, 0, 0.2)",
+                                        justifyContent: "center",
+                                    }}
+                                >
+                                    <ActivityIndicator
+                                        size={"small"}
+                                        color={"#fff"}
+                                    />
+                                </View>
+                            )}
+                        </ImageBackground>
 
-                    <FastImage
-                        style={{
-                            position: "relative",
-                            alignSelf: "center",
-                            bottom: 40,
-                            right: -45,
-                            width: moderateScale(40),
-                            height: moderateScale(40),
-                        }}
-                        source={require("../../../assets/flat-color-icons_plus.png")}
-                    />
-                </Pressable>
+                        <FastImage
+                            style={{
+                                position: "relative",
+                                alignSelf: "center",
+                                bottom: 40,
+                                right: -45,
+                                width: moderateScale(40),
+                                height: moderateScale(40),
+                            }}
+                            source={require("../../../assets/flat-color-icons_plus.png")}
+                        />
+                    </Pressable>
                 </View>
 
                 <TextInput
