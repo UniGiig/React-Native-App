@@ -22,6 +22,7 @@ import {
     SimpleLineIcons,
     FontAwesome,
     Entypo,
+    MaterialIcons
 } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
@@ -42,6 +43,7 @@ import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
 import { ImageBackground } from "react-native";
+import * as Updates from "expo-updates";
 
 const data = [
     {
@@ -75,6 +77,12 @@ const data = [
         destination: "",
         url: "https://www.unigiig.com/contact",
         iconUrl: <Foundation name="lightbulb" size={24} color="red" />,
+    },
+    {
+        name: "Dev Info",
+        type: "dev-info",
+        destination: "",
+        iconUrl: <MaterialIcons name="perm-device-information" size={24} color="red" />,
     },
     {
         name: "Close your account",
@@ -213,7 +221,7 @@ export default function SettingsScreen({ navigation }) {
             style={styles.menuItemContainer}
             onPress={() => {
                 if (item?.type) {
-                    if (item?.type === "close-account") {
+                    if (item.type === "close-account") {
                         Alert.alert(
                             "Close Account",
                             "Are you sure you want to close your account?",
@@ -225,6 +233,13 @@ export default function SettingsScreen({ navigation }) {
                                 },
                                 { text: "Yes", onPress: () => closeAccount() },
                             ]
+                        );
+                    } else if (item.type === "dev-info") {
+                        Alert.alert(
+                            "Development Info",
+                            `Build ${Updates.runtimeVersion} on channel ${Updates.channel} and are ${Updates.isEmbeddedLaunch
+                                ? "on the default build"
+                                : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch.`
                         );
                     }
                 } else {

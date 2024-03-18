@@ -37,6 +37,25 @@ export default function InboxScreen({ navigation }) {
         getChatList().then(() => setRefreshing(false));
     };
 
+    const EmptyList = () => (
+        <>
+        <Text style={{
+            textAlign: "center",
+            fontWeight: "bold",
+            color: "red",
+            fontSize: 20,
+            marginTop: 10,
+            marginBottom: 20,
+        }}>Welcome to the chat board!! </Text>
+
+        <Text style={{
+            fontSize: 18,
+            textAlign: "center",
+            marginHorizontal: 20
+        }}>Engage with any applicant to exchange information about the gig, learn about their experiences, and set a time.</Text>
+        </>
+    )
+
     return (
         <View style={styles.container}>
             <FlatList
@@ -56,6 +75,7 @@ export default function InboxScreen({ navigation }) {
                 }}
                 refreshing={refreshing}
                 onRefresh={refresh}
+                ListEmptyComponent={EmptyList}
             />
         </View>
     );
@@ -63,7 +83,7 @@ export default function InboxScreen({ navigation }) {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: "white",
+        // backgroundColor: "white",
     },
     searchContainer: {
         borderWidth: 1,

@@ -1,4 +1,3 @@
-import * as Updates from "expo-updates";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect } from "react";
@@ -110,15 +109,6 @@ export default function AuthScreen({ navigation }) {
                         </Svg>
                     </View>
                 </TouchableOpacity>
-                {constants.channelName === "private" && <Text>
-                    Build {Updates.runtimeVersion} on channel {Updates.channel}{" "}
-                    and are{" "}
-                    {Updates.isEmbeddedLaunch
-                        ? "on the default build"
-                        : "using update " + Updates.updateId}{" "}
-                    we have a {Updates.checkAutomatically}. This is{" "}
-                    {!Updates.isEmergencyLaunch && "not"} an emergency launch.{" "}
-                </Text>}
             </View>
         </View>
     );
