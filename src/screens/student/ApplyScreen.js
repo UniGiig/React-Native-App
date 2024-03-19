@@ -182,15 +182,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 )}
                             </Text>
                         ) : null}
-
-                        {data.isVirtual &&
-                            data.isInPerson &&
-                            data?.address?.length > 0 ? (
-                            <Text style={styles.addressText}>
-                                <Entypo name="map" size={15} color="black" />{" "}
-                                {data?.address}
-                            </Text>
-                        ) : undefined}
                         {showAddress ? (
                             <Text style={styles.addressText}>
                                 <Entypo name="map" size={15} color="black" />{" "}
