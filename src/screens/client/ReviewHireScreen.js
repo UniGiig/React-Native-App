@@ -16,6 +16,7 @@ import { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
+import { capitalizeFirstLetter } from "../../utils/handleSetup";
 
 export default function ReviewHireScreen({ navigation, route }) {
     const { gigId, applicantId } = route.params;
@@ -35,6 +36,9 @@ export default function ReviewHireScreen({ navigation, route }) {
     );
 
     const data = gigInfo;
+
+    const showAddress = data?.isShowLocation && data?.address?.length > 0;
+    const showDate = !data?.isDateTimeFlexible;
 
     return (
         <ScrollView>
@@ -112,28 +116,35 @@ export default function ReviewHireScreen({ navigation, route }) {
                             new Date(data.dateTime)
                         )}
                     </Text>
-
-                    <Text style={styles.middle_item_group}>
+                  {data?.recurringType  ?  <Text style={styles.middle_item_group}>
+                        <Entypo name="cycle" size={24} color="black" />{" "}
+                        {capitalizeFirstLetter(data?.recurringType)}
+                    </Text> : undefined }
+                {showDate ?    <Text style={styles.middle_item_group}>
                         <AntDesign name="calendar" size={24} color="black" />{" "}
                         {new Date(data.dateTime).toLocaleDateString()}
-                    </Text>
-                    <Text style={styles.middle_item_group}>
+                    </Text> : undefined}
+                 {showDate ?   <Text style={styles.middle_item_group}>
                         <AntDesign
                             name="clockcircleo"
                             size={24}
                             color="black"
                         />{" "}
-                        {new Date(data.dateTime).toLocaleTimeString()}{" "}
-                    </Text>
-                    {!data.isVirtual && data?.address?.length > 0 && (
+                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                            hour: "numeric",
+                            minute: "numeric",
+                            dayPeriod: "short",
+                        })}
+                    </Text> : undefined}
+                    {showAddress ? (
                         <Text style={styles.middle_item_group}>
                             <Entypo name="map" size={24} color="black" />{" "}
                             {data.address}
                         </Text>
-                    )}
+                    ) : undefined}
                 </View>
 
-                {error && <Text style={{color: '#E91B1B'}}>{error}</Text>}
+                {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
 
                 <Pressable
                     style={{

@@ -15,6 +15,7 @@ import {
     subtractDateAndFormatNoNegative,
 } from "../../utils/date";
 import {
+    capitalizeFirstLetter,
     chat,
     createChatThreadIfNessacaryThunk,
 } from "../../utils/handleSetup";
@@ -32,6 +33,7 @@ import Loader from "../../components/loader";
 import { moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
 import FastImage from "react-native-fast-image";
+import { Entypo } from "@expo/vector-icons";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
@@ -261,6 +263,7 @@ function GigsScheduled({ data, navigation }) {
     data.students = data.students || {};
 
     const showAddress1 = data?.isShowLocation && data?.address?.length > 0;
+    const showDate1 = !data?.isDateTimeFlexible;
 
     const AddressView = () => {
         return (
@@ -269,7 +272,7 @@ function GigsScheduled({ data, navigation }) {
                     flexDirection: "row",
                     alignItems: "center",
                     alignSelf: "flex-start",
-                    marginLeft: "9%",
+                    marginLeft: "8%",
                 }}
             >
                 <Svg
@@ -419,77 +422,99 @@ function GigsScheduled({ data, navigation }) {
                 </Pressable>
             </View>
 
-            <View
-                style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    alignSelf: "flex-start",
-                    marginLeft: "9%",
-                }}
-            >
-                <Svg width={17} height={17} viewBox="0 0 17 17" fill="none">
-                    <Path
-                        d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                        fill="#000"
-                    />
-                </Svg>
+            {data?.recurringType ? (
+                <View style={styles.middle_item_group}>
+                    <Entypo name="cycle" size={17} color="black" />
 
-                <Text
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            paddingLeft: 10,
+                        }}
+                    >
+                        {capitalizeFirstLetter(data.recurringType)}
+                    </Text>
+                </View>
+            ) : undefined}
+            {showDate1 ? (
+                <View
                     style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        paddingLeft: 10,
+                        flexDirection: "row",
+                        alignItems: "center",
+                        alignSelf: "flex-start",
+                        marginLeft: "8%",
                     }}
                 >
-                    {moment(data.endDateTime).format("L")}
-                </Text>
-            </View>
+                    <Svg width={17} height={17} viewBox="0 0 17 17" fill="none">
+                        <Path
+                            d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                            fill="#000"
+                        />
+                    </Svg>
 
-            <View
-                style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    alignSelf: "flex-start",
-                    marginLeft: "9%",
-                }}
-            >
-                <Svg
-                    width={19}
-                    height={19}
-                    viewBox="0 0 19 19"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <Path
-                        d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                        fill="#000"
-                    />
-                </Svg>
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            paddingLeft: 10,
+                        }}
+                    >
+                        {moment(data.endDateTime).format("L")}
+                    </Text>
+                </View>
+            ) : undefined}
 
-                <Text
+            {showDate1 ? (
+                <View
                     style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        paddingLeft: 10,
+                        flexDirection: "row",
+                        alignItems: "center",
+                        alignSelf: "flex-start",
+                        marginLeft: "8%",
                     }}
                 >
-                    {moment(data.endDateTime).format("h:mm: a")}
-                </Text>
-            </View>
+                    <Svg
+                        width={19}
+                        height={19}
+                        viewBox="0 0 19 19"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <Path
+                            d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                            fill="#000"
+                        />
+                    </Svg>
 
-            {showAddress1 ? (
-                <AddressView />
-            ) : null}
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            paddingLeft: 10,
+                        }}
+                    >
+                        {moment(data.endDateTime).format("h:mm: a")}
+                    </Text>
+                </View>
+            ) : undefined}
+
+            {showAddress1 ? <AddressView /> : null}
 
             <Pressable
                 style={{
@@ -633,7 +658,6 @@ function GigsScheduled({ data, navigation }) {
 }
 
 function GigsRequest({ data: item, navigation }) {
-
     const showAddress = item?.isShowLocation && item?.address?.length > 0;
     const AddressView = () => {
         return (
@@ -732,42 +756,8 @@ function GigsRequest({ data: item, navigation }) {
                     {item.title}
                 </Text>
             </Pressable>
-            {/* <View>
-                <Svg
-                    width={60}
-                    height={60}
-                    viewBox="0 0 60 60"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "78%", marginTop: "-10%" }}
-                >
-                    <G filter="url(#filter0_d_379_1682)">
-                        <Circle cx={28} cy={28} r={16} fill="#fff" />
-                        <Circle cx={28} cy={28} r={15.5} stroke="#000" strokeOpacity={0.26} />
-                    </G>
-                </Svg>
-                <Svg
-                    width={16}
-                    height={17}
-                    viewBox="0 0 16 17"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "84%", marginTop: "-12%" }}
-                >
-                    <G
-                        stroke="#000"
-                        strokeWidth={1.5}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <Path d="M8 3.453c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 9.297c.414 0 .75-.357.75-.797 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797zM8 15.14c.414 0 .75-.356.75-.796 0-.44-.336-.797-.75-.797s-.75.357-.75.797c0 .44.336.797.75.797z" />
-                    </G>
-                </Svg>
-            </View> */}
 
-            {showAddress ? (
-                <AddressView />
-            ) : null}
+            {showAddress ? <AddressView /> : null}
 
             <View
                 style={{
@@ -1184,36 +1174,6 @@ function GigsPast({ data: contents, navigation }) {
                         </G>
                     </Svg>
                 </Pressable>
-
-                {/* <View style={styles.bottom_item_group}>
-                    <Svg
-                        width={24}
-                        height={24}
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <Path
-                            d="M3 20V4l14.3 6H17c-.583 0-1.133.067-1.65.2a8.093 8.093 0 00-1.5.55L5 7v3.5l6 1.5-6 1.5V17l5.4-2.3a7.42 7.42 0 00-.3 1.137c-.067.375-.1.762-.1 1.163v.05L3 20zm14 2c-1.383 0-2.563-.488-3.538-1.463-.975-.975-1.463-2.154-1.462-3.537 0-1.383.488-2.563 1.463-3.538.975-.975 2.154-1.463 3.537-1.462 1.383 0 2.563.488 3.538 1.463.975.975 1.463 2.154 1.462 3.537 0 1.383-.488 2.563-1.463 3.538-.975.975-2.154 1.463-3.537 1.462zm1.65-2.65l.7-.7-1.85-1.85V14h-1v3.2l2.15 2.15zM5 14.7V7v10-2.3z"
-                            fill="#fff"
-                        />
-                    </Svg>
-
-                    <Text
-                        style={{
-                            color: "#FFF",
-                            fontFamily: "Poppins",
-                            fontSize: 16,
-                            fontStyle: "normal",
-                            fontWeight: 400,
-                            lineHeight: 34,
-                            letterSpacing: 0.15,
-                            paddingLeft: "2%",
-                        }}
-                    >
-                        Reschedule
-                    </Text>
-                </View> */}
             </View>
         </View>
     );
@@ -1246,7 +1206,7 @@ const styles = StyleSheet.create({
         padding: 5,
         flexGrow: 1,
         paddingVertical: 10,
-        width: "35%"
+        width: "35%",
     },
     container: {
         ...Platform.select({
