@@ -221,7 +221,7 @@ export default function Job({ data, userData, navigation }) {
                             xmlns="http://www.w3.org/2000/svg"
                             onPress={() =>
                                 validateUserSetup(
-                                    apply(data._id),
+                                    apply(data),
                                     navigation,
                                     userData,
                                     dispatch
