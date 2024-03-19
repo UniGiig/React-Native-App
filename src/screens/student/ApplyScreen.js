@@ -20,10 +20,11 @@ import {
 } from "../../constants/responsive";
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { capitalizeFirstLetter } from "../../utils/handleSetup";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const item = useSelector(state => state.studentData.items[data]) || {};
-        const token = useSelector(state => state.auth.token);
+    const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
     const [whyHireYou, setWhyHireYou] = useState("");
     // const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
@@ -31,8 +32,8 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
         ? { uri: profileInfo.profilePicture }
         : constants.defaultProfilePic;
 
-        const showAddress = item?.isShowLocation && item?.address?.length > 0;
-        const showDate = !item?.isDateTimeFlexible;
+    const showAddress = item?.isShowLocation && item?.address?.length > 0;
+    const showDate = !item?.isDateTimeFlexible;
 
     return (
         <KeyboardAwareScrollView>
@@ -141,33 +142,47 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             paddingLeft: moderateScale(10),
                         }}
                     >
-                      {showDate ?  <Text style={styles.calendarIcon}>
-                            <AntDesign
-                                name="calendar"
-                                size={moderateScale(15)}
-                                color="black"
-                            />{" "}
-                            {new Date(item.dateTime).toLocaleDateString(
-                                undefined,
-                                {
-                                    weekday: "long",
-                                    year: "numeric",
-                                    month: "long",
-                                    day: "numeric",
-                                }
-                            )}
-                        </Text> : null}
-                      {showDate ?  <Text style={styles.clockIcon}>
-                            <AntDesign
-                                name="clockcircleo"
-                                size={moderateScale(15)}
-                                color="black"
-                            />{" "}
-                            {new Date(item.dateTime).toLocaleTimeString(
-                                undefined,
-                                { hour: "numeric", minute: "2-digit" }
-                            )}
-                        </Text> : null}
+                        {item.recurringType ? (
+                            <Text style={styles.calendarIcon}>
+                                <Entypo
+                                    name="cycle"
+                                    size={moderateScale(15)}
+                                    color="black"
+                                />{" "}
+                                {capitalizeFirstLetter(item.recurringType)}
+                            </Text>
+                        ) : undefined}
+                        {showDate ? (
+                            <Text style={styles.calendarIcon}>
+                                <AntDesign
+                                    name="calendar"
+                                    size={moderateScale(15)}
+                                    color="black"
+                                />{" "}
+                                {new Date(item.dateTime).toLocaleDateString(
+                                    undefined,
+                                    {
+                                        weekday: "long",
+                                        year: "numeric",
+                                        month: "long",
+                                        day: "numeric",
+                                    }
+                                )}
+                            </Text>
+                        ) : null}
+                        {showDate ? (
+                            <Text style={styles.clockIcon}>
+                                <AntDesign
+                                    name="clockcircleo"
+                                    size={moderateScale(15)}
+                                    color="black"
+                                />{" "}
+                                {new Date(item.dateTime).toLocaleTimeString(
+                                    undefined,
+                                    { hour: "numeric", minute: "2-digit" }
+                                )}
+                            </Text>
+                        ) : null}
 
                         {item.isVirtual &&
                         item.isInPerson &&
@@ -177,7 +192,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 {item?.address}
                             </Text>
                         ) : undefined}
-                        {showAddress? (
+                        {showAddress ? (
                             <Text style={styles.addressText}>
                                 <Entypo name="map" size={15} color="black" />{" "}
                                 {item?.address}
@@ -262,7 +277,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             Alert.alert("Error", "Please enter why hire you");
                             return;
                         }
-                        
+
                         boringApiPostRequest({
                             endPoint: endpoints.applyGig,
                             data: {

@@ -104,6 +104,7 @@ export default function EditGigScreen({ navigation, route }) {
                 price: gigPrice,
                 isPriceNegotiable: isPriceNegotiable,
                 isShowMobileNo: showNumber,
+                recurringType: value,
                 isShowLocation: showAddress,
                 dateTime: date,
                 endDateTime: endDate,

@@ -23,6 +23,7 @@ import {
     verticalScale,
 } from "../../../constants/responsive";
 import { updateRequestGigs } from "../../../redux/reducers/clientDataReducer";
+import { capitalizeFirstLetter } from "../../../utils/handleSetup";
 
 export default function ReviewPostScreen({ navigation, route }) {
     const postData = useSelector(state => state.postScreen);
@@ -52,6 +53,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     category: postData.category,
                     address: postData.address,
                     price: postData.price,
+                    recurringType: postData.recurringType,
                     isPriceNegotiable: postData.priceNegotiable,
                     isShowMobileNo: postData.showNumber,
                     isShowLocation: postData.showAddress,
@@ -96,22 +98,23 @@ export default function ReviewPostScreen({ navigation, route }) {
                     {postData.description}
                 </Text>
 
-                    <View style={styles.priceContainer}>
-                        <Text style={styles.priceText}>
-                            ${postData.price}/hr{" "}
-                            <Text style={styles.negotiableText}>
-                                {postData.priceNegotiable && "     Negotiable"}
-                            </Text>
+                <View style={styles.priceContainer}>
+                    <Text style={styles.priceText}>
+                        ${postData.price}/hr{" "}
+                        <Text style={styles.negotiableText}>
+                            {postData.priceNegotiable && "     Negotiable"}
                         </Text>
-                    </View>
-
-                    <Text style={styles.durationText}>
-                        Duration:{" "}
-                        {subtractDateAndFormat(
-                            new Date(postData.endDate),
-                            new Date(postData.startDate)
-                        )}
                     </Text>
+                </View>
+
+                <Text style={styles.durationText}>
+                    Duration:{" "}
+                    {subtractDateAndFormat(
+                        new Date(postData.endDate),
+                        new Date(postData.startDate)
+                    )}
+                </Text>
+                {!postData.dateTimeFlexible ? (
                     <Text style={styles.calendarIcon}>
                         <AntDesign
                             name="calendar"
@@ -128,6 +131,16 @@ export default function ReviewPostScreen({ navigation, route }) {
                             }
                         )}
                     </Text>
+                ) : null}
+                <Text style={styles.clockIcon}>
+                        <Entypo
+                            name="cycle"
+                            size={moderateScale(15)}
+                            color="black"
+                        />{" "}
+                        {capitalizeFirstLetter(postData?.recurringType)}
+                    </Text>
+                {!postData.dateTimeFlexible ? (
                     <Text style={styles.clockIcon}>
                         <AntDesign
                             name="clockcircleo"
@@ -139,31 +152,32 @@ export default function ReviewPostScreen({ navigation, route }) {
                             { hour: "numeric", minute: "2-digit" }
                         )}
                     </Text>
-                    {postData.showAddress && (
-                        <Text style={styles.addressText}>
-                            <Entypo name="map" size={15} color="black" />{" "}
-                            {postData.address}
-                        </Text>
-                    )}
+                ) : null}
+                {postData.showAddress && (
+                    <Text style={styles.addressText}>
+                        <Entypo name="map" size={15} color="black" />{" "}
+                        {postData.address}
+                    </Text>
+                )}
 
-                    {postData.isVirtual && (
-                        <Text style={styles.addressText}>
-                            <Entypo name="browser" size={15} color="black" />{" "}
-                            Virtual
-                        </Text>
-                    )}
+                {postData.isVirtual && (
+                    <Text style={styles.addressText}>
+                        <Entypo name="browser" size={15} color="black" />{" "}
+                        Virtual
+                    </Text>
+                )}
 
-                    {postData.isInPerson && (
-                        <Text style={styles.addressText}>
-                            <Entypo name="users" size={15} color="black" /> In
-                            Person
-                        </Text>
-                    )}
+                {postData.isInPerson && (
+                    <Text style={styles.addressText}>
+                        <Entypo name="users" size={15} color="black" /> In
+                        Person
+                    </Text>
+                )}
 
-                    <Pressable style={styles.postButton} onPress={onPostPress}>
-                        <Text style={styles.buttonText}>Post</Text>
-                    </Pressable>
-                </View>
+                <Pressable style={styles.postButton} onPress={onPostPress}>
+                    <Text style={styles.buttonText}>Post</Text>
+                </Pressable>
+            </View>
         </ScrollView>
     );
 }
@@ -230,7 +244,7 @@ const styles = StyleSheet.create({
     },
     postButton: {
         paddingVertical: 10,
-        width: '98%',
+        width: "98%",
         height: 50,
         backgroundColor: "#F26647",
         alignSelf: "center",

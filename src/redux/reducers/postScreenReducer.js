@@ -16,6 +16,7 @@ const initialState = {
     category: "",
     isVirtual: false,
     isInPerson: false,
+    recurringType: 'onetime'
 }
 
 export const postScreenSlice = createSlice({
@@ -31,7 +32,7 @@ export const postScreenSlice = createSlice({
             state.dateTimeFlexible = !!action.payload.dateTimeFlexible
             state.startDate = JSON.parse(action.payload.startDate)
             state.endDate = JSON.parse(action.payload.endDate)
-            state.recurring = action.payload.recurring
+            state.recurringType = action.payload.recurringType
             state.price = Number(action.payload.price)
             state.address = action.payload.address || ""
             // Boolean fixing

@@ -22,9 +22,10 @@ import {
     updateRequestGigs,
     updateRequestGigsIfNecessary,
 } from "../../../../redux/reducers/clientDataReducer";
-import { Ionicons } from "@expo/vector-icons";
+import { Entypo, Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
+import { capitalizeFirstLetter } from "../../../../utils/handleSetup";
 
 export default function ClientHomeScreen({ navigation }) {
     const notificationUnreadCount = useSelector(
@@ -463,7 +464,7 @@ function Job({ item, navigation }) {
                         fontWeight: 400,
                         lineHeight: 34,
                         letterSpacing: 0.13,
-                        paddingLeft: "10%",
+                        paddingLeft: "5%",
                     }}
                 >
                     {subtractDateAndFormatNoNegative(item.expiry, new Date())
@@ -475,6 +476,28 @@ function Job({ item, navigation }) {
                         : "Expired"}
                 </Text>
             </View>
+
+       {item?.recurringType ?     <View style={styles.iconLabelGroup}>
+            <Entypo
+                    name="cycle"
+                    size={20}
+                    color="black"
+                />
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: 400,
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        paddingLeft: "5%",
+                    }}
+                >
+                    {capitalizeFirstLetter(item?.recurringType)}
+                </Text>
+            </View> : undefined}
             <Text
                 style={{
                     color: "#263238",

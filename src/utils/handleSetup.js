@@ -202,3 +202,7 @@ export const apply = gigId => ({
     route: "Apply",
     data: gigId,
 });
+
+export const capitalizeFirstLetter = (string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}

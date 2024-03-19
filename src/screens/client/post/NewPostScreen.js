@@ -589,7 +589,7 @@ export default function PostScreen({ navigation, route }) {
                                     endDate: endTimeChanged
                                         ? JSON.stringify(endDate)
                                         : roundToLast15Minutes(endDate),
-                                    recurring: value,
+                                    recurringType: value,
                                     price: gigPrice,
                                     priceNegotiable: isPriceNegotiable,
                                     showNumber: false,

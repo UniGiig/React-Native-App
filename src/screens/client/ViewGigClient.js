@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import React, { useState } from "react";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 import { Entypo } from "@expo/vector-icons";
+import { capitalizeFirstLetter } from "../../utils/handleSetup";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
@@ -163,6 +164,31 @@ export default function ViewGigClient({ route, navigation }) {
                     {new Date(data.dateTime).toLocaleDateString()}
                 </Text>
             </View>}
+
+         {data?.recurringType ?   <View>
+                <Entypo
+                    name="cycle"
+                    size={20}
+                    color="black"
+                    style={{ marginTop: "4%" }}
+                />
+
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        marginLeft: "10%",
+                        marginTop: "-8%",
+                    }}
+                >
+                    {capitalizeFirstLetter(data?.recurringType)}
+                </Text>
+            </View> : undefined}
            {showDate && <View
                 style={{
                     marginTop: "5%",
@@ -210,7 +236,7 @@ export default function ViewGigClient({ route, navigation }) {
             {data.isVirtual && (
                 <Text style={styles.descText}>
                     <Entypo name="browser" size={20} color="black" />
-                    {"     "}
+                    {"   "}
                     Virtual
                 </Text>
             )}
@@ -218,7 +244,7 @@ export default function ViewGigClient({ route, navigation }) {
             {data.isInPerson && (
                 <Text style={styles.descText}>
                     <Entypo name="users" size={20} color="black" />
-                    {"     "}
+                    {"   "}
                     In Person
                 </Text>
             )}

@@ -10,12 +10,14 @@ import Svg, {
 import { useDispatch } from "react-redux";
 import {
     apply,
+    capitalizeFirstLetter,
     chat,
     createChatThreadIfNessacaryThunk,
     validateUserSetup,
 } from "../utils/handleSetup";
 import { subtractDateAndFormat } from "../utils/date";
 import useGlobalState from "../../StateContext";
+import { Entypo } from "@expo/vector-icons";
 
 export default function Job({ data, userData, navigation }) {
     const dispatch = useDispatch();
@@ -296,6 +298,28 @@ export default function Job({ data, userData, navigation }) {
                     | {data.duration}
                 </Text>
             </View>
+
+           {data?.recurringType ? <View style={styles.iconLabelContainer}>
+           <Entypo
+                    name="cycle"
+                    size={18}
+                    color="black"
+                />
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 13,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        paddingLeft: "3%",
+                    }}
+                >
+                    {capitalizeFirstLetter(data.recurringType)}
+                </Text>
+            </View> : undefined}
           {showDate ?  <View style={styles.iconLabelContainer}>
                 <Svg
                     width={17}

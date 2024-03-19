@@ -11,6 +11,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
 import {
+    capitalizeFirstLetter,
     chat,
     createChatThreadIfNessacaryThunk,
     validateUserSetup,
@@ -29,6 +30,7 @@ import {
 import { subtractDateAndFormat } from "../../utils/date";
 import { fontSize } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
+import { Entypo } from "@expo/vector-icons";
 export default function MyGigs({ navigation }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
@@ -622,6 +624,18 @@ function GigsContainer({ data, navigation, isScheduled }) {
                     </View>
                 </Pressable>
             </View>
+
+         {data?.recurringType ?   <View style={styles.middle_item_group}>
+         <Entypo
+                    name="cycle"
+                    size={20}
+                    color="black"
+                />
+
+                        <Text style={styles.middle_item_text}>
+                            {capitalizeFirstLetter(data.recurringType)}
+                        </Text>
+                    </View> : undefined}
 
             {showDate ? (
                 <>
