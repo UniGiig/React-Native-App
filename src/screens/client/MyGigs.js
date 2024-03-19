@@ -839,14 +839,13 @@ function GigsRequest({ data: item, navigation }) {
             </Text>
             <View
                 style={{
-                    width: "96%",
-                    alignSelf: "center",
-                    margin: moderateScale(5),
-                    height: 50,
-                    flexDirection: "row",
-                    justifyContent: "center",
+                    width: "100%",
+                    paddingVertical: "2%",
                     borderRadius: (0, 0, 10, 10),
                     backgroundColor: "rgba(237.5,64.5,49,1)",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
                 }}
             >
                 <Svg
@@ -1247,6 +1246,7 @@ const styles = StyleSheet.create({
         padding: 5,
         flexGrow: 1,
         paddingVertical: 10,
+        width: "35%"
     },
     container: {
         ...Platform.select({

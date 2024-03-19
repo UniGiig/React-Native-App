@@ -707,6 +707,7 @@ const styles = StyleSheet.create({
         padding: 5,
         flexGrow: 1,
         paddingVertical: 10,
+        width: "35%"
     },
     container: {
         ...Platform.select({
