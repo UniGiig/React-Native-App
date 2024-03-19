@@ -117,7 +117,7 @@ export default function ViewGigClient({ route, navigation }) {
                     name="cycle"
                     size={20}
                     color="black"
-                    style={{ marginTop: "4%" }}
+                    style={{ marginTop: "5%" }}
                 />
 
                 <Text
@@ -139,7 +139,7 @@ export default function ViewGigClient({ route, navigation }) {
 
            {showDate && <View
                 style={{
-                    marginTop: "5%",
+                    marginTop: "4%",
                     flexDirection: "row",
                     alignItems: "center",
                 }}
