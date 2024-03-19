@@ -1,12 +1,6 @@
 // /@ts-check
 import { useRef, useState } from "react";
-import {
-    View,
-    Text,
-    Image,
-    TextInput,
-    StyleSheet,
-} from "react-native";
+import { View, Text, Image, TextInput, StyleSheet } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import TouchableOpacity from "../../../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
@@ -40,17 +34,19 @@ export default function ClientSignUp2({ navigation, route }) {
                     address,
                 },
                 action: login({ isClient: true }),
-                success: (res) => {
-                    dispatch(updateProfileInfo)
-                    messaging().requestPermission()},
+                success: res => {
+                    dispatch(updateProfileInfo);
+                    messaging().requestPermission();
+                },
             })
         );
     }
 
     return (
         <KeyboardAwareScrollView
+            extraHeight={verticalScale(140)}
             behavior={"padding"}
-            style={{ flex: 1, backgroundColor: "white" }}
+            style={{ flex: 1, backgroundColor: "#FFF" }}
             enabled
             keyboardShouldPersistTaps="always"
             contentContainerStyle={{
@@ -109,12 +105,15 @@ export default function ClientSignUp2({ navigation, route }) {
                 onChangeText={setLastName}
             />
             <View
-                style={[styles.textInput, {
-                    alignSelf: "stretch",
-                    flexDirection: "row",
-                    paddingVertical: 4,
-                    paddingLeft: 10,
-                }]}
+                style={[
+                    styles.textInput,
+                    {
+                        alignSelf: "stretch",
+                        flexDirection: "row",
+                        paddingVertical: 4,
+                        paddingLeft: 10,
+                    },
+                ]}
             >
                 <GooglePlacesAutocomplete
                     enablePoweredByContainer={true}
