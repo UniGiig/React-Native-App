@@ -22,6 +22,7 @@ export default function Job({ data, userData, navigation }) {
     const [, setChatFunction] = useGlobalState();
 
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
+    const showDate = !data?.isDateTimeFlexible;
 
     const handleChat = () => {
         const chatFinish = () =>
@@ -295,7 +296,7 @@ export default function Job({ data, userData, navigation }) {
                     | {data.duration}
                 </Text>
             </View>
-            <View style={styles.iconLabelContainer}>
+          {showDate ?  <View style={styles.iconLabelContainer}>
                 <Svg
                     width={17}
                     height={17}
@@ -327,9 +328,9 @@ export default function Job({ data, userData, navigation }) {
                         day: "numeric",
                     })}
                 </Text>
-            </View>
+            </View> : null}
 
-            <View style={styles.iconLabelContainer}>
+         {showDate ?   <View style={styles.iconLabelContainer}>
                 <Svg
                     width={19}
                     height={19}
@@ -362,7 +363,7 @@ export default function Job({ data, userData, navigation }) {
                         dayPeriod: "short",
                     })}
                 </Text>
-            </View>
+            </View> : null}
 
             {showAddress ? (
                 <AddressView />

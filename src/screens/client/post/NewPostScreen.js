@@ -32,18 +32,6 @@ import React from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function PostScreen({ navigation, route }) {
-    // const reduxPrefill = useSelector(state => state.post) || {}
-
-    // const [gigTitle, setGigTitle] = useState(reduxPrefill.title || '');
-    // const [gigDescription, setGigDescription] = useState(reduxPrefill.description || '');
-    // const [gigPrice, setGigPrice] = useState(reduxPrefill.price || 0);
-    // const [date, setDate] = useState(new Date(new Date().getTime() + 60 * 60 * 1000))
-    // const [flexDate, setFlexDate] = useState(true)
-    // const [isPriceNegotiable, setIsPriceNegotiable] = useState(false)
-    // const [showNumber, setShowNumber] = useState(false)
-    // const [showAddress, setShowAddress] = useState(false)
-    // const [endDate, setEndDate] = useState(reduxPrefill.endDate ? new Date(reduxPrefill.endDate) : new Date(new Date().getTime() + 2 * 60 * 60 * 1000))
-    // const [address, setAddress] = useState(route?.params?.address || '')
 
     const [gigTitle, setGigTitle] = useState("");
     const [gigDescription, setGigDescription] = useState("");
@@ -51,7 +39,7 @@ export default function PostScreen({ navigation, route }) {
     const [date, setDate] = useState(
         new Date(new Date().getTime() + 24 * 60 * 60 * 1000)
     );
-    const [flexDate, setFlexDate] = useState(true);
+    const [flexDate, setFlexDate] = useState(false);
     const [isPriceNegotiable, setIsPriceNegotiable] = useState(false);
     const [isVirtual, setIsVirtual] = useState(false);
     const [inPerson, setInPerson] = useState(false);
@@ -67,12 +55,12 @@ export default function PostScreen({ navigation, route }) {
     const dispatch = useDispatch();
 
     const [open, setOpen] = useState(false);
-    const [value, setValue] = useState("onetime");
+    const [value, setValue] = useState(null);
     const [items, setItems] = useState([
-        { label: "Monthly", value: "monthly" },
-        { label: "Weekly", value: "weekly" },
-        { label: "Daily", value: "daily" },
         { label: "One Time", value: "onetime" },
+        { label: "Daily", value: "daily" },
+        { label: "Weekly", value: "weekly" },
+        { label: "Monthly", value: "monthly" },
     ]);
 
     const [location, setLocation] = useState(
@@ -90,25 +78,25 @@ export default function PostScreen({ navigation, route }) {
         setLocation(location);
     };
 
-    const roundToLast15Minutes = (date) => {
+    const roundToLast15Minutes = date => {
         // Copy the date to avoid modifying the original
         let roundedDate = new Date(date);
-    
+
         // Get current minutes
         let minutes = roundedDate.getMinutes();
-    
+
         // Calculate the remainder when dividing minutes by 15
         let remainder = minutes % 15;
-    
+
         // Subtract the remainder from the minutes to get the closest last 15-minute interval
         roundedDate.setMinutes(minutes - remainder);
-    
+
         // Reset seconds and milliseconds to zero for precision
         roundedDate.setSeconds(0);
         roundedDate.setMilliseconds(0);
-    
+
         return JSON.stringify(roundedDate);
-    }
+    };
 
     useEffect(() => {
         (async () => {
@@ -182,145 +170,14 @@ export default function PostScreen({ navigation, route }) {
                         multiline={true}
                         onChangeText={setGigDescription}
                     />
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            width: "100%",
-                            justifyContent: "space-between",
-                            marginVertical: verticalScale(10),
-                        }}
-                    >
-                        <Text
-                            style={{
-                                color: "#000000",
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                                fontSize: fontSize(12),
-                                fontFamily: "MazzardH-Black",
-                            }}
-                        >
-                            Flexible with Date and Time{" "}
-                        </Text>
-                        <Switch
-                            value={flexDate}
-                            onValueChange={() => setFlexDate(!flexDate)}
-                        />
-                    </View>
 
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            marginTop: verticalScale(10),
-                            width: "100%",
-                        }}
-                    >
-                        <Text
-                            style={{
-                                fontSize: fontSize(12),
-                                fontFamily: "Poppins",
-                                fontWeight: "300",
-                                alignSelf: "center",
-                                width: "24%",
-                            }}
-                        >
-                            Start Time
-                        </Text>
-
-                        <DateTimePicker
-                            minimumDate={new Date()}
-                            mode="date"
-                            value={date}
-                            style={{ width: "38%" }}
-                            onChange={(_, newDate) => {
-                                setDate(newDate);
-                                newDate &&
-                                    newDate > endDate &&
-                                    setEndDate(
-                                        new Date(
-                                            newDate.getTime() + 60 * 60 * 1000
-                                        )
-                                    );
-                            }}
-                        />
-                        <DateTimePicker
-                            minimumDate={new Date()}
-                            mode="time"
-                            value={date}
-                            style={{ width: "28%" }}
-                            // Can be simplified a bit, but this works and is a clean
-                            // onChange={(event, time) =>
-                            //     setDate(
-                            //         new Date(
-                            //             new Date(date.getTime()).setHours(
-                            //                 time.getHours(),
-                            //                 time.getMinutes(),
-                            //                 time.getSeconds(),
-                            //                 time.getMilliseconds()
-                            //             )
-                            //         )
-                            //     )
-                            // }
-                            minuteInterval={15}
-                            onChange={(_, newDate) => {
-                                setStartTimeChanged(true);
-                                setDate(newDate);
-                                newDate &&
-                                    newDate > endDate &&
-                                    setEndDate(
-                                        new Date(
-                                            newDate.getTime() + 60 * 60 * 1000
-                                        )
-                                    );
-                            }}
-                        />
-                    </View>
-                    {/* <Text>{date.toLocaleString()}</Text> */}
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            marginTop: verticalScale(10),
-                            width: "100%",
-                        }}
-                    >
-                        <Text
-                            style={{
-                                fontSize: fontSize(12),
-                                fontFamily: "Poppins",
-                                fontWeight: "300",
-                                alignSelf: "center",
-                                width: "24%",
-                            }}
-                        >
-                            End Time
-                        </Text>
-                        <DateTimePicker
-                            minimumDate={date}
-                            mode="date"
-                            value={endDate}
-                            style={{ width: "38%" }}
-                            onChange={(_, newDate) => setEndDate(newDate)}
-                        />
-                        <DateTimePicker
-                            minimumDate={date}
-                            mode="time"
-                            minuteInterval={15}
-                            value={endDate}
-                            style={{ width: "28%" }}
-                            onChange={(_, newDate) =>{
-                                setEndTimeChanged(true);
-                                 setEndDate(newDate)}}
-                            // Can be simplified a bit, but this works and is a clean
-                            // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
-                        />
-                    </View>
-                    {/* <Text>{endDate.toLocaleString()}</Text> */}
                     <DropDownPicker
                         open={open}
                         placeholder="How often do you need this service?"
+                        placeholderStyle={{
+                            color: "grey",
+                            fontWeight: "bold",
+                        }}
                         value={value}
                         items={items}
                         setOpen={setOpen}
@@ -334,7 +191,7 @@ export default function PostScreen({ navigation, route }) {
                             borderWidth: 1,
                             borderStyle: "solid",
                             borderColor: "rgba(0, 0, 0, 0.22)",
-                            marginTop: 15,
+                            marginVertical: verticalScale(10),
                             alignSelf: "center",
                         }}
                         textStyle={{
@@ -343,6 +200,151 @@ export default function PostScreen({ navigation, route }) {
                         }}
                         containerStyle={{ width: "100%" }}
                     />
+
+                    {value === "onetime" ? (
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                width: "100%",
+                                justifyContent: "space-between",
+                                marginVertical: verticalScale(14),
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000000",
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                    fontSize: fontSize(12),
+                                    fontFamily: "MazzardH-Black",
+                                }}
+                            >
+                                Flexible with Date and Time{" "}
+                            </Text>
+                            <Switch
+                                value={flexDate}
+                                onValueChange={() => setFlexDate(!flexDate)}
+                            />
+                        </View>
+                    ) : null}
+
+                    {flexDate || value !== 'onetime'  ? null : (
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                justifyContent: "space-between",
+                                marginTop: verticalScale(10),
+                                width: "100%",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    fontSize: fontSize(12),
+                                    fontFamily: "Poppins",
+                                    fontWeight: "300",
+                                    alignSelf: "center",
+                                    width: "24%",
+                                }}
+                            >
+                                Start Time
+                            </Text>
+
+                            <DateTimePicker
+                                minimumDate={new Date()}
+                                mode="date"
+                                value={date}
+                                style={{ width: "38%" }}
+                                onChange={(_, newDate) => {
+                                    setDate(newDate);
+                                    newDate &&
+                                        newDate > endDate &&
+                                        setEndDate(
+                                            new Date(
+                                                newDate.getTime() +
+                                                    60 * 60 * 1000
+                                            )
+                                        );
+                                }}
+                            />
+                            <DateTimePicker
+                                minimumDate={new Date()}
+                                mode="time"
+                                value={date}
+                                style={{ width: "28%" }}
+                                // Can be simplified a bit, but this works and is a clean
+                                // onChange={(event, time) =>
+                                //     setDate(
+                                //         new Date(
+                                //             new Date(date.getTime()).setHours(
+                                //                 time.getHours(),
+                                //                 time.getMinutes(),
+                                //                 time.getSeconds(),
+                                //                 time.getMilliseconds()
+                                //             )
+                                //         )
+                                //     )
+                                // }
+                                minuteInterval={15}
+                                onChange={(_, newDate) => {
+                                    setStartTimeChanged(true);
+                                    setDate(newDate);
+                                    newDate &&
+                                        newDate > endDate &&
+                                        setEndDate(
+                                            new Date(
+                                                newDate.getTime() +
+                                                    60 * 60 * 1000
+                                            )
+                                        );
+                                }}
+                            />
+                        </View>
+                    )}
+                    {/* <Text>{date.toLocaleString()}</Text> */}
+                    {flexDate || value !== 'onetime' ? null : (
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                justifyContent: "space-between",
+                                marginTop: verticalScale(10),
+                                width: "100%",
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    fontSize: fontSize(12),
+                                    fontFamily: "Poppins",
+                                    fontWeight: "300",
+                                    alignSelf: "center",
+                                    width: "24%",
+                                }}
+                            >
+                                End Time
+                            </Text>
+                            <DateTimePicker
+                                minimumDate={date}
+                                mode="date"
+                                value={endDate}
+                                style={{ width: "38%" }}
+                                onChange={(_, newDate) => setEndDate(newDate)}
+                            />
+                            <DateTimePicker
+                                minimumDate={date}
+                                mode="time"
+                                minuteInterval={15}
+                                value={endDate}
+                                style={{ width: "28%" }}
+                                onChange={(_, newDate) => {
+                                    setEndTimeChanged(true);
+                                    setEndDate(newDate);
+                                }}
+                                // Can be simplified a bit, but this works and is a clean
+                                // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                            />
+                        </View>
+                    )}
                     <TextInput
                         style={{
                             width: "100%",
@@ -451,11 +453,12 @@ export default function PostScreen({ navigation, route }) {
                             </Text>
                             <Checkbox
                                 value={inPerson}
-                                onValueChange={(val) => {
+                                onValueChange={val => {
                                     if (!val) {
-                                        setShowAddress(false)
+                                        setShowAddress(false);
                                     }
-                                    setInPerson(!inPerson)}}
+                                    setInPerson(!inPerson);
+                                }}
                                 color={inPerson ? "black" : undefined}
                             />
                         </View>
@@ -484,7 +487,7 @@ export default function PostScreen({ navigation, route }) {
                         </View>
                     ) : undefined}
 
-                    {(showAddress && inPerson ) ? (
+                    {showAddress && inPerson ? (
                         <View
                             style={{
                                 paddingTop: verticalScale(3),
@@ -536,7 +539,7 @@ export default function PostScreen({ navigation, route }) {
                                 </G>
                             </Svg>
                         </View>
-                    ):  null}
+                    ) : null}
                     <Pressable
                         style={{
                             width: "100%",
@@ -554,7 +557,7 @@ export default function PostScreen({ navigation, route }) {
                                     gigTitle &&
                                     gigPrice &&
                                     gigDescription &&
-                                    (!showAddress || address)
+                                    value && (!showAddress || address)
                                 )
                             ) {
                                 Alert.alert(
@@ -580,8 +583,12 @@ export default function PostScreen({ navigation, route }) {
                                     title: gigTitle,
                                     description: gigDescription,
                                     dateTimeFlexible: flexDate,
-                                    startDate: startTimeChanged ? JSON.stringify(date) : roundToLast15Minutes(date),
-                                    endDate: endTimeChanged ? JSON.stringify(endDate) : roundToLast15Minutes(endDate),
+                                    startDate: startTimeChanged
+                                        ? JSON.stringify(date)
+                                        : roundToLast15Minutes(date),
+                                    endDate: endTimeChanged
+                                        ? JSON.stringify(endDate)
+                                        : roundToLast15Minutes(endDate),
                                     recurring: value,
                                     price: gigPrice,
                                     priceNegotiable: isPriceNegotiable,

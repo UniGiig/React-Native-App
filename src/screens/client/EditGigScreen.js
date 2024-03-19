@@ -72,10 +72,10 @@ export default function EditGigScreen({ navigation, route }) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState("onetime");
     const [items, setItems] = useState([
-        { label: "Monthly", value: "monthly" },
-        { label: "Weekly", value: "weekly" },
-        { label: "Daily", value: "daily" },
         { label: "One Time", value: "onetime" },
+        { label: "Daily", value: "daily" },
+        { label: "Weekly", value: "weekly" },
+        { label: "Monthly", value: "monthly" },
     ]);
 
     const [location, setLocation] = useState(
@@ -203,111 +203,6 @@ export default function EditGigScreen({ navigation, route }) {
                         value={gigDescription}
                         onChangeText={setGigDescription}
                     />
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            width: "100%",
-                            justifyContent: "space-between",
-                            marginVertical: verticalScale(10),
-                        }}
-                    >
-                        <Text
-                            style={{
-                                color: "#000000",
-                                fontSize: 13,
-                                fontStyle: "normal",
-                                fontWeight: "500",
-                                lineHeight: 34,
-                                letterSpacing: 0.13,
-                            }}
-                        >
-                            Flexible with Date and Time{" "}
-                        </Text>
-                        <Switch
-                            value={flexDate}
-                            onValueChange={() => setFlexDate(!flexDate)}
-                        />
-                    </View>
-
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            marginTop: verticalScale(10),
-                        }}
-                    >
-                        <Text
-                            style={{
-                                fontSize: fontSize(12),
-                                fontWeight: "300",
-                                alignSelf: "center",
-                            }}
-                        >
-                            Start Time
-                        </Text>
-
-                        <DateTimePicker
-                            minimumDate={new Date()}
-                            mode="date"
-                            value={date}
-                            onChange={(_, newDate) => {
-                                setDate(newDate);
-                                newDate > endDate &&
-                                    setEndDate(
-                                        new Date(
-                                            newDate.getTime() + 60 * 60 * 1000
-                                        )
-                                    );
-                            }}
-                        />
-                        <DateTimePicker
-                            minimumDate={new Date()}
-                            mode="time"
-                            value={date}
-                            minuteInterval={15}
-                            onChange={(_, newDate) => {
-                                setDate(newDate);
-                                newDate > endDate &&
-                                    setEndDate(
-                                        new Date(
-                                            newDate.getTime() + 60 * 60 * 1000
-                                        )
-                                    );
-                            }}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            marginTop: verticalScale(10),
-                        }}
-                    >
-                        <Text
-                            style={{
-                                fontSize: fontSize(12),
-                                fontWeight: "300",
-                                alignSelf: "center",
-                            }}
-                        >
-                            End Time
-                        </Text>
-                        <DateTimePicker
-                            minimumDate={date}
-                            mode="date"
-                            value={endDate}
-                            onChange={(_, newDate) => setEndDate(newDate)}
-                        />
-                        <DateTimePicker
-                            minimumDate={date}
-                            mode="time"
-                            minuteInterval={15}
-                            value={endDate}
-                            onChange={(_, newDate) => setEndDate(newDate)}
-                            // Can be simplified a bit, but this works and is a clean
-                            // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
-                        />
-                    </View>
                     <DropDownPicker
                         open={open}
                         placeholder="How often do you need this service?"
@@ -316,6 +211,11 @@ export default function EditGigScreen({ navigation, route }) {
                         setOpen={setOpen}
                         setValue={setValue}
                         setItems={setItems}
+                        onChangeValue={value => {
+                            if (value !== "onetime") {
+                                setFlexDate(true);
+                            }
+                        }}
                         style={{
                             width: "100%",
                             height: 45,
@@ -329,6 +229,119 @@ export default function EditGigScreen({ navigation, route }) {
                         }}
                         containerStyle={{ width: "100%" }}
                     />
+                    {value === "onetime" ? (
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                width: "100%",
+                                justifyContent: "space-between",
+                                marginTop: verticalScale(18),
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    color: "#000000",
+                                    fontSize: 13,
+                                    fontStyle: "normal",
+                                    fontWeight: "500",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.13,
+                                }}
+                            >
+                                Flexible with Date and Time{" "}
+                            </Text>
+                            <Switch
+                                value={flexDate}
+                                onValueChange={() => setFlexDate(!flexDate)}
+                            />
+                        </View>
+                    ) : null}
+
+                    {flexDate ? null : (
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                justifyContent: "space-between",
+                                marginTop: verticalScale(16),
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    fontSize: fontSize(12),
+                                    fontWeight: "300",
+                                    alignSelf: "center",
+                                }}
+                            >
+                                Start Time
+                            </Text>
+
+                            <DateTimePicker
+                                minimumDate={new Date()}
+                                mode="date"
+                                value={date}
+                                onChange={(_, newDate) => {
+                                    setDate(newDate);
+                                    newDate > endDate &&
+                                        setEndDate(
+                                            new Date(
+                                                newDate.getTime() +
+                                                    60 * 60 * 1000
+                                            )
+                                        );
+                                }}
+                            />
+                            <DateTimePicker
+                                minimumDate={new Date()}
+                                mode="time"
+                                value={date}
+                                minuteInterval={15}
+                                onChange={(_, newDate) => {
+                                    setDate(newDate);
+                                    newDate > endDate &&
+                                        setEndDate(
+                                            new Date(
+                                                newDate.getTime() +
+                                                    60 * 60 * 1000
+                                            )
+                                        );
+                                }}
+                            />
+                        </View>
+                    )}
+                    {flexDate ? null : (
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                justifyContent: "space-between",
+                                marginTop: verticalScale(10),
+                            }}
+                        >
+                            <Text
+                                style={{
+                                    fontSize: fontSize(12),
+                                    fontWeight: "300",
+                                    alignSelf: "center",
+                                }}
+                            >
+                                End Time
+                            </Text>
+                            <DateTimePicker
+                                minimumDate={date}
+                                mode="date"
+                                value={endDate}
+                                onChange={(_, newDate) => setEndDate(newDate)}
+                            />
+                            <DateTimePicker
+                                minimumDate={date}
+                                mode="time"
+                                minuteInterval={15}
+                                value={endDate}
+                                onChange={(_, newDate) => setEndDate(newDate)}
+                                // Can be simplified a bit, but this works and is a clean
+                                // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                            />
+                        </View>
+                    )}
                     <TextInput
                         style={{
                             width: 332,
@@ -433,11 +446,12 @@ export default function EditGigScreen({ navigation, route }) {
                             </Text>
                             <Checkbox
                                 value={inPerson}
-                                onValueChange={(val) => {
-                                    if(!val) {
-                                        setShowAddress(false)
+                                onValueChange={val => {
+                                    if (!val) {
+                                        setShowAddress(false);
                                     }
-                                    setInPerson(!inPerson)}}
+                                    setInPerson(!inPerson);
+                                }}
                                 color={inPerson ? "black" : undefined}
                             />
                         </View>
@@ -467,7 +481,7 @@ export default function EditGigScreen({ navigation, route }) {
                         </View>
                     )}
 
-                    {(showAddress && inPerson) ? (
+                    {showAddress && inPerson ? (
                         <View
                             style={{
                                 paddingTop: verticalScale(3),

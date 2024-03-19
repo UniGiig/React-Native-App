@@ -24,6 +24,7 @@ import { LinearGradient } from "expo-linear-gradient";
 export default function ViewGigStudent({ route, navigation }) {
     const data = JSON.parse(route.params);
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
+    const showDate = !data?.isDateTimeFlexible;
     const dispatch = useDispatch();
     const authData = useSelector(state => state.auth);
     const [, setChatFunction] = useGlobalState();
@@ -144,7 +145,7 @@ export default function ViewGigStudent({ route, navigation }) {
                 </Text>
             </View>
 
-            <View style={styles.bottom_item_group}>
+          {showDate &&  <View style={styles.bottom_item_group}>
                 <Svg
                     width={24}
                     height={24}
@@ -177,9 +178,9 @@ export default function ViewGigStudent({ route, navigation }) {
                         day: "numeric",
                     })}
                 </Text>
-            </View>
+            </View>}
 
-            <View style={styles.bottom_item_group}>
+         {showDate &&   <View style={styles.bottom_item_group}>
                 <Svg
                     width={24}
                     height={24}
@@ -211,7 +212,7 @@ export default function ViewGigStudent({ route, navigation }) {
                         dayPeriod: "short",
                     })}
                 </Text>
-            </View>
+            </View>}
 
             {showAddress ? (
                 <AddressView />

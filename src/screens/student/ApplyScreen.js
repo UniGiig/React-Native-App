@@ -32,6 +32,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
         : constants.defaultProfilePic;
 
         const showAddress = item?.isShowLocation && item?.address?.length > 0;
+        const showDate = !item?.isDateTimeFlexible;
 
     return (
         <KeyboardAwareScrollView>
@@ -140,7 +141,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             paddingLeft: moderateScale(10),
                         }}
                     >
-                        <Text style={styles.calendarIcon}>
+                      {showDate ?  <Text style={styles.calendarIcon}>
                             <AntDesign
                                 name="calendar"
                                 size={moderateScale(15)}
@@ -155,8 +156,8 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     day: "numeric",
                                 }
                             )}
-                        </Text>
-                        <Text style={styles.clockIcon}>
+                        </Text> : null}
+                      {showDate ?  <Text style={styles.clockIcon}>
                             <AntDesign
                                 name="clockcircleo"
                                 size={moderateScale(15)}
@@ -166,7 +167,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 undefined,
                                 { hour: "numeric", minute: "2-digit" }
                             )}
-                        </Text>
+                        </Text> : null}
 
                         {item.isVirtual &&
                         item.isInPerson &&

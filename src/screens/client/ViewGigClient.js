@@ -16,6 +16,7 @@ export default function ViewGigClient({ route, navigation }) {
         ) || gigData;
 
         const showAddress = data?.isShowLocation && data?.address?.length > 0;
+        const showDate = !data?.isDateTimeFlexible;
 
     const AddressView = () => {
         return (
@@ -127,7 +128,7 @@ export default function ViewGigClient({ route, navigation }) {
             {/* <Text>{new Date(data.dateTime).toLocaleString()}</Text>
             <Text>{new Date(data.endDateTime).toLocaleString()}</Text> */}
 
-            <View
+           {showDate && <View
                 style={{
                     marginTop: "5%",
                     flexDirection: "row",
@@ -161,8 +162,8 @@ export default function ViewGigClient({ route, navigation }) {
                 >
                     {new Date(data.dateTime).toLocaleDateString()}
                 </Text>
-            </View>
-            <View
+            </View>}
+           {showDate && <View
                 style={{
                     marginTop: "5%",
                     flexDirection: "row",
@@ -199,7 +200,7 @@ export default function ViewGigClient({ route, navigation }) {
                         dayPeriod: "short",
                     })}
                 </Text>
-            </View>
+            </View>}
 
             {showAddress ? (
                 <AddressView />
