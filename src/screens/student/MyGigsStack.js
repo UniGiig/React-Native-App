@@ -8,8 +8,12 @@ const Stack = createNativeStackNavigator()
 
 export default function MyGigsStack() {
     return (
-        <Stack.Navigator>
-            <Stack.Screen name="My Gigs" component={MyGigs} />
+        <Stack.Navigator screenOptions={{
+            headerTitleStyle: {
+                fontSize: 20,
+            },
+        }}>
+            <Stack.Screen name="My Gigs" options={{  title: 'Manage Gigs' }} component={MyGigs} />
             <Stack.Screen name="Chat Screen" component={ChatScreen} />
             <Stack.Screen name="View Gig" component={ViewGigStudent} />
             <Stack.Screen name="Cancel" component={CancelScreen} />

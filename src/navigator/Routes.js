@@ -117,7 +117,13 @@ export default function Routes() {
                 theme={currentTheme === "dark" ? DarkTheme : DefaultTheme}
             >
                 {!loggedIn ? (
-                    <Stack.Navigator>
+                    <Stack.Navigator
+                        screenOptions={{
+                            headerTitleStyle: {
+                                fontSize: 22,
+                            },
+                        }}
+                    >
                         <Stack.Screen
                             name="Auth Home"
                             component={AuthScreen}
@@ -136,6 +142,9 @@ export default function Routes() {
                             component={ClientSignUp1Screen}
                             options={{
                                 title: "Welcome to Unigiig",
+                                headerTitleStyle: {
+                                    fontSize: 22,
+                                },
                             }}
                         />
                         <Stack.Screen
@@ -175,7 +184,7 @@ export default function Routes() {
                                 title: "Welcome to Unigiig",
                             }}
                         />
-                                            </Stack.Navigator>
+                    </Stack.Navigator>
                 ) : !isClient ? (
                     <Tab.Navigator
                         initialRouteName="Home Stack"

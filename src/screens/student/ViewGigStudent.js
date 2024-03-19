@@ -346,7 +346,7 @@ export default function ViewGigStudent({ route, navigation }) {
                 <TouchableOpacity
                     onPress={() =>
                         validateUserSetup(
-                            apply(data._id),
+                            apply(data),
                             navigation,
                             authData,
                             dispatch

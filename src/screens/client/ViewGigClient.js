@@ -60,7 +60,7 @@ export default function ViewGigClient({ route, navigation }) {
     };
 
     return (
-        <ScrollView style={{ flex: 1, marginHorizontal: "8%" }}>
+        <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1, marginHorizontal: "8%" }}>
             <Text
                 style={{
                     width: 289,
@@ -89,22 +89,7 @@ export default function ViewGigClient({ route, navigation }) {
                     marginTop: "3%",
                 }}
             >
-                {/* Expires in {data.expires} */}
             </Text>
-
-            {/* <View
-                style={{
-                    flexDirection: "row",
-                }}
-            >
-                <Text style={styles.price}>$</Text>
-                <TextInput
-                    style={styles.price}
-                    value={price}
-                    onChangeText={setPrice}
-                />
-                <Text style={styles.price}>/hr</Text>
-            </View> */}
             <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Text style={styles.price}>${data.price}/hr</Text>
                 <Text
@@ -126,8 +111,31 @@ export default function ViewGigClient({ route, navigation }) {
                     )}
                 </Text>
             </View>
-            {/* <Text>{new Date(data.dateTime).toLocaleString()}</Text>
-            <Text>{new Date(data.endDateTime).toLocaleString()}</Text> */}
+
+            {data?.recurringType ?   <View>
+                <Entypo
+                    name="cycle"
+                    size={20}
+                    color="black"
+                    style={{ marginTop: "4%" }}
+                />
+
+                <Text
+                    style={{
+                        color: "#263238",
+                        fontFamily: "Poppins",
+                        fontSize: 18,
+                        fontStyle: "normal",
+                        fontWeight: "400",
+                        lineHeight: 34,
+                        letterSpacing: 0.13,
+                        marginLeft: "10%",
+                        marginTop: "-8%",
+                    }}
+                >
+                    {capitalizeFirstLetter(data?.recurringType)}
+                </Text>
+            </View> : undefined}
 
            {showDate && <View
                 style={{
@@ -165,30 +173,6 @@ export default function ViewGigClient({ route, navigation }) {
                 </Text>
             </View>}
 
-         {data?.recurringType ?   <View>
-                <Entypo
-                    name="cycle"
-                    size={20}
-                    color="black"
-                    style={{ marginTop: "4%" }}
-                />
-
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        marginLeft: "10%",
-                        marginTop: "-8%",
-                    }}
-                >
-                    {capitalizeFirstLetter(data?.recurringType)}
-                </Text>
-            </View> : undefined}
            {showDate && <View
                 style={{
                     marginTop: "5%",

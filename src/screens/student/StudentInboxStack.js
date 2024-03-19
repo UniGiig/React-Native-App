@@ -9,10 +9,10 @@ const Stack = createNativeStackNavigator()
 export default function StudentInboxStack() {
 
     return (
-        <Stack.Navigator screenOptions={() => {
-            return {
-                // headerShown: false
-            }
+        <Stack.Navigator screenOptions={{
+            headerTitleStyle: {
+                fontSize: 20,
+            },
         }} initialRouteName="Inbox">
             <Stack.Screen name="Inbox" component={InboxScreen}/>
             <Stack.Screen name="Chat" component={ChatScreen} options={{

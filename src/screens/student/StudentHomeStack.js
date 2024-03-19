@@ -11,7 +11,11 @@ const Stack = createNativeStackNavigator()
 
 export default function StudentHomeStack() {
     return (
-        <Stack.Navigator>
+        <Stack.Navigator screenOptions={{
+            headerTitleStyle: {
+                fontSize: 20,
+            },
+        }}>
             <Stack.Screen
                 name="Home"
                 component={StudentHomeScreen}

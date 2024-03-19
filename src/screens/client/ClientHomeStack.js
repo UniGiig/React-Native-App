@@ -20,6 +20,9 @@ export default function ClientHomeStack() {
         <Stack.Navigator
             screenOptions={{
                 headerShown: hasGigs,
+                headerTitleStyle: {
+                    fontSize: 20
+                }
             }}
         >
             {hasGigs ? (

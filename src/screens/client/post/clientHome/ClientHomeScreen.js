@@ -356,9 +356,8 @@ export default function ClientHomeScreen({ navigation }) {
 }
 
 function Job({ item, navigation }) {
-
     const showAddress = item?.isShowLocation && item?.address?.length > 0;
-    
+
     const AddressView = () => {
         return (
             <View style={styles.iconLabelGroup}>
@@ -385,7 +384,7 @@ function Job({ item, navigation }) {
                         fontWeight: 400,
                         paddingTop: "2%",
                         letterSpacing: 0.13,
-                        paddingLeft: "10%",
+                        paddingLeft: "5%",
                         width: "90%",
                     }}
                 >
@@ -438,9 +437,7 @@ function Job({ item, navigation }) {
                 {item.title}
             </Text>
 
-            {showAddress ? (
-                <AddressView />
-            ) : null}
+            {showAddress ? <AddressView /> : null}
 
             <View style={styles.iconLabelGroup}>
                 <Svg
@@ -477,27 +474,25 @@ function Job({ item, navigation }) {
                 </Text>
             </View>
 
-       {item?.recurringType ?     <View style={styles.iconLabelGroup}>
-            <Entypo
-                    name="cycle"
-                    size={20}
-                    color="black"
-                />
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: 400,
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        paddingLeft: "5%",
-                    }}
-                >
-                    {capitalizeFirstLetter(item?.recurringType)}
-                </Text>
-            </View> : undefined}
+            {item?.recurringType ? (
+                <View style={styles.iconLabelGroup}>
+                    <Entypo name="cycle" size={17} color="black" />
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: 400,
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            paddingLeft: "5%",
+                        }}
+                    >
+                        {capitalizeFirstLetter(item?.recurringType)}
+                    </Text>
+                </View>
+            ) : undefined}
             <Text
                 style={{
                     color: "#263238",

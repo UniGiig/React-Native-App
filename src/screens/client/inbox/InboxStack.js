@@ -7,7 +7,11 @@ const Stack = createNativeStackNavigator()
 
 export default function InboxStack() {
     return (
-        <Stack.Navigator initialRouteName="Inbox Screen">
+        <Stack.Navigator screenOptions={{
+            headerTitleStyle: {
+                fontSize: 20,
+            },
+        }} initialRouteName="Inbox Screen">
             <Stack.Screen name="Inbox Screen" component={InboxScreen} options={{
                 title: "Inbox",
             }} />

@@ -23,17 +23,16 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
-    const item = useSelector(state => state.studentData.items[data]) || {};
+    const item = useSelector(state => state.studentData.items[data._id]) || {};
     const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
     const [whyHireYou, setWhyHireYou] = useState("");
-    // const image = (item?.userData?.profilePicture || item?.userId?.profilePicture) ? { uri: item.userData?.profilePicture || item.userId?.profilePicture } : constants.defaultProfilePic
     const image = profileInfo?.profilePicture
         ? { uri: profileInfo.profilePicture }
         : constants.defaultProfilePic;
 
-    const showAddress = item?.isShowLocation && item?.address?.length > 0;
-    const showDate = !item?.isDateTimeFlexible;
+    const showAddress = data?.isShowLocation && data?.address?.length > 0;
+    const showDate = !data?.isDateTimeFlexible;
 
     return (
         <KeyboardAwareScrollView>
@@ -118,13 +117,13 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 fontWeight: "700",
                             }}
                         >
-                            ${item.price}/hr
+                            ${data.price}/hr
                         </Text>
                         <Text>|</Text>
                         <Text style={{ fontSize: 16, fontWeight: "400" }}>
                             {subtractDateAndFormat(
-                                new Date(item.endDateTime),
-                                new Date(item.dateTime)
+                                new Date(data.endDateTime),
+                                new Date(data.dateTime)
                             )}
                         </Text>
                         <View style={{ alignItems: "center" }}>
@@ -142,14 +141,14 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             paddingLeft: moderateScale(10),
                         }}
                     >
-                        {item.recurringType ? (
+                        {data?.recurringType ? (
                             <Text style={styles.calendarIcon}>
                                 <Entypo
                                     name="cycle"
                                     size={moderateScale(15)}
                                     color="black"
                                 />{" "}
-                                {capitalizeFirstLetter(item.recurringType)}
+                                {capitalizeFirstLetter(data?.recurringType)}
                             </Text>
                         ) : undefined}
                         {showDate ? (
@@ -159,7 +158,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     size={moderateScale(15)}
                                     color="black"
                                 />{" "}
-                                {new Date(item.dateTime).toLocaleDateString(
+                                {new Date(data.dateTime).toLocaleDateString(
                                     undefined,
                                     {
                                         weekday: "long",
@@ -177,29 +176,29 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     size={moderateScale(15)}
                                     color="black"
                                 />{" "}
-                                {new Date(item.dateTime).toLocaleTimeString(
+                                {new Date(data.dateTime).toLocaleTimeString(
                                     undefined,
                                     { hour: "numeric", minute: "2-digit" }
                                 )}
                             </Text>
                         ) : null}
 
-                        {item.isVirtual &&
-                        item.isInPerson &&
-                        item?.address?.length > 0 ? (
+                        {data.isVirtual &&
+                            data.isInPerson &&
+                            data?.address?.length > 0 ? (
                             <Text style={styles.addressText}>
                                 <Entypo name="map" size={15} color="black" />{" "}
-                                {item?.address}
+                                {data?.address}
                             </Text>
                         ) : undefined}
                         {showAddress ? (
                             <Text style={styles.addressText}>
                                 <Entypo name="map" size={15} color="black" />{" "}
-                                {item?.address}
+                                {data?.address}
                             </Text>
                         ) : undefined}
 
-                        {item.isVirtual && (
+                        {data.isVirtual && (
                             <Text style={styles.addressText}>
                                 <Entypo
                                     name="browser"
@@ -211,7 +210,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             </Text>
                         )}
 
-                        {item.isInPerson && (
+                        {data.isInPerson && (
                             <Text style={styles.addressText}>
                                 <Entypo name="users" size={15} color="black" />
                                 {"  "}
@@ -281,7 +280,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         boringApiPostRequest({
                             endPoint: endpoints.applyGig,
                             data: {
-                                gigId: data,
+                                gigId: data._id,
                                 whyHireMe: whyHireYou,
                             },
                             token: token,

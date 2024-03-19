@@ -10,7 +10,11 @@ const Stack = createNativeStackNavigator()
 export default function ClientPostStack() {
 
     return (
-        <Stack.Navigator initialRouteName="Home">
+        <Stack.Navigator screenOptions={{
+            headerTitleStyle: {
+                fontSize: 20,
+            },
+        }} initialRouteName="Home">
             <Stack.Screen
                 name="Home"
                 component={ClientHomeScreen}

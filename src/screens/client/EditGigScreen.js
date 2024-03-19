@@ -70,7 +70,7 @@ export default function EditGigScreen({ navigation, route }) {
     const [changes, setChanges] = useState(0);
 
     const [open, setOpen] = useState(false);
-    const [value, setValue] = useState("onetime");
+    const [value, setValue] = useState(data?.recurringType);
     const [items, setItems] = useState([
         { label: "One Time", value: "onetime" },
         { label: "Daily", value: "daily" },

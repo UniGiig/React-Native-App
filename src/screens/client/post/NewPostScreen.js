@@ -183,6 +183,11 @@ export default function PostScreen({ navigation, route }) {
                         setOpen={setOpen}
                         setValue={setValue}
                         setItems={setItems}
+                        onChangeValue={value => {
+                            if (value !== "onetime") {
+                                setFlexDate(true);
+                            }
+                        }}
                         style={{
                             width: "100%",
                             height: 45,

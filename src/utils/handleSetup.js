@@ -198,9 +198,9 @@ export const createChatThreadIfNessacaryThunk =
         );
     };
 
-export const apply = gigId => ({
+export const apply = gig => ({
     route: "Apply",
-    data: gigId,
+    data: gig,
 });
 
 export const capitalizeFirstLetter = (string) => {
