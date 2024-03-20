@@ -32,45 +32,58 @@ export default function Job({ data, navigation, userId, isClient }) {
 
     return (
         <Pressable style={styles.container} onPress={navigateChat}>
-            <Image
-                source={
-                    data?.[isClient ? data.userId : data.client_id]
-                        ?.profilePicture
-                        ? {
-                              uri: data[isClient ? data.userId : data.client_id]
-                                  .profilePicture,
-                          }
-                        : constants.defaultProfilePic
-                }
-                style={styles.profileImage}
-            />
-
-            <View style={{paddingLeft: '2%', flexShrink: 1}}>
-                <Text numberOfLines={2} style={styles.nameText}>
-                    {data[isClient ? data.userId : data.client_id].name}
-                </Text>
-
-                <View
-                    onPress={() => navigation.navigate("View Job", data.gigId)}
-                    style={{ alignSelf: "flex-start" }}
-                >
-                    <Text style={styles.titleText}>{data.title}</Text>
-                </View>
-
-                <Text numberOfLines={2} style={styles.descriptionText}>
-                    {data.lastMessage}
-                </Text>
-
-                {!isClient && (
-                    <TouchableOpacity
-                        style={styles.applyButton}
-                        onPress={() =>{
-                            navigation.navigate("Apply Screen", data.gigId)}
+            <View style={styles.innerContainer}>
+                <View style={{ flexDirection: "row" }}>
+                    <Image
+                        source={
+                            data?.[isClient ? data.userId : data.client_id]
+                                ?.profilePicture
+                                ? {
+                                      uri: data[
+                                          isClient
+                                              ? data.userId
+                                              : data.client_id
+                                      ].profilePicture,
+                                  }
+                                : constants.defaultProfilePic
                         }
-                    >
-                        <Text style={styles.applyText}>Apply</Text>
-                    </TouchableOpacity>
-                )}
+                        style={styles.profileImage}
+                    />
+
+                    <View style={{ paddingLeft: "10%", flexShrink: 1 }}>
+                        <Text numberOfLines={2} style={styles.nameText}>
+                            {data[isClient ? data.userId : data.client_id].name}
+                        </Text>
+
+                        <View
+                            onPress={() =>
+                                navigation.navigate("View Job", data.gigId)
+                            }
+                            style={{ alignSelf: "flex-start" }}
+                        >
+                            <Text style={styles.titleText}>{data.title}</Text>
+                        </View>
+
+                        <Text numberOfLines={2} style={styles.descriptionText}>
+                            {data.lastMessage}
+                        </Text>
+
+                        {!isClient && (
+                            <TouchableOpacity
+                                style={styles.applyButton}
+                                onPress={() => {
+                                    navigation.navigate(
+                                        "Apply Screen",
+                                        data.gigId
+                                    );
+                                }}
+                            >
+                                <Text style={styles.applyText}>Apply</Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                </View>
+                {!data?.isRead ? <View style={styles.dotStyle} /> : <View />}
             </View>
         </Pressable>
     );
@@ -90,14 +103,22 @@ const styles = StyleSheet.create({
         alignSelf: "stretch",
         borderRadius: 10,
         backgroundColor: "#FFF",
-        flexDirection: "row",
         marginVertical: verticalScale(10),
         padding: moderateScale(3),
     },
+    innerContainer: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        paddingHorizontal: "3%",
+        paddingVertical: verticalScale(13),
+    },
+    dotStyle: {
+        height: 10,
+        width: 10,
+        backgroundColor: "red",
+        borderRadius: 100,
+    },
     profileImage: {
-        alignSelf: "flex-start",
-        marginTop: verticalScale(13),
-        marginLeft: "3%",
         width: moderateScale(56.624),
         height: moderateScale(56.624),
         borderRadius: moderateScale(56.624) / 2,
@@ -107,8 +128,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: fontSize(14),
         fontStyle: "normal",
-        fontWeight: '700',
-        marginTop: verticalScale(10),
+        fontWeight: "700",
     },
     durationText: {
         color: "#ADAFBB",
@@ -116,7 +136,7 @@ const styles = StyleSheet.create({
         fontFamily: "Sk-Modernist",
         fontSize: 12,
         fontStyle: "normal",
-        fontWeight: '700',
+        fontWeight: "700",
         marginLeft: "70%",
     },
     titleText: {
@@ -125,14 +145,14 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: "700",
         marginBottom: verticalScale(10),
-        marginRight: moderateScale(10)
+        marginRight: moderateScale(10),
     },
     descriptionText: {
         color: "#000",
         fontFamily: "Poppins",
         fontSize: 11,
         fontStyle: "normal",
-        fontWeight: '400',
+        fontWeight: "400",
         lineHeight: 16.5,
     },
     applyButton: {

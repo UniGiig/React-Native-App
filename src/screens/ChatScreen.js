@@ -87,6 +87,24 @@ export default function ChatScreen({ navigation, route }) {
         }
     }, [])
 
+    useEffect(() => {
+        firestore()
+            .collection("chatSession")
+            .doc(theadID)
+            .update(
+                {
+                    [route.params?.userId]: {
+                        isRead: true,
+                    },
+                    [currentUserId]: {
+                        isRead: true,
+                    },
+                },
+                { marge: true }
+            )
+            .then(() => {});
+    }, []);
+
     async function getChat() {
         firestore()
             .collection("chats")
@@ -196,11 +214,19 @@ export default function ChatScreen({ navigation, route }) {
         firestore()
             .collection("chatSession")
             .doc(theadID)
-            .update({
-                lastMessage: text,
-                createdAt: new Date(),
-                isRead: false,
-            })
+            .set(
+                {
+                    lastMessage: text,
+                    createdAt: new Date(),
+                    [route.params?.userId]: {
+                        isRead: false,
+                    },
+                    [currentUserId]: {
+                        isRead: true,
+                    },
+                },
+                { marge: true }
+            )
             .then(() => {});
     }, []);
 

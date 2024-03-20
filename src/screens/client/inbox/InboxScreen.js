@@ -9,6 +9,7 @@ import {
     moderateScale,
     verticalScale,
 } from "../../../constants/responsive";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token);
@@ -17,6 +18,7 @@ export default function InboxScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false);
     const userId = useSelector(state => state.auth.tokenData._id);
     const userType = useSelector(state => state.auth.isClient);
+    const isFocused = useIsFocused();
 
     async function getChatList() {
         const docRef = await firestore()
@@ -30,7 +32,7 @@ export default function InboxScreen({ navigation }) {
     }
     useEffect(() => {
         getChatList();
-    }, []);
+    }, [isFocused]);
 
     const refresh = () => {
         setRefreshing(true);

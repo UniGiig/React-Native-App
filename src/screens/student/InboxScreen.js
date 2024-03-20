@@ -7,6 +7,7 @@ import firestore from "@react-native-firebase/firestore";
 import Job from "../../components/InboxJob";
 import { moderateScale } from "../../constants/responsive";
 import { updateProfileInfo, updateProfileInfoIfNessacary } from "../../redux/reducers/authReducer";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function InboxScreen({ navigation }) {
     const userId = useSelector(state => state.auth.tokenData._id);
@@ -15,6 +16,7 @@ export default function InboxScreen({ navigation }) {
 
     const [data, setData] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
+    const isFocused = useIsFocused();
 
     async function getChatList() {
         const docRef = await firestore()
@@ -27,7 +29,7 @@ export default function InboxScreen({ navigation }) {
 
     useEffect(() => {
         getChatList();
-    }, []);
+    }, [isFocused]);
 
     const refresh = () => {
         setRefreshing(true);
