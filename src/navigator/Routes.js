@@ -78,14 +78,14 @@ export default function Routes() {
 
     useEffect(() => {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
-            const newMessage = `${remoteMessage?.notification?.title}`;
-          showMessage({
-            message: newMessage,
-            description: remoteMessage?.notification?.body,
-            type: 'default',
-            backgroundColor: colors.LINEAR_GRADIENT2,
-            color: 'white',
-          });
+        //     const newMessage = `${remoteMessage?.notification?.title}`;
+        //   showMessage({
+        //     message: newMessage,
+        //     description: remoteMessage?.notification?.body,
+        //     type: 'default',
+        //     backgroundColor: colors.LINEAR_GRADIENT2,
+        //     color: 'white',
+        //   });
         });
     
         return unsubscribe;
