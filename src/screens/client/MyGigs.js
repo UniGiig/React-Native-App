@@ -1147,6 +1147,7 @@ function GigsPast({ data: contents, navigation }) {
                             "Chat Screen",
                             chat(
                                 contents._id,
+                                contents,
                                 contents.students?._id,
                                 contents.title,
                                 contents.students?.firstName,

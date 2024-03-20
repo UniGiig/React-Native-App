@@ -31,6 +31,7 @@ export default function Job({ data, userData, navigation }) {
             dispatch(
                 createChatThreadIfNessacaryThunk(
                     data._id,
+                    data,
                     data.title,
                     data.client._id,
                     {
@@ -44,6 +45,7 @@ export default function Job({ data, userData, navigation }) {
         validateUserSetup(
             chat(
                 data._id,
+                data,
                 data.client._id,
                 data.title,
                 data.client.firstName + " " + data.client.lastName,

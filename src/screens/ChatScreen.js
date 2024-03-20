@@ -43,6 +43,7 @@ import axios from "axios";
  */
 export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
+    const gig = route?.params?.gig;
     const authData = useSelector((state) => state.auth);
     const currentUserId = useSelector((state) => state.auth.tokenData._id);
     const loginUser = useSelector((state) => state.auth);
@@ -374,7 +375,7 @@ export default function ChatScreen({ navigation, route }) {
                         <TouchableOpacity
                             onPress={() =>
                                 validateUserSetup(
-                                    apply(gigId),
+                                    apply(gig),
                                     navigation,
                                     authData,
                                     dispatch

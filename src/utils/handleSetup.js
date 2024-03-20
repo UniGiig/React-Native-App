@@ -43,13 +43,14 @@ export function validateUserSetup(nav, navigation, authData, dispatch, chatFunc 
     );
 }
 
-export const chat = (gigId, userId, gigTitle, userName, useGlobal = true, pushNotificationKey) => ({
+export const chat = (gigId, gig, userId, gigTitle, userName, useGlobal = true, pushNotificationKey) => ({
     route: useGlobal ? "Inbox Stack" : "Chat Screen",
     data: useGlobal
         ? {
               screen: "Chat",
               params: {
                   gigId,
+                  gig,
                   userId,
                   title: gigTitle,
                   name: userName,
@@ -59,6 +60,7 @@ export const chat = (gigId, userId, gigTitle, userName, useGlobal = true, pushNo
           }
         : {
               gigId,
+              gig,
               userId,
               title: gigTitle,
               name: userName,
@@ -85,6 +87,7 @@ export const chat = (gigId, userId, gigTitle, userName, useGlobal = true, pushNo
  */
 export const createChatThreadIfNessacary = async (
     gigId,
+    gig,
     studentId,
     clientId,
     {
@@ -134,6 +137,7 @@ export const createChatThreadIfNessacary = async (
         });
         return chat(
             gigId,
+            gig,
             isClient ? studentId : clientId,
             title,
             isClient ? studentName : clientName,
@@ -145,7 +149,7 @@ export const createChatThreadIfNessacary = async (
 };
 
 export const createChatThreadIfNessacaryThunk =
-    (gigId, gigTitle, opposingId, opposingData, useGlobal = false) =>
+    (gigId, gig, gigTitle, opposingId, opposingData, useGlobal = false) =>
     async (_, getState) => {
         const { auth } = getState();
         let pushNotificationKey = null;
@@ -187,6 +191,7 @@ export const createChatThreadIfNessacaryThunk =
 
         return createChatThreadIfNessacary(
             gigId,
+            gig,
             studentId,
             clientId,
             {
