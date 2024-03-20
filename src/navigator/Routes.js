@@ -78,7 +78,7 @@ export default function Routes() {
 
     useEffect(() => {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
-            const newMessage = `New Message From ${remoteMessage?.notification?.title}`;
+            const newMessage = `${remoteMessage?.notification?.title}`;
           showMessage({
             message: newMessage,
             description: remoteMessage?.notification?.body,
