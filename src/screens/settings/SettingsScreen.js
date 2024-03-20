@@ -56,16 +56,16 @@ const data = [
     //     destination: "",
     //     iconUrl: <FontAwesome name="flag" size={24} color="red" />,
     // },
-    {
-        name: "Notification Preferences",
-        destination: "",
-        iconUrl: <FontAwesome name="bell" size={24} color="red" />,
-    },
-    {
-        name: "Login & Security",
-        destination: "",
-        iconUrl: <Entypo name="lock" size={24} color="red" />,
-    },
+    // {
+    //     name: "Notification Preferences",
+    //     destination: "",
+    //     iconUrl: <FontAwesome name="bell" size={24} color="red" />,
+    // },
+    // {
+    //     name: "Login & Security",
+    //     destination: "",
+    //     iconUrl: <Entypo name="lock" size={24} color="red" />,
+    // },
     {
         name: "Data & Privacy",
         destination: "",
@@ -314,7 +314,7 @@ export default function SettingsScreen({ navigation }) {
             {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
                 {data.map(item => (
-                    <SettingsItem item={item} key={data.indexOf(item)} />
+                    <SettingsItem item={item} key={data.indexOf(item)}/>
                 ))}
 
                 <Pressable style={styles.logoutButton} onPress={showAlert}>
@@ -379,6 +379,7 @@ const styles = StyleSheet.create({
         fontSize: fontSize(13),
         fontWeight: "400",
         marginLeft: moderateScale(10),
+        marginTop: 4
     },
     arrowIcon: {
         name: "arrow-right",

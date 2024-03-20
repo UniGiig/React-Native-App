@@ -26,6 +26,10 @@ export const NewPassword = ({ navigation, route }) => {
             setError("Enter Password");
             return;
         }
+        if (password?.length < 8) {
+            setError("Password should be at least 8 characters long");
+            return;
+        }
         if (!confirmPassword?.length) {
             setError("Enter Confirm Password");
             return;
@@ -33,7 +37,7 @@ export const NewPassword = ({ navigation, route }) => {
         if (password !== confirmPassword) {
             setError("Password does not match");
             return;
-        }
+        }        
         setError("");
         setLoader(true);
         dispatch(
@@ -118,6 +122,7 @@ export const NewPassword = ({ navigation, route }) => {
                             fontWeight: "400",
                             paddingLeft: 10,
                             maxWidth: "95%",
+                            marginTop: 2
                         }}
                     >
                         {error}
