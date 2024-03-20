@@ -22,7 +22,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { moderateScale, verticalScale } from "../../../constants/responsive";
 import RegexInput from "../../../components/Input";
 import messaging from "@react-native-firebase/messaging";
-import * as Application from 'expo-application';
+import * as Application from "expo-application";
 
 export default function PhoneNumberScreen({ navigation }) {
     const [otpScreen, setOtpScreen] = useState(false);
@@ -53,7 +53,9 @@ export default function PhoneNumberScreen({ navigation }) {
                         countryCode: "1",
                         mobileNo: phoneNumber,
                         deviceToken: await messaging().getToken(),
-                        deviceId: Application.androidId || await Application.getIosIdForVendorAsync(),
+                        deviceId:
+                            Application.androidId ||
+                            (await Application.getIosIdForVendorAsync()),
                     },
                     failure: error => {
                         // Toast.show(error, {
@@ -75,7 +77,7 @@ export default function PhoneNumberScreen({ navigation }) {
         try {
             await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
             setOtpScreen(true);
-            setModal(true)
+            setModal(true);
         } catch (e) {
             // saving error
         }
@@ -105,8 +107,8 @@ export default function PhoneNumberScreen({ navigation }) {
                         autoComplete="tel"
                         value={phoneNumber}
                         onChangeText={text => {
-                            setPhoneNumber(text.replace(/\D/g, ""))
-                            if(text?.length >= 10) {
+                            setPhoneNumber(text.replace(/\D/g, ""));
+                            if (text?.length >= 10) {
                                 Keyboard.dismiss();
                             }
                         }}
@@ -126,10 +128,9 @@ export default function PhoneNumberScreen({ navigation }) {
                             marginBottom: 20,
                         }}
                     >
-                        By continuing you confirm that you're the owner or
-                        primary user of this mobile phone number. You agree to
-                        receive automated texts to confirm your phone number.
-                        Message and data rates may apply.
+                        By continuing, you confirm that you are authorized to
+                        use this phone number and agree to receive text
+                        messages. Carrier fees may apply.
                     </Text>
                     <Pressable
                         style={styles.continueButton}
@@ -175,7 +176,12 @@ export default function PhoneNumberScreen({ navigation }) {
                 </KeyboardAvoidingView>
             </ScrollView>
             {otpScreen && (
-                <OTPSheet navigation={navigation} number={phoneNumber} isModal={isModal} setModal={setModal} />
+                <OTPSheet
+                    navigation={navigation}
+                    number={phoneNumber}
+                    isModal={isModal}
+                    setModal={setModal}
+                />
             )}
         </>
     );

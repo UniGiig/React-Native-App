@@ -80,7 +80,7 @@ export default function RegisterScreen({ navigation }) {
                         marginBottom: 25,
                     }}
                 ></View>
-                <Text style={{color: '#E91B1B'}}>{error}</Text>
+                <Text style={{ color: "#E91B1B" }}>{error}</Text>
                 <RegexInput
                     style={{
                         borderRadius: 9,
@@ -142,7 +142,7 @@ export default function RegisterScreen({ navigation }) {
                         {/* This view should be deleted. This is supposed to be We should make this text. I also have more work beyond this. */}
                     </View>
                 )}
-                <View
+                {/* <View
                     style={{
                         flexDirection: "row",
                         paddingTop: 15,
@@ -171,10 +171,11 @@ export default function RegisterScreen({ navigation }) {
                             paddingTop: 15,
                         }}
                     >
-                        By continuing, you confirm that you're the owner or
-                        primary user of this email address.
+                        By continuing, you confirm that you are authorized to
+                        use this phone number and agree to receive text
+                        messages. Carrier fees may apply.
                     </Text>
-                </View>
+                </View> */}
                 <Pressable
                     onPress={() => {
                         if (!isPasswordValid) {
@@ -182,11 +183,12 @@ export default function RegisterScreen({ navigation }) {
                         } else if (!isEmailValid) {
                             setError("Invalid Email");
                             return;
-                        } else if (!isChecked) {
-                            return Alert.alert(
-                                "Must accept terms and conditions"
-                            );
                         }
+                        //  else if (!isChecked) {
+                        //     return Alert.alert(
+                        //         "Must accept terms and conditions"
+                        //     );
+                        // }
 
                         dispatch(
                             apiPostRequest({
