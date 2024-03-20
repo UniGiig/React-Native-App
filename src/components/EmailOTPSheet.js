@@ -12,6 +12,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import OtpInputs from "react-native-otp-inputs";
 import { BlurView } from "expo-blur";
 import { moderateScale } from "../constants/responsive";
+import { KeyboardAvoidingView } from "react-native";
 
 export default function EmailOTPSheet({ navigation }) {
     const token = useSelector(state => state.auth.token);
@@ -147,6 +148,7 @@ export default function EmailOTPSheet({ navigation }) {
                         Please enter the 6 digit code sent to{"\n"}
                         {studentAuthData.email}
                     </Text>
+                    <KeyboardAvoidingView style={{marginTop: -20}} behavior={Platform.OS === "ios" ? "padding" : "height"}>
                     <View style={{ flexDirection: "row", paddingTop: 30 }}>
                         <OtpInputs
                             handleChange={setOtp}
@@ -164,6 +166,7 @@ export default function EmailOTPSheet({ navigation }) {
                             }}
                         />
                     </View>
+                    </KeyboardAvoidingView>
                     <Text
                         style={{
                             color: "#000",
@@ -188,7 +191,7 @@ export default function EmailOTPSheet({ navigation }) {
                                 height: 58.748,
                                 justifyContent: "center",
                                 alignItems: "center",
-                            }}
+                                                            }}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                         >

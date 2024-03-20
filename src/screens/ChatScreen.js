@@ -180,7 +180,6 @@ export default function ChatScreen({ navigation, route }) {
     const onSend = useCallback(async (messages = []) => {
         const { _id, createdAt, text, user } = messages[0];
         sendPushNotification(text)
-        console.group('sendingMessage', text);
         dataDump()
         firestore().collection("chats").add({
             _id,
