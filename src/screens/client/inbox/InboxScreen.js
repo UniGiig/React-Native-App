@@ -9,10 +9,11 @@ import {
     moderateScale,
     verticalScale,
 } from "../../../constants/responsive";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token);
-
+    const isFocused = useIsFocused();
     const [data, setData] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
     const userId = useSelector(state => state.auth.tokenData._id);
@@ -28,9 +29,10 @@ export default function InboxScreen({ navigation }) {
         const temp = docRef.docs.map(doc => doc.data());
         setData(temp);
     }
+
     useEffect(() => {
         getChatList();
-    }, []);
+    }, [isFocused]);
 
     const refresh = () => {
         setRefreshing(true);
@@ -39,22 +41,31 @@ export default function InboxScreen({ navigation }) {
 
     const EmptyList = () => (
         <>
-        <Text style={{
-            textAlign: "center",
-            fontWeight: "bold",
-            color: "red",
-            fontSize: 20,
-            marginTop: 10,
-            marginBottom: 20,
-        }}>Welcome to the chat board!! </Text>
+            <Text
+                style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                    color: "red",
+                    fontSize: 20,
+                    marginTop: 10,
+                    marginBottom: 20,
+                }}
+            >
+                Welcome to the chat board!!{" "}
+            </Text>
 
-        <Text style={{
-            fontSize: 18,
-            textAlign: "center",
-            marginHorizontal: 20
-        }}>Engage with any applicant to exchange information about the gig, learn about their experiences, and set a time.</Text>
+            <Text
+                style={{
+                    fontSize: 18,
+                    textAlign: "center",
+                    marginHorizontal: 20,
+                }}
+            >
+                Engage with any applicant to exchange information about the gig,
+                learn about their experiences, and set a time.
+            </Text>
         </>
-    )
+    );
 
     return (
         <View style={styles.container}>
