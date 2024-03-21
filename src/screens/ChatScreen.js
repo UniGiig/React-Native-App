@@ -65,13 +65,13 @@ export default function ChatScreen({ navigation, route }) {
         client_id = currentUserId;
         const student = chatSession[opposingId]
         userName = student?.name
-        opposingPicture = student?.profilePicture ? {uri: student?.profilePicture} : constants.defaultProfilePic;
+        opposingPicture = {uri: student?.profilePicture}
     } else {
         opposingId = client_id = route?.params?.userId;
         studentId = currentUserId;
         const client = chatSession[opposingId]
         userName = client?.name;
-        opposingPicture = client?.profilePicture ? {uri: client?.profilePicture} : constants.defaultProfilePic;
+        opposingPicture = {uri: client?.profilePicture}
     }
     // This is the id of the thread
     const theadID = client_id + '_' + gigId + '_' + studentId || client_id + '_' + studentId;
@@ -160,7 +160,7 @@ export default function ChatScreen({ navigation, route }) {
     const sendPushNotification = async (message) => {
         try {
           const toValue = route.params?.fcmToken;
-          const response = await axios.post('https://fcm.googleapis.com/fcm/send', {
+                    const response = await axios.post('https://fcm.googleapis.com/fcm/send', {
             to: toValue,
             notification: {
               title: `${loginUser?.profileInfo?.firstName} ${loginUser?.profileInfo?.lastName}`,
@@ -326,7 +326,7 @@ export default function ChatScreen({ navigation, route }) {
             >
                 <Pressable onPress={viewProfile}>
                     <Image
-                        source={opposingPicture}
+                        source={opposingPicture?.uri ? opposingPicture : route.params?.gig?.profilePicture?.uri ? route.params?.gig?.profilePicture : constants.defaultProfilePic}
                         style={{
                             width: moderateScale(40),
                             height: moderateScale(40),
@@ -347,7 +347,7 @@ export default function ChatScreen({ navigation, route }) {
                                 fontWeight: "500",
                             }}
                         >
-                            {userName}
+                            {userName || route.params?.name}
                         </Text>
                     </Pressable>
                     <Pressable onPress={viewGig}>
@@ -359,7 +359,7 @@ export default function ChatScreen({ navigation, route }) {
                                 fontWeight: "500",
                             }}
                         >
-                            {gigTitle}
+                            {gigTitle || route.params?.title}
                         </Text>
                     </Pressable>
                 </View>
