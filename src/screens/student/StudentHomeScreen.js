@@ -76,7 +76,7 @@ export default function HomeScreen({ navigation, route }) {
         } else if (itemName === "Both") {
             setIsPerson(true);
             setVirtual(true);
-            setSelectedItem("In Person And Virtual");
+            setSelectedItem("In Person and Virtual");
         }
     };
 
@@ -569,9 +569,9 @@ export function Header({
                     <View
                         style={{
                             marginTop: 10,
-                            marginLeft: "8%",
+                            marginLeft: "1%",
                             borderWidth: 1,
-                            padding: 8,
+                            padding: 4,
                             flexDirection: "row",
                             borderRadius: 20,
                             justifyContent: "center",
@@ -581,9 +581,8 @@ export function Header({
                         <Text
                             style={{
                                 color: "rgba(0,0,0,0.71)",
-                                fontSize: 16,
-                                fontStyle: "normal",
-                                fontWeight: 600,
+                                fontSize: 14,
+                                fontWeight: "bold",
                             }}
                         >
                             {selectedItem}
@@ -595,8 +594,8 @@ export function Header({
                             <Svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 version="1.1"
-                                width="15"
-                                height="15"
+                                width="10"
+                                height="10"
                                 viewBox="0 0 256 256"
                             >
                                 <G
