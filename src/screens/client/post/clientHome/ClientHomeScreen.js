@@ -430,7 +430,7 @@ function Job({ item, navigation }) {
                     fontWeight: 700,
                     lineHeight: 24,
                     letterSpacing: -0.09,
-                    marginLeft: "-15%",
+                    marginLeft: "-10%",
                     marginTop: "4.5%",
                 }}
             >
