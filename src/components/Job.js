@@ -404,8 +404,9 @@ export default function Job({ data, userData, navigation }) {
                     fontWeight: "400",
                     lineHeight: 34,
                     letterSpacing: 0.1,
-                    marginLeft: "62%",
-                    marginTop: "-4%",
+                    alignSelf: 'flex-end',
+                    marginRight: '4%',
+                    marginTop: "-2%",
                 }}
             >
                 Posted{" "}
