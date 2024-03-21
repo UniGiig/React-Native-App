@@ -551,6 +551,7 @@ function GigsScheduled({ data, navigation }) {
                         (c => navigation.navigate(c.route, c.data))(
                             chat(
                                 data._id,
+                                data,
                                 data.students?._id,
                                 data.title,
                                 data.students?.firstName,

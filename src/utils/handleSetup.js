@@ -141,7 +141,8 @@ export const createChatThreadIfNessacary = async (
             isClient ? studentId : clientId,
             title,
             isClient ? studentName : clientName,
-            useGlobal
+            useGlobal,
+            isClient ? studentFcmToken : clientFcmToken
         );
     } catch (error) {
         console.error("Firestore Error:", error);

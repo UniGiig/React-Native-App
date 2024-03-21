@@ -181,6 +181,7 @@ function Job({ item, navigation, token, title }) {
                         (c => navigation.navigate(c.route, c.data))(
                             chat(
                                 item.gigId,
+                                item,
                                 item._id,
                                 title,
                                 item.firstName,

@@ -387,6 +387,7 @@ export default function ViewGigStudent({ route, navigation }) {
                         validateUserSetup(
                             chat(
                                 data._id,
+                                data,
                                 data.client._id,
                                 data.title,
                                 data.client.firstName +
