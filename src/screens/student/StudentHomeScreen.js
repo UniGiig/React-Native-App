@@ -304,7 +304,7 @@ export function Header({
                     styles={{
                         textInput: {
                             alignSelf: "center",
-                            height: verticalScale(50),
+                            height: verticalScale(40),
                             borderColor: "rgba(0, 0, 0, 0.24)",
                             borderWidth: 1,
                             borderRadius: 9,
@@ -372,12 +372,12 @@ export function Header({
                     justifyContent: "center",
                 }}
             >
-                <View style={{ width: "89%", marginTop: "2%", marginLeft: '2%' }}>
+                <View style={{ width: "88%", marginTop: "2%", marginLeft: '4%' }}>
                     <TextInput
                         style={{
                             paddingLeft: 20,
                             fontSize: 16,
-                            width: "89%",
+                            width: "88%",
                             fontStyle: "normal",
                             fontWeight: "400",
                             letterSpacing: -0.08,
@@ -385,7 +385,7 @@ export function Header({
                             borderColor:  "rgba(0, 0, 0, 0.3)",
                             borderRadius: 12,
                             padding: 5,
-                            height: 58,
+                            height: verticalScale(38),
                             alignSelf: "center",
                         }}
                         placeholder="Search Gigs"
@@ -394,21 +394,21 @@ export function Header({
                     />
                     <Pressable
                         style={{
-                            width: 46,
-                            height: 46,
+                            width: 38,
+                            height: 38,
                             borderRadius: 8,
                             backgroundColor: "rgba(0, 0, 0, 0.83)",
                             position: "absolute",
-                            right: "7%",
-                            top: "11%",
+                            right: "7.5%",
+                            top: "12%",
                             alignItems: "center",
                             justifyContent: "center",
                         }}
                         onPress={() => { }}
                     >
                         <Svg
-                            width={25}
-                            height={25}
+                            width={20}
+                            height={20}
                             viewBox="0 0 25 25"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
