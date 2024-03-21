@@ -64,11 +64,10 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                 </Text>
                 <View
                     style={{
-                        marginHorizontal: 25,
                         paddingVertical: "4%",
-                        width: "85%",
+                        width: "98%",
                         borderRadius: 10,
-                        justifyContent: "center",
+                        alignSelf: 'center',
                         backgroundColor: "rgb(235,235,235)",
                         borderShadow: 10,
                     }}
@@ -138,7 +137,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
 
                     <View
                         style={{
-                            paddingLeft: moderateScale(10),
+                            paddingHorizontal: moderateScale(10),
                         }}
                     >
                         {data?.recurringType ? (
@@ -211,8 +210,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
 
                         <Text
                             style={{
-                                fontSize: 13,
-                                fontWeight: "600",
+                                fontSize: fontSize(13),
                                 lineHeight: 24,
                                 paddingTop: 6,
                                 width: "50%",
