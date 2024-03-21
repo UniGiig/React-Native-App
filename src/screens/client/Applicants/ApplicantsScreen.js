@@ -184,7 +184,7 @@ function Job({ item, navigation, token, title }) {
                                 item,
                                 item._id,
                                 title,
-                                item.firstName,
+                                `${item.firstName} ${item.lastName}`,
                                 false,
                                 item?.pushNotificationKey
                             )
