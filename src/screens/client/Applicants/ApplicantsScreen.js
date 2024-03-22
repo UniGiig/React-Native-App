@@ -35,10 +35,13 @@ export default function ApplicantsScreen({ navigation, route }) {
                 : constants.defaultProfilePic,
             gigId,
         })) ?? [];
-        
+
     useEffect(() => {
-        dispatch(updateApplicantsForGigIfNecessary(gigId));
-    }, [gigId]);
+        const unsubscribe = navigation.addListener("focus", () => {
+            dispatch(updateApplicantsForGigIfNecessary(gigId));
+        });
+        return unsubscribe;
+    }, [navigation]);
 
     return (
         <>
@@ -166,7 +169,7 @@ function Job({ item, navigation, token, title }) {
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
                 <Pressable
                     onPress={() => {
-                                                dispatch(
+                        dispatch(
                             createChatThreadIfNessacaryThunk(
                                 item.gigId,
                                 item,
@@ -175,7 +178,8 @@ function Job({ item, navigation, token, title }) {
                                 {
                                     name: item.firstName + " " + item.lastName,
                                     profilePicture: item.profilePicture.uri,
-                                    pushNotificationKey: item?.pushNotificationKey,
+                                    pushNotificationKey:
+                                        item?.pushNotificationKey,
                                 }
                             )
                         );
