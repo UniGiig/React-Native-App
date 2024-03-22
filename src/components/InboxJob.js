@@ -8,7 +8,7 @@ import {
 } from "../constants/responsive";
 import constants from "../constants/constants";
 
-export default function Job({ data, navigation, userId, isClient }) {
+export default function Job({ data, navigation, userId, isClient, isChat }) {
     function navigateChat() {
         const opposingId = isClient ? data.userId : data.client_id
                 navigation.navigate("Chat", {
@@ -61,7 +61,7 @@ export default function Job({ data, navigation, userId, isClient }) {
                     {data.lastMessage}
                 </Text>
 
-                {!isClient && (
+                {!isClient && !isChat && (
                     <TouchableOpacity
                         style={styles.applyButton}
                         onPress={() =>{

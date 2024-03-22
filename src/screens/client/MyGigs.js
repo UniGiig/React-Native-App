@@ -533,6 +533,7 @@ function GigsScheduled({ data, navigation }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 data._id,
+                                data,
                                 data.title,
                                 // TODO: This has not been implemented -- also fix in past
                                 data.students?._id,
@@ -1130,6 +1131,7 @@ function GigsPast({ data: contents, navigation }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 contents._id,
+                                contents,
                                 contents.title,
                                 contents.students?._id,
                                 {
