@@ -17,8 +17,8 @@
       },
       "channel": "simulator",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1",
-        "EXPO_PUBLIC_CHANNEL_NAME": "dev"
+        "EXPO_PUBLIC_API_URL": "http://api.unigiig.com:4300/api/v1",
+        "EXPO_PUBLIC_CHANNEL_NAME": "public"
       }
     },
     "preview": {
