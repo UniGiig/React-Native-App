@@ -280,6 +280,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 data._id,
+                                data,
                                 data.title,
                                 data.client._id,
                                 {
@@ -296,6 +297,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                     validateUserSetup(
                         chat(
                             data._id,
+                            data,
                             data.client?._id,
                             data.title,
                             data.client?.firstName,
@@ -409,6 +411,7 @@ function GigsAppliedBottomBar({ data, navigation }) {
                     dispatch(
                         createChatThreadIfNessacaryThunk(
                             data._id,
+                            data,
                             data.title,
                             data.client._id,
                             {
@@ -423,6 +426,7 @@ function GigsAppliedBottomBar({ data, navigation }) {
                 validateUserSetup(
                     chat(
                         data._id,
+                        data,
                         data.client._id,
                         data.title,
                         data.client.firstName + " " + data.client.lastName,

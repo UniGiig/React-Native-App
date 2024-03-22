@@ -533,6 +533,7 @@ function GigsScheduled({ data, navigation }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 data._id,
+                                data,
                                 data.title,
                                 // TODO: This has not been implemented -- also fix in past
                                 data.students?._id,
@@ -551,6 +552,7 @@ function GigsScheduled({ data, navigation }) {
                         (c => navigation.navigate(c.route, c.data))(
                             chat(
                                 data._id,
+                                data,
                                 data.students?._id,
                                 data.title,
                                 data.students?.firstName,
@@ -1129,6 +1131,7 @@ function GigsPast({ data: contents, navigation }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 contents._id,
+                                contents,
                                 contents.title,
                                 contents.students?._id,
                                 {
@@ -1147,6 +1150,7 @@ function GigsPast({ data: contents, navigation }) {
                             "Chat Screen",
                             chat(
                                 contents._id,
+                                contents,
                                 contents.students?._id,
                                 contents.title,
                                 contents.students?.firstName,

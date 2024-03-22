@@ -43,11 +43,12 @@ import axios from "axios";
  */
 export default function ChatScreen({ navigation, route }) {
     const gigId = route?.params?.gigId;
-    const authData = useSelector((state) => state.auth);
-    const currentUserId = useSelector((state) => state.auth.tokenData._id);
-    const loginUser = useSelector((state) => state.auth);
+    const gig = route?.params?.gig;
+    const authData = useSelector(state => state.auth);
+    const currentUserId = useSelector(state => state.auth.tokenData._id);
+    const loginUser = useSelector(state => state.auth);
     const profilePicture =
-        useSelector((state) => state.auth.profileInfo?.profilePicture) ||
+        useSelector(state => state.auth.profileInfo?.profilePicture) ||
         route.params.profilePicture;
 
     const [chatSession, setChatSession] = useState({});
@@ -62,18 +63,20 @@ export default function ChatScreen({ navigation, route }) {
     if (authData.isClient) {
         opposingId = studentId = route?.params?.userId;
         client_id = currentUserId;
-        const student = chatSession[opposingId]
-        userName = student?.name
-        opposingPicture = student?.profilePicture ? {uri: student?.profilePicture} : constants.defaultProfilePic;
+        const student = chatSession[opposingId];
+        userName = student?.name;
+        opposingPicture = { uri: student?.profilePicture };
     } else {
         opposingId = client_id = route?.params?.userId;
         studentId = currentUserId;
-        const client = chatSession[opposingId]
+        const client = chatSession[opposingId];
         userName = client?.name;
-        opposingPicture = client?.profilePicture ? {uri: client?.profilePicture} : constants.defaultProfilePic;
+        opposingPicture = { uri: client?.profilePicture };
     }
     // This is the id of the thread
-    const theadID = client_id + '_' + gigId + '_' + studentId || client_id + '_' + studentId;
+    const theadID =
+        client_id + "_" + gigId + "_" + studentId ||
+        client_id + "_" + studentId;
 
     const [chats, setMessages] = useState([]);
 
@@ -83,9 +86,9 @@ export default function ChatScreen({ navigation, route }) {
         // dispatch
         if (authData.isClient) {
             dispatch(updateApplicantsForGigIfNecessary(gigId));
-            dispatch(updateProfileInfoIfNessacary)
+            dispatch(updateProfileInfoIfNessacary);
         }
-    }, [])
+    }, []);
 
     async function getChat() {
         firestore()
@@ -93,9 +96,9 @@ export default function ChatScreen({ navigation, route }) {
             .where("thredID", "==", theadID)
             .orderBy("createdAt", "desc")
             .get()
-            .then((querySnapShot) => {
-                dataDump()
-                const newmsg = querySnapShot.docs.map((doc) => ({
+            .then(querySnapShot => {
+                dataDump();
+                const newmsg = querySnapShot.docs.map(doc => ({
                     data: doc.data(),
                     _id: doc.data()._id,
                     // True id:
@@ -111,29 +114,29 @@ export default function ChatScreen({ navigation, route }) {
             .collection("chatSession")
             .doc(theadID)
             .get()
-            .then((doc) => {
+            .then(doc => {
                 // Alert.alert(doc.data())
                 doc.exists && setChatSession(doc.data());
             });
     }
 
-    async function getSnapShot() {
-        firestore()
+    useEffect(() => {
+        const subscriber = firestore()
             .collection("chats")
             .where("thredID", "==", theadID)
             .orderBy("createdAt", "desc")
-            .limit(1)
-            .onSnapshot((docs) => {
-                const snapMessages = docs.docs.map((doc) => ({
+            .onSnapshot(docs => {
+                const snapMessages = docs.docs.map(doc => ({
                     data: doc.data(),
                     _id: doc.data()._id,
                     createdAt: doc.data().createdAt.toDate(),
                     text: doc.data().text,
                     user: doc.data().user,
                 }));
-                setMessages(messages => [...snapMessages, ...messages]);
+                setMessages(snapMessages);
             });
-    }
+        return () => subscriber();
+    }, []);
 
     function viewProfile() {
         if (authData.isClient) {
@@ -149,38 +152,43 @@ export default function ChatScreen({ navigation, route }) {
         const unsubscribe = navigation.addListener("focus", () => {
             // Screen was focused
             getChat();
-            getSnapShot();
         });
         return unsubscribe;
     }, [navigation]);
 
     const dataDump = () => {};
 
-    const sendPushNotification = async (message) => {
+    const sendPushNotification = async message => {
         try {
-          const toValue = route.params?.fcmToken;
-          const response = await axios.post('https://fcm.googleapis.com/fcm/send', {
-            to: toValue,
-            notification: {
-              title: `${loginUser?.profileInfo?.firstName} ${loginUser?.profileInfo?.lastName}`,
-              body: message || 'You have received a new chat message.',
-            },
-          }, {
-            headers: {
-              Authorization: 'key=AAAA0eNjvQA:APA91bGuWqqolZglC8sPpsitCPtCcKbUrbtyuRbLtsoguIgvwcJAmE2NfeKpeqKVrOE5ZEPjpH0up5hEOelNS_MqLVRQL18kjnoOka_u4GDD_ccvsx_temQ_2G9A_EeTrT4yLLFZFmvg'
-            },
-          });
-          console.log('Push notification response:', response.data);
+            const toValue = route.params?.fcmToken;
+            const response = await axios.post(
+                "https://fcm.googleapis.com/fcm/send",
+                {
+                    to: toValue,
+                    notification: {
+                        title: `${loginUser?.profileInfo?.firstName} ${loginUser?.profileInfo?.lastName}`,
+                        body:
+                            message || "You have received a new chat message.",
+                    },
+                },
+                {
+                    headers: {
+                        Authorization:
+                            "key=AAAA0eNjvQA:APA91bGuWqqolZglC8sPpsitCPtCcKbUrbtyuRbLtsoguIgvwcJAmE2NfeKpeqKVrOE5ZEPjpH0up5hEOelNS_MqLVRQL18kjnoOka_u4GDD_ccvsx_temQ_2G9A_EeTrT4yLLFZFmvg",
+                    },
+                }
+            );
+            console.log("Push notification response:", response.data);
         } catch (error) {
-          console.log('Error sending push notification: ', error);
+            console.log("Error sending push notification: ", error);
         }
-      };
+    };
 
     // Send the message
     const onSend = useCallback(async (messages = []) => {
         const { _id, createdAt, text, user } = messages[0];
-        sendPushNotification(text)
-        dataDump()
+        sendPushNotification(text);
+        dataDump();
         firestore().collection("chats").add({
             _id,
             createdAt,
@@ -205,114 +213,153 @@ export default function ChatScreen({ navigation, route }) {
     }, []);
 
     const renderChat = useCallback(() => {
-        return <GiftedChat
-            messages={chats}
-            onSend={onSend}
-            showUserAvatar={profilePicture != ""}
-            user={{
-                _id: currentUserId,
-                avatar: profilePicture || constants.defaultProfilePic
-            }}
-            textInputStyle={{
-                borderRadius: 15,
-                borderWidth: 1,
-                borderStyle: "solid",
-                borderColor: "#9c9c9c",
-            }}
-
-            textInputProps={{
-                textAlignVertical: "center"
-            }}
-            renderBubble={props => {
-                return (<Bubble {...props} wrapperStyle={{
-                    right: {
-                        marginTop: 5,
-                        marginBottom: 5,
-                        borderTopLeftRadius: 11,
-                        borderTopRightRadius: 11,
-                        borderBottomLeftRadius: 11,
-                        borderBottomRightRadius: 0,
-                        backgroundColor: "rgba(0, 0, 0, 0.72)",
-                        marginLeft: 60,
-                        minHeight: 20,
-                        justifyContent: 'flex-end',
-                    },
-                    left: {
-                        marginTop: 5,
-                        marginBottom: 5,
-                        marginRight: 60,
-                        minHeight: 20,
-                        justifyContent: 'flex-end',
-                        borderTopLeftRadius: 15,
-                        borderTopRightRadius: 15,
-                        borderBottomLeftRadius: 0,
-                        borderBottomRightRadius: 15,
-                        backgroundColor: "#FFF",
-                        ...Platform.select({
-                            ios: {
-                                shadowColor: "#000", shadowOffset: {
-                                    width: 0, height: 0
-                                }, shadowOpacity: 0.14, shadowRadius: 5
-                            }, android: {
-                                elevation: 5
-                            }
-                        })
-                    }
-                }} />)
-            }}
-            renderMessage={props => {
-                return (
-                    <Message {...props} containerStyle={{ paddingRight: 100 }} />
-                )
-            }}
-            renderTime={props => {
-                return (
-                    <>
-                        <Time {...props} timeTextStyle={{ fontFamily: "Sk-Modernist" }} />
-                        {props.position !== "left" &&
-                            <Svg style={{}} width={20} height={20} viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <G fill={props.currentMessage?.read ? "#F0615A" : "#6e6e6e"}>
-                                    <Path d="M14.894 7.052a.811.811 0 10-1.148-1.147l-7.539 7.54-3.483-3.483a.811.811 0 00-1.147 1.147l4.056 4.056a.811.811 0 001.148 0l8.113-8.113zM18.95 7.052a.811.811 0 00-1.147-1.147l-7.543 7.543a.811.811 0 00-1.077 1.21l.507.507a.811.811 0 001.147 0l8.113-8.113z" /><Path d="M7.288 10.469l-.507-.507a.811.811 0 00-1.148 1.147l.508.507a.811.811 0 001.147-1.147z" />
-                                </G>
-                            </Svg>}
-                    </>
-                )
-            }}
-            renderMessageText={props => {
-                return (
-                    <MessageText {...props} textStyle={{
-                        left: {
-                            fontFamily: "MazzardRegular",
-                        },
-                        right: {
-                            fontFamily: "MazzardRegular",
-                        }
-                    }} linkStyle={{
-                        left: {
-                            fontFamily: "MazzardRegular",
-                        },
-                        right: {
-                            fontFamily: "MazzardRegular",
-                        }
-                    }} />
-                )
-            }}
-
-            renderComposer={props => (
-                <Composer {...props} textInputStyle={{
+        return (
+            <GiftedChat
+                messages={chats}
+                onSend={onSend}
+                showUserAvatar={profilePicture != ""}
+                user={{
+                    _id: currentUserId,
+                    avatar: profilePicture || constants.defaultProfilePic,
+                }}
+                textInputStyle={{
                     borderRadius: 15,
                     borderWidth: 1,
                     borderStyle: "solid",
                     borderColor: "#9c9c9c",
-                    marginLeft: 15,
-                    marginRight: 15,
-                    paddingBottom: 5,
-                    paddingTop: 10,
-                    paddingLeft: 17
-                }} composerHeight={props.composerHeight * 1.2 || 40} />
-            )}
-        />
-    }, [chats])
+                }}
+                textInputProps={{
+                    textAlignVertical: "center",
+                }}
+                renderBubble={props => {
+                    return (
+                        <Bubble
+                            {...props}
+                            wrapperStyle={{
+                                right: {
+                                    marginTop: 5,
+                                    marginBottom: 5,
+                                    borderTopLeftRadius: 11,
+                                    borderTopRightRadius: 11,
+                                    borderBottomLeftRadius: 11,
+                                    borderBottomRightRadius: 0,
+                                    backgroundColor: "rgba(0, 0, 0, 0.72)",
+                                    marginLeft: 60,
+                                    minHeight: 20,
+                                    justifyContent: "flex-end",
+                                },
+                                left: {
+                                    marginTop: 5,
+                                    marginBottom: 5,
+                                    marginRight: 60,
+                                    minHeight: 20,
+                                    justifyContent: "flex-end",
+                                    borderTopLeftRadius: 15,
+                                    borderTopRightRadius: 15,
+                                    borderBottomLeftRadius: 0,
+                                    borderBottomRightRadius: 15,
+                                    backgroundColor: "#FFF",
+                                    ...Platform.select({
+                                        ios: {
+                                            shadowColor: "#000",
+                                            shadowOffset: {
+                                                width: 0,
+                                                height: 0,
+                                            },
+                                            shadowOpacity: 0.14,
+                                            shadowRadius: 5,
+                                        },
+                                        android: {
+                                            elevation: 5,
+                                        },
+                                    }),
+                                },
+                            }}
+                        />
+                    );
+                }}
+                renderMessage={props => {
+                    return (
+                        <Message
+                            {...props}
+                            containerStyle={{ paddingRight: 100 }}
+                        />
+                    );
+                }}
+                renderTime={props => {
+                    return (
+                        <>
+                            <Time
+                                {...props}
+                                timeTextStyle={{ fontFamily: "Sk-Modernist" }}
+                            />
+                            {props.position !== "left" && (
+                                <Svg
+                                    style={{}}
+                                    width={20}
+                                    height={20}
+                                    viewBox="0 0 20 21"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <G
+                                        fill={
+                                            props.currentMessage?.read
+                                                ? "#F0615A"
+                                                : "#6e6e6e"
+                                        }
+                                    >
+                                        <Path d="M14.894 7.052a.811.811 0 10-1.148-1.147l-7.539 7.54-3.483-3.483a.811.811 0 00-1.147 1.147l4.056 4.056a.811.811 0 001.148 0l8.113-8.113zM18.95 7.052a.811.811 0 00-1.147-1.147l-7.543 7.543a.811.811 0 00-1.077 1.21l.507.507a.811.811 0 001.147 0l8.113-8.113z" />
+                                        <Path d="M7.288 10.469l-.507-.507a.811.811 0 00-1.148 1.147l.508.507a.811.811 0 001.147-1.147z" />
+                                    </G>
+                                </Svg>
+                            )}
+                        </>
+                    );
+                }}
+                renderMessageText={props => {
+                    return (
+                        <MessageText
+                            {...props}
+                            textStyle={{
+                                left: {
+                                    fontFamily: "MazzardRegular",
+                                },
+                                right: {
+                                    fontFamily: "MazzardRegular",
+                                },
+                            }}
+                            linkStyle={{
+                                left: {
+                                    fontFamily: "MazzardRegular",
+                                },
+                                right: {
+                                    fontFamily: "MazzardRegular",
+                                },
+                            }}
+                        />
+                    );
+                }}
+                renderComposer={props => (
+                    <Composer
+                        {...props}
+                        textInputStyle={{
+                            borderRadius: 15,
+                            borderWidth: 1,
+                            borderStyle: "solid",
+                            borderColor: "#9c9c9c",
+                            marginLeft: 15,
+                            marginRight: 15,
+                            paddingBottom: 5,
+                            paddingTop: 10,
+                            paddingLeft: 17,
+                        }}
+                        composerHeight={props.composerHeight * 1.2 || 40}
+                    />
+                )}
+            />
+        );
+    }, [chats]);
 
     return (
         <View style={{ flex: 1 }}>
@@ -325,7 +372,13 @@ export default function ChatScreen({ navigation, route }) {
             >
                 <Pressable onPress={viewProfile}>
                     <Image
-                        source={opposingPicture}
+                        source={
+                            opposingPicture?.uri
+                                ? opposingPicture
+                                : route.params?.gig?.profilePicture?.uri
+                                ? route.params?.gig?.profilePicture
+                                : constants.defaultProfilePic
+                        }
                         style={{
                             width: moderateScale(40),
                             height: moderateScale(40),
@@ -346,7 +399,7 @@ export default function ChatScreen({ navigation, route }) {
                                 fontWeight: "500",
                             }}
                         >
-                            {userName}
+                            {userName || route.params?.name}
                         </Text>
                     </Pressable>
                     <Pressable onPress={viewGig}>
@@ -358,7 +411,7 @@ export default function ChatScreen({ navigation, route }) {
                                 fontWeight: "500",
                             }}
                         >
-                            {gigTitle}
+                            {gigTitle || route.params?.title}
                         </Text>
                     </Pressable>
                 </View>
@@ -374,7 +427,7 @@ export default function ChatScreen({ navigation, route }) {
                         <TouchableOpacity
                             onPress={() =>
                                 validateUserSetup(
-                                    apply(gigId),
+                                    apply(gig),
                                     navigation,
                                     authData,
                                     dispatch

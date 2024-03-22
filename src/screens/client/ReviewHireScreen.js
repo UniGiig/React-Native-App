@@ -66,7 +66,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         paddingTop: "8%",
                     }}
                 >
-                    {applicantInfo.firstName}
+                    {applicantInfo.firstName} {applicantInfo.lastName}
                 </Text>
                 <Text
                     style={{
@@ -117,7 +117,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         )}
                     </Text>
                   {data?.recurringType  ?  <Text style={styles.middle_item_group}>
-                        <Entypo name="cycle" size={24} color="black" />{" "}
+                        <Entypo name="cycle" size={20} color="black" />{" "}
                         {capitalizeFirstLetter(data?.recurringType)}
                     </Text> : undefined }
                 {showDate ?    <Text style={styles.middle_item_group}>
@@ -148,13 +148,11 @@ export default function ReviewHireScreen({ navigation, route }) {
 
                 <Pressable
                     style={{
-                        paddingTop: 10,
                         width: 300,
                         height: 50,
                         backgroundColor: "#F26647",
-                        //alignContent:"center",
-                        alignSelf: "center",
                         alignItems: "center",
+                        justifyContent: "center",
                         borderRadius: 11,
                         marginTop: 15,
                     }}
@@ -182,8 +180,8 @@ export default function ReviewHireScreen({ navigation, route }) {
                 >
                     <Text
                         style={{
-                            fontSize: 25,
-                            alignItems: "center",
+                            fontSize: 20,
+                            alignSelf: "center",
                             color: "#FFF",
                             fontFamily: "PoppinsBold",
                         }}
@@ -199,6 +197,6 @@ export default function ReviewHireScreen({ navigation, route }) {
 const styles = StyleSheet.create({
     middle_item_group: {
         fontSize: 20,
-        paddingBottom: "3%",
+        paddingTop: "3%",
     },
 });

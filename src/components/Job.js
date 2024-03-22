@@ -31,6 +31,7 @@ export default function Job({ data, userData, navigation }) {
             dispatch(
                 createChatThreadIfNessacaryThunk(
                     data._id,
+                    data,
                     data.title,
                     data.client._id,
                     {
@@ -44,6 +45,7 @@ export default function Job({ data, userData, navigation }) {
         validateUserSetup(
             chat(
                 data._id,
+                data,
                 data.client._id,
                 data.title,
                 data.client.firstName + " " + data.client.lastName,
@@ -113,7 +115,7 @@ export default function Job({ data, userData, navigation }) {
                     },
                     android: { elevation: 5 },
                 }),
-                width: "80%",
+                width: "86%",
                 borderRadius: 10,
                 backgroundColor: "#FFF",
                 justifyContent: "center",
@@ -276,7 +278,7 @@ export default function Job({ data, userData, navigation }) {
                         lineHeight: 34,
                         letterSpacing: 0.16,
                         alignSelf: "flex-start",
-                        paddingLeft: "10%",
+                        paddingLeft: "3%",
                         color: "rgba(237.5, 64.5, 49, 1)",
                     }}
                 >
@@ -302,7 +304,7 @@ export default function Job({ data, userData, navigation }) {
            {data?.recurringType ? <View style={styles.iconLabelContainer}>
            <Entypo
                     name="cycle"
-                    size={18}
+                    size={16}
                     color="black"
                 />
                 <Text
@@ -354,7 +356,7 @@ export default function Job({ data, userData, navigation }) {
                 </Text>
             </View> : null}
 
-         {showDate ?   <View style={styles.iconLabelContainer}>
+         {showDate ? <View style={styles.iconLabelContainer}>
                 <Svg
                     width={19}
                     height={19}
@@ -402,8 +404,9 @@ export default function Job({ data, userData, navigation }) {
                     fontWeight: "400",
                     lineHeight: 34,
                     letterSpacing: 0.1,
-                    marginLeft: "62%",
-                    marginTop: "-4%",
+                    alignSelf: 'flex-end',
+                    marginRight: '4%',
+                    marginTop: "-2%",
                 }}
             >
                 Posted{" "}
@@ -418,7 +421,7 @@ const styles = StyleSheet.create({
     iconLabelContainer: {
         flexDirection: "row",
         alignSelf: "flex-start",
-        paddingLeft: "10%",
+        paddingLeft: "3%",
         alignItems: "center",
         width: "90%",
     },

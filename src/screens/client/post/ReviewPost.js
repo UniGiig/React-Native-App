@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     View,
     Text,
@@ -7,6 +7,7 @@ import {
     Pressable,
     Alert,
     StyleSheet,
+    ActivityIndicator,
 } from "react-native";
 
 import Toast from "react-native-root-toast";
@@ -27,6 +28,7 @@ import { capitalizeFirstLetter } from "../../../utils/handleSetup";
 
 export default function ReviewPostScreen({ navigation, route }) {
     const postData = useSelector(state => state.postScreen);
+    const [loader, setLoader] = useState(false);
     const token = useSelector(state => state.auth.token);
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
@@ -44,6 +46,7 @@ export default function ReviewPostScreen({ navigation, route }) {
         : constants.defaultProfilePic;
 
     function onPostPress() {
+        setLoader(true);
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.postGig,
@@ -86,6 +89,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                 },
             ],
         });
+        setLoader(false);
     }
 
     return (
@@ -133,13 +137,13 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 ) : null}
                 <Text style={styles.clockIcon}>
-                        <Entypo
-                            name="cycle"
-                            size={moderateScale(15)}
-                            color="black"
-                        />{" "}
-                        {capitalizeFirstLetter(postData?.recurringType)}
-                    </Text>
+                    <Entypo
+                        name="cycle"
+                        size={moderateScale(15)}
+                        color="black"
+                    />{" "}
+                    {capitalizeFirstLetter(postData?.recurringType)}
+                </Text>
                 {!postData.dateTimeFlexible ? (
                     <Text style={styles.clockIcon}>
                         <AntDesign
@@ -174,8 +178,16 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 )}
 
-                <Pressable style={styles.postButton} onPress={onPostPress}>
-                    <Text style={styles.buttonText}>Post</Text>
+                <Pressable
+                    disabled={loader}
+                    style={styles.postButton}
+                    onPress={onPostPress}
+                >
+                    {loader ? (
+                        <ActivityIndicator size={"small"} color={"#FFF"} style={{alignSelf: 'center'}} />
+                    ) : (
+                        <Text style={styles.buttonText}>Post</Text>
+                    )}
                 </Pressable>
             </View>
         </ScrollView>
@@ -249,6 +261,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#F26647",
         alignSelf: "center",
         alignItems: "center",
+        justifyContent: 'center',
         borderRadius: 11,
         marginTop: verticalScale(16),
     },

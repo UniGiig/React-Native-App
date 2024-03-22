@@ -22,8 +22,6 @@ export default function AuthScreen({ navigation }) {
     async function getData() {
         try {
             const value = await AsyncStorage.getItem("UserInfo");
-            const token = await messaging().getToken();
-            const deviceId = await Application.getIosIdForVendorAsync();
             if (!messaging().isDeviceRegisteredForRemoteMessages) {
                 await messaging().registerDeviceForRemoteMessages();
             }

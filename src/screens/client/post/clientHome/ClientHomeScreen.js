@@ -68,7 +68,7 @@ export default function ClientHomeScreen({ navigation }) {
     }));
 
     const data = tmpData.sort(
-        (a, b) => new Date(b.createdAt) - new Date(a.posted)
+        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
     );
 
     useEffect(() => {
@@ -430,7 +430,7 @@ function Job({ item, navigation }) {
                     fontWeight: 700,
                     lineHeight: 24,
                     letterSpacing: -0.09,
-                    marginLeft: "-15%",
+                    marginLeft: "-10%",
                     marginTop: "4.5%",
                 }}
             >
@@ -511,11 +511,11 @@ function Job({ item, navigation }) {
                 ago
             </Text>
             <Pressable
-                onPress={() =>
+                onPress={() => {  
                     navigation.navigate("Applicants Screen", {
                         gigId: item._id,
                         gigTitle: item.title,
-                    })
+                    })}
                 }
                 style={{
                     width: "100%",

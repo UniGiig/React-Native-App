@@ -76,7 +76,7 @@ export default function HomeScreen({ navigation, route }) {
         } else if (itemName === "Both") {
             setIsPerson(true);
             setVirtual(true);
-            setSelectedItem("In Person And Virtual");
+            setSelectedItem("In Person and Virtual");
         }
     };
 
@@ -126,8 +126,8 @@ export default function HomeScreen({ navigation, route }) {
                     endpoints.shared.pushNotification,
                     { pushKey: fcmToken },
                     token,
-                    () => {},
-                    () => {}
+                    () => { },
+                    () => { }
                 );
             });
     }
@@ -179,12 +179,12 @@ export default function HomeScreen({ navigation, route }) {
                 const response = await Location.reverseGeocodeAsync(coords);
                 setAddress(
                     response[0].name +
-                        ", " +
-                        response[0].city +
-                        ", " +
-                        response[0].region +
-                        ", " +
-                        response[0].postalCode
+                    ", " +
+                    response[0].city +
+                    ", " +
+                    response[0].region +
+                    ", " +
+                    response[0].postalCode
                 );
             }
         })();
@@ -267,12 +267,14 @@ export function Header({
         state => state.notificationSlice.notificationUnreadCount
     );
     return (
-        <>
+        <View style={{ flex: 1 }}>
             <View
                 style={{
                     flexDirection: "row",
                     marginTop: verticalScale(10),
+                    marginHorizontal: '2%',
                     alignItems: "center",
+                    justifyContent: "center",
                 }}
             >
                 <Svg
@@ -282,8 +284,7 @@ export function Header({
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     style={{
-                        padding: "2%",
-                        margin: "3%",
+                        marginHorizontal: "2%",
                     }}
                     onPress={getCurrentLocation}
                 >
@@ -302,9 +303,8 @@ export function Header({
                     }}
                     styles={{
                         textInput: {
-                            width: undefined,
-                            alignSelf: "stretch",
-                            height: verticalScale(50),
+                            alignSelf: "center",
+                            height: verticalScale(40),
                             borderColor: "rgba(0, 0, 0, 0.24)",
                             borderWidth: 1,
                             borderRadius: 9,
@@ -321,7 +321,7 @@ export function Header({
                     style={{
                         height: verticalScale(20),
                         width: moderateScale(20),
-                        marginHorizontal: moderateScale(8),
+                        marginHorizontal: '4%',
                     }}
                 >
                     <Pressable
@@ -331,20 +331,21 @@ export function Header({
                             <View
                                 style={{
                                     backgroundColor: "red",
-                                    height: 16,
-                                    width: 16,
+                                    height: 20,
+                                    width: 20,
                                     borderRadius: 100,
                                     justifyContent: "center",
                                     alignItems: "center",
                                     position: "absolute",
-                                    right: -5,
+                                    left: 12,
+                                    bottom: 18,
                                     zIndex: 10,
                                 }}
                             >
                                 <Text
                                     style={{
                                         color: "#fff",
-                                        fontSize: 8,
+                                        fontSize: 12,
                                         fontFamily: "PoppinsBold",
                                     }}
                                 >
@@ -368,23 +369,23 @@ export function Header({
                 style={{
                     flexDirection: "row",
                     alignItems: "center",
+                    justifyContent: "center",
                 }}
             >
-                <View style={{ width: "90%", marginLeft: "3%" }}>
+                <View style={{ width: "88%", marginTop: "2%", marginLeft: '4%' }}>
                     <TextInput
                         style={{
                             paddingLeft: 20,
-                            width: "80%",
                             fontSize: 16,
+                            width: "88%",
                             fontStyle: "normal",
                             fontWeight: "400",
                             letterSpacing: -0.08,
-                            marginTop: "8%",
                             borderWidth: 1,
-                            borderColor: "black",
+                            borderColor:  "rgba(0, 0, 0, 0.3)",
                             borderRadius: 12,
                             padding: 5,
-                            height: 48,
+                            height: verticalScale(38),
                             alignSelf: "center",
                         }}
                         placeholder="Search Gigs"
@@ -393,21 +394,21 @@ export function Header({
                     />
                     <Pressable
                         style={{
-                            width: 48,
-                            height: 48,
+                            width: 38,
+                            height: 38,
                             borderRadius: 8,
                             backgroundColor: "rgba(0, 0, 0, 0.83)",
                             position: "absolute",
-                            right: "10%",
-                            top: "35%",
+                            right: "7.5%",
+                            top: "12%",
                             alignItems: "center",
                             justifyContent: "center",
                         }}
-                        onPress={() => {}}
+                        onPress={() => { }}
                     >
                         <Svg
-                            width={25}
-                            height={25}
+                            width={20}
+                            height={20}
                             viewBox="0 0 25 25"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
@@ -428,15 +429,14 @@ export function Header({
                     <TouchableOpacity
                         onPress={() => setShowModal(true)}
                         style={{
-                            alignSelf: "center",
-                            position: "absolute",
-                        }}
+                            marginRight: 18
+                         }}
                     >
                         <Svg
                             xmlns="http://www.w3.org/2000/svg"
                             version="1.1"
-                            width="30"
-                            height="30"
+                            width="38"
+                            height="38"
                             viewBox="0 0 256 256"
                         >
                             <G
@@ -548,6 +548,7 @@ export function Header({
                 style={{
                     flexDirection: "row",
                     alignItems: "center",
+                    marginVertical: '2%'
                 }}
             >
                 <Text
@@ -569,9 +570,9 @@ export function Header({
                     <View
                         style={{
                             marginTop: 10,
-                            marginLeft: "8%",
+                            marginLeft: "1%",
                             borderWidth: 1,
-                            padding: 8,
+                            padding: 4,
                             flexDirection: "row",
                             borderRadius: 20,
                             justifyContent: "center",
@@ -581,9 +582,8 @@ export function Header({
                         <Text
                             style={{
                                 color: "rgba(0,0,0,0.71)",
-                                fontSize: 16,
-                                fontStyle: "normal",
-                                fontWeight: 600,
+                                fontSize: 14,
+                                fontWeight: "bold",
                             }}
                         >
                             {selectedItem}
@@ -595,8 +595,8 @@ export function Header({
                             <Svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 version="1.1"
-                                width="15"
-                                height="15"
+                                width="10"
+                                height="10"
                                 viewBox="0 0 256 256"
                             >
                                 <G
@@ -653,7 +653,7 @@ export function Header({
                     Best Matches
                 </Text>
             </View>
-        </>
+        </View>
     );
 }
 

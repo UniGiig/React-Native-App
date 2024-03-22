@@ -22,7 +22,8 @@ export default function ClientHomeStack() {
                 headerShown: hasGigs,
                 headerTitleStyle: {
                     fontSize: 20
-                }
+                },
+                headerBackTitleVisible: false
             }}
         >
             {hasGigs ? (
@@ -39,9 +40,19 @@ export default function ClientHomeStack() {
                     <Stack.Screen
                         name="Applicants Screen"
                         component={ApplicantsScreen}
+                        options={{
+                            title: "Applicants"
+                        }}
                     />
                     <Stack.Screen
                         name="Review Hire"
+                        options={{
+                            title: "Review & Hire",
+                            headerBackTitleVisible: false,
+                            headerBackTitleStyle: {
+                                fontSize: 0
+                            }
+                        }}
                         component={ReviewHireScreen}
                     />
                     <Stack.Screen name="Chat Screen" component={ChatScreen} />

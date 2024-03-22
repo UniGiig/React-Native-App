@@ -11,6 +11,7 @@ import {
     StyleSheet,
     FlatList,
     Linking,
+    Alert,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Path } from "react-native-svg";
@@ -21,13 +22,23 @@ import { login } from "../../../redux/reducers/authReducer";
 import { categories } from "../../../../staticData";
 import { colors } from "../../../constants/colors";
 import { SharedStyles } from "../../SharedStyles";
+import Checkbox from "expo-checkbox";
+import { verticalScale } from "../../../constants/responsive";
 
 export default function StudentSignUp2({ navigation, route }) {
     const [selected, setSelected] = useState([]);
+    const [isChecked, setIsChecked] = useState(false);
 
     const dispatch = useDispatch();
 
     async function handleStudentSignUp(e) {
+
+        if (!isChecked) {
+                return Alert.alert(
+                    "Must accept terms and conditions"
+                );
+            }
+
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.studentSignupFinish,
@@ -88,49 +99,55 @@ export default function StudentSignUp2({ navigation, route }) {
                 style={styles.flatListStyle}
                 keyExtractor={item => item.id}
             />
-            <TouchableOpacity
-                onPress={handleStudentSignUp}
-                style={{
-                    width: "80%",
-                    borderRadius: 11,
-                    overflow: "hidden",
-                    alignSelf: "center",
-                    marginTop: 10
-                }}
-            >
-                <LinearGradient
-                    {...colors.LINEAR_GRADIENT}
-                    style={[
-                        SharedStyles.linearGradientButton,
-                        {
-                            paddingVertical: "6%",
-                        },
-                    ]}
+              <View
+                    style={{
+                        flexDirection: "row",
+                        paddingTop: 12,
+                        width: "75%",
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        alignSelf: 'center',
+                    }}
                 >
-                    <Svg
-                        width={48}
-                        height={15}
-                        viewBox="0 0 48 15"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
+                    <Checkbox
+                        style={{
+                            alignSelf: "center",
+                            marginRight: 10,
+                            width: 15,
+                            height: 15,
+                        }}
+                        value={isChecked}
+                        onValueChange={setIsChecked}
+                        hitSlop={10}
+                    />
+                    <Text
+                        style={{
+                            color: "rgba(0, 0, 0, 0.62)",
+                            fontSize: 12,
+                            fontFamily: "Poppins",
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 18,
+                            paddingTop: 15,
+                        }}
                     >
-                        <Path
-                            d="M.452 1.4H9.74v2.232H2.864v2.88H8.75v2.232H2.864V14H.452V1.4zM13.458 14h-2.25V4.64h2.25V14zM12.324 3.812c-.408 0-.75-.138-1.026-.414a1.427 1.427 0 01-.396-1.026c0-.408.132-.744.396-1.008A1.393 1.393 0 0112.324.95c.408 0 .75.138 1.026.414.276.264.414.6.414 1.008 0 .408-.138.75-.414 1.026-.264.276-.606.414-1.026.414zM15.374 14V4.64h2.25v1.134c.684-.936 1.62-1.404 2.808-1.404 1.056 0 1.932.348 2.628 1.044.708.708 1.062 1.578 1.062 2.61V14h-2.25V8.654c0-.612-.204-1.122-.612-1.53-.396-.408-.894-.612-1.494-.612-.612 0-1.122.204-1.53.612-.408.408-.612.918-.612 1.53V14h-2.25zm12.902 0h-2.25V4.64h2.25V14zM27.142 3.812c-.408 0-.75-.138-1.026-.414a1.427 1.427 0 01-.396-1.026c0-.408.132-.744.396-1.008A1.393 1.393 0 0127.142.95c.408 0 .75.138 1.026.414.276.264.414.6.414 1.008 0 .408-.138.75-.414 1.026-.264.276-.606.414-1.026.414zm9.98 3.078l-2.106.342c-.204-.612-.75-.918-1.638-.918-.384 0-.702.072-.954.216-.24.144-.36.342-.36.594 0 .312.276.564.828.756l1.926.648c.852.3 1.47.672 1.854 1.116.396.444.594 1.008.594 1.692 0 .948-.342 1.674-1.026 2.178-.672.504-1.566.756-2.682.756-1.116 0-2.01-.24-2.682-.72-.672-.492-1.074-1.17-1.206-2.034l2.106-.306c.084.336.282.606.594.81.324.204.738.306 1.242.306.444 0 .804-.078 1.08-.234.288-.168.432-.396.432-.684 0-.372-.348-.672-1.044-.9l-1.926-.612c-.792-.264-1.362-.6-1.71-1.008-.348-.408-.522-.942-.522-1.602 0-.948.324-1.668.972-2.16.66-.504 1.542-.756 2.646-.756 1.008 0 1.824.222 2.448.666.636.444 1.014 1.062 1.134 1.854zM38.735 14V.5h2.25v5.274c.696-.936 1.662-1.404 2.898-1.404 1.092 0 1.986.348 2.682 1.044.72.708 1.08 1.578 1.08 2.61V14h-2.232V8.654c0-.612-.21-1.122-.63-1.53-.42-.408-.948-.612-1.584-.612-.636 0-1.164.204-1.584.612-.42.408-.63.918-.63 1.53V14h-2.25z"
-                            fill="#fff"
-                        />
-                    </Svg>
-                </LinearGradient>
-            </TouchableOpacity>
+                        By signing up, I agree to UniGiig’s privacy policy and terms & conditions.
+                    </Text>
+                </View>
             <View
                 style={{
                     alignSelf: "center",
                     flexDirection: "row",
                     justifyContent: "space-between",
                     width: "80%",
-                    marginVertical: 22,
+                    marginVertical: 16,
                 }}
             >
-                <Pressable onPress={e => alert("Terms & Conditions")}>
+                <Pressable onPress={e => {
+                     Linking.openURL(
+                            "https://www.unigiig.com/term_conditions"
+                        );
+                }}>
                     <Text
                         style={{
                             color: "#000",
@@ -165,6 +182,39 @@ export default function StudentSignUp2({ navigation, route }) {
                     </Text>
                 </Pressable>
             </View>
+            <TouchableOpacity
+                onPress={handleStudentSignUp}
+                style={{
+                    width: "80%",
+                    borderRadius: 11,
+                    overflow: "hidden",
+                    alignSelf: "center",
+                    marginBottom: verticalScale(24)
+                }}
+            >
+                <LinearGradient
+                    {...colors.LINEAR_GRADIENT}
+                    style={[
+                        SharedStyles.linearGradientButton,
+                        {
+                            paddingVertical: "6%",
+                        },
+                    ]}
+                >
+                    <Svg
+                        width={48}
+                        height={15}
+                        viewBox="0 0 48 15"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <Path
+                            d="M.452 1.4H9.74v2.232H2.864v2.88H8.75v2.232H2.864V14H.452V1.4zM13.458 14h-2.25V4.64h2.25V14zM12.324 3.812c-.408 0-.75-.138-1.026-.414a1.427 1.427 0 01-.396-1.026c0-.408.132-.744.396-1.008A1.393 1.393 0 0112.324.95c.408 0 .75.138 1.026.414.276.264.414.6.414 1.008 0 .408-.138.75-.414 1.026-.264.276-.606.414-1.026.414zM15.374 14V4.64h2.25v1.134c.684-.936 1.62-1.404 2.808-1.404 1.056 0 1.932.348 2.628 1.044.708.708 1.062 1.578 1.062 2.61V14h-2.25V8.654c0-.612-.204-1.122-.612-1.53-.396-.408-.894-.612-1.494-.612-.612 0-1.122.204-1.53.612-.408.408-.612.918-.612 1.53V14h-2.25zm12.902 0h-2.25V4.64h2.25V14zM27.142 3.812c-.408 0-.75-.138-1.026-.414a1.427 1.427 0 01-.396-1.026c0-.408.132-.744.396-1.008A1.393 1.393 0 0127.142.95c.408 0 .75.138 1.026.414.276.264.414.6.414 1.008 0 .408-.138.75-.414 1.026-.264.276-.606.414-1.026.414zm9.98 3.078l-2.106.342c-.204-.612-.75-.918-1.638-.918-.384 0-.702.072-.954.216-.24.144-.36.342-.36.594 0 .312.276.564.828.756l1.926.648c.852.3 1.47.672 1.854 1.116.396.444.594 1.008.594 1.692 0 .948-.342 1.674-1.026 2.178-.672.504-1.566.756-2.682.756-1.116 0-2.01-.24-2.682-.72-.672-.492-1.074-1.17-1.206-2.034l2.106-.306c.084.336.282.606.594.81.324.204.738.306 1.242.306.444 0 .804-.078 1.08-.234.288-.168.432-.396.432-.684 0-.372-.348-.672-1.044-.9l-1.926-.612c-.792-.264-1.362-.6-1.71-1.008-.348-.408-.522-.942-.522-1.602 0-.948.324-1.668.972-2.16.66-.504 1.542-.756 2.646-.756 1.008 0 1.824.222 2.448.666.636.444 1.014 1.062 1.134 1.854zM38.735 14V.5h2.25v5.274c.696-.936 1.662-1.404 2.898-1.404 1.092 0 1.986.348 2.682 1.044.72.708 1.08 1.578 1.08 2.61V14h-2.232V8.654c0-.612-.21-1.122-.63-1.53-.42-.408-.948-.612-1.584-.612-.636 0-1.164.204-1.584.612-.42.408-.63.918-.63 1.53V14h-2.25z"
+                            fill="#fff"
+                        />
+                    </Svg>
+                </LinearGradient>
+            </TouchableOpacity>
         </View>
     );
 }
