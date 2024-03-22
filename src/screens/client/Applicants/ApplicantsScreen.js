@@ -35,10 +35,13 @@ export default function ApplicantsScreen({ navigation, route }) {
                 : constants.defaultProfilePic,
             gigId,
         })) ?? [];
-        
+
     useEffect(() => {
-        dispatch(updateApplicantsForGigIfNecessary(gigId));
-    }, [gigId]);
+        const unsubscribe = navigation.addListener("focus", () => {
+            dispatch(updateApplicantsForGigIfNecessary(gigId));
+        });
+        return unsubscribe;
+    }, [navigation]);
 
     return (
         <>
@@ -169,12 +172,14 @@ function Job({ item, navigation, token, title }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 item.gigId,
+                                item,
                                 title,
                                 item._id,
                                 {
                                     name: item.firstName + " " + item.lastName,
                                     profilePicture: item.profilePicture.uri,
-                                    pushNotificationKey: item?.pushNotificationKey,
+                                    pushNotificationKey:
+                                        item?.pushNotificationKey,
                                 }
                             )
                         );

@@ -370,6 +370,7 @@ export default function ViewGigStudent({ route, navigation }) {
                             dispatch(
                                 createChatThreadIfNessacaryThunk(
                                     data._id,
+                                    data,
                                     data.title,
                                     data.client._id,
                                     {

@@ -512,7 +512,6 @@ function Job({ item, navigation }) {
             </Text>
             <Pressable
                 onPress={() => {  
-                    console.log('-=-=-=-?item', item)
                     navigation.navigate("Applicants Screen", {
                         gigId: item._id,
                         gigTitle: item.title,

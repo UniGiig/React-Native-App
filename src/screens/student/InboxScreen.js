@@ -22,7 +22,7 @@ export default function InboxScreen({ navigation }) {
             .collection("chatSession")
             .where("userId", "==", userId)
             .get();
-        const temp = docRef.docs.map(doc => doc.data()).filter(data => data.lastMessage);
+        const temp = docRef.docs.map(doc => doc.data());
         setData(temp);
     }
 
@@ -108,6 +108,7 @@ export default function InboxScreen({ navigation }) {
                         navigation={navigation}
                         userId={userId}
                         isClient={userType}
+                        isChat= {true}
                     />
                 )}
                 style={{ marginTop: "10%" }}
