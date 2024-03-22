@@ -280,6 +280,7 @@ function GigsScheduledBottomBar({ data, navigation }) {
                         dispatch(
                             createChatThreadIfNessacaryThunk(
                                 data._id,
+                                data,
                                 data.title,
                                 data.client._id,
                                 {
@@ -410,6 +411,7 @@ function GigsAppliedBottomBar({ data, navigation }) {
                     dispatch(
                         createChatThreadIfNessacaryThunk(
                             data._id,
+                            data,
                             data.title,
                             data.client._id,
                             {

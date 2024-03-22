@@ -166,9 +166,10 @@ function Job({ item, navigation, token, title }) {
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
                 <Pressable
                     onPress={() => {
-                        dispatch(
+                                                dispatch(
                             createChatThreadIfNessacaryThunk(
                                 item.gigId,
+                                item,
                                 title,
                                 item._id,
                                 {
