@@ -32,6 +32,7 @@ import {
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
 import FastImage from "react-native-fast-image";
+import * as ImageManipulator from 'expo-image-manipulator';
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -48,6 +49,7 @@ export default function SetupScreen({ navigation, route }) {
     const [otpError, setOtpError] = useState(false);
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
+    const [profileImage, setProfileImage] = useState(null);
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -132,17 +134,24 @@ export default function SetupScreen({ navigation, route }) {
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.1,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 800 } }],
+            { compress: 0.1 } 
+        );
+        setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
+            uri: compressedImage.uri,
             name: tokenData._id + ".png",
             type: "image/png",
         };
@@ -172,6 +181,28 @@ export default function SetupScreen({ navigation, route }) {
     };
 
     useEffect(() => {
+        const fetchAndCompressImage = async () => {
+            try {
+                setImageLoader(true);
+                const compressedImage = await ImageManipulator.manipulateAsync(
+                    reduxProfilePic,
+                    [{ resize: { width: 500 } }],
+                    { compress: 0.1 }
+                );
+                setProfileImage({ uri: compressedImage.uri });
+            } catch (error) {
+                console.error('Error fetching or compressing image:', error);
+            } finally {
+                setImageLoader(false);
+            }
+        };
+
+        if (reduxProfilePic) {
+            fetchAndCompressImage();
+        }
+    }, [reduxProfilePic]);
+
+    useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
             setProfileImageUri("");
             dispatch(updateProfileInfoIfNessacary);
@@ -183,7 +214,7 @@ export default function SetupScreen({ navigation, route }) {
     const imageUrl = profileImageUri
         ? profileImageUri
         : reduxProfilePic
-        ? { uri: reduxProfilePic }
+        ? profileImage
         : require("../../../assets/white_user.png");
 
     return (
@@ -315,7 +346,7 @@ export default function SetupScreen({ navigation, route }) {
                     pattern="[0-9]{6,16}"
                 />
 
-                {error && <Text style={{color: '#E91B1B'}}>{error}</Text>}
+                {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
 
                 <Pressable
                     style={{
