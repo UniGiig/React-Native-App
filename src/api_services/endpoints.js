@@ -78,3 +78,7 @@ export const basicEndpoints = [
     endpoints.verifyResetPasswordOTP,
     endpoints.resetPassword,
 ];
+
+export const antiToastEndpoints = [
+    endpoints.studentLogin
+]
