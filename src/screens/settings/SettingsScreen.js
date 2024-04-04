@@ -239,7 +239,7 @@ export default function SettingsScreen({ navigation }) {
                             "Development Info",
                             `Build ${Updates.runtimeVersion} on channel ${Updates.channel} and are ${Updates.isEmbeddedLaunch
                                 ? "on the default build"
-                                : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch.`
+                                : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch. The build type is ${process.env.EXPO_PUBLIC_CHANNEL_NAME} on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
                 } else {
