@@ -22,6 +22,8 @@ import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
 import { ImageBackground } from "react-native";
+import * as ImageManipulator from 'expo-image-manipulator';
+import { useIsFocused } from "@react-navigation/native";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -45,7 +47,7 @@ export default function AccountInfoScreen({ navigation }) {
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
-
+    const isFocused = useIsFocused();
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
@@ -67,23 +69,53 @@ export default function AccountInfoScreen({ navigation }) {
             }, err => {});
     }, [token]);
 
+    useEffect(() => {
+        const fetchAndCompressImage = async () => {
+            try {
+                setImageLoader(true);
+                const compressedImage = await ImageManipulator.manipulateAsync(
+                    reduxProfilePic,
+                    [{ resize: { width: 500 } }],
+                    { compress: 0.1 }
+                );
+                setProfileImageUri({ uri: compressedImage.uri });
+            } catch (error) {
+                console.error('Error fetching or compressing image:', error);
+            } finally {
+                setImageLoader(false);
+            }
+        };
+
+        if (reduxProfilePic) {
+            fetchAndCompressImage();
+        }
+    }, [reduxProfilePic, isFocused]);
+
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.01,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 800 } }],
+            { compress: 0.1 } 
+        );
+    
+        setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
+            uri: compressedImage.uri,
             name: tokenData._id + ".png",
             type: "image/png",
         };
@@ -139,6 +171,12 @@ export default function AccountInfoScreen({ navigation }) {
         );
     };
 
+    const imageUrl = profileImageUri
+    ? profileImageUri
+    // : reduxProfilePic
+    // ? { uri: reduxProfilePic }
+    : require("../../../assets/white_user.png")
+
     return (
         <ScrollView
             style={{
@@ -161,13 +199,7 @@ export default function AccountInfoScreen({ navigation }) {
                         imageStyle={{ borderRadius: moderateScale(150) / 2 }}
                         onLoadStart={() => setImageLoader(true)}
                         onLoadEnd={() => setImageLoader(false)}
-                        source={
-                            profileImageUri
-                                ? profileImageUri
-                                : reduxProfilePic
-                                ? { uri: reduxProfilePic }
-                                : require("../../../assets/white_user.png")
-                        }
+                        source={imageUrl}
                     >
                         {imageLoader && (
                             <View
