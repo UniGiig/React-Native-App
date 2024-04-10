@@ -115,14 +115,13 @@ export default function SettingsScreen({ navigation }) {
     const [profileImage, setProfileImage] = useState(null);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-console.log('setProfileImage, ', profileImage);
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 0.01,
+            quality: 0.1,
         });
 
         if (!result?.assets?.length) {
