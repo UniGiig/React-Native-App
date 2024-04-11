@@ -21,6 +21,7 @@ import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /**
  * @function ChatScreen
@@ -158,6 +159,17 @@ export default function ChatScreen({ navigation, route }) {
 
     const dataDump = () => {};
 
+    const setUserId = async () => {
+        await AsyncStorage.setItem("userId", route?.params?.userId);
+    };
+
+    useEffect(() => {
+        setUserId();
+        return async () => {
+            await AsyncStorage.removeItem('userId');
+        };
+    }, []);
+
     const sendPushNotification = async message => {
         try {
             const toValue = route.params?.fcmToken;
@@ -170,6 +182,7 @@ export default function ChatScreen({ navigation, route }) {
                         body:
                             message || "You have received a new chat message.",
                     },
+                    data: { userId: currentUserId },
                 },
                 {
                     headers: {

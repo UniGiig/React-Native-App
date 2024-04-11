@@ -38,6 +38,7 @@ import { ResetPassword } from "../screens/auth/student/ResetPassword";
 import { NewPassword } from "../screens/auth/student/NewPassword";
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import messaging from "@react-native-firebase/messaging";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -78,14 +79,20 @@ export default function Routes() {
 
     useEffect(() => {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
-            // const newMessage = `${remoteMessage?.notification?.title}`;
-            // showMessage({
-            //     message: newMessage,
-            //     description: remoteMessage?.notification?.body,
-            //     type: "default",
-            //     backgroundColor: colors.LINEAR_GRADIENT2,
-            //     color: "white",
-            // });
+            const newMessage = `${remoteMessage?.notification?.title}`;
+            const userId = await AsyncStorage.getItem("userId");
+
+            if (userId === remoteMessage?.data?.userId) {
+                return; 
+            }
+            
+            showMessage({
+                message: newMessage,
+                description: remoteMessage?.notification?.body,
+                type: "default",
+                backgroundColor: colors.LINEAR_GRADIENT2,
+                color: "white",
+            });
         });
 
         return unsubscribe;
