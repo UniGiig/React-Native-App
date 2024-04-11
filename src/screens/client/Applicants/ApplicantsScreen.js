@@ -13,14 +13,13 @@ import Svg, {
 import apis, { boringApiPostRequest } from "../../../api_services/apis";
 import { endpoints } from "../../../api_services/endpoints";
 import { useDispatch, useSelector } from "react-redux";
-import { Image } from "react-native";
 import constants from "../../../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../../../redux/reducers/clientDataReducer";
 import {
     chat,
     createChatThreadIfNessacaryThunk,
 } from "../../../utils/handleSetup";
-import FastImage from "react-native-fast-image";
+import { Image } from "expo-image";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -141,7 +140,7 @@ function Job({ item, navigation, token, title }) {
                         marginTop: "5%",
                     }}
                 >
-                    <FastImage
+                    <Image
                         style={{
                             alignSelf: "flex-start",
                             height: 58,

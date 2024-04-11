@@ -8,7 +8,6 @@ import {
     View,
     Alert,
     Pressable,
-    Image,
     ScrollView,
     StyleSheet,
     Linking,
@@ -22,10 +21,10 @@ import {
     SimpleLineIcons,
     FontAwesome,
     Entypo,
-    MaterialIcons
+    MaterialIcons,
 } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
-import * as ImageManipulator from 'expo-image-manipulator';
+import * as ImageManipulator from "expo-image-manipulator";
 import { RNS3 } from "react-native-aws3";
 import constants from "../../constants/constants";
 import { endpoints } from "../../api_services/endpoints";
@@ -43,9 +42,9 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
-import { ImageBackground } from "react-native";
 import * as Updates from "expo-updates";
 import { useIsFocused } from "@react-navigation/native";
+import { Image } from "expo-image";
 
 const data = [
     {
@@ -108,13 +107,14 @@ export default function SettingsScreen({ navigation }) {
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
     );
-        const [tmpState, setTmpState] = useState(0);
+    const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
-        const [imageLoader, setImageLoader] = useState(false);
+    const [imageLoader, setImageLoader] = useState(false);
     const isFocused = useIsFocused();
     const [profileImage, setProfileImage] = useState(null);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
+
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -131,8 +131,8 @@ export default function SettingsScreen({ navigation }) {
 
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
-            [{ resize: { width: 800 } }], 
-            { compress: 0.1 } 
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.1 }
         );
 
         setProfileImageUri({ uri: compressedImage.uri });
@@ -191,7 +191,7 @@ export default function SettingsScreen({ navigation }) {
                 );
                 setProfileImage({ uri: compressedImage.uri });
             } catch (error) {
-                console.error('Error fetching or compressing image:', error);
+                console.error("Error fetching or compressing image:", error);
             } finally {
                 setImageLoader(false);
             }
@@ -200,7 +200,7 @@ export default function SettingsScreen({ navigation }) {
         if (reduxProfilePic) {
             fetchAndCompressImage();
         }
-    }, [reduxProfilePic]);
+    }, [reduxProfilePic, isFocused]);
 
     const closeAccount = async () => {
         apis.putApiCall(
@@ -270,7 +270,7 @@ export default function SettingsScreen({ navigation }) {
                         Alert.alert(
                             "Development Info",
                             `Build ${Updates.runtimeVersion} on channel ${Updates.channel} and are ${Updates.isEmbeddedLaunch
-                                ? "on the default build"
+                                    ? "on the default build"
                                 : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch. The build type is ${process.env.EXPO_PUBLIC_CHANNEL_NAME} on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
@@ -290,12 +290,7 @@ export default function SettingsScreen({ navigation }) {
         </Pressable>
     ));
 
-    const imageUrl = profileImageUri
-    ? profileImageUri
-    : reduxProfilePic
-    ? profileImage
-    : require("../../../assets/white_user.png");
-
+    const imageUrl = profileImageUri ? profileImageUri : profileImage;
     return (
         <View style={{ flex: 1 }}>
             <LinearGradient
@@ -303,14 +298,22 @@ export default function SettingsScreen({ navigation }) {
                 style={styles.headerContainer}
             >
                 <Pressable onPress={pickImage}>
-                    <ImageBackground
-                        style={styles.imageBackgroundContainer}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
-                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
-                        source={imageUrl}
-                    >
-                        {imageLoader && (
+                    {(profileImage || profileImageUri) ? (
+                        
+                        <Image
+                            style={styles.imageBackgroundContainer}
+                            onLoadStart={() => setImageLoader(true)}
+                            onLoadEnd={() => setImageLoader(false)}
+                            imageStyle={{
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                            source={imageUrl}
+                        />
+                    ) : (
+                        <Image
+                            source={require("../../../assets/white_user.png")}
+                            style={styles.imageBackgroundContainer}
+                        >
                             <View
                                 style={{
                                     alignSelf: "center",
@@ -326,8 +329,8 @@ export default function SettingsScreen({ navigation }) {
                                     color={"#fff"}
                                 />
                             </View>
-                        )}
-                    </ImageBackground>
+                        </Image>
+                    )}
 
                     <Image
                         style={{
@@ -443,5 +446,6 @@ const styles = StyleSheet.create({
         marginTop: "10%",
         width: moderateScale(150),
         height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
     },
 });
