@@ -1,4 +1,4 @@
-import { Image, Text, StyleSheet, Pressable, View } from "react-native";
+import { Text, StyleSheet, Pressable, View } from "react-native";
 import TouchableOpacity from "./TouchableOpacity";
 import {
     fontSize,
@@ -7,6 +7,7 @@ import {
     wp,
 } from "../constants/responsive";
 import constants from "../constants/constants";
+import { Image } from "expo-image";
 
 export default function Job({ data, navigation, userId, isClient, isChat }) {
     function navigateChat() {
