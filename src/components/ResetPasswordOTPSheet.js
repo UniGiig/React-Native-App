@@ -1,5 +1,4 @@
 import {
-    Dimensions,
     Text,
     View,
     Keyboard,

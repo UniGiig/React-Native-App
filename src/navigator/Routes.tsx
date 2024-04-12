@@ -48,11 +48,13 @@ SplashScreen.preventAutoHideAsync();
 export default function Routes() {
     const insets = useSafeAreaInsets();
 
+    // @ts-expect-error
     const loggedIn = useSelector(state => state.auth.isLogin);
+    // @ts-expect-error
     const isClient = useSelector(state => state.auth.isClient);
 
     const navigationRef = useNavigationContainerRef();
-    const routeNameRef = useRef();
+    const routeNameRef = useRef<string>();
 
     const currentTheme = useColorScheme();
 
@@ -129,7 +131,7 @@ export default function Routes() {
                         routeNameRef.current = currentRouteName;
 
                         // Replace the line below to add the tracker from a mobile analytics SDK
-                        isDevice && (await trackScreenView(currentRouteName));
+                        isDevice && (await trackScreenView());
                     }
                 }}
                 theme={currentTheme === "dark" ? DarkTheme : DefaultTheme}

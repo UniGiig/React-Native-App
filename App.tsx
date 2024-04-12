@@ -1,6 +1,4 @@
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-
-import React from "react";
 import { Provider } from "react-redux";
 import store from "./src/redux/configure";
 import { SafeAreaProvider } from "react-native-safe-area-context";

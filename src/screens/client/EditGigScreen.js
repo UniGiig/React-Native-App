@@ -16,20 +16,20 @@ import {
     verticalScale,
     windowWidth,
     moderateScale,
-} from "../../constants/responsive.js";
+} from "../../constants/responsive";
 import DropDownPicker from "react-native-dropdown-picker";
 import { useDispatch, useSelector } from "react-redux";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
-import constants from "../../constants/constants.js";
+import constants from "../../constants/constants";
 import * as Location from "expo-location";
-import { colors } from "../../constants/colors.js";
+import { colors } from "../../constants/colors";
 import Checkbox from "expo-checkbox";
 import React from "react";
 import Toast from "react-native-root-toast";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { endpoints } from "../../api_services/endpoints";
 import { foundGig } from "../../redux/reducers/authReducer";
-import apis from "../../api_services/apis.js";
+import apis from "../../api_services/apis";
 
 export default function EditGigScreen({ navigation, route }) {
     const { gigId, reduxPath, gigData = {} } = route.params;

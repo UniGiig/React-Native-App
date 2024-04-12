@@ -1,4 +1,3 @@
-// @ts-check
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./reducers/authReducer";
 import otpDataReducer from "./reducers/otpDataReducer";

@@ -123,20 +123,6 @@ export default function ClientHomeScreen({ navigation }) {
         return unsubscribe;
     }, []);
 
-    const updatePage = () => {
-        apis.getApiCallPromise(
-            endpoints.client.myGigsPage(page + 1, 20),
-            "",
-            token,
-            res => {
-                if (res.data.data.data.length == 0) {
-                    return Alert.alert("out of items");
-                }
-            }
-        );
-        setPage(page + 1);
-    };
-
     return (
         <>
             <View>

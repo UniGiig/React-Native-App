@@ -19,14 +19,14 @@ import {
     verticalScale,
     windowWidth,
     moderateScale,
-} from "../../../constants/responsive.js";
+} from "../../../constants/responsive";
 import DropDownPicker from "react-native-dropdown-picker";
-import { updateGigInfo } from "../../../redux/reducers/postScreenReducer.js";
+import { updateGigInfo } from "../../../redux/reducers/postScreenReducer";
 import { useDispatch } from "react-redux";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
-import constants from "../../../constants/constants.js";
+import constants from "../../../constants/constants";
 import * as Location from "expo-location";
-import { colors } from "../../../constants/colors.js";
+import { colors } from "../../../constants/colors";
 import Checkbox from "expo-checkbox";
 import React from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";

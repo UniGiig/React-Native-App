@@ -1,0 +1,4 @@
+interface ServerResponse {
+    message: string;
+}
+

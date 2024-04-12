@@ -1,17 +1,22 @@
 import constants from "../constants/constants";
-import { basicEndpoints, endpoints, antiToastEndpoints } from "./endpoints";
+import { basicEndpoints, antiToastEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
 import { Buffer } from "buffer";
 import crashlytics from "@react-native-firebase/crashlytics";
 import Toast from "react-native-root-toast";
+import type { AxiosError, AxiosResponse } from "axios";
 
 /**
  * for HEAD API request
  * @param endPoint
  * @param successCallback
- * @param errorCallBAck
+ * @param errorCallBack
  */
-const headApiCall = (endPoint, successCallback, errorCallBack) => {
+const headApiCall = (
+    endPoint: string,
+    successCallback: (arg0: AxiosResponse<any, any>) => void,
+    errorCallBack: (arg0: any) => void
+) => {
     networkBuilder.axiosInstance
         .head(endPoint)
         .then(response => {
@@ -26,15 +31,19 @@ const headApiCall = (endPoint, successCallback, errorCallBack) => {
  * for POST API request
  * @param endPoint
  * @param params
+ * @param token
  * @param successCallback
- * @param errorCallBAck
+ * @param errorCallBack
  */
 const postApiCall = (
-    endPoint,
-    params,
-    token,
-    successCallback,
-    errorCallBack
+    endPoint: string,
+    params: any,
+    token: string,
+    successCallback: {
+        (res: any): void;
+        (arg0: AxiosResponse<any, any>): void;
+    },
+    errorCallBack: (e: any) => void
 ) => {
     crashlytics().log("POST network request");
     crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
@@ -58,7 +67,7 @@ const postApiCall = (
         })
         .catch(error => {
             errorHandler(error, errorCallBack, endPoint);
-                    });
+        });
 };
 
 /**
@@ -69,11 +78,11 @@ const postApiCall = (
  * @param {function} [errorCallBack]
  */
 const getApiCall = (
-    endPoint,
-    paramsData,
-    token,
-    successCallback,
-    errorCallBack = () => {}
+    endPoint: string,
+    paramsData: string,
+    token: string,
+    successCallback: (arg0: AxiosResponse<any, any>) => void,
+    errorCallBack = (e: any) => {}
 ) => {
     crashlytics().log("GET network request");
     crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
@@ -101,20 +110,6 @@ const getApiCall = (
         });
 };
 
-const getApiCallPromise = (...args) => {
-    return new Promise((resolve, reject) => {
-        getApiCall(
-            ...args,
-            e => {
-                resolve(e);
-            },
-            e => {
-                reject(e);
-            }
-        );
-    });
-};
-
 /**
  * for PUT API request
  * @param endPoint
@@ -124,11 +119,11 @@ const getApiCallPromise = (...args) => {
  * @callback errorCallBack
  */
 const putApiCall = (
-    endPoint,
-    paramsData,
-    token,
-    successCallback,
-    errorCallBack = () => {}
+    endPoint: string,
+    paramsData: any,
+    token: string,
+    successCallback: (arg0: AxiosResponse<any, any>) => void,
+    errorCallBack = (e: any) => {}
 ) => {
     networkBuilder.axiosInstance
         .put(endPoint, paramsData, {
@@ -159,7 +154,11 @@ const putApiCall = (
  * @param successCallback
  * @param errorCallBack
  */
-const deleteApiCall = (endPoint, successCallback, errorCallBack) => {
+const deleteApiCall = (
+    endPoint: string,
+    successCallback: (arg0: AxiosResponse<any, any>) => void,
+    errorCallBack: (arg0: any) => void
+) => {
     networkBuilder.axiosInstance
         .delete(endPoint, {})
         .then(response => {
@@ -177,7 +176,12 @@ const deleteApiCall = (endPoint, successCallback, errorCallBack) => {
  * @param successCallback
  * @param errorCallBack
  */
-const patchApiCall = (endPoint, params, successCallback, errorCallBack) => {
+const patchApiCall = (
+    endPoint: string,
+    params: any,
+    successCallback: (arg0: AxiosResponse<any, any>) => void,
+    errorCallBack: (arg0: any) => void
+) => {
     networkBuilder.axiosInstance
         .patch(endPoint, params)
         .then(response => {
@@ -191,7 +195,6 @@ const patchApiCall = (endPoint, params, successCallback, errorCallBack) => {
 export default {
     postApiCall,
     getApiCall,
-    getApiCallPromise,
     putApiCall,
     patchApiCall,
     deleteApiCall,
@@ -201,7 +204,7 @@ export default {
 export const boringApiPostRequest = ({
     endPoint,
     data,
-    failure = e => {},
+    failure = (e: any) => {},
     success = ({}) => {},
     token,
 }) => {
@@ -209,17 +212,28 @@ export const boringApiPostRequest = ({
         endPoint,
         data,
         basicEndpoints.includes(endPoint) ? constants.basicRequest : token,
-        res => {
+        (res: { data: {} }) => {
             success(res.data);
         },
         failure
     );
 };
 // This is already being used.
-export const errorHandler = (error, cb, endPoint) => {
-    newError = "Sorry: ";
+export const errorHandler = (
+    error: AxiosError<ServerResponse,any>,
+    cb: {
+        (e: any): void;
+        (e: any): void;
+        (e: any): void;
+        (arg0: string): void;
+    },
+    endPoint: string
+) => {
+    let newError = "Sorry: ";
     crashlytics().log("error handler");
+    // @ts-expect-error
     crashlytics().log(error);
+    // @ts-expect-error
     crashlytics().log(error.toJSON());
     crashlytics().log(JSON.stringify(error.config));
     crashlytics().log(JSON.stringify(error.toJSON()));
@@ -245,6 +259,6 @@ export const errorHandler = (error, cb, endPoint) => {
         Toast.show(newError, {
             duration: 5000,
         });
-    } 
+    }
     cb(newError);
 };

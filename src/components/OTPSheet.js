@@ -1,7 +1,6 @@
 // /@ts-check
 import React, {
     useCallback,
-    useEffect,
     useMemo,
     useRef,
     useState,

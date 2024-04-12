@@ -3,6 +3,7 @@ export function subtractDateAndFormat(date1, date2) {
     // Enable negative time without breaking functionality
     const multiplier = originalMilliseconds < 0 ? -1 : 1
     const milliseconds = Math.abs(originalMilliseconds);
+    let simplified: number, str: string;
 
     if (milliseconds < (1000 * 60 * 50)) {
         simplified = 1000 * 60
@@ -19,6 +20,7 @@ export function subtractDateAndFormat(date1, date2) {
 
 export function subtractDateAndFormatNoNegative(date1, date2) {
     const milliseconds = date1.getTime() - date2.getTime();
+    let simplified: number, str: string;
 
     if (milliseconds < 0) {
         return false;
@@ -40,6 +42,7 @@ export function subtractDateAndFormatOriginal(date1, date2) {
     // Enable negative time without breaking functionality
     const multiplier = originalMilliseconds < 0 ? -1 : 1
     const milliseconds = Math.abs(originalMilliseconds);
+    let simplified: number, str: string;
 
     if (milliseconds < 1000) {
         simplified = 1

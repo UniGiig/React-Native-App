@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, TextInput, Text, View, KeyboardAvoidingView } from "react-native";
+import { StyleSheet, TextInput, Text, KeyboardAvoidingView } from "react-native";
 import {  buttonStyles } from "../../SharedStyles";
 import Button from "../../../components/Button";
 import { useDispatch } from "react-redux";

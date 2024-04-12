@@ -1,12 +1,11 @@
-import { Dimensions, Text, View, Keyboard } from "react-native";
+import { Text, View, Keyboard, Platform } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
-import { SharedStyles } from "../screens/SharedStyles";
 import { useSelector } from "react-redux";
 import { endpoints } from "../api_services/endpoints";
 import { boringApiPostRequest } from "../api_services/apis";
 import React from "react";
-import TouchableOpacity from "../components/TouchableOpacity";
+import TouchableOpacity from "./TouchableOpacity";
 import { Circle, Path, Svg } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
 import OtpInputs from "react-native-otp-inputs";
@@ -15,7 +14,9 @@ import { moderateScale } from "../constants/responsive";
 import { KeyboardAvoidingView } from "react-native";
 
 export default function EmailOTPSheet({ navigation }) {
+    // @ts-expect-error
     const token = useSelector(state => state.auth.token);
+    // @ts-expect-error
     const studentAuthData = useSelector(state => state.otpData);
     const sheetRef = useRef(null);
 
@@ -82,7 +83,6 @@ export default function EmailOTPSheet({ navigation }) {
                                 height={40}
                                 viewBox="0 0 100 80"
                                 fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
                             >
                                 <Path
                                     d="M4.279 4.464V.644a3.82 3.82 0 00-3.82 3.82h3.82zm91.671 0h3.82a3.82 3.82 0 00-3.82-3.82v3.82zM4.279 8.284H95.95V.644H4.279v7.64zm87.851-3.82V65.58h7.64V4.464h-7.64zm-6.366 67.48h-71.3v7.64h71.3v-7.64zM8.098 65.58V4.464H.458V65.58h7.64zm6.366 6.366a6.368 6.368 0 01-6.366-6.366H.458a14.005 14.005 0 0014.006 14.005v-7.64zm77.666-6.366a6.368 6.368 0 01-6.366 6.366v7.639A14.005 14.005 0 0099.77 65.579h-7.64z"
@@ -101,7 +101,6 @@ export default function EmailOTPSheet({ navigation }) {
                                 height={26}
                                 viewBox="0 0 25 26"
                                 fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
                                 style={{
                                     position: "absolute",
                                     top: -10,
@@ -120,7 +119,6 @@ export default function EmailOTPSheet({ navigation }) {
                                 height={11}
                                 viewBox="0 0 6 11"
                                 fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
                                 style={{
                                     position: "absolute",
                                     top: -2.5,
@@ -164,6 +162,7 @@ export default function EmailOTPSheet({ navigation }) {
                                 borderColor: "rgba(0, 0, 0, 0.28)",
                                 marginRight: 7,
                             }}
+                            autofillFromClipboard
                         />
                     </View>
                     </KeyboardAvoidingView>

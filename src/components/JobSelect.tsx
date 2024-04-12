@@ -8,8 +8,8 @@ export default function JobSelect(props) {
             {categories.map((item, index) => {
                 return (
                     <Pressable style={items.includes(item.name) ? styles.active_job_checkbox : styles.job_checkbox} key={index} onPress={() => {
-                        value = items.includes(item.name)
-                        item_delete = items.slice()
+                        const value = items.includes(item.name)
+                        const item_delete = items.slice()
                         item_delete.splice(items.indexOf(item.name), 1)
                         setItems(!value ? [...items, item.name] : item_delete)
                     }}>

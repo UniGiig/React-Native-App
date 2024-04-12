@@ -1,5 +1,3 @@
-// @ts-check
-import React from "react";
 import { Text, Pressable } from "react-native";
 import { buttonStyles } from "../screens/SharedStyles";
 
