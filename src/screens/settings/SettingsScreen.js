@@ -44,7 +44,7 @@ import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
 import * as Updates from "expo-updates";
 import { useIsFocused } from "@react-navigation/native";
-import { Image } from "expo-image";
+import { Image, ImageBackground } from "expo-image";
 
 const data = [
     {
@@ -83,7 +83,13 @@ const data = [
         name: "Dev Info",
         type: "dev-info",
         destination: "",
-        iconUrl: <MaterialIcons name="perm-device-information" size={24} color="red" />,
+        iconUrl: (
+            <MaterialIcons
+                name="perm-device-information"
+                size={24}
+                color="red"
+            />
+        ),
     },
     {
         name: "Close your account",
@@ -134,7 +140,6 @@ export default function SettingsScreen({ navigation }) {
             [{ resize: { width: 400, height: 400 } }],
             { compress: 0.1 }
         );
-
         setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
@@ -184,12 +189,13 @@ export default function SettingsScreen({ navigation }) {
         const fetchAndCompressImage = async () => {
             try {
                 setImageLoader(true);
+                setProfileImageUri("");
                 const compressedImage = await ImageManipulator.manipulateAsync(
                     reduxProfilePic,
-                    [{ resize: { width: 500 } }],
+                    [{ resize: { width: 400 } }],
                     { compress: 0.1 }
                 );
-                setProfileImage({ uri: compressedImage.uri });
+                setProfileImageUri({ uri: compressedImage.uri });
             } catch (error) {
                 console.error("Error fetching or compressing image:", error);
             } finally {
@@ -269,9 +275,17 @@ export default function SettingsScreen({ navigation }) {
                     } else if (item.type === "dev-info") {
                         Alert.alert(
                             "Development Info",
-                            `Build ${Updates.runtimeVersion} on channel ${Updates.channel} and are ${Updates.isEmbeddedLaunch
+                            `Build ${Updates.runtimeVersion} on channel ${
+                                Updates.channel
+                            } and are ${
+                                Updates.isEmbeddedLaunch
                                     ? "on the default build"
-                                : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch. The build type is ${process.env.EXPO_PUBLIC_CHANNEL_NAME} on ${process.env.EAS_BUILD_PROFILE}`
+                                    : "using update " + Updates.updateId
+                            } we have a ${
+                                Updates.checkAutomatically
+                            }. This is ${
+                                !Updates.isEmergencyLaunch && "not"
+                            } an emergency launch.`
                         );
                     }
                 } else {
@@ -290,7 +304,9 @@ export default function SettingsScreen({ navigation }) {
         </Pressable>
     ));
 
-    const imageUrl = profileImageUri ? profileImageUri : profileImage;
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : { uri: reduxProfilePic };
     return (
         <View style={{ flex: 1 }}>
             <LinearGradient
@@ -298,39 +314,22 @@ export default function SettingsScreen({ navigation }) {
                 style={styles.headerContainer}
             >
                 <Pressable onPress={pickImage}>
-                    {(profileImage || profileImageUri) ? (
-                        
+                    <ImageBackground
+                        source={require("../../../assets/white_user.png")}
+                        style={styles.imageBackgroundContainer}
+                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
+                    >
                         <Image
-                            style={styles.imageBackgroundContainer}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
-                            imageStyle={{
+                            style={{
+                                alignSelf: "center",
+                                width: moderateScale(150),
+                                height: moderateScale(150),
                                 borderRadius: moderateScale(150) / 2,
                             }}
                             source={imageUrl}
+                            cachePolicy="none"
                         />
-                    ) : (
-                        <Image
-                            source={require("../../../assets/white_user.png")}
-                            style={styles.imageBackgroundContainer}
-                        >
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        </Image>
-                    )}
+                    </ImageBackground>
 
                     <Image
                         style={{
@@ -349,7 +348,7 @@ export default function SettingsScreen({ navigation }) {
             {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
                 {data.map(item => (
-                    <SettingsItem item={item} key={data.indexOf(item)}/>
+                    <SettingsItem item={item} key={data.indexOf(item)} />
                 ))}
 
                 <Pressable style={styles.logoutButton} onPress={showAlert}>
@@ -414,7 +413,7 @@ const styles = StyleSheet.create({
         fontSize: fontSize(13),
         fontWeight: "400",
         marginLeft: moderateScale(10),
-        marginTop: 4
+        marginTop: 4,
     },
     arrowIcon: {
         name: "arrow-right",

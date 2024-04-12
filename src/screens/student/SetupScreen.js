@@ -29,7 +29,7 @@ import {
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
 import * as ImageManipulator from "expo-image-manipulator";
-import { Image } from "expo-image";
+import { Image, ImageBackground } from "expo-image";
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -46,7 +46,6 @@ export default function SetupScreen({ navigation, route }) {
     const [otpError, setOtpError] = useState(false);
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
-    const [profileImage, setProfileImage] = useState(null);
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -141,7 +140,7 @@ export default function SetupScreen({ navigation, route }) {
 
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
-            [{ resize: { width: 800 } }],
+            [{ resize: { width: 400, height: 400 } }],
             { compress: 0.1 }
         );
         setProfileImageUri({ uri: compressedImage.uri });
@@ -181,12 +180,13 @@ export default function SetupScreen({ navigation, route }) {
         const fetchAndCompressImage = async () => {
             try {
                 setImageLoader(true);
+                setProfileImageUri("");
                 const compressedImage = await ImageManipulator.manipulateAsync(
                     reduxProfilePic,
                     [{ resize: { width: 500 } }],
                     { compress: 0.1 }
                 );
-                setProfileImage({ uri: compressedImage.uri });
+                setProfileImageUri({ uri: compressedImage.uri });
             } catch (error) {
                 console.error("Error fetching or compressing image:", error);
             } finally {
@@ -208,7 +208,9 @@ export default function SetupScreen({ navigation, route }) {
         return unsubscribe;
     }, []);
 
-    const imageUrl = profileImageUri ? profileImageUri : profileImage;
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : { uri: reduxProfilePic };
 
     return (
         <>
@@ -247,30 +249,19 @@ export default function SetupScreen({ navigation, route }) {
 
                 <View style={{ justifyContent: "center" }}>
                     <Pressable onPress={pickImage}>
-                        {reduxProfilePic ? (
+                        <ImageBackground
+                            source={require("../../../assets/white_user.png")}
+                            style={styles.imageBackgroundContainer}
+                            imageStyle={{
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                        >
                             <Image
-                                style={{
-                                    alignSelf: "center",
-                                    marginTop: "10%",
-                                    width: moderateScale(140),
-                                    height: moderateScale(140),
-                                    borderRadius: moderateScale(140) / 2,
-                                }}
-                                onLoadStart={() => setImageLoader(true)}
-                                onLoadEnd={() => setImageLoader(false)}
+                                style={styles.imageBackgroundContainer}
                                 source={imageUrl}
+                                cachePolicy="none"
                             />
-                        ) : (
-                            <Image
-                                source={require("../../../assets/white_user.png")}
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                }}
-                            />
-                        )}
+                        </ImageBackground>
                         <Image
                             style={{
                                 position: "relative",
@@ -507,5 +498,11 @@ const styles = StyleSheet.create({
         paddingLeft: 15,
         paddingTop: 10,
         paddingBottom: 10,
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        width: moderateScale(150),
+        height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
     },
 });

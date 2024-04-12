@@ -1,12 +1,5 @@
 // /@ts-check
-import {
-    Text,
-    View,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    ActivityIndicator,
-} from "react-native";
+import { Text, View, Pressable, ScrollView, StyleSheet } from "react-native";
 import { TextInput } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import constants from "../../constants/constants";
@@ -22,7 +15,7 @@ import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
 import * as ImageManipulator from "expo-image-manipulator";
 import { useIsFocused } from "@react-navigation/native";
-import { Image } from 'expo-image';
+import { Image, ImageBackground } from "expo-image";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -79,6 +72,7 @@ export default function AccountInfoScreen({ navigation }) {
                     [{ resize: { width: 500 } }],
                     { compress: 0.1 }
                 );
+                setProfileImageUri("");
                 setProfileImageUri({ uri: compressedImage.uri });
             } catch (error) {
                 console.error("Error fetching or compressing image:", error);
@@ -188,45 +182,17 @@ export default function AccountInfoScreen({ navigation }) {
         >
             <View style={{ justifyContent: "center" }}>
                 <Pressable onPress={pickImage}>
-                    {reduxProfilePic ? (
+                    <ImageBackground
+                        source={require("../../../assets/white_user.png")}
+                        style={styles.imageBackgroundContainer}
+                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
+                    >
                         <Image
-                            style={{
-                                alignSelf: "center",
-                                width: moderateScale(150),
-                                height: moderateScale(150),
-                                borderRadius: moderateScale(150) / 2,
-                            }}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
+                            style={styles.imageBackgroundContainer}
                             source={imageUrl}
+                            cachePolicy="none"
                         />
-                    ) : (
-                        <Image
-                            source={require("../../../assets/white_user.png")}
-                            style={{
-                                alignSelf: "center",
-                                width: moderateScale(150),
-                                height: moderateScale(150),
-                                borderRadius: moderateScale(150) / 2,
-                            }}
-                        >
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        </Image>
-                    )}
+                    </ImageBackground>
                     <Image
                         style={{
                             position: "relative",
@@ -409,5 +375,11 @@ const styles = StyleSheet.create({
     },
     disabledTextInput: {
         backgroundColor: "rgba(25, 25, 25, .05)",
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        width: moderateScale(150),
+        height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
     },
 });
