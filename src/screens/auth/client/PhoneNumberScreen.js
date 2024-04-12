@@ -29,6 +29,7 @@ export default function PhoneNumberScreen({ navigation }) {
     const [phoneNumber, setPhoneNumber] = useState("");
     const [isModal, setModal] = useState(true);
     const isValidNumber = useRef(false);
+    const [tempData, setTempData] = useState({});
     const dispatch = useDispatch();
 
     async function loginRequest() {
@@ -74,8 +75,9 @@ export default function PhoneNumberScreen({ navigation }) {
         // alert(JSON.stringify(res.data))
         let tempData = res.data;
         tempData.isClient = true;
+        setTempData(tempData);
         try {
-            await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
+            // await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
             setOtpScreen(true);
             setModal(true);
         } catch (e) {
@@ -181,6 +183,7 @@ export default function PhoneNumberScreen({ navigation }) {
                     number={phoneNumber}
                     isModal={isModal}
                     setModal={setModal}
+                    tempData={tempData}
                 />
             )}
         </>

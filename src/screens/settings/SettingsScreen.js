@@ -74,6 +74,12 @@ const data = [
         iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
     },
     {
+        name: "Rate the app",
+        destination: "",
+        url: "https://itunes.apple.com/us/app/unigiig/id6468635934",
+        iconUrl: <FontAwesome name="apple" size={24} color="red" />,
+    },
+    {
         name: "Support",
         destination: "",
         url: "https://www.unigiig.com/contact",
@@ -83,7 +89,13 @@ const data = [
         name: "Dev Info",
         type: "dev-info",
         destination: "",
-        iconUrl: <MaterialIcons name="perm-device-information" size={24} color="red" />,
+        iconUrl: (
+            <MaterialIcons
+                name="perm-device-information"
+                size={24}
+                color="red"
+            />
+        ),
     },
     {
         name: "Close your account",
@@ -269,9 +281,19 @@ export default function SettingsScreen({ navigation }) {
                     } else if (item.type === "dev-info") {
                         Alert.alert(
                             "Development Info",
-                            `Build ${Updates.runtimeVersion} on channel ${Updates.channel} and are ${Updates.isEmbeddedLaunch
+                            `Build ${Updates.runtimeVersion} on channel ${
+                                Updates.channel
+                            } and are ${
+                                Updates.isEmbeddedLaunch
                                     ? "on the default build"
-                                : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch. The build type is ${process.env.EXPO_PUBLIC_CHANNEL_NAME} on ${process.env.EAS_BUILD_PROFILE}`
+                                    : "using update " + Updates.updateId
+                            } we have a ${
+                                Updates.checkAutomatically
+                            }. This is ${
+                                !Updates.isEmergencyLaunch && "not"
+                            } an emergency launch. The build type is ${
+                                process.env.EXPO_PUBLIC_CHANNEL_NAME
+                            } on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
                 } else {
@@ -298,8 +320,7 @@ export default function SettingsScreen({ navigation }) {
                 style={styles.headerContainer}
             >
                 <Pressable onPress={pickImage}>
-                    {(profileImage || profileImageUri) ? (
-                        
+                    {profileImage || profileImageUri ? (
                         <Image
                             style={styles.imageBackgroundContainer}
                             onLoadStart={() => setImageLoader(true)}
@@ -349,7 +370,7 @@ export default function SettingsScreen({ navigation }) {
             {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
                 {data.map(item => (
-                    <SettingsItem item={item} key={data.indexOf(item)}/>
+                    <SettingsItem item={item} key={data.indexOf(item)} />
                 ))}
 
                 <Pressable style={styles.logoutButton} onPress={showAlert}>
@@ -414,7 +435,7 @@ const styles = StyleSheet.create({
         fontSize: fontSize(13),
         fontWeight: "400",
         marginLeft: moderateScale(10),
-        marginTop: 4
+        marginTop: 4,
     },
     arrowIcon: {
         name: "arrow-right",

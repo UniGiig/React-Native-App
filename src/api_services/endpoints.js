@@ -20,6 +20,7 @@ export const endpoints = {
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
     putGig: "/gig?id=",
+    unlistGig: "/gig/unlist",
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
