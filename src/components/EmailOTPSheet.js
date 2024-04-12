@@ -14,7 +14,7 @@ import { BlurView } from "expo-blur";
 import { moderateScale } from "../constants/responsive";
 import { KeyboardAvoidingView } from "react-native";
 
-export default function EmailOTPSheet({ navigation }) {
+export default function EmailOTPSheet({ navigation, sendOtp }) {
     const token = useSelector(state => state.auth.token);
     const studentAuthData = useSelector(state => state.otpData);
     const sheetRef = useRef(null);
@@ -182,21 +182,23 @@ export default function EmailOTPSheet({ navigation }) {
                             />
                         </View>
                     </KeyboardAvoidingView>
-                    <Text
-                        style={{
-                            color: "#000",
-                            textAlign: "center",
-                            fontSize: 14,
-                            fontFamily: "PoppinsBold",
-                            fontWeight: "500",
-                            lineHeight: 27,
-                            textDecorationLine: "underline",
-                            paddingTop: 30,
-                            paddingBottom: 30,
-                        }}
-                    >
-                        Resend Code
-                    </Text>
+                    <TouchableOpacity onPress={sendOtp}>
+                        <Text
+                            style={{
+                                color: "#000",
+                                textAlign: "center",
+                                fontSize: 14,
+                                fontFamily: "PoppinsBold",
+                                fontWeight: "500",
+                                lineHeight: 27,
+                                textDecorationLine: "underline",
+                                paddingTop: 30,
+                                paddingBottom: 30,
+                            }}
+                        >
+                            Resend Code
+                        </Text>
+                    </TouchableOpacity>
                     <TouchableOpacity onPress={submitOTP}>
                         <LinearGradient
                             colors={["#F26647", "#E91B1B"]}

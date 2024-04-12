@@ -261,7 +261,9 @@ export default function ClientHomeScreen({ navigation }) {
                             alignItems: "center",
                             justifyContent: "center",
                         }}
-                        onPress={() => {}}
+                        onPress={() => {
+                            console.log(data);
+                        }}
                     >
                         <Svg
                             width={25}
@@ -511,12 +513,12 @@ function Job({ item, navigation }) {
                 ago
             </Text>
             <Pressable
-                onPress={() => {  
+                onPress={() => {
                     navigation.navigate("Applicants Screen", {
                         gigId: item._id,
                         gigTitle: item.title,
-                    })}
-                }
+                    });
+                }}
                 style={{
                     width: "100%",
                     paddingVertical: "2%",

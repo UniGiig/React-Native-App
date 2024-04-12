@@ -184,6 +184,7 @@ export default function PhoneNumberScreen({ navigation }) {
                     isModal={isModal}
                     setModal={setModal}
                     tempData={tempData}
+                    sendOTP={loginRequest}
                 />
             )}
         </>

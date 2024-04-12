@@ -32,7 +32,8 @@ import {
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
 import FastImage from "react-native-fast-image";
-import * as ImageManipulator from 'expo-image-manipulator';
+import * as ImageManipulator from "expo-image-manipulator";
+import TouchableOpacity from "../../components/TouchableOpacity";
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -129,6 +130,22 @@ export default function SetupScreen({ navigation, route }) {
         });
     }
 
+    async function resendOTP(e) {
+        boringApiPostRequest({
+            endPoint: endpoints.auth.student.studentSetup,
+            token,
+            data: {
+                firstName,
+                lastName,
+                countryCode: "1",
+                mobileNo: String(phone),
+                zipcode: String(zipcode),
+            },
+            success: () => {},
+            failure: setError,
+        });
+    }
+
     const pickImage = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -145,7 +162,7 @@ export default function SetupScreen({ navigation, route }) {
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
             [{ resize: { width: 800 } }],
-            { compress: 0.1 } 
+            { compress: 0.1 }
         );
         setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
@@ -191,7 +208,7 @@ export default function SetupScreen({ navigation, route }) {
                 );
                 setProfileImage({ uri: compressedImage.uri });
             } catch (error) {
-                console.error('Error fetching or compressing image:', error);
+                console.error("Error fetching or compressing image:", error);
             } finally {
                 setImageLoader(false);
             }
@@ -463,20 +480,22 @@ export default function SetupScreen({ navigation, route }) {
                                 }}
                             />
                         </View>
-                        <Text
-                            style={{
-                                color: "#000",
-                                textAlign: "center",
-                                fontSize: 14,
-                                fontWeight: "500",
-                                lineHeight: 27,
-                                textDecorationLine: "underline",
-                                paddingTop: 30,
-                                paddingBottom: 30,
-                            }}
-                        >
-                            Resend Code
-                        </Text>
+                        <TouchableOpacity onPress={resendOTP}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    textAlign: "center",
+                                    fontSize: 14,
+                                    fontWeight: "500",
+                                    lineHeight: 27,
+                                    textDecorationLine: "underline",
+                                    paddingTop: 30,
+                                    paddingBottom: 30,
+                                }}
+                            >
+                                Resend Code
+                            </Text>
+                        </TouchableOpacity>
                         {/* <TouchableOpacity onPress={submitOTP}>
                             <LinearGradient
                                 colors={["#F26647", "#E91B1B"]}
