@@ -3,7 +3,6 @@ import {
     Text,
     View,
     Pressable,
-    Image,
     ScrollView,
     StyleSheet,
     ActivityIndicator,
@@ -21,7 +20,9 @@ import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
-import { ImageBackground } from "react-native";
+import * as ImageManipulator from "expo-image-manipulator";
+import { useIsFocused } from "@react-navigation/native";
+import { Image } from 'expo-image';
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -45,7 +46,7 @@ export default function AccountInfoScreen({ navigation }) {
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
-
+    const isFocused = useIsFocused();
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
@@ -64,8 +65,32 @@ export default function AccountInfoScreen({ navigation }) {
                     phoneNumber: item.mobileNo,
                     address: item.address,
                 });
-            }, err => {});
+            },
+            err => {}
+        );
     }, [token]);
+
+    useEffect(() => {
+        const fetchAndCompressImage = async () => {
+            try {
+                setImageLoader(true);
+                const compressedImage = await ImageManipulator.manipulateAsync(
+                    reduxProfilePic,
+                    [{ resize: { width: 500 } }],
+                    { compress: 0.1 }
+                );
+                setProfileImageUri({ uri: compressedImage.uri });
+            } catch (error) {
+                console.error("Error fetching or compressing image:", error);
+            } finally {
+                setImageLoader(false);
+            }
+        };
+
+        if (reduxProfilePic) {
+            fetchAndCompressImage();
+        }
+    }, [reduxProfilePic, isFocused]);
 
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
@@ -73,17 +98,25 @@ export default function AccountInfoScreen({ navigation }) {
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.01,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.1 }
+        );
+
+        setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
+            uri: compressedImage.uri,
             name: tokenData._id + ".png",
             type: "image/png",
         };
@@ -139,6 +172,9 @@ export default function AccountInfoScreen({ navigation }) {
         );
     };
 
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : { uri: reduxProfilePic };
     return (
         <ScrollView
             style={{
@@ -152,24 +188,28 @@ export default function AccountInfoScreen({ navigation }) {
         >
             <View style={{ justifyContent: "center" }}>
                 <Pressable onPress={pickImage}>
-                    <ImageBackground
-                        style={{
-                            alignSelf: "center",
-                            width: moderateScale(150),
-                            height: moderateScale(150),
-                        }}
-                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
-                        source={
-                            profileImageUri
-                                ? profileImageUri
-                                : reduxProfilePic
-                                ? { uri: reduxProfilePic }
-                                : require("../../../assets/white_user.png")
-                        }
-                    >
-                        {imageLoader && (
+                    {reduxProfilePic ? (
+                        <Image
+                            style={{
+                                alignSelf: "center",
+                                width: moderateScale(150),
+                                height: moderateScale(150),
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                            onLoadStart={() => setImageLoader(true)}
+                            onLoadEnd={() => setImageLoader(false)}
+                            source={imageUrl}
+                        />
+                    ) : (
+                        <Image
+                            source={require("../../../assets/white_user.png")}
+                            style={{
+                                alignSelf: "center",
+                                width: moderateScale(150),
+                                height: moderateScale(150),
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                        >
                             <View
                                 style={{
                                     alignSelf: "center",
@@ -185,8 +225,8 @@ export default function AccountInfoScreen({ navigation }) {
                                     color={"#fff"}
                                 />
                             </View>
-                        )}
-                    </ImageBackground>
+                        </Image>
+                    )}
                     <Image
                         style={{
                             position: "relative",

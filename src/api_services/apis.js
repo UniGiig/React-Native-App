@@ -1,5 +1,5 @@
 import constants from "../constants/constants";
-import { basicEndpoints, endpoints } from "./endpoints";
+import { basicEndpoints, endpoints, antiToastEndpoints } from "./endpoints";
 import networkBuilder from "./network_builder";
 import { Buffer } from "buffer";
 import crashlytics from "@react-native-firebase/crashlytics";
@@ -241,7 +241,7 @@ export const errorHandler = (error, cb, endPoint) => {
         newError += error.message;
     }
     crashlytics().recordError(error);
-    if (endPoint !== endpoints.studentLogin) {
+    if (!antiToastEndpoints.includes(endPoint)) {
         Toast.show(newError, {
             duration: 5000,
         });

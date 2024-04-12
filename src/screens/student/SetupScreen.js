@@ -3,15 +3,12 @@ import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
     View,
     Text,
-    Image,
     TextInput,
     Pressable,
     Dimensions,
     Keyboard,
     StyleSheet,
     ScrollView,
-    ActivityIndicator,
-    ImageBackground,
 } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
@@ -31,7 +28,8 @@ import {
     updateProfileInfo,
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
-import FastImage from "react-native-fast-image";
+import * as ImageManipulator from "expo-image-manipulator";
+import { Image } from "expo-image";
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -48,6 +46,7 @@ export default function SetupScreen({ navigation, route }) {
     const [otpError, setOtpError] = useState(false);
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
+    const [profileImage, setProfileImage] = useState(null);
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -132,17 +131,24 @@ export default function SetupScreen({ navigation, route }) {
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.1,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 800 } }],
+            { compress: 0.1 }
+        );
+        setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
+            uri: compressedImage.uri,
             name: tokenData._id + ".png",
             type: "image/png",
         };
@@ -172,6 +178,28 @@ export default function SetupScreen({ navigation, route }) {
     };
 
     useEffect(() => {
+        const fetchAndCompressImage = async () => {
+            try {
+                setImageLoader(true);
+                const compressedImage = await ImageManipulator.manipulateAsync(
+                    reduxProfilePic,
+                    [{ resize: { width: 500 } }],
+                    { compress: 0.1 }
+                );
+                setProfileImage({ uri: compressedImage.uri });
+            } catch (error) {
+                console.error("Error fetching or compressing image:", error);
+            } finally {
+                setImageLoader(false);
+            }
+        };
+
+        if (reduxProfilePic) {
+            fetchAndCompressImage();
+        }
+    }, [reduxProfilePic]);
+
+    useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
             setProfileImageUri("");
             dispatch(updateProfileInfoIfNessacary);
@@ -180,11 +208,7 @@ export default function SetupScreen({ navigation, route }) {
         return unsubscribe;
     }, []);
 
-    const imageUrl = profileImageUri
-        ? profileImageUri
-        : reduxProfilePic
-        ? { uri: reduxProfilePic }
-        : require("../../../assets/white_user.png");
+    const imageUrl = profileImageUri ? profileImageUri : profileImage;
 
     return (
         <>
@@ -223,40 +247,31 @@ export default function SetupScreen({ navigation, route }) {
 
                 <View style={{ justifyContent: "center" }}>
                     <Pressable onPress={pickImage}>
-                        <ImageBackground
-                            style={{
-                                alignSelf: "center",
-                                marginTop: "10%",
-                                width: moderateScale(140),
-                                height: moderateScale(140),
-                            }}
-                            imageStyle={{
-                                borderRadius: moderateScale(140) / 2,
-                            }}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
-                            source={imageUrl}
-                        >
-                            {imageLoader && (
-                                <View
-                                    style={{
-                                        alignSelf: "center",
-                                        width: moderateScale(140),
-                                        height: moderateScale(140),
-                                        borderRadius: moderateScale(140) / 2,
-                                        backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                        justifyContent: "center",
-                                    }}
-                                >
-                                    <ActivityIndicator
-                                        size={"small"}
-                                        color={"#fff"}
-                                    />
-                                </View>
-                            )}
-                        </ImageBackground>
-
-                        <FastImage
+                        {reduxProfilePic ? (
+                            <Image
+                                style={{
+                                    alignSelf: "center",
+                                    marginTop: "10%",
+                                    width: moderateScale(140),
+                                    height: moderateScale(140),
+                                    borderRadius: moderateScale(140) / 2,
+                                }}
+                                onLoadStart={() => setImageLoader(true)}
+                                onLoadEnd={() => setImageLoader(false)}
+                                source={imageUrl}
+                            />
+                        ) : (
+                            <Image
+                                source={require("../../../assets/white_user.png")}
+                                style={{
+                                    alignSelf: "center",
+                                    width: moderateScale(150),
+                                    height: moderateScale(150),
+                                    borderRadius: moderateScale(150) / 2,
+                                }}
+                            />
+                        )}
+                        <Image
                             style={{
                                 position: "relative",
                                 alignSelf: "center",
@@ -315,7 +330,7 @@ export default function SetupScreen({ navigation, route }) {
                     pattern="[0-9]{6,16}"
                 />
 
-                {error && <Text style={{color: '#E91B1B'}}>{error}</Text>}
+                {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
 
                 <Pressable
                     style={{
