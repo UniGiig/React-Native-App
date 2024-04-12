@@ -8,6 +8,7 @@ import {
     View,
     Alert,
     Pressable,
+    Image,
     ScrollView,
     StyleSheet,
     Linking,
@@ -42,9 +43,9 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
+import { ImageBackground } from "react-native";
 import * as Updates from "expo-updates";
 import { useIsFocused } from "@react-navigation/native";
-import { Image } from "expo-image";
 
 const data = [
     {
@@ -126,7 +127,6 @@ export default function SettingsScreen({ navigation }) {
     const [profileImage, setProfileImage] = useState(null);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -143,7 +143,7 @@ export default function SettingsScreen({ navigation }) {
 
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
-            [{ resize: { width: 400, height: 400 } }],
+            [{ resize: { width: 800 } }],
             { compress: 0.1 }
         );
 
@@ -212,7 +212,7 @@ export default function SettingsScreen({ navigation }) {
         if (reduxProfilePic) {
             fetchAndCompressImage();
         }
-    }, [reduxProfilePic, isFocused]);
+    }, [reduxProfilePic]);
 
     const closeAccount = async () => {
         apis.putApiCall(
@@ -293,6 +293,18 @@ export default function SettingsScreen({ navigation }) {
                                 !Updates.isEmergencyLaunch && "not"
                             } an emergency launch. The build type is ${
                                 process.env.EXPO_PUBLIC_CHANNEL_NAME
+                            } on ${process.env.EAS_BUILD_PROFILE}``Build ${
+                                Updates.runtimeVersion
+                            } on channel ${Updates.channel} and are ${
+                                Updates.isEmbeddedLaunch
+                                    ? "on the default build"
+                                    : "using update " + Updates.updateId
+                            } we have a ${
+                                Updates.checkAutomatically
+                            }. This is ${
+                                !Updates.isEmergencyLaunch && "not"
+                            } an emergency launch. The build type is ${
+                                process.env.EXPO_PUBLIC_CHANNEL_NAME
                             } on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
@@ -312,7 +324,12 @@ export default function SettingsScreen({ navigation }) {
         </Pressable>
     ));
 
-    const imageUrl = profileImageUri ? profileImageUri : profileImage;
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : reduxProfilePic
+        ? profileImage
+        : require("../../../assets/white_user.png");
+
     return (
         <View style={{ flex: 1 }}>
             <LinearGradient
@@ -320,21 +337,14 @@ export default function SettingsScreen({ navigation }) {
                 style={styles.headerContainer}
             >
                 <Pressable onPress={pickImage}>
-                    {profileImage || profileImageUri ? (
-                        <Image
-                            style={styles.imageBackgroundContainer}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
-                            imageStyle={{
-                                borderRadius: moderateScale(150) / 2,
-                            }}
-                            source={imageUrl}
-                        />
-                    ) : (
-                        <Image
-                            source={require("../../../assets/white_user.png")}
-                            style={styles.imageBackgroundContainer}
-                        >
+                    <ImageBackground
+                        style={styles.imageBackgroundContainer}
+                        onLoadStart={() => setImageLoader(true)}
+                        onLoadEnd={() => setImageLoader(false)}
+                        imageStyle={{ borderRadius: moderateScale(150) / 2 }}
+                        source={imageUrl}
+                    >
+                        {imageLoader && (
                             <View
                                 style={{
                                     alignSelf: "center",
@@ -350,8 +360,8 @@ export default function SettingsScreen({ navigation }) {
                                     color={"#fff"}
                                 />
                             </View>
-                        </Image>
-                    )}
+                        )}
+                    </ImageBackground>
 
                     <Image
                         style={{
@@ -467,6 +477,5 @@ const styles = StyleSheet.create({
         marginTop: "10%",
         width: moderateScale(150),
         height: moderateScale(150),
-        borderRadius: moderateScale(150) / 2,
     },
 });
