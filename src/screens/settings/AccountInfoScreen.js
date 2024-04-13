@@ -14,8 +14,8 @@ import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
 import * as ImageManipulator from "expo-image-manipulator";
-import { useIsFocused } from "@react-navigation/native";
 import { Image, ImageBackground } from "expo-image";
+import Loader from "../../components/loader";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -39,7 +39,6 @@ export default function AccountInfoScreen({ navigation }) {
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
-    const isFocused = useIsFocused();
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
@@ -63,29 +62,6 @@ export default function AccountInfoScreen({ navigation }) {
         );
     }, [token]);
 
-    useEffect(() => {
-        const fetchAndCompressImage = async () => {
-            try {
-                setImageLoader(true);
-                const compressedImage = await ImageManipulator.manipulateAsync(
-                    reduxProfilePic,
-                    [{ resize: { width: 500 } }],
-                    { compress: 0.1 }
-                );
-                setProfileImageUri("");
-                setProfileImageUri({ uri: compressedImage.uri });
-            } catch (error) {
-                console.error("Error fetching or compressing image:", error);
-            } finally {
-                setImageLoader(false);
-            }
-        };
-
-        if (reduxProfilePic) {
-            fetchAndCompressImage();
-        }
-    }, [reduxProfilePic, isFocused]);
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -103,7 +79,7 @@ export default function AccountInfoScreen({ navigation }) {
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
             [{ resize: { width: 400, height: 400 } }],
-            { compress: 0.1 }
+            { compress: 0.01 }
         );
 
         setProfileImageUri({ uri: compressedImage.uri });
@@ -111,7 +87,7 @@ export default function AccountInfoScreen({ navigation }) {
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id + ".png",
+            name: tokenData._id  + "-" + Date.now() + ".png",
             type: "image/png",
         };
 
@@ -169,6 +145,7 @@ export default function AccountInfoScreen({ navigation }) {
     const imageUrl = profileImageUri
         ? profileImageUri
         : { uri: reduxProfilePic };
+
     return (
         <ScrollView
             style={{
@@ -190,7 +167,6 @@ export default function AccountInfoScreen({ navigation }) {
                         <Image
                             style={styles.imageBackgroundContainer}
                             source={imageUrl}
-                            cachePolicy="none"
                         />
                     </ImageBackground>
                     <Image
@@ -351,6 +327,7 @@ export default function AccountInfoScreen({ navigation }) {
                     Update
                 </Text>
             </Pressable>
+            <Loader />
         </ScrollView>
     );
 }

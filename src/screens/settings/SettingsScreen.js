@@ -11,7 +11,6 @@ import {
     ScrollView,
     StyleSheet,
     Linking,
-    ActivityIndicator,
 } from "react-native";
 import { memo, useEffect, useRef, useState } from "react";
 import React from "react";
@@ -43,8 +42,8 @@ import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
 import * as Updates from "expo-updates";
-import { useIsFocused } from "@react-navigation/native";
 import { Image, ImageBackground } from "expo-image";
+import Spinner from "react-native-loading-spinner-overlay";
 
 const data = [
     {
@@ -116,8 +115,6 @@ export default function SettingsScreen({ navigation }) {
     const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [imageLoader, setImageLoader] = useState(false);
-    const isFocused = useIsFocused();
-    const [profileImage, setProfileImage] = useState(null);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
 
@@ -127,7 +124,7 @@ export default function SettingsScreen({ navigation }) {
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 0.1,
+            quality: 0.01,
         });
 
         if (!result?.assets?.length) {
@@ -138,14 +135,15 @@ export default function SettingsScreen({ navigation }) {
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
             [{ resize: { width: 400, height: 400 } }],
-            { compress: 0.1 }
+            { compress: 0.01 }
         );
         setProfileImageUri({ uri: compressedImage.uri });
+        setImageLoader(true);
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id + ".png",
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
         const response = await RNS3.put(
@@ -171,7 +169,7 @@ export default function SettingsScreen({ navigation }) {
                 overrideFunc: true,
             })
         );
-
+        setImageLoader(false);
         // setImage({ uri: result.assets[0].uri })
     };
 
@@ -184,29 +182,6 @@ export default function SettingsScreen({ navigation }) {
         });
         return unsubscribe;
     }, []);
-
-    useEffect(() => {
-        const fetchAndCompressImage = async () => {
-            try {
-                setImageLoader(true);
-                setProfileImageUri("");
-                const compressedImage = await ImageManipulator.manipulateAsync(
-                    reduxProfilePic,
-                    [{ resize: { width: 400 } }],
-                    { compress: 0.1 }
-                );
-                setProfileImageUri({ uri: compressedImage.uri });
-            } catch (error) {
-                console.error("Error fetching or compressing image:", error);
-            } finally {
-                setImageLoader(false);
-            }
-        };
-
-        if (reduxProfilePic) {
-            fetchAndCompressImage();
-        }
-    }, [reduxProfilePic, isFocused]);
 
     const closeAccount = async () => {
         apis.putApiCall(
@@ -307,6 +282,7 @@ export default function SettingsScreen({ navigation }) {
     const imageUrl = profileImageUri
         ? profileImageUri
         : { uri: reduxProfilePic };
+
     return (
         <View style={{ flex: 1 }}>
             <LinearGradient
@@ -327,7 +303,6 @@ export default function SettingsScreen({ navigation }) {
                                 borderRadius: moderateScale(150) / 2,
                             }}
                             source={imageUrl}
-                            cachePolicy="none"
                         />
                     </ImageBackground>
 
@@ -355,7 +330,11 @@ export default function SettingsScreen({ navigation }) {
                     <Text style={styles.logoutButtonText}>Log Out</Text>
                 </Pressable>
             </ScrollView>
-            <Loader />
+            <Spinner
+                visible={imageLoader}
+                textContent={"Loading..."}
+                textStyle={styles.spinnerTextStyle}
+            />
         </View>
     );
 }
@@ -446,5 +425,9 @@ const styles = StyleSheet.create({
         width: moderateScale(150),
         height: moderateScale(150),
         borderRadius: moderateScale(150) / 2,
+    },
+    spinnerTextStyle: {
+        color: "#FFF",
+        fontSize: fontSize(15),
     },
 });

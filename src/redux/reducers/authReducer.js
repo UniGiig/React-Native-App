@@ -28,55 +28,72 @@ const initialState = {
 };
 
 export const authSlice = createSlice({
-    name: 'auth',
+    name: "auth",
     initialState,
     reducers: {
         appLoader: (state, action) => {
-            state.isLoading = action.payload
+            state.isLoading = action.payload;
         },
         setToken: (state, action) => {
-            state.token = action.payload
-            state.tokenData = jwt_decode(action.payload)
+            state.token = action.payload;
+            state.tokenData = jwt_decode(action.payload);
         },
         login: (state, action) => {
             // alert(action.payload.isClient)
-            state.isLogin = true
-            state.isClient = action.payload.isClient
-            state.status = action.payload.status ? "active" : "inactive"
+            state.isLogin = true;
+            state.isClient = action.payload.isClient;
+            state.status = action.payload.status ? "active" : "inactive";
         },
         updateStatus: (state, action) => {
-            state.status = action.payload
+            state.status = action.payload;
         },
         foundGig: (state, action) => {
-            state.hasGigs = true
+            state.hasGigs = true;
         },
         updateProfileData: (state, action) => {
-            state.profileInfo = action.payload
+            state.profileInfo = action.payload;
         },
-        logout: () => initialState
-    }
-})
+        logout: () => initialState,
+    },
+});
 
-export const { setToken, login, logout, foundGig, updateStatus, updateProfileData, appLoader } = authSlice.actions
+export const {
+    setToken,
+    login,
+    logout,
+    foundGig,
+    updateStatus,
+    updateProfileData,
+    appLoader,
+} = authSlice.actions;
 
-export default authSlice.reducer
+export default authSlice.reducer;
 
 export const updateProfileInfoIfNessacary = (dispatch, getState) => {
-    const { auth } = getState()
+    dispatch(appLoader(true));
+    const { auth } = getState();
     if (!auth.profileInfo._id) {
-        dispatch(updateProfileInfo)
+        dispatch(updateProfileInfo);
+        dispatch(appLoader(false));
     }
-}
+};
 
 export const updateProfileInfo = (dispatch, getState) => {
-    const { auth } = getState()
-    dispatch(appLoader(true))
-    const token = auth.token
-    apis.postApiCall(endpoints.shared.profileInfo, {}, token, async (res) => {
-        dispatch(appLoader(false))
-        dispatch(updateProfileData(res.data))
-    }, (err) => {
-        dispatch(appLoader(false))
-        console.log(err);
-    })
-}
+    const { auth } = getState();
+    dispatch(appLoader(true));
+    const token = auth.token;
+    apis.postApiCall(
+        endpoints.shared.profileInfo,
+        {},
+        token,
+        async res => {
+            dispatch(appLoader(true));
+            dispatch(updateProfileData(res.data));
+            dispatch(appLoader(false));
+        },
+        err => {
+            dispatch(appLoader(false));
+            console.log(err);
+        }
+    );
+};

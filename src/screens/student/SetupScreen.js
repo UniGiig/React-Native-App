@@ -18,7 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
 import { boringApiPostRequest } from "../../api_services/apis";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
-import { moderateScale } from "../../constants/responsive";
+import { fontSize, moderateScale } from "../../constants/responsive";
 import RegexInput from "../../components/Input";
 import * as ImagePicker from "expo-image-picker";
 import constants from "../../constants/constants";
@@ -30,6 +30,7 @@ import {
 } from "../../redux/reducers/authReducer";
 import * as ImageManipulator from "expo-image-manipulator";
 import { Image, ImageBackground } from "expo-image";
+import Spinner from "react-native-loading-spinner-overlay";
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -144,11 +145,12 @@ export default function SetupScreen({ navigation, route }) {
             { compress: 0.1 }
         );
         setProfileImageUri({ uri: compressedImage.uri });
+        setImageLoader(true);
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id + ".png",
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
         const response = await RNS3.put(
@@ -174,30 +176,8 @@ export default function SetupScreen({ navigation, route }) {
                 overrideFunc: true,
             })
         );
+        setImageLoader(false);
     };
-
-    useEffect(() => {
-        const fetchAndCompressImage = async () => {
-            try {
-                setImageLoader(true);
-                setProfileImageUri("");
-                const compressedImage = await ImageManipulator.manipulateAsync(
-                    reduxProfilePic,
-                    [{ resize: { width: 500 } }],
-                    { compress: 0.1 }
-                );
-                setProfileImageUri({ uri: compressedImage.uri });
-            } catch (error) {
-                console.error("Error fetching or compressing image:", error);
-            } finally {
-                setImageLoader(false);
-            }
-        };
-
-        if (reduxProfilePic) {
-            fetchAndCompressImage();
-        }
-    }, [reduxProfilePic]);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
@@ -259,7 +239,6 @@ export default function SetupScreen({ navigation, route }) {
                             <Image
                                 style={styles.imageBackgroundContainer}
                                 source={imageUrl}
-                                cachePolicy="none"
                             />
                         </ImageBackground>
                         <Image
@@ -481,6 +460,11 @@ export default function SetupScreen({ navigation, route }) {
                     </BottomSheetView>
                 </BottomSheet>
             </BlurView>
+            <Spinner
+                visible={imageLoader}
+                textContent={"Loading..."}
+                textStyle={styles.spinnerTextStyle}
+            />
             {/* )} */}
         </>
     );
@@ -504,5 +488,9 @@ const styles = StyleSheet.create({
         width: moderateScale(150),
         height: moderateScale(150),
         borderRadius: moderateScale(150) / 2,
+    },
+    spinnerTextStyle: {
+        color: "#FFF",
+        fontSize: fontSize(15),
     },
 });
