@@ -6,7 +6,10 @@ import { useDispatch, useSelector } from "react-redux";
 import firestore from "@react-native-firebase/firestore";
 import Job from "../../components/InboxJob";
 import { moderateScale } from "../../constants/responsive";
-import { updateProfileInfo, updateProfileInfoIfNessacary } from "../../redux/reducers/authReducer";
+import {
+    updateProfileInfo,
+    updateProfileInfoIfNessacary,
+} from "../../redux/reducers/authReducer";
 import { useIsFocused } from "@react-navigation/native";
 
 export default function InboxScreen({ navigation }) {
@@ -27,12 +30,43 @@ export default function InboxScreen({ navigation }) {
     }
 
     useEffect(() => {
-        getChatList();
+        function onResult(querySnapshot) {
+            let chatArray = [];
+            querySnapshot.forEach(documentSnapshot => {
+                let spanshotData = documentSnapshot?.data();
+                if (spanshotData) {
+                    chatArray?.push(spanshotData);
+                }
+                chatArray.sort(function (a, b) {
+                    return b.createdAt - a.createdAt;
+                });
+                setData(chatArray);
+            });
+        }
+        function onError(error) {
+            console.log(error);
+        }
+
+        const unsubscribe = firestore()
+            .collection("chatSession")
+            .where("userId", "==", userId)
+            .orderBy("lastMessage", "desc")
+            .onSnapshot(onResult, onError);
+
+        // const unsubscribe = firestore()
+        //     .collection("chatSession")
+        //     .where("userId", "==", userId)
+        //     .onSnapshot(onResult, onError);
+        return unsubscribe;
     }, [isFocused]);
+
+    // useEffect(() => {
+    //     getChatList();
+    // }, [isFocused]);
 
     const refresh = () => {
         setRefreshing(true);
-        getChatList().then(() => setRefreshing(false));
+        // getChatList().then(() => setRefreshing(false));
     };
 
     useEffect(() => {
@@ -44,7 +78,7 @@ export default function InboxScreen({ navigation }) {
     }, [navigation]);
 
     return (
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
             {/* <Text
                 style={{
                     color: "#263238",
@@ -102,13 +136,14 @@ export default function InboxScreen({ navigation }) {
 
             <FlatList
                 data={data}
+                extraData={data}
                 renderItem={({ item }) => (
                     <Job
                         data={item}
                         navigation={navigation}
                         userId={userId}
                         isClient={userType}
-                        isChat= {true}
+                        isChat={true}
                     />
                 )}
                 style={{ marginTop: "10%" }}

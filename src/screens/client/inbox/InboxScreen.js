@@ -19,25 +19,35 @@ export default function InboxScreen({ navigation }) {
     const userId = useSelector(state => state.auth.tokenData._id);
     const userType = useSelector(state => state.auth.isClient);
 
-    async function getChatList() {
-        const docRef = await firestore()
+    useEffect(() => {
+        function onResult(querySnapshot) {
+            let chatArray = [];
+            querySnapshot.forEach(documentSnapshot => {
+                let spanshotData = documentSnapshot?.data();
+                if (spanshotData) {
+                    chatArray?.push(spanshotData);
+                }
+
+                chatArray.sort(function (a, b) {
+                    return b.createdAt - a.createdAt;
+                });
+
+                setData(chatArray);
+            });
+        }
+        function onError(error) {
+            console.log(error);
+        }
+
+        const unsubscribe = firestore()
             .collection("chatSession")
             .where("client_id", "==", userId)
             .orderBy("lastMessage", "desc")
-            .get();
-
-        const temp = docRef.docs.map(doc => doc.data());
-        setData(temp);
-    }
-
-    useEffect(() => {
-        getChatList();
+            .onSnapshot(onResult, onError);
+        return unsubscribe;
     }, [isFocused]);
 
-    const refresh = () => {
-        setRefreshing(true);
-        getChatList().then(() => setRefreshing(false));
-    };
+    const refresh = () => {};
 
     const EmptyList = () => (
         <>
@@ -71,6 +81,7 @@ export default function InboxScreen({ navigation }) {
         <View style={styles.container}>
             <FlatList
                 data={data}
+                extraData={data}
                 renderItem={({ item }) => (
                     <Job
                         data={item}

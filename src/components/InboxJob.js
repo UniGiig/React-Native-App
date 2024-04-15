@@ -7,15 +7,23 @@ import {
     wp,
 } from "../constants/responsive";
 import constants from "../constants/constants";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function Job({ data, navigation, userId, isClient, isChat }) {
+    let checkIdForCount = isClient ? data.client_id : data.userId;
+
+    let unReadCount = data[checkIdForCount]?.unread
+        ? data[checkIdForCount]?.unread
+        : 0;
+
+    let isThisThreadRead = unReadCount > 0;
+
     function navigateChat() {
-        const opposingId = isClient ? data.userId : data.client_id
-                navigation.navigate("Chat", {
+        const opposingId = isClient ? data.userId : data.client_id;
+        navigation.navigate("Chat", {
             gigId: data.gigId,
             userId: opposingId,
-            profilePicture:
-                data[opposingId].profilePicture,
+            profilePicture: data[opposingId].profilePicture,
             name: data[opposingId].name,
             theadID: data.theadId,
             title: data.title,
@@ -24,14 +32,17 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
     }
 
     function viewProfile() {
-        isClient && navigation.navigate(
-            "View Profile",
-            {userId: data.userId}
-        );
+        isClient &&
+            navigation.navigate("View Profile", { userId: data.userId });
     }
 
     return (
-        <Pressable style={styles.container} onPress={navigateChat}>
+        <Pressable
+            style={
+                !isThisThreadRead ? styles.container : styles.unReadcontainer
+            }
+            onPress={navigateChat}
+        >
             <Image
                 source={
                     data?.[isClient ? data.userId : data.client_id]
@@ -45,28 +56,63 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
                 style={styles.profileImage}
             />
 
-            <View style={{paddingLeft: '2%', flexShrink: 1}}>
-                <Text numberOfLines={2} style={styles.nameText}>
-                    {data[isClient ? data.userId : data.client_id].name}
-                </Text>
-
+            <View style={{ paddingLeft: "2%", flex: 1 }}>
                 <View
-                    onPress={() => navigation.navigate("View Job", data.gigId)}
-                    style={{ alignSelf: "flex-start" }}
+                    style={{
+                        flex: 1,
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                    }}
                 >
-                    <Text style={styles.titleText}>{data.title}</Text>
-                </View>
+                    <View style={{ flexDirection: "column" }}>
+                        <Text numberOfLines={2} style={styles.nameText}>
+                            {data[isClient ? data.userId : data.client_id].name}
+                        </Text>
+                        <View
+                            onPress={() =>
+                                navigation.navigate("View Job", data.gigId)
+                            }
+                            style={{ alignSelf: "flex-start" }}
+                        >
+                            <Text style={styles.titleText}>{data.title}</Text>
+                        </View>
 
-                <Text numberOfLines={2} style={styles.descriptionText}>
-                    {data.lastMessage}
-                </Text>
+                        <Text numberOfLines={2} style={styles.descriptionText}>
+                            {data.lastMessage}
+                        </Text>
+                    </View>
+
+                    <View
+                        style={{
+                            justifyContent: "center",
+                            paddingRight: "2%",
+                        }}
+                    >
+                        {unReadCount > 0 && (
+                            <View
+                                style={{
+                                    backgroundColor: "red",
+                                    borderRadius: 30,
+                                    height: 30,
+                                    width: 30,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                }}
+                            >
+                                <Text style={{ color: "white" }}>
+                                    {unReadCount > 100 ? `99+` : unReadCount}
+                                </Text>
+                            </View>
+                        )}
+                    </View>
+                </View>
 
                 {!isClient && !isChat && (
                     <TouchableOpacity
                         style={styles.applyButton}
-                        onPress={() =>{
-                            navigation.navigate("Apply Screen", data.gigId)}
-                        }
+                        onPress={() => {
+                            navigation.navigate("Apply Screen", data.gigId);
+                        }}
                     >
                         <Text style={styles.applyText}>Apply</Text>
                     </TouchableOpacity>
@@ -94,6 +140,23 @@ const styles = StyleSheet.create({
         marginVertical: verticalScale(10),
         padding: moderateScale(3),
     },
+    unReadcontainer: {
+        shadowColor: "#d2d2d2",
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+        elevation: 5,
+        width: wp(85),
+        alignSelf: "stretch",
+        borderRadius: 10,
+        backgroundColor: "#d2d2d2",
+        flexDirection: "row",
+        marginVertical: verticalScale(10),
+        padding: moderateScale(3),
+    },
     profileImage: {
         alignSelf: "flex-start",
         marginTop: verticalScale(13),
@@ -107,7 +170,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: fontSize(14),
         fontStyle: "normal",
-        fontWeight: '700',
+        fontWeight: "700",
         marginTop: verticalScale(10),
     },
     durationText: {
@@ -116,7 +179,7 @@ const styles = StyleSheet.create({
         fontFamily: "Sk-Modernist",
         fontSize: 12,
         fontStyle: "normal",
-        fontWeight: '700',
+        fontWeight: "700",
         marginLeft: "70%",
     },
     titleText: {
@@ -125,14 +188,14 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: "700",
         marginBottom: verticalScale(10),
-        marginRight: moderateScale(10)
+        marginRight: moderateScale(10),
     },
     descriptionText: {
         color: "#000",
         fontFamily: "Poppins",
         fontSize: 11,
         fontStyle: "normal",
-        fontWeight: '400',
+        fontWeight: "400",
         lineHeight: 16.5,
     },
     applyButton: {

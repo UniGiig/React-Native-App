@@ -11,7 +11,7 @@ import {
     TouchableOpacity,
     Modal,
 } from "react-native";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Svg, { Path, G } from "react-native-svg";
 import Job from "../../components/Job";
 import { useDispatch, useSelector } from "react-redux";
@@ -29,6 +29,7 @@ import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import messaging from "@react-native-firebase/messaging";
 import { makeGetNotificationAPIRequest } from "../../redux/action/notificationAction";
+import firestore from "@react-native-firebase/firestore";
 
 export default function HomeScreen({ navigation, route }) {
     const dispatch = useDispatch();
@@ -59,7 +60,7 @@ export default function HomeScreen({ navigation, route }) {
     const [query, setQuery] = useState("");
     const [filteredData, setFilteredData] = useState([]);
     const [showModal, setShowModal] = useState(false);
-    const [selectedItem, setSelectedItem] = useState('');
+    const [selectedItem, setSelectedItem] = useState("");
     const [isPerson, setIsPerson] = useState(false);
     const [virtual, setVirtual] = useState(false);
 
@@ -87,6 +88,7 @@ export default function HomeScreen({ navigation, route }) {
     };
 
     const token = useSelector(state => state.auth.token);
+    const userId = useSelector(state => state.auth.tokenData._id);
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
     const reduxGigs = useSelector(state => state.studentData.otherGigs);
@@ -121,13 +123,26 @@ export default function HomeScreen({ navigation, route }) {
         }
         messaging()
             .getToken()
-            .then(fcmToken => {
+            .then(async fcmToken => {
+                const docRef = await firestore()
+                    .collection("chatSession")
+                    .where("userId", "==", userId)
+                    .get();
+
+                // Iterate over each document to update pushNotificationKey
+                docRef.forEach(async doc => {
+                    const data = doc.data();
+                    const newData = { ...data };
+                    newData[userId].pushNotificationKey = fcmToken;
+                    // Update the document in Firestore
+                    await doc.ref.update(newData);
+                });
                 apis.postApiCall(
                     endpoints.shared.pushNotification,
                     { pushKey: fcmToken },
                     token,
-                    () => { },
-                    () => { }
+                    () => {},
+                    () => {}
                 );
             });
     }
@@ -154,6 +169,7 @@ export default function HomeScreen({ navigation, route }) {
     }, [token]);
 
     useEffect(() => {
+        // if (query || selectedItem) {
         if (query || selectedItem) {
             const url = query
                 ? `?search=${query}&isInPerson=${isPerson}&isVirtual=${virtual}`
@@ -179,12 +195,12 @@ export default function HomeScreen({ navigation, route }) {
                 const response = await Location.reverseGeocodeAsync(coords);
                 setAddress(
                     response[0].name +
-                    ", " +
-                    response[0].city +
-                    ", " +
-                    response[0].region +
-                    ", " +
-                    response[0].postalCode
+                        ", " +
+                        response[0].city +
+                        ", " +
+                        response[0].region +
+                        ", " +
+                        response[0].postalCode
                 );
             }
         })();
@@ -266,13 +282,17 @@ export function Header({
     const notificationUnreadCount = useSelector(
         state => state.notificationSlice.notificationUnreadCount
     );
+    const queryfinal = useRef({
+        key: constants.googleAPIKey,
+        language: "en",
+    }).current;
     return (
         <View style={{ flex: 1 }}>
             <View
                 style={{
                     flexDirection: "row",
                     marginTop: verticalScale(10),
-                    marginHorizontal: '2%',
+                    marginHorizontal: "2%",
                     alignItems: "center",
                     justifyContent: "center",
                 }}
@@ -296,7 +316,8 @@ export function Header({
 
                 <GooglePlacesAutocomplete
                     enablePoweredByContainer={false}
-                    query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                    // query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                    query={queryfinal} // that is Aarav's API token
                     onPress={(data, detail) => {
                         // setAddress(data.description)
                         setRawAddress(data.description);
@@ -321,7 +342,7 @@ export function Header({
                     style={{
                         height: verticalScale(20),
                         width: moderateScale(20),
-                        marginHorizontal: '4%',
+                        marginHorizontal: "4%",
                     }}
                 >
                     <Pressable
@@ -372,7 +393,9 @@ export function Header({
                     justifyContent: "center",
                 }}
             >
-                <View style={{ width: "88%", marginTop: "2%", marginLeft: '4%' }}>
+                <View
+                    style={{ width: "88%", marginTop: "2%", marginLeft: "4%" }}
+                >
                     <TextInput
                         style={{
                             paddingLeft: 20,
@@ -382,7 +405,7 @@ export function Header({
                             fontWeight: "400",
                             letterSpacing: -0.08,
                             borderWidth: 1,
-                            borderColor:  "rgba(0, 0, 0, 0.3)",
+                            borderColor: "rgba(0, 0, 0, 0.3)",
                             borderRadius: 12,
                             padding: 5,
                             height: verticalScale(38),
@@ -404,7 +427,7 @@ export function Header({
                             alignItems: "center",
                             justifyContent: "center",
                         }}
-                        onPress={() => { }}
+                        onPress={() => {}}
                     >
                         <Svg
                             width={20}
@@ -429,8 +452,8 @@ export function Header({
                     <TouchableOpacity
                         onPress={() => setShowModal(true)}
                         style={{
-                            marginRight: 18
-                         }}
+                            marginRight: 18,
+                        }}
                     >
                         <Svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -548,7 +571,7 @@ export function Header({
                 style={{
                     flexDirection: "row",
                     alignItems: "center",
-                    marginVertical: '2%'
+                    marginVertical: "2%",
                 }}
             >
                 <Text
