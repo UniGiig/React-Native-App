@@ -134,7 +134,7 @@ export default function EmailOTPSheet({ navigation }) {
                             </Svg>
                         </View>
                     </View>
-                    {error && <Text style={{color: '#EC3229'}}>{error}</Text>}
+                    {error && <Text style={{ color: "#EC3229" }}>{error}</Text>}
                     <Text
                         style={{
                             color: "rgba(26, 28, 31, 0.58)",
@@ -148,24 +148,39 @@ export default function EmailOTPSheet({ navigation }) {
                         Please enter the 6 digit code sent to{"\n"}
                         {studentAuthData.email}
                     </Text>
-                    <KeyboardAvoidingView style={{marginTop: -20}} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-                    <View style={{ flexDirection: "row", paddingTop: 30 }}>
-                        <OtpInputs
-                            handleChange={setOtp}
-                            numberOfInputs={6}
-                            style={{ flexDirection: "row" }}
-                            inputStyles={{
-                                textAlign: "center",
-                                width: 46,
-                                height: 49,
-                                borderRadius: 9,
-                                borderWidth: 1,
-                                borderStyle: "solid",
-                                borderColor: "rgba(0, 0, 0, 0.28)",
-                                marginRight: 7,
-                            }}
-                        />
-                    </View>
+                    <Text
+                        style={{
+                            color: "rgba(26, 28, 31, 0.58)",
+                            textAlign: "center",
+                            fontSize: 15,
+                            fontFamily: "PoppinsRegular",
+                            lineHeight: 20,
+                            paddingTop: 3,
+                        }}
+                    >
+                        Please check your junk/spam folder for the email.
+                    </Text>
+                    <KeyboardAvoidingView
+                        style={{ marginTop: -20 }}
+                        behavior={Platform.OS === "ios" ? "padding" : "height"}
+                    >
+                        <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                            <OtpInputs
+                                handleChange={setOtp}
+                                numberOfInputs={6}
+                                style={{ flexDirection: "row" }}
+                                inputStyles={{
+                                    textAlign: "center",
+                                    width: 46,
+                                    height: 49,
+                                    borderRadius: 9,
+                                    borderWidth: 1,
+                                    borderStyle: "solid",
+                                    borderColor: "rgba(0, 0, 0, 0.28)",
+                                    marginRight: 7,
+                                }}
+                            />
+                        </View>
                     </KeyboardAvoidingView>
                     <Text
                         style={{
@@ -191,7 +206,7 @@ export default function EmailOTPSheet({ navigation }) {
                                 height: 58.748,
                                 justifyContent: "center",
                                 alignItems: "center",
-                                                            }}
+                            }}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                         >

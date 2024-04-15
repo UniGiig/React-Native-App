@@ -1,4 +1,4 @@
-import { Text, StyleSheet, Pressable, View } from "react-native";
+import { Image, Text, StyleSheet, Pressable, View } from "react-native";
 import TouchableOpacity from "./TouchableOpacity";
 import {
     fontSize,

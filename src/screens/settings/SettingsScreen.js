@@ -8,6 +8,7 @@ import {
     View,
     Alert,
     Pressable,
+    Image,
     ScrollView,
     StyleSheet,
     Linking,
@@ -41,6 +42,7 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
+import { ImageBackground } from "react-native";
 import * as Updates from "expo-updates";
 import { Image, ImageBackground } from "expo-image";
 import Spinner from "react-native-loading-spinner-overlay";
@@ -71,6 +73,12 @@ const data = [
         destination: "",
         url: "https://www.unigiig.com/privacy-policy",
         iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
+    },
+    {
+        name: "Rate the app",
+        destination: "",
+        url: "https://itunes.apple.com/us/app/unigiig/id6468635934",
+        iconUrl: <FontAwesome name="phone" size={24} color="red" />,
     },
     {
         name: "Support",
@@ -117,7 +125,6 @@ export default function SettingsScreen({ navigation }) {
     const [imageLoader, setImageLoader] = useState(false);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -248,7 +255,7 @@ export default function SettingsScreen({ navigation }) {
                             ]
                         );
                     } else if (item.type === "dev-info") {
-                        Alert.alert(
+                    Alert.alert(
                             "Development Info",
                             `Build ${Updates.runtimeVersion} on channel ${
                                 Updates.channel
@@ -260,7 +267,9 @@ export default function SettingsScreen({ navigation }) {
                                 Updates.checkAutomatically
                             }. This is ${
                                 !Updates.isEmergencyLaunch && "not"
-                            } an emergency launch.`
+                            } an emergency launch. The build type is ${
+                                process.env.EXPO_PUBLIC_CHANNEL_NAME
+                            } on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
                 } else {
@@ -424,7 +433,6 @@ const styles = StyleSheet.create({
         marginTop: "10%",
         width: moderateScale(150),
         height: moderateScale(150),
-        borderRadius: moderateScale(150) / 2,
     },
     spinnerTextStyle: {
         color: "#FFF",

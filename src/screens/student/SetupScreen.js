@@ -3,12 +3,15 @@ import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
     View,
     Text,
+    Image,
     TextInput,
     Pressable,
     Dimensions,
     Keyboard,
     StyleSheet,
     ScrollView,
+    ActivityIndicator,
+    ImageBackground,
 } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
