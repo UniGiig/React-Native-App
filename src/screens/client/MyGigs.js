@@ -469,7 +469,7 @@ function GigsScheduled({ data, navigation }) {
                             paddingLeft: 10,
                         }}
                     >
-                        {moment(data.endDateTime).format("L")}
+                        {new Date(data.dateTime).toLocaleDateString()}
                     </Text>
                 </View>
             ) : undefined}
@@ -508,7 +508,11 @@ function GigsScheduled({ data, navigation }) {
                             paddingLeft: 10,
                         }}
                     >
-                        {moment(data.endDateTime).format("h:mm: a")}
+                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                            hour: "numeric",
+                            minute: "numeric",
+                            dayPeriod: "short",
+                        })}
                     </Text>
                 </View>
             ) : undefined}
@@ -865,6 +869,7 @@ function GigsRequest({ data: item, navigation }) {
                     }}
                     onPress={() =>
                         navigation.navigate("Applicants", {
+                            item: item,
                             gigId: item._id,
                             gigTitle: item.title,
                         })

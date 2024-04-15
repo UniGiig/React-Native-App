@@ -8,15 +8,26 @@ import {
 } from "../constants/responsive";
 import constants from "../constants/constants";
 import { Image } from "expo-image";
+import { chat } from "../utils/handleSetup";
 
 export default function Job({ data, navigation, userId, isClient, isChat }) {
+
     function navigateChat() {
-        const opposingId = isClient ? data.userId : data.client_id
-                navigation.navigate("Chat", {
+        const opposingId = isClient ? data.userId : data.client_id;
+            chat(
+                data._id,
+                data,
+                data.client?._id,
+                data.title,
+                data.client?.firstName + " " + data.client?.lastName,
+                false,
+                data?.client?.pushNotificationKey
+            )
+        navigation.navigate("Chat", {
+            data,
             gigId: data.gigId,
             userId: opposingId,
-            profilePicture:
-                data[opposingId].profilePicture,
+            profilePicture: data[opposingId].profilePicture,
             name: data[opposingId].name,
             theadID: data.theadId,
             title: data.title,
@@ -25,10 +36,8 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
     }
 
     function viewProfile() {
-        isClient && navigation.navigate(
-            "View Profile",
-            {userId: data.userId}
-        );
+        isClient &&
+            navigation.navigate("View Profile", { userId: data?.userId });
     }
 
     return (
@@ -46,9 +55,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
                 style={styles.profileImage}
             />
 
-            <View style={{paddingLeft: '2%', flexShrink: 1}}>
+            <View style={{ paddingLeft: "2%", flexShrink: 1 }}>
                 <Text numberOfLines={2} style={styles.nameText}>
-                    {data[isClient ? data.userId : data.client_id].name}
+                    {data[isClient ? data?.userId : data?.client_id].name}
                 </Text>
 
                 <View
@@ -65,9 +74,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
                 {!isClient && !isChat && (
                     <TouchableOpacity
                         style={styles.applyButton}
-                        onPress={() =>{
-                            navigation.navigate("Apply Screen", data.gigId)}
-                        }
+                        onPress={() => {
+                            navigation.navigate("Apply Screen", data?.gigId);
+                        }}
                     >
                         <Text style={styles.applyText}>Apply</Text>
                     </TouchableOpacity>
@@ -108,7 +117,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: fontSize(14),
         fontStyle: "normal",
-        fontWeight: '700',
+        fontWeight: "700",
         marginTop: verticalScale(10),
     },
     durationText: {
@@ -117,7 +126,7 @@ const styles = StyleSheet.create({
         fontFamily: "Sk-Modernist",
         fontSize: 12,
         fontStyle: "normal",
-        fontWeight: '700',
+        fontWeight: "700",
         marginLeft: "70%",
     },
     titleText: {
@@ -126,14 +135,14 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: "700",
         marginBottom: verticalScale(10),
-        marginRight: moderateScale(10)
+        marginRight: moderateScale(10),
     },
     descriptionText: {
         color: "#000",
         fontFamily: "Poppins",
         fontSize: 11,
         fontStyle: "normal",
-        fontWeight: '400',
+        fontWeight: "400",
         lineHeight: 16.5,
     },
     applyButton: {
