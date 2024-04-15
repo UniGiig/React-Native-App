@@ -71,48 +71,16 @@ export default function ViewGigClient({ route, navigation }) {
             showsVerticalScrollIndicator={false}
             style={{ flex: 1, padding: 15 }}
         >
-            <Text
-                style={{
-                    width: 289,
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 22,
-                    fontStyle: "normal",
-                    fontWeight: "700",
-                    lineHeight: 28,
-                    letterSpacing: -0.102,
-                    marginTop: "6%",
-                }}
-            >
-                {data.title}
-            </Text>
+            <Text style={styles.title}>{data.title}</Text>
 
             <Text
                 style={{
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 18,
-                    fontStyle: "normal",
-                    fontWeight: "500",
-                    lineHeight: 34,
-                    letterSpacing: 0.13,
                     marginTop: "3%",
                 }}
-            ></Text>
+            />
             <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Text style={styles.price}>${data.price}/hr</Text>
-                <Text
-                    style={{
-                        color: "#000",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "500",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        marginLeft: "5%",
-                    }}
-                >
+                <Text style={styles.time}>
                     |{"    "}
                     {subtractDateAndFormat(
                         new Date(data.endDateTime),
@@ -130,19 +98,7 @@ export default function ViewGigClient({ route, navigation }) {
                         style={{ marginTop: "5%" }}
                     />
 
-                    <Text
-                        style={{
-                            color: "#263238",
-                            fontFamily: "Poppins",
-                            fontSize: 18,
-                            fontStyle: "normal",
-                            fontWeight: "400",
-                            lineHeight: 34,
-                            letterSpacing: 0.13,
-                            marginLeft: "10%",
-                            marginTop: "-8%",
-                        }}
-                    >
+                    <Text style={styles.recurring}>
                         {capitalizeFirstLetter(data?.recurringType)}
                     </Text>
                 </View>
@@ -277,15 +233,10 @@ export default function ViewGigClient({ route, navigation }) {
 
             <View style={styles.btnWrapper}>
                 <Pressable
-                    style={{
-                        width: "48%",
-                        height: 58,
-                        borderRadius: 11,
-                        backgroundColor: "rgba(237.5, 64.5, 49, 1)",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginTop: "12%",
-                    }}
+                    style={[
+                        styles.editBtn,
+                        data.status === "unlist" ? { width: "100%" } : {},
+                    ]}
                     onPress={() => {
                         navigation.navigate("Edit Screen", {
                             gigId: route.params.gigId,
@@ -308,40 +259,42 @@ export default function ViewGigClient({ route, navigation }) {
                         Edit
                     </Text>
                 </Pressable>
-                <Pressable
-                    style={{
-                        width: "48%",
-                        height: 58,
-                        borderRadius: 11,
-                        backgroundColor: "grey",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginTop: "12%",
-                    }}
-                    onPress={onUnlistClick}
-                >
-                    <LinearGradient
-                        colors={["grey"]}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 0 }}
-                        style={[styles.baseSelector]}
+                {data.status !== "unlist" ? (
+                    <Pressable
+                        style={{
+                            width: "48%",
+                            height: 58,
+                            borderRadius: 11,
+                            backgroundColor: "grey",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            marginTop: "12%",
+                        }}
+                        onPress={onUnlistClick}
                     >
-                        <Text
-                            style={{
-                                color: "#FFF",
-                                textAlign: "center",
-                                fontFamily: "PoppinsBold",
-                                fontSize: 20,
-                                fontStyle: "normal",
-                                fontWeight: "700",
-                                alignSelf: "center",
-                                fontFamily: "PoppinsBold",
-                            }}
+                        <LinearGradient
+                            colors={["grey"]}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={[styles.baseSelector]}
                         >
-                            Unlist
-                        </Text>
-                    </LinearGradient>
-                </Pressable>
+                            <Text
+                                style={{
+                                    color: "#FFF",
+                                    textAlign: "center",
+                                    fontFamily: "PoppinsBold",
+                                    fontSize: 20,
+                                    fontStyle: "normal",
+                                    fontWeight: "700",
+                                    alignSelf: "center",
+                                    fontFamily: "PoppinsBold",
+                                }}
+                            >
+                                Unlist
+                            </Text>
+                        </LinearGradient>
+                    </Pressable>
+                ) : null}
             </View>
         </ScrollView>
     );
@@ -375,5 +328,46 @@ const styles = {
         width: "100%",
         justifyContent: "center",
         alignItems: "center",
+    },
+    title: {
+        width: 289,
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 22,
+        fontStyle: "normal",
+        fontWeight: "700",
+        lineHeight: 28,
+        letterSpacing: -0.102,
+        marginTop: "6%",
+    },
+    time: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 18,
+        fontStyle: "normal",
+        fontWeight: "500",
+        lineHeight: 34,
+        letterSpacing: 0.13,
+        marginLeft: "5%",
+    },
+    recurring: {
+        color: "#263238",
+        fontFamily: "Poppins",
+        fontSize: 18,
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: 34,
+        letterSpacing: 0.13,
+        marginLeft: "10%",
+        marginTop: "-8%",
+    },
+    editBtn: {
+        width: "48%",
+        height: 58,
+        borderRadius: 11,
+        backgroundColor: "rgba(237.5, 64.5, 49, 1)",
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: "12%",
     },
 };

@@ -6,12 +6,12 @@ import { Path, Svg } from "react-native-svg";
 import { useDispatch } from "react-redux";
 import TouchableOpacity from "../../components/TouchableOpacity";
 import { colors } from "../../constants/colors";
-import { verticalScale } from "../../constants/responsive";
+import { verticalScale, windowWidth } from "../../constants/responsive";
 import { login, setToken } from "../../redux/reducers/authReducer";
-import crashlytics from '@react-native-firebase/crashlytics';
+import crashlytics from "@react-native-firebase/crashlytics";
 import messaging from "@react-native-firebase/messaging";
 import FastImage from "react-native-fast-image";
-import * as Application from 'expo-application';
+import * as Application from "expo-application";
 import constants from "../../constants/constants";
 
 export default function AuthScreen({ navigation }) {
@@ -30,7 +30,7 @@ export default function AuthScreen({ navigation }) {
                 let tempInfo = JSON.parse(value);
 
                 if (tempInfo) {
-                    crashlytics().setUserId(tempInfo?._id?.toString() || '');
+                    crashlytics().setUserId(tempInfo?._id?.toString() || "");
                     dispatch(login({ isClient: tempInfo.isClient }));
                     dispatch(setToken(tempInfo.token));
                 }
@@ -50,8 +50,12 @@ export default function AuthScreen({ navigation }) {
                 />
             </View>
             <View style={styles.contentContainer}>
-                <Text style={styles.welcomeText}>Matching Students with Paid Gigs!</Text>
-                <Text style={styles.descriptionText}>Coaching, Babysitting & More</Text>
+                <Text style={styles.welcomeText}>
+                    Matching Students with Paid Gigs!
+                </Text>
+                <Text style={styles.descriptionText}>
+                    Coaching, Babysitting & More
+                </Text>
                 <TouchableOpacity
                     onPress={e => {
                         navigation.navigate("Client");
@@ -62,8 +66,8 @@ export default function AuthScreen({ navigation }) {
                         colors={["#F26647", "#E91B1B"]}
                         style={{
                             borderRadius: 11,
-                            width: 319,
-                            height: 58.748,
+                            width: windowWidth - 80,
+                            paddingVertical: 23,
                             flexShrink: 0,
                             justifyContent: "center",
                             alignItems: "center",
@@ -117,21 +121,18 @@ const styles = StyleSheet.create({
         fontSize: 24,
         fontFamily: "Mazzard",
         fontWeight: "600",
-        textAlign: 'center',
-        width: "70%"
+        textAlign: "center",
     },
     descriptionText: {
         fontSize: 16,
         fontFamily: "Mazzard",
         fontWeight: "400",
-        textAlign: 'center',
-        width: "70%",
+        textAlign: "center",
         marginTop: 10,
-        marginBottom: 20
     },
     studentButton: {
-        width: 319,
-        height: 58.748,
+        width: windowWidth - 80,
+        paddingVertical: 23,
         borderRadius: 11,
         borderStyle: "solid",
         borderWidth: 1,
@@ -142,24 +143,27 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        backgroundColor: "white",
+        backgroundColor: "#FFF",
     },
     logoContainer: {
+        height: windowWidth - 60,
         backgroundColor: colors.WHITE,
         alignItems: "center",
         justifyContent: "center",
-        marginVertical: Dimensions.get("window").height / 8,
     },
     logoImage: {
-        width: verticalScale(200),
-        height: verticalScale(200),
+        // width: verticalScale(200),
+        // height: verticalScale(200),
+        width: windowWidth - 80,
+        height: windowWidth - 80,
     },
     contentContainer: {
         backgroundColor: colors.WHITE,
         flex: 1,
+        width: windowWidth,
         alignItems: "center",
-        // marginLeft: "auto",
-        // marginRight: "auto",
+        paddingHorizontal: 40,
+        justifyContent: "center",
     },
     svg: {
         // SVG styling

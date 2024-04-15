@@ -32,7 +32,7 @@ export default function PhoneNumberScreen({ navigation }) {
     const [tempData, setTempData] = useState({});
     const dispatch = useDispatch();
 
-    async function loginRequest() {
+    const loginRequest = async () => {
         if (!phoneNumber) {
             Toast.show("Please enter your mobile number", {
                 duration: 5000,
@@ -70,7 +70,7 @@ export default function PhoneNumberScreen({ navigation }) {
                 })
             );
         }
-    }
+    };
     async function success(res) {
         // alert(JSON.stringify(res.data))
         let tempData = res.data;

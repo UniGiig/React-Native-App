@@ -157,7 +157,6 @@ export default function MyGigs({ navigation, route }) {
                     style={{
                         flexDirection: "row",
                         width: "100%",
-                        backgroundColor: "#FFF",
                         alignSelf: "center",
                         justifyContent: "center",
                     }}
@@ -167,7 +166,11 @@ export default function MyGigs({ navigation, route }) {
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Scheduled"
-                                ? styles.activeFilterView
+                                ? {
+                                      ...styles.activeFilterView,
+                                      borderTopRightRadius: 0,
+                                      borderBottomRightRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -188,7 +191,10 @@ export default function MyGigs({ navigation, route }) {
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Requests"
-                                ? styles.activeFilterView
+                                ? {
+                                      ...styles.activeFilterView,
+                                      borderRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -209,7 +215,11 @@ export default function MyGigs({ navigation, route }) {
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Past"
-                                ? styles.activeFilterView
+                                ? {
+                                      ...styles.activeFilterView,
+                                      borderTopLeftRadius: 0,
+                                      borderBottomLeftRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -313,7 +323,15 @@ function GigsScheduled({ data, navigation }) {
     };
 
     return (
-        <View style={styles.container}>
+        <Pressable
+            style={styles.container}
+            onPress={e => {
+                navigation.navigate("ViewGigClient", {
+                    gigId: data._id,
+                    gigData: data,
+                });
+            }}
+        >
             <View
                 style={{
                     flexDirection: "row",
@@ -326,14 +344,7 @@ function GigsScheduled({ data, navigation }) {
                 }}
             >
                 <View style={{ width: "70%" }}>
-                    <Pressable
-                        onPress={e => {
-                            navigation.navigate("ViewGigClient", {
-                                gigId: data._id,
-                                gigData: data,
-                            });
-                        }}
-                    >
+                    <View>
                         <Text
                             numberOfLines={2}
                             style={{
@@ -348,7 +359,7 @@ function GigsScheduled({ data, navigation }) {
                         >
                             {data.title}
                         </Text>
-                    </Pressable>
+                    </View>
 
                     <View style={{ flexDirection: "row" }}>
                         <Text
@@ -655,7 +666,7 @@ function GigsScheduled({ data, navigation }) {
                     </Text>
                 </Pressable>
             </Pressable>
-        </View>
+        </Pressable>
     );
 }
 
@@ -711,7 +722,7 @@ function GigsRequest({ data: item, navigation }) {
     };
 
     return (
-        <View
+        <Pressable
             style={{
                 ...Platform.select({
                     ios: {
@@ -730,16 +741,14 @@ function GigsRequest({ data: item, navigation }) {
                 alignSelf: "center",
                 marginTop: "5%",
             }}
+            onPress={e => {
+                navigation.navigate("ViewGigClient", {
+                    gigId: item._id,
+                    gigData: item,
+                });
+            }}
         >
-            <Pressable
-                style={{ alignSelf: "flex-start" }}
-                onPress={e => {
-                    navigation.navigate("ViewGigClient", {
-                        gigId: item._id,
-                        gigData: item,
-                    });
-                }}
-            >
+            <View style={{ alignSelf: "flex-start" }}>
                 <Text
                     numberOfLines={2}
                     style={{
@@ -757,7 +766,7 @@ function GigsRequest({ data: item, navigation }) {
                 >
                     {item.title}
                 </Text>
-            </Pressable>
+            </View>
 
             {showAddress ? <AddressView /> : null}
 
@@ -874,7 +883,7 @@ function GigsRequest({ data: item, navigation }) {
                     View Applicants ({item.appliedUsers})
                 </Text>
             </View>
-        </View>
+        </Pressable>
     );
 }
 
@@ -886,7 +895,15 @@ function GigsPast({ data: contents, navigation }) {
     const dispatch = useDispatch();
 
     return (
-        <View style={styles.container}>
+        <Pressable
+            style={styles.container}
+            onPress={e => {
+                navigation.navigate("ViewGigClient", {
+                    gigId: contents._id,
+                    gigData: contents,
+                });
+            }}
+        >
             <View
                 style={{
                     flexDirection: "row",
@@ -899,14 +916,7 @@ function GigsPast({ data: contents, navigation }) {
                 }}
             >
                 <View style={{ width: "70%" }}>
-                    <Pressable
-                        onPress={e => {
-                            navigation.navigate("ViewGigClient", {
-                                gigId: contents._id,
-                                gigData: contents,
-                            });
-                        }}
-                    >
+                    <View>
                         <Text
                             numberOfLines={2}
                             style={{
@@ -921,7 +931,7 @@ function GigsPast({ data: contents, navigation }) {
                         >
                             {contents.title}
                         </Text>
-                    </Pressable>
+                    </View>
 
                     <View style={{ flexDirection: "row" }}>
                         <Text
@@ -1179,7 +1189,7 @@ function GigsPast({ data: contents, navigation }) {
                     </Svg>
                 </Pressable>
             </View>
-        </View>
+        </Pressable>
     );
 }
 
@@ -1190,7 +1200,7 @@ const styles = StyleSheet.create({
     },
     inactiveFilterText: {
         color: "#263238",
-        fontWeight: "400",
+        fontWeight: "700",
     },
     baseFilterText: {
         lineHeight: 34,
@@ -1205,7 +1215,10 @@ const styles = StyleSheet.create({
         borderRadius: 11,
         backgroundColor: "rgba(237.5, 64.5, 49, 1)",
     },
-    inactiveFilterView: {},
+    inactiveFilterView: {
+        borderRadius: 11,
+        backgroundColor: "#FFF",
+    },
     baseFilterView: {
         padding: 5,
         flexGrow: 1,

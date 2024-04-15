@@ -1,4 +1,4 @@
-import { Dimensions, Text, View, Keyboard } from "react-native";
+import { Dimensions, Text, View, Keyboard, StyleSheet } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { SharedStyles } from "../screens/SharedStyles";
@@ -15,6 +15,7 @@ import { moderateScale } from "../constants/responsive";
 import { KeyboardAvoidingView } from "react-native";
 
 export default function EmailOTPSheet({ navigation, sendOtp }) {
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
     const token = useSelector(state => state.auth.token);
     const studentAuthData = useSelector(state => state.otpData);
     const sheetRef = useRef(null);
@@ -43,6 +44,14 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
         sheetRef.current?.snapToIndex(0);
     });
 
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        sendOtp();
+    };
     return (
         <BlurView
             intensity={5}
@@ -148,18 +157,7 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                         Please enter the 6 digit code sent to{"\n"}
                         {studentAuthData.email}
                     </Text>
-                    <Text
-                        style={{
-                            color: "rgba(26, 28, 31, 0.58)",
-                            textAlign: "center",
-                            fontSize: 15,
-                            fontFamily: "PoppinsRegular",
-                            lineHeight: 20,
-                            paddingTop: 3,
-                        }}
-                    >
-                        Please check your junk/spam folder for the email.
-                    </Text>
+
                     <KeyboardAvoidingView
                         style={{ marginTop: -20 }}
                         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -182,7 +180,7 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                             />
                         </View>
                     </KeyboardAvoidingView>
-                    <TouchableOpacity onPress={sendOtp}>
+                    <TouchableOpacity onPress={onResend}>
                         <Text
                             style={{
                                 color: "#000",
@@ -223,8 +221,25 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                             </Text>
                         </LinearGradient>
                     </TouchableOpacity>
+
+                    <Text style={styles.note}>
+                        Didn't get the code? Please check your junk/spam folder
+                        for the email.
+                    </Text>
                 </View>
             </BottomSheet>
         </BlurView>
     );
 }
+
+const styles = StyleSheet.create({
+    note: {
+        width: 319,
+        color: "rgba(26, 28, 31, 0.58)",
+        textAlign: "center",
+        fontSize: 15,
+        fontFamily: "PoppinsRegular",
+        lineHeight: 20,
+        marginTop: 20,
+    },
+});

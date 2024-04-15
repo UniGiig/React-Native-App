@@ -6,6 +6,7 @@ import {
     ActivityIndicator,
     Platform,
     Pressable,
+    StyleSheet,
 } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
@@ -173,18 +174,6 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                             Please enter the 6 digit code sent to{"\n"}
                             {data?.email}
                         </Text>
-                        <Text
-                            style={{
-                                color: "rgba(26, 28, 31, 0.58)",
-                                textAlign: "center",
-                                fontSize: 15,
-                                fontFamily: "PoppinsRegular",
-                                lineHeight: 20,
-                                paddingTop: 3,
-                            }}
-                        >
-                            Please check your junk/spam folder for the email.
-                        </Text>
                         <View style={{ flexDirection: "row", paddingTop: 30 }}>
                             <OtpInputs
                                 handleChange={setOtp}
@@ -234,9 +223,25 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                                 )}
                             </LinearGradient>
                         </TouchableOpacity>
+                        <Text style={styles.note}>
+                            Didn't get the code? Please check your junk/spam
+                            folder for the email.
+                        </Text>
                     </View>
                 </BottomSheet>
             </Pressable>
         </BlurView>
     );
 };
+
+const styles = StyleSheet.create({
+    note: {
+        width: 319,
+        color: "rgba(26, 28, 31, 0.58)",
+        textAlign: "center",
+        fontSize: 15,
+        fontFamily: "PoppinsRegular",
+        lineHeight: 20,
+        marginTop: 20,
+    },
+});

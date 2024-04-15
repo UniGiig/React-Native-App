@@ -396,7 +396,7 @@ function Job({ item, navigation }) {
         );
     };
     return (
-        <View
+        <Pressable
             style={{
                 ...Platform.select({
                     ios: {
@@ -415,14 +415,14 @@ function Job({ item, navigation }) {
                 alignSelf: "center",
                 marginTop: "5%",
             }}
+            onPress={() =>
+                navigation.navigate("ViewGigClient", {
+                    gigId: item._id,
+                    gigData: JSON.parse(JSON.stringify(item)),
+                })
+            }
         >
             <Text
-                onPress={() =>
-                    navigation.navigate("ViewGigClient", {
-                        gigId: item._id,
-                        gigData: JSON.parse(JSON.stringify(item)),
-                    })
-                }
                 style={{
                     width: "80%",
                     color: "#000",
@@ -555,7 +555,7 @@ function Job({ item, navigation }) {
                     View Applicants ({item.appliedUsers})
                 </Text>
             </Pressable>
-        </View>
+        </Pressable>
     );
 }
 

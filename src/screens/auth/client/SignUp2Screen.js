@@ -157,7 +157,7 @@ export default function ClientSignUp2({ navigation, route }) {
                 }}
             >
                 <Text style={styles.tandc}>
-                    By signning-up, I agree to UniGiig’s
+                    By signing-up, I agree to UniGiig’s
                 </Text>
                 <View
                     style={{
@@ -176,7 +176,7 @@ export default function ClientSignUp2({ navigation, route }) {
                     </Pressable>
                     <Text
                         style={{
-                            fontSize: 10,
+                            fontSize: 15,
                         }}
                     >
                         {" "}
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
         alignSelf: "center",
     },
     tandc: {
-        fontSize: 10,
+        fontSize: 15,
         textAlign: "center",
     },
 });

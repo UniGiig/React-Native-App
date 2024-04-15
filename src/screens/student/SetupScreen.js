@@ -51,6 +51,7 @@ export default function SetupScreen({ navigation, route }) {
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [profileImage, setProfileImage] = useState(null);
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -195,6 +196,15 @@ export default function SetupScreen({ navigation, route }) {
                 overrideFunc: true,
             })
         );
+    };
+
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        resendOTP();
     };
 
     useEffect(() => {
@@ -480,7 +490,7 @@ export default function SetupScreen({ navigation, route }) {
                                 }}
                             />
                         </View>
-                        <TouchableOpacity onPress={resendOTP}>
+                        <TouchableOpacity onPress={onResend}>
                             <Text
                                 style={{
                                     color: "#000",
