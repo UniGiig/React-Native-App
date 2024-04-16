@@ -22,14 +22,27 @@ import { AntDesign, Entypo } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
 
-export default function ApplyScreen({ navigation, route: { params: data } }) {
-    const item = useSelector(state => state.studentData.items[data._id]) || {};
+export default function ApplyScreen({ navigation, route }) {
+    const item = useSelector(state => state.studentData.items[data?._id]) || {};
     const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
     const [whyHireYou, setWhyHireYou] = useState("");
+    const [data, setData] = useState(route?.params)
     const image = profileInfo?.profilePicture
         ? { uri: profileInfo.profilePicture }
         : constants.defaultProfilePic;
+
+        const handleUserData = () => {
+            if (data?.type == true) {
+                setData(route?.params?.data?.gig)
+            }  else if (data?.type == false) {
+                setData(route?.params?.gig)
+            }
+        }
+    
+        useEffect(() => {
+            handleUserData()
+        }, []);
 
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
     const showDate = !data?.isDateTimeFlexible;
@@ -126,8 +139,8 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             >
                                 ${data?.price}/hr
                             </Text>
-                            {data.recurringType === "onetime" &&
-                            !data.isDateTimeFlexible ? (
+                            {data?.recurringType === "onetime" &&
+                            !data?.isDateTimeFlexible ? (
                                 <Text
                                     style={{ fontSize: 16, fontWeight: "400" }}
                                 >
@@ -172,7 +185,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     size={moderateScale(15)}
                                     color="black"
                                 />{" "}
-                                {new Date(data.dateTime).toLocaleDateString(
+                                {new Date(data?.dateTime).toLocaleDateString(
                                     undefined,
                                     {
                                         weekday: "long",
@@ -190,7 +203,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     size={moderateScale(15)}
                                     color="black"
                                 />{" "}
-                                {new Date(data.dateTime).toLocaleTimeString(
+                                {new Date(data?.dateTime).toLocaleTimeString(
                                     undefined,
                                     { hour: "numeric", minute: "2-digit" }
                                 )}
@@ -203,7 +216,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             </Text>
                         ) : undefined}
 
-                        {data.isVirtual && (
+                        {data?.isVirtual && (
                             <Text style={styles.addressText}>
                                 <Entypo
                                     name="browser"
@@ -215,7 +228,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             </Text>
                         )}
 
-                        {data.isInPerson && (
+                        {data?.isInPerson && (
                             <Text style={styles.addressText}>
                                 <Entypo name="users" size={15} color="black" />
                                 {"  "}
@@ -284,7 +297,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         boringApiPostRequest({
                             endPoint: endpoints.applyGig,
                             data: {
-                                gigId: data._id,
+                                gigId: data?._id,
                                 whyHireMe: whyHireYou,
                             },
                             token: token,

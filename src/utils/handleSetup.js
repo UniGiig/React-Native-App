@@ -107,6 +107,7 @@ export const createChatThreadIfNessacary = async (
 ) => {
     const dataNode = {
         gigId,
+        gig,
         lastMessage: "",
         userId: studentId,
         client_id: clientId,
@@ -129,7 +130,7 @@ export const createChatThreadIfNessacary = async (
             `chatSession/${dataNode.theadId}`
         );
 
-        await chatSessionDocRef.set(dataNode, {
+        await chatSessionDocRef.set(dataNode, gig.data, {
             merge: true,
             // I couldn't find a more effiecent way
             // I could also disable merging, but these paramters could change
@@ -210,5 +211,5 @@ export const apply = gig => ({
 });
 
 export const capitalizeFirstLetter = (string) => {
-    return string.charAt(0).toUpperCase() + string.slice(1);
+    return string?.charAt(0)?.toUpperCase() + string?.slice(1);
 }
