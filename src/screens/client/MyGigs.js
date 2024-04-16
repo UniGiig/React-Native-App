@@ -807,7 +807,7 @@ function GigsRequest({ data: item, navigation }) {
                     {subtractDateAndFormat(
                         new Date(
                             new Date(item.createdAt).getTime() +
-                                1000 * 60 * 60 * 24 * 15
+                                1000 * 60 * 60 * 24 * 30
                         ),
                         new Date()
                     )
@@ -815,7 +815,7 @@ function GigsRequest({ data: item, navigation }) {
                           subtractDateAndFormatNoNegative(
                               new Date(
                                   new Date(item.createdAt).getTime() +
-                                      1000 * 60 * 60 * 24 * 15
+                                      1000 * 60 * 60 * 24 * 30
                               ),
                               new Date()
                           )
@@ -838,7 +838,7 @@ function GigsRequest({ data: item, navigation }) {
             >
                 Posted {moment(item.createdAt).fromNow(true)} ago
             </Text>
-            <View
+            <Pressable
                 style={{
                     width: "100%",
                     paddingVertical: "2%",
@@ -848,6 +848,13 @@ function GigsRequest({ data: item, navigation }) {
                     alignItems: "center",
                     justifyContent: "center",
                 }}
+
+                onPress={() =>
+                    navigation.navigate("Applicants", {
+                        gigId: item._id,
+                        gigTitle: item.title,
+                    })
+                }
             >
                 <Svg
                     width={31}
@@ -873,16 +880,10 @@ function GigsRequest({ data: item, navigation }) {
                         letterSpacing: 0.15,
                         alignSelf: "center",
                     }}
-                    onPress={() =>
-                        navigation.navigate("Applicants", {
-                            gigId: item._id,
-                            gigTitle: item.title,
-                        })
-                    }
                 >
                     View Applicants ({item.appliedUsers})
                 </Text>
-            </View>
+            </Pressable>
         </Pressable>
     );
 }

@@ -63,7 +63,7 @@ export default function ClientHomeScreen({ navigation }) {
     const tmpData = (query ? filteredData : Object.values(list)).map(item => ({
         ...item,
         expiry: new Date(
-            new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
+            new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 30
         ),
     }));
 
