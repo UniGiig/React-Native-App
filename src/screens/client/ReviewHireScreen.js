@@ -108,7 +108,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 "     Negotiable"}
                         </Text>
                     </View>
-                    {data.recurringType === "onetime" && data.isDateTimeFlexible != true && (
+                    {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
                         <Text style={styles.middle_item_group}>
                             Duration:{" "}
                             {subtractDateAndFormat(
@@ -116,7 +116,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 new Date(data.dateTime)
                             )}
                         </Text>
-                    )}
+                    ): null}
                   {data?.recurringType  ?  <Text style={styles.middle_item_group}>
                             <Entypo name="cycle" size={20} color="black" />{" "}
                             {capitalizeFirstLetter(data?.recurringType)}

@@ -285,7 +285,7 @@ export default function Job({ data, userData, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                {data.recurringType === "onetime" && data.isDateTimeFlexible !== true && (
+                {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
                     <Text
                         style={{
                             color: "#263238",
@@ -300,7 +300,7 @@ export default function Job({ data, userData, navigation }) {
                         {" "}
                         | {data.duration}
                     </Text>
-                )}
+                ): null}
             </View>
 
             {data?.recurringType ? (

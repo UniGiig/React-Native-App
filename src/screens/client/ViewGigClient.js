@@ -101,26 +101,27 @@ export default function ViewGigClient({ route, navigation }) {
             ></Text>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Text style={styles.price}>${data.price}/hr</Text>
-                {data?.recurringType === 'onetime' && data.isDateTimeFlexible != true && (
+                {data?.recurringType === "onetime" &&
+                !data?.isDateTimeFlexible ? (
                     <Text
-                    style={{
-                        color: "#000",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "500",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        marginLeft: "5%",
-                    }}
-                >
-                    |{"    "}
-                    {subtractDateAndFormat(
-                        new Date(data.endDateTime),
-                        new Date(data.dateTime)
-                    )}
-                </Text>
-                )}
+                        style={{
+                            color: "#000",
+                            fontFamily: "Poppins",
+                            fontSize: 18,
+                            fontStyle: "normal",
+                            fontWeight: "500",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            marginLeft: "5%",
+                        }}
+                    >
+                        |{"    "}
+                        {subtractDateAndFormat(
+                            new Date(data.endDateTime),
+                            new Date(data.dateTime)
+                        )}
+                    </Text>
+                ) : null}
             </View>
 
             {data?.recurringType ? (

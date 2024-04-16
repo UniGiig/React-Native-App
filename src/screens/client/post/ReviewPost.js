@@ -111,7 +111,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 </View>
 
-                {postData.recurringType === "onetime" && postData.isDateTimeFlexible != true && (
+                {(postData?.recurringType === "onetime" && !postData?.isDateTimeFlexible) ? (
                     <Text style={styles.durationText}>
                         Duration:{" "}
                         {subtractDateAndFormat(
@@ -119,7 +119,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                             new Date(postData.startDate)
                         )}
                     </Text>
-                )}
+                ): null}
                 {!postData.dateTimeFlexible ? (
                     <Text style={styles.calendarIcon}>
                         <AntDesign

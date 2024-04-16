@@ -364,7 +364,7 @@ function GigsScheduled({ data, navigation }) {
                             ${data.price}/hr
                         </Text>
 
-                        {data?.recurringType === 'onetime' && data.isDateTimeFlexible != true && (
+                        {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
                         <Text
                             style={{
                                 color: "#263238",
@@ -383,7 +383,7 @@ function GigsScheduled({ data, navigation }) {
                                 new Date(data.dateTime)
                             )}
                         </Text>
-                        )}
+                        ): null}
                     </View>
                 </View>
                 <Pressable

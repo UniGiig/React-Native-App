@@ -67,7 +67,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         paddingVertical: "4%",
                         width: "98%",
                         borderRadius: 10,
-                        alignSelf: 'center',
+                        alignSelf: "center",
                         backgroundColor: "rgb(235,235,235)",
                         borderShadow: 10,
                     }}
@@ -118,26 +118,27 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             }}
                         >
                             <Text
-                            style={{
-                                color: "red",
-                                fontSize: 16,
-                                fontWeight: "700",
-                            }}
-                        >
+                                style={{
+                                    color: "red",
+                                    fontSize: 16,
+                                    fontWeight: "700",
+                                }}
+                            >
                                 ${data?.price}/hr
-                        </Text>
-                            {data.recurringType === "onetime" && data.isDateTimeFlexible != true && (
+                            </Text>
+                            {data.recurringType === "onetime" &&
+                            !data.isDateTimeFlexible ? (
                                 <Text
                                     style={{ fontSize: 16, fontWeight: "400" }}
                                 >
                                     {" "}
                                     |{" "}
-                            {subtractDateAndFormat(
+                                    {subtractDateAndFormat(
                                         new Date(data?.endDateTime),
                                         new Date(data?.dateTime)
-                            )}
-                        </Text>
-                            )}
+                                    )}
+                                </Text>
+                            ) : null}
                         </View>
                         <View style={{ alignItems: "center" }}>
                             <Text style={{ fontSize: 16, fontWeight: "700" }}>
