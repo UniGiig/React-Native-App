@@ -4,6 +4,7 @@ import {
     View,
     StyleSheet,
     Pressable,
+    Image,
     FlatList,
 } from "react-native";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -31,8 +32,8 @@ import moment from "moment";
 import Loader from "../../components/loader";
 import { moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
+import FastImage from "react-native-fast-image";
 import { Entypo } from "@expo/vector-icons";
-import { Image } from "expo-image";
 
 export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
@@ -397,7 +398,7 @@ function GigsScheduled({ data, navigation }) {
                         });
                     }}
                 >
-                    <Image
+                    <FastImage
                         source={
                             data.students?.profilePicture
                                 ? { uri: data.students?.profilePicture }

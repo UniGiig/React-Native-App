@@ -1,19 +1,20 @@
-import { createNativeStackNavigator } from "@react-navigation/native-stack"
-import ClientPostStack from "./post/ClientPostStack"
-import { useSelector } from "react-redux"
-import ClientHomeScreen from './post/clientHome/ClientHomeScreen'
-import ApplicantsScreen from "./Applicants/ApplicantsScreen"
-import ReviewHireScreen from "./ReviewHireScreen"
-import ChatScreen from "../ChatScreen"
-import ProfileScreen from "./ProfileScreen"
-import ViewGigClient from "./ViewGigClient"
-import Notification from "./post/notiification"
-import EditGigScreen from "./EditGigScreen"
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import ClientPostStack from "./post/ClientPostStack";
+import { useSelector } from "react-redux";
+import ClientHomeScreen from "./post/clientHome/ClientHomeScreen";
+import ApplicantsScreen from "./Applicants/ApplicantsScreen";
+import ReviewHireScreen from "./ReviewHireScreen";
+import ChatScreen from "../ChatScreen";
+import ProfileScreen from "./ProfileScreen";
+import ViewGigClient from "./ViewGigClient";
+import Notification from "./post/notiification";
+import EditGigScreen from "./EditGigScreen";
+import UnlistGigScreen from "./UnlistGigScreen";
 
-const Stack = createNativeStackNavigator()
+const Stack = createNativeStackNavigator();
 
 export default function ClientHomeStack() {
-    const hasGigs = useSelector(state => state.auth.hasGigs)
+    const hasGigs = useSelector(state => state.auth.hasGigs);
     // const hasGigs = true
 
     return (
@@ -21,9 +22,9 @@ export default function ClientHomeStack() {
             screenOptions={{
                 headerShown: hasGigs,
                 headerTitleStyle: {
-                    fontSize: 20
+                    fontSize: 20,
                 },
-                headerBackTitleVisible: false
+                headerBackTitleVisible: false,
             }}
         >
             {hasGigs ? (
@@ -31,17 +32,15 @@ export default function ClientHomeStack() {
                     <Stack.Screen
                         name="Client Home Screen"
                         component={ClientHomeScreen}
-                        options={
-                            {
-                                headerShown: false
-                            }
-                        }
+                        options={{
+                            headerShown: false,
+                        }}
                     />
                     <Stack.Screen
                         name="Applicants Screen"
                         component={ApplicantsScreen}
                         options={{
-                            title: "Applicants"
+                            title: "Applicants",
                         }}
                     />
                     <Stack.Screen
@@ -50,8 +49,8 @@ export default function ClientHomeStack() {
                             title: "Review & Hire",
                             headerBackTitleVisible: false,
                             headerBackTitleStyle: {
-                                fontSize: 0
-                            }
+                                fontSize: 0,
+                            },
                         }}
                         component={ReviewHireScreen}
                     />
@@ -72,6 +71,13 @@ export default function ClientHomeStack() {
                         component={EditGigScreen}
                         options={{
                             title: "Edit Gig",
+                        }}
+                    />
+                    <Stack.Screen
+                        name="Unlist Screen"
+                        component={UnlistGigScreen}
+                        options={{
+                            title: "Request Unlist",
                         }}
                     />
                     <Stack.Screen

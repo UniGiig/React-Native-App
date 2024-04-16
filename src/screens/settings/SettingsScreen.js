@@ -73,6 +73,12 @@ const data = [
         iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
     },
     {
+        name: "Rate the app",
+        destination: "",
+        url: "https://itunes.apple.com/us/app/unigiig/id6468635934",
+        iconUrl: <FontAwesome name="phone" size={24} color="red" />,
+    },
+    {
         name: "Support",
         destination: "",
         url: "https://www.unigiig.com/contact",
@@ -117,7 +123,6 @@ export default function SettingsScreen({ navigation }) {
     const [imageLoader, setImageLoader] = useState(false);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -260,7 +265,9 @@ export default function SettingsScreen({ navigation }) {
                                 Updates.checkAutomatically
                             }. This is ${
                                 !Updates.isEmergencyLaunch && "not"
-                            } an emergency launch.`
+                            } an emergency launch. The build type is ${
+                                process.env.EXPO_PUBLIC_CHANNEL_NAME
+                            } on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
                 } else {
@@ -424,7 +431,6 @@ const styles = StyleSheet.create({
         marginTop: "10%",
         width: moderateScale(150),
         height: moderateScale(150),
-        borderRadius: moderateScale(150) / 2,
     },
     spinnerTextStyle: {
         color: "#FFF",

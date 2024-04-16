@@ -57,9 +57,7 @@ export default function AccountInfoScreen({ navigation }) {
                     phoneNumber: item.mobileNo,
                     address: item.address,
                 });
-            },
-            err => {}
-        );
+            }, err => {});
     }, [token]);
 
     const pickImage = async () => {
@@ -81,7 +79,7 @@ export default function AccountInfoScreen({ navigation }) {
             [{ resize: { width: 400, height: 400 } }],
             { compress: 0.01 }
         );
-
+    
         setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 

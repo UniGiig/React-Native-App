@@ -9,6 +9,7 @@ import {
     Keyboard,
     StyleSheet,
     ScrollView,
+    ActivityIndicator,
 } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
