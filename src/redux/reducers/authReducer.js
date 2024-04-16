@@ -70,11 +70,9 @@ export const {
 export default authSlice.reducer;
 
 export const updateProfileInfoIfNessacary = (dispatch, getState) => {
-    dispatch(appLoader(true));
     const { auth } = getState();
     if (!auth.profileInfo._id) {
         dispatch(updateProfileInfo);
-        dispatch(appLoader(false));
     }
 };
 
@@ -87,9 +85,8 @@ export const updateProfileInfo = (dispatch, getState) => {
         {},
         token,
         async res => {
-            dispatch(appLoader(true));
-            dispatch(updateProfileData(res.data));
             dispatch(appLoader(false));
+            dispatch(updateProfileData(res.data));
         },
         err => {
             dispatch(appLoader(false));
