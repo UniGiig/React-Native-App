@@ -563,7 +563,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                 ${data.price}/hr
                             </Text>
 
-                            {data.recurringType === "onetime" && (
+                            {data.recurringType === "onetime" && data.isDateTimeFlexible != true && (
                                 <Text
                                 style={{
                                     color: "#263238",

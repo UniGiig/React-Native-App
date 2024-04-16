@@ -126,7 +126,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         >
                                 ${data?.price}/hr
                         </Text>
-                            {data.recurringType === "onetime" && (
+                            {data.recurringType === "onetime" && data.isDateTimeFlexible != true && (
                                 <Text
                                     style={{ fontSize: 16, fontWeight: "400" }}
                                 >
