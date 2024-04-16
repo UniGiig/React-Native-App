@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect } from "react";
-import { Dimensions, Image, StyleSheet, View, Text } from "react-native";
+import { Dimensions, StyleSheet, View, Text } from "react-native";
 import { Path, Svg } from "react-native-svg";
 import { useDispatch } from "react-redux";
 import TouchableOpacity from "../../components/TouchableOpacity";
@@ -10,7 +10,7 @@ import { verticalScale } from "../../constants/responsive";
 import { login, setToken } from "../../redux/reducers/authReducer";
 import crashlytics from '@react-native-firebase/crashlytics';
 import messaging from "@react-native-firebase/messaging";
-import FastImage from "react-native-fast-image";
+import { Image } from "expo-image";
 import * as Application from 'expo-application';
 import constants from "../../constants/constants";
 
@@ -44,7 +44,7 @@ export default function AuthScreen({ navigation }) {
     return (
         <View style={styles.container}>
             <View style={styles.logoContainer}>
-                <FastImage
+                <Image
                     source={require("../../../assets/app_logo_small.png")}
                     style={styles.logoImage}
                 />
