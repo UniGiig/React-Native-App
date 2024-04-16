@@ -201,7 +201,7 @@ const Reschedule = ({route, navigation}) => {
         return (
             <DateTimePickerModal
                 isVisible={showPickerStart}
-                minimumDate={new Date()}
+                // minimumDate={new Date()}
                 mode="time"
                 value={
                     startTime == "Start Time" ? new Date() : new Date(startTime)
@@ -217,7 +217,7 @@ const Reschedule = ({route, navigation}) => {
         return (
             <DateTimePickerModal
                 isVisible={showPickerEnd}
-                minimumDate={new Date()}
+                // minimumDate={new Date()}
                 mode="time"
                 minuteInterval={15}
                 value={endTime == "End Time" ? new Date() : new Date(endTime)}

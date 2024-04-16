@@ -3,7 +3,6 @@ import {
     Text,
     TextInput,
     ScrollView,
-    Image,
     Pressable,
     Alert,
     StyleSheet,
@@ -17,6 +16,7 @@ import { endpoints } from "../../api_services/endpoints";
 import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
+import { Image } from "expo-image";
 
 export default function ReviewHireScreen({ navigation, route }) {
     const { gigId, applicantId } = route.params;

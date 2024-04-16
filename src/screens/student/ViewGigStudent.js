@@ -125,7 +125,8 @@ export default function ViewGigStudent({ route, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                <Text
+                {data.recurringType === "onetime" && (
+                    <Text
                     style={{
                         color: "#000",
                         fontFamily: "Poppins",
@@ -143,6 +144,7 @@ export default function ViewGigStudent({ route, navigation }) {
                         new Date(data.dateTime)
                     )}
                 </Text>
+                )}
             </View>
 
             {data?.recurringType ? (

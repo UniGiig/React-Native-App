@@ -109,22 +109,36 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             justifyContent: "space-between",
                         }}
                     >
-                        <Text
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                marginHorizontal: 10,
+                                marginTop: 4,
+                                // justifyContent: "space-between",
+                            }}
+                        >
+                            <Text
                             style={{
                                 color: "red",
                                 fontSize: 16,
                                 fontWeight: "700",
                             }}
                         >
-                            ${data.price}/hr
+                                ${data?.price}/hr
                         </Text>
-                        <Text>|</Text>
-                        <Text style={{ fontSize: 16, fontWeight: "400" }}>
+                            {data.recurringType === "onetime" && (
+                                <Text
+                                    style={{ fontSize: 16, fontWeight: "400" }}
+                                >
+                                    {" "}
+                                    |{" "}
                             {subtractDateAndFormat(
-                                new Date(data.endDateTime),
-                                new Date(data.dateTime)
+                                        new Date(data?.endDateTime),
+                                        new Date(data?.dateTime)
                             )}
                         </Text>
+                            )}
+                        </View>
                         <View style={{ alignItems: "center" }}>
                             <Text style={{ fontSize: 16, fontWeight: "700" }}>
                                 {profileInfo.firstName}
