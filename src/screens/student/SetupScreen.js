@@ -29,7 +29,6 @@ import {
     updateProfileInfo,
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
-import FastImage from "react-native-fast-image";
 import * as ImageManipulator from "expo-image-manipulator";
 import TouchableOpacity from "../../components/TouchableOpacity";
 import { Image, ImageBackground } from "expo-image";
