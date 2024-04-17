@@ -138,7 +138,9 @@ function OTPSheet({ number, navigation }) {
                         >
                             Resend Code
                         </Text>
-                        {error && <Text style={{color: '#EC3229'}}>{error}</Text>}
+                        {error && (
+                            <Text style={{ color: "#EC3229" }}>{error}</Text>
+                        )}
                         <TouchableOpacity onPress={submitOTP}>
                             <LinearGradient
                                 colors={["#F26647", "#E91B1B"]}

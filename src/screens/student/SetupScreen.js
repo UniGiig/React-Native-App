@@ -29,7 +29,9 @@ import {
     updateProfileInfo,
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
+import FastImage from "react-native-fast-image";
 import * as ImageManipulator from "expo-image-manipulator";
+import TouchableOpacity from "../../components/TouchableOpacity";
 import { Image, ImageBackground } from "expo-image";
 import Spinner from "react-native-loading-spinner-overlay";
 
@@ -48,6 +50,8 @@ export default function SetupScreen({ navigation, route }) {
     const [otpError, setOtpError] = useState(false);
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
+    const [profileImage, setProfileImage] = useState(null);
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -127,6 +131,22 @@ export default function SetupScreen({ navigation, route }) {
         });
     }
 
+    async function resendOTP(e) {
+        boringApiPostRequest({
+            endPoint: endpoints.auth.student.studentSetup,
+            token,
+            data: {
+                firstName,
+                lastName,
+                countryCode: "1",
+                mobileNo: String(phone),
+                zipcode: String(zipcode),
+            },
+            success: () => {},
+            failure: setError,
+        });
+    }
+
     const pickImage = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -178,6 +198,15 @@ export default function SetupScreen({ navigation, route }) {
             })
         );
         setImageLoader(false);
+    };
+
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        resendOTP();
     };
 
     useEffect(() => {
@@ -418,20 +447,22 @@ export default function SetupScreen({ navigation, route }) {
                                 }}
                             />
                         </View>
-                        <Text
-                            style={{
-                                color: "#000",
-                                textAlign: "center",
-                                fontSize: 14,
-                                fontWeight: "500",
-                                lineHeight: 27,
-                                textDecorationLine: "underline",
-                                paddingTop: 30,
-                                paddingBottom: 30,
-                            }}
-                        >
-                            Resend Code
-                        </Text>
+                        <TouchableOpacity onPress={onResend}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    textAlign: "center",
+                                    fontSize: 14,
+                                    fontWeight: "500",
+                                    lineHeight: 27,
+                                    textDecorationLine: "underline",
+                                    paddingTop: 30,
+                                    paddingBottom: 30,
+                                }}
+                            >
+                                Resend Code
+                            </Text>
+                        </TouchableOpacity>
                         {/* <TouchableOpacity onPress={submitOTP}>
                             <LinearGradient
                                 colors={["#F26647", "#E91B1B"]}

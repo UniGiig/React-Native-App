@@ -104,7 +104,7 @@ export default function Job({ data, userData, navigation }) {
     };
 
     return (
-        <View
+        <Pressable
             style={{
                 ...Platform.select({
                     ios: {
@@ -123,17 +123,12 @@ export default function Job({ data, userData, navigation }) {
                 alignSelf: "center",
                 marginTop: "8%",
             }}
+            onPress={e => {
+                navigation.navigate("ViewGigStudent", JSON.stringify(data));
+            }}
         >
             <View style={{ flexDirection: "row" }}>
-                <Pressable
-                    onPress={e => {
-                        navigation.navigate(
-                            "ViewGigStudent",
-                            JSON.stringify(data)
-                        );
-                    }}
-                    style={{ width: "60%" }}
-                >
+                <View style={{ width: "60%" }}>
                     <Text
                         style={{
                             color: "#000",
@@ -149,7 +144,7 @@ export default function Job({ data, userData, navigation }) {
                     >
                         {data.title}
                     </Text>
-                </Pressable>
+                </View>
                 <View
                     style={{
                         flexDirection: "row",
@@ -415,7 +410,7 @@ export default function Job({ data, userData, navigation }) {
                 {subtractDateAndFormat(new Date(), new Date(data.createdAt))}{" "}
                 ago
             </Text>
-        </View>
+        </Pressable>
     );
 }
 

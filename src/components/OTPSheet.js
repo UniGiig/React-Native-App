@@ -22,6 +22,7 @@ import {
 import messaging from "@react-native-firebase/messaging";
 import { appLoader, login } from "../redux/reducers/authReducer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import TouchableOpacity from "./TouchableOpacity";
 
 export default function OTPSheet({
     number,
@@ -29,14 +30,16 @@ export default function OTPSheet({
     isModal,
     setModal,
     tempData,
+    sendOTP,
 }) {
-    const [otp, setOtp] = useState("");
+    const otpRef = useRef(null);
     const sheetRef = useRef(null);
     const snapPoints = useMemo(() => ["75%"], []);
     const dispatch = useDispatch();
     const clientAuthData = useSelector(state => state.otpData);
     const [error, setError] = useState("");
-    const otpRef = useRef(null);
+    const [otp, setOtp] = useState("");
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
 
     const handleOTPChange = async value => {
         setOtp(value);
@@ -106,6 +109,15 @@ export default function OTPSheet({
         []
     );
 
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        sendOTP();
+    };
+
     return (
         <Modal
             statusBarTranslucent={true}
@@ -162,7 +174,22 @@ export default function OTPSheet({
                                 marginHorizontal: 4,
                             }}
                         />
-                        {/* <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text> */}
+                        <TouchableOpacity onPress={onResend}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    textAlign: "center",
+                                    fontSize: 14,
+                                    fontFamily: "PoppinsBold",
+                                    fontWeight: "500",
+                                    lineHeight: 27,
+                                    textDecorationLine: "underline",
+                                    paddingVertical: 30,
+                                }}
+                            >
+                                Resend Code
+                            </Text>
+                        </TouchableOpacity>
                         {error && (
                             <Text
                                 style={{

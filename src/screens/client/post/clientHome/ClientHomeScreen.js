@@ -63,7 +63,7 @@ export default function ClientHomeScreen({ navigation }) {
     const tmpData = (query ? filteredData : Object.values(list)).map(item => ({
         ...item,
         expiry: new Date(
-            new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
+            new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 30
         ),
     }));
 
@@ -261,7 +261,9 @@ export default function ClientHomeScreen({ navigation }) {
                             alignItems: "center",
                             justifyContent: "center",
                         }}
-                        onPress={() => {}}
+                        onPress={() => {
+                            console.log(data);
+                        }}
                     >
                         <Svg
                             width={25}
@@ -394,7 +396,7 @@ function Job({ item, navigation }) {
         );
     };
     return (
-        <View
+        <Pressable
             style={{
                 ...Platform.select({
                     ios: {
@@ -413,14 +415,14 @@ function Job({ item, navigation }) {
                 alignSelf: "center",
                 marginTop: "5%",
             }}
+            onPress={() =>
+                navigation.navigate("ViewGigClient", {
+                    gigId: item._id,
+                    gigData: JSON.parse(JSON.stringify(item)),
+                })
+            }
         >
             <Text
-                onPress={() =>
-                    navigation.navigate("ViewGigClient", {
-                        gigId: item._id,
-                        gigData: JSON.parse(JSON.stringify(item)),
-                    })
-                }
                 style={{
                     width: "80%",
                     color: "#000",
@@ -511,12 +513,12 @@ function Job({ item, navigation }) {
                 ago
             </Text>
             <Pressable
-                onPress={() => {  
+                onPress={() => {
                     navigation.navigate("Applicants Screen", {
                         gigId: item._id,
                         gigTitle: item.title,
-                    })}
-                }
+                    });
+                }}
                 style={{
                     width: "100%",
                     paddingVertical: "2%",
@@ -553,7 +555,7 @@ function Job({ item, navigation }) {
                     View Applicants ({item.appliedUsers})
                 </Text>
             </Pressable>
-        </View>
+        </Pressable>
     );
 }
 

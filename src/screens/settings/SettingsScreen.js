@@ -76,7 +76,7 @@ const data = [
         name: "Rate the app",
         destination: "",
         url: "https://itunes.apple.com/us/app/unigiig/id6468635934",
-        iconUrl: <FontAwesome name="phone" size={24} color="red" />,
+        iconUrl: <FontAwesome name="apple" size={24} color="red" />,
     },
     {
         name: "Support",

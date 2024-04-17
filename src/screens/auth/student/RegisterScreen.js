@@ -38,6 +38,33 @@ export default function RegisterScreen({ navigation }) {
 
     const token = useSelector(state => state.auth.token);
 
+    const sendOtp = () => {
+        if (!isPasswordValid) {
+            return;
+        } else if (!isEmailValid) {
+            setError("Please enter a valid edu email to continue.");
+            return;
+        }
+        //  else if (!isChecked) {
+        //     return Alert.alert(
+        //         "Must accept terms and conditions"
+        //     );
+        // }
+
+        dispatch(
+            apiPostRequest({
+                endPoint: endpoints.studentSignup,
+                data: {
+                    email,
+                    password,
+                    platform: Platform.OS,
+                },
+                action: enterEmail(email),
+                success: () => setEmailOtp(true),
+                failure: setError,
+            })
+        );
+    };
     return (
         <>
             <ScrollView
@@ -80,7 +107,9 @@ export default function RegisterScreen({ navigation }) {
                         marginBottom: 25,
                     }}
                 ></View>
-                <Text style={{ color: "#E91B1B" }}>{error}</Text>
+                <Text style={{ color: "#E91B1B", marginBottom: 10 }}>
+                    {error}
+                </Text>
                 <RegexInput
                     style={{
                         borderRadius: 9,
@@ -176,35 +205,7 @@ export default function RegisterScreen({ navigation }) {
                         messages. Carrier fees may apply.
                     </Text>
                 </View> */}
-                <Pressable
-                    onPress={() => {
-                        if (!isPasswordValid) {
-                            return;
-                        } else if (!isEmailValid) {
-                            setError("Invalid Email");
-                            return;
-                        }
-                        //  else if (!isChecked) {
-                        //     return Alert.alert(
-                        //         "Must accept terms and conditions"
-                        //     );
-                        // }
-
-                        dispatch(
-                            apiPostRequest({
-                                endPoint: endpoints.studentSignup,
-                                data: {
-                                    email,
-                                    password,
-                                    platform: Platform.OS,
-                                },
-                                action: enterEmail(email),
-                                success: () => setEmailOtp(true),
-                                failure: setError,
-                            })
-                        );
-                    }}
-                >
+                <Pressable onPress={sendOtp}>
                     <LinearGradient
                         colors={["#F26647", "#E91B1B"]}
                         style={{
@@ -235,7 +236,9 @@ export default function RegisterScreen({ navigation }) {
                     </LinearGradient>
                 </Pressable>
             </ScrollView>
-            {emailOtp && <EmailOTPSheet navigation={navigation} />}
+            {emailOtp && (
+                <EmailOTPSheet sendOtp={sendOtp} navigation={navigation} />
+            )}
         </>
     );
 }
