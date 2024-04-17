@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
 import {
@@ -21,8 +21,10 @@ import {
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
+import { updatePendingGigs } from "../../redux/reducers/studentDataReducer";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
+    const dispatch = useDispatch();
     const item = useSelector(state => state.studentData.items[data._id]) || {};
     const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
@@ -293,6 +295,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     "Applied to Gig",
                                     "You have succesfully aplied to your gig!"
                                 );
+                                dispatch(updatePendingGigs)
                                 navigation.navigate("Home");
                             },
                             failure: e => {

@@ -77,10 +77,11 @@ export const clientDataSlice = createSlice({
         addApplicants: (state, action) => {
             const { gigId, applicants } = action.payload;
             state.applicantsRefreshDate = JSON.stringify(new Date());
-            state.applicants[gigId] = [
-                ...(state.applicants[gigId] || []),
-                ...applicants,
-            ];
+            // state.applicants[gigId] = [
+            //     ...(state.applicants[gigId] || []),
+            //     ...applicants,
+            // ];
+            state.applicants[gigId] = applicants
         },
         clearSlice: () => initialState,
     },
@@ -125,6 +126,8 @@ export const updateApplicantsForGigIfNecessary =
                 1000 * 60 * 60 * 24
         ) {
             dispatch(updateApplicantsForGig(gigId));
+        }else{
+            dispatch(updateApplicantsForGig(gigId));
         }
     };
 
@@ -138,6 +141,7 @@ export const updateApplicantsForGig = gigId => (dispatch, getState) => {
                     return {
                         ...item.userId,
                         whyHireMe: item?.whyHireMe,
+                        status: item?.status,
                     };
                 }),
             })

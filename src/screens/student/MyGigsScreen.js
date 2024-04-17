@@ -113,10 +113,10 @@ export default function MyGigs({ navigation }) {
                             styles.baseFilterView,
                             selectedFilter === "Scheduled"
                                 ? {
-                                      ...styles.activeFilterView,
-                                      borderTopRightRadius: 0,
-                                      borderBottomRightRadius: 0,
-                                  }
+                                    ...styles.activeFilterView,
+                                    borderTopRightRadius: 0,
+                                    borderBottomRightRadius: 0,
+                                }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -138,9 +138,9 @@ export default function MyGigs({ navigation }) {
                             styles.baseFilterView,
                             selectedFilter === "Pending"
                                 ? {
-                                      ...styles.activeFilterView,
-                                      borderRadius: 0,
-                                  }
+                                    ...styles.activeFilterView,
+                                    borderRadius: 0,
+                                }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -162,10 +162,10 @@ export default function MyGigs({ navigation }) {
                             styles.baseFilterView,
                             selectedFilter === "Past"
                                 ? {
-                                      ...styles.activeFilterView,
-                                      borderTopLeftRadius: 0,
-                                      borderBottomLeftRadius: 0,
-                                  }
+                                    ...styles.activeFilterView,
+                                    borderTopLeftRadius: 0,
+                                    borderBottomLeftRadius: 0,
+                                }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -520,184 +520,187 @@ function GigsContainer({ data, navigation, isScheduled }) {
 
     return (
         <View style={styles.container}>
-            <View
-                style={{ flexDirection: "row", justifyContent: "space-around" }}
-            >
+            <View style={{
+                width:'100%',
+                paddingHorizontal: 15,
+                paddingTop: 15,
+            }}>
+
                 <View
-                    style={{
-                        flexDirection: "row",
-                        width: "80%",
-                        borderRadius: 1,
-                        marginTop: "3%",
-                        marginLeft: "10%",
-                        justifyContent: "space-between",
-                        alignSelf: "flex-start",
-                    }}
+                    style={styles.headerContainer}
                 >
-                    <View style={{ width: "70%" }}>
-                        <Pressable
-                            onPress={e => {
-                                navigation.navigate(
-                                    "View Gig",
-                                    JSON.stringify(data)
-                                );
-                            }}
-                        >
-                            <Text
-                                style={{
-                                    color: "rgba(0,0,0,0.81)",
-                                    fontFamily: "Poppins",
-                                    fontSize: 15,
-                                    fontStyle: "normal",
-                                    fontWeight: "700",
-                                    lineHeight: 24,
-                                    letterSpacing: -0.09,
+                    <View
+                        style={{
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            alignSelf: "flex-start",
+                        }}
+                    >
+                        <View>
+                            <Pressable
+                                onPress={e => {
+                                    navigation.navigate(
+                                        "View Gig",
+                                        JSON.stringify(data)
+                                    );
                                 }}
                             >
-                                {data.title}
-                            </Text>
-                        </Pressable>
-
-                        <View style={{ flexDirection: "row" }}>
-                            <Text
-                                style={{
-                                    fontFamily: "Poppins",
-                                    fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "700",
-                                    lineHeight: 28,
-                                    letterSpacing: 0.16,
-                                    color: "rgba(238, 65, 49, 1)",
-                                }}
-                            >
-                                ${data.price}/hr
-                            </Text>
-
-                            {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
                                 <Text
-                                style={{
-                                    color: "#263238",
-                                    fontFamily: "Poppins",
-                                    fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "400",
-                                    lineHeight: 28,
-                                    letterSpacing: 0.15,
-                                    paddingLeft: "2%",
-                                }}
-                            >
-                                {"  "}|{" "}
-                                {subtractDateAndFormat(
-                                    new Date(data.endDateTime),
-                                    new Date(data.dateTime)
-                                )}
-                            </Text>
-                            ): null}
+                                    style={{
+                                        color: "rgba(0,0,0,0.81)",
+                                        fontFamily: "Poppins",
+                                        fontSize: 15,
+                                        fontStyle: "normal",
+                                        fontWeight: "700",
+                                        lineHeight: 24,
+                                        letterSpacing: -0.09,
+                                    }}
+                                >
+                                    {data.title}
+                                </Text>
+                            </Pressable>
+
+                            <View style={{ flexDirection: "row" }}>
+                                <Text
+                                    style={{
+                                        fontFamily: "Poppins",
+                                        fontSize: fontSize(12),
+                                        fontStyle: "normal",
+                                        fontWeight: "700",
+                                        lineHeight: 28,
+                                        letterSpacing: 0.16,
+                                        color: "rgba(238, 65, 49, 1)",
+                                    }}
+                                >
+                                    ${data.price}/hr
+                                </Text>
+
+                                <Text
+                                    style={{
+                                        color: "#263238",
+                                        fontFamily: "Poppins",
+                                        fontSize: fontSize(12),
+                                        fontStyle: "normal",
+                                        fontWeight: "400",
+                                        lineHeight: 28,
+                                        letterSpacing: 0.15,
+                                        paddingLeft: "2%",
+                                    }}
+                                >
+                                    {"  "}|{" "}
+                                    {subtractDateAndFormat(
+                                        new Date(data.endDateTime),
+                                        new Date(data.dateTime)
+                                    )}
+                                </Text>
+                            </View>
                         </View>
                     </View>
+
+                    <Pressable >
+                        <Image
+                            source={
+                                data.client?.profilePicture
+                                    ? { uri: data.client.profilePicture }
+                                    : constants.defaultProfilePic
+                            }
+                            style={{
+                                width: 50,
+                                height: 50,
+                                borderRadius: 25,
+                                alignSelf: "center",
+                                marginTop: "5%",
+                            }}
+                        />
+                        <View style="flex: 1;">
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontFamily: "Poppins",
+                                    fontSize: 13,
+                                    fontStyle: "normal",
+                                    fontWeight: "700",
+                                    alignSelf: "center",
+                                }}
+                            >
+                                {data.client.firstName}
+                            </Text>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    fontFamily: "Poppins",
+                                    fontSize: 13,
+                                    fontStyle: "normal",
+                                    fontWeight: "700",
+                                    alignSelf: "center",
+                                }}
+                            >
+                                {data.client.lastName}
+                            </Text>
+                        </View>
+                    </Pressable>
                 </View>
 
-                <Pressable style={{ paddingRight: "10%" }}>
-                    <Image
-                        source={
-                            data.client?.profilePicture
-                                ? { uri: data.client.profilePicture }
-                                : constants.defaultProfilePic
-                        }
-                        style={{
-                            width: 50,
-                            height: 50,
-                            borderRadius: 25,
-                            alignSelf: "center",
-                            marginTop: "5%",
-                        }}
-                    />
-                    <View style="flex: 1;">
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontFamily: "Poppins",
-                                fontSize: 13,
-                                fontStyle: "normal",
-                                fontWeight: "700",
-                                alignSelf: "center",
-                            }}
-                        >
-                            {data.client.firstName}
-                        </Text>
-                        <Text
-                            style={{
-                                color: "#000",
-                                fontFamily: "Poppins",
-                                fontSize: 13,
-                                fontStyle: "normal",
-                                fontWeight: "700",
-                                alignSelf: "center",
-                            }}
-                        >
-                            {data.client.lastName}
+                           
+                {data?.recurringType ? (
+                    <View style={styles.middle_item_group}>
+                        <Entypo name="cycle" size={20} color="black" />
+
+                        <Text style={styles.middle_item_text}>
+                            {capitalizeFirstLetter(data.recurringType)}
                         </Text>
                     </View>
-                </Pressable>
+                ) : undefined}
+
+                {showDate ? (
+                    <>
+                        <View style={styles.middle_item_group}>
+                            <Svg
+                                width={17}
+                                height={17}
+                                viewBox="0 0 17 17"
+                                fill="none"
+                            >
+                                <Path
+                                    d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                                    fill="#000"
+                                />
+                            </Svg>
+
+                            <Text style={styles.middle_item_text}>
+                                {new Date(data.dateTime).toLocaleDateString()}
+                            </Text>
+                        </View>
+                        <View style={styles.middle_item_group}>
+                            <Svg
+                                width={19}
+                                height={19}
+                                viewBox="0 0 19 19"
+                                fill="none"
+                            >
+                                <Path
+                                    d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                                    fill="#000"
+                                />
+                            </Svg>
+
+                            <Text style={styles.middle_item_text}>
+                                {new Date(data.dateTime).toLocaleTimeString(
+                                    undefined,
+                                    {
+                                        hour: "numeric",
+                                        minute: "numeric",
+                                        dayPeriod: "short",
+                                    }
+                                )}
+                            </Text>
+                           
+                        </View>
+                    </>
+                ) : null}
+
+                {showAddress ? <AddressView /> : null}
             </View>
-
-            {data?.recurringType ? (
-                <View style={styles.middle_item_group}>
-                    <Entypo name="cycle" size={20} color="black" />
-
-                    <Text style={styles.middle_item_text}>
-                        {capitalizeFirstLetter(data.recurringType)}
-                    </Text>
-                </View>
-            ) : undefined}
-
-            {showDate ? (
-                <>
-                    <View style={styles.middle_item_group}>
-                        <Svg
-                            width={17}
-                            height={17}
-                            viewBox="0 0 17 17"
-                            fill="none"
-                        >
-                            <Path
-                                d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                                fill="#000"
-                            />
-                        </Svg>
-
-                        <Text style={styles.middle_item_text}>
-                            {new Date(data.dateTime).toLocaleDateString()}
-                        </Text>
-                    </View>
-                    <View style={styles.middle_item_group}>
-                        <Svg
-                            width={19}
-                            height={19}
-                            viewBox="0 0 19 19"
-                            fill="none"
-                        >
-                            <Path
-                                d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                                fill="#000"
-                            />
-                        </Svg>
-
-                        <Text style={styles.middle_item_text}>
-                            {new Date(data.dateTime).toLocaleTimeString(
-                                undefined,
-                                {
-                                    hour: "numeric",
-                                    minute: "numeric",
-                                    dayPeriod: "short",
-                                }
-                            )}
-                        </Text>
-                    </View>
-                </>
-            ) : null}
-
-            {showAddress ? <AddressView /> : null}
 
             {isScheduled ? (
                 <GigsScheduledBottomBar data={data} navigation={navigation} />
@@ -763,6 +766,7 @@ const styles = StyleSheet.create({
         alignSelf: "center",
         marginTop: "5%",
     },
+    headerContainer: { width: '100%', flexDirection: "row", justifyContent: "space-between" },
     bottom_item_group: {
         flexDirection: "row",
         // alignContent: 'center',
@@ -773,9 +777,9 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignSelf: "flex-start",
         alignItems: "center",
-        paddingLeft: "6%",
-        justifyContent: "space-between",
+        justifyContent: 'flex-start',
         marginBottom: "5%",
+        width: '100%',
     },
     middle_item_text: {
         color: "#263238",
@@ -784,6 +788,7 @@ const styles = StyleSheet.create({
         fontStyle: "normal",
         fontWeight: "400",
         letterSpacing: 0.13,
-        paddingLeft: "3%",
+        width: '85%',
+        marginLeft: 15
     },
 });

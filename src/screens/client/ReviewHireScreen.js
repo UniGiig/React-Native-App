@@ -28,7 +28,7 @@ export default function ReviewHireScreen({ navigation, route }) {
     );
     const gigInfo =
         useSelector(state =>
-            state.clientData.requestsGigs.find(val => val._id === gigId)
+            state.clientData.requestsGigs.find(val => val._id === gigId)||state.clientData.pastGigs.find(val => val._id === gigId)
         ) || {};
 
     const applicantInfo = allApplicants.find(
