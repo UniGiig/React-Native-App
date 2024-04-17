@@ -280,20 +280,22 @@ export default function Job({ data, userData, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.15,
-                    }}
-                >
-                    {" "}
-                    | {data.duration}
-                </Text>
+                {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 15,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.15,
+                        }}
+                    >
+                        {" "}
+                        | {data.duration}
+                    </Text>
+                ): null}
             </View>
 
             {data?.recurringType ? (

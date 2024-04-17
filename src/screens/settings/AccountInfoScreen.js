@@ -1,13 +1,5 @@
 // /@ts-check
-import {
-    Text,
-    View,
-    Pressable,
-    Image,
-    ScrollView,
-    StyleSheet,
-    ActivityIndicator,
-} from "react-native";
+import { Text, View, Pressable, ScrollView, StyleSheet } from "react-native";
 import { TextInput } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import constants from "../../constants/constants";
@@ -21,9 +13,9 @@ import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
-import { ImageBackground } from "react-native";
-import * as ImageManipulator from 'expo-image-manipulator';
-import { useIsFocused } from "@react-navigation/native";
+import * as ImageManipulator from "expo-image-manipulator";
+import { Image, ImageBackground } from "expo-image";
+import Loader from "../../components/loader";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -47,7 +39,6 @@ export default function AccountInfoScreen({ navigation }) {
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
-    const isFocused = useIsFocused();
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
@@ -69,28 +60,6 @@ export default function AccountInfoScreen({ navigation }) {
             }, err => {});
     }, [token]);
 
-    useEffect(() => {
-        const fetchAndCompressImage = async () => {
-            try {
-                setImageLoader(true);
-                const compressedImage = await ImageManipulator.manipulateAsync(
-                    reduxProfilePic,
-                    [{ resize: { width: 500 } }],
-                    { compress: 0.1 }
-                );
-                setProfileImageUri({ uri: compressedImage.uri });
-            } catch (error) {
-                console.error('Error fetching or compressing image:', error);
-            } finally {
-                setImageLoader(false);
-            }
-        };
-
-        if (reduxProfilePic) {
-            fetchAndCompressImage();
-        }
-    }, [reduxProfilePic, isFocused]);
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -107,8 +76,8 @@ export default function AccountInfoScreen({ navigation }) {
 
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
-            [{ resize: { width: 800 } }],
-            { compress: 0.1 } 
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.01 }
         );
     
         setProfileImageUri({ uri: compressedImage.uri });
@@ -116,7 +85,7 @@ export default function AccountInfoScreen({ navigation }) {
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id + ".png",
+            name: tokenData._id  + "-" + Date.now() + ".png",
             type: "image/png",
         };
 
@@ -172,10 +141,8 @@ export default function AccountInfoScreen({ navigation }) {
     };
 
     const imageUrl = profileImageUri
-    ? profileImageUri
-    // : reduxProfilePic
-    // ? { uri: reduxProfilePic }
-    : require("../../../assets/white_user.png")
+        ? profileImageUri
+        : { uri: reduxProfilePic };
 
     return (
         <ScrollView
@@ -191,33 +158,14 @@ export default function AccountInfoScreen({ navigation }) {
             <View style={{ justifyContent: "center" }}>
                 <Pressable onPress={pickImage}>
                     <ImageBackground
-                        style={{
-                            alignSelf: "center",
-                            width: moderateScale(150),
-                            height: moderateScale(150),
-                        }}
+                        source={require("../../../assets/white_user.png")}
+                        style={styles.imageBackgroundContainer}
                         imageStyle={{ borderRadius: moderateScale(150) / 2 }}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
-                        source={imageUrl}
                     >
-                        {imageLoader && (
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        )}
+                        <Image
+                            style={styles.imageBackgroundContainer}
+                            source={imageUrl}
+                        />
                     </ImageBackground>
                     <Image
                         style={{
@@ -377,6 +325,7 @@ export default function AccountInfoScreen({ navigation }) {
                     Update
                 </Text>
             </Pressable>
+            <Loader />
         </ScrollView>
     );
 }
@@ -401,5 +350,11 @@ const styles = StyleSheet.create({
     },
     disabledTextInput: {
         backgroundColor: "rgba(25, 25, 25, .05)",
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        width: moderateScale(150),
+        height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
     },
 });

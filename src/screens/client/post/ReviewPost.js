@@ -111,13 +111,15 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 </View>
 
-                <Text style={styles.durationText}>
-                    Duration:{" "}
-                    {subtractDateAndFormat(
-                        new Date(postData.endDate),
-                        new Date(postData.startDate)
-                    )}
-                </Text>
+                {(postData?.recurringType === "onetime" && !postData?.isDateTimeFlexible) ? (
+                    <Text style={styles.durationText}>
+                        Duration:{" "}
+                        {subtractDateAndFormat(
+                            new Date(postData.endDate),
+                            new Date(postData.startDate)
+                        )}
+                    </Text>
+                ): null}
                 {!postData.dateTimeFlexible ? (
                     <Text style={styles.calendarIcon}>
                         <AntDesign
@@ -184,7 +186,11 @@ export default function ReviewPostScreen({ navigation, route }) {
                     onPress={onPostPress}
                 >
                     {loader ? (
-                        <ActivityIndicator size={"small"} color={"#FFF"} style={{alignSelf: 'center'}} />
+                        <ActivityIndicator
+                            size={"small"}
+                            color={"#FFF"}
+                            style={{ alignSelf: "center" }}
+                        />
                     ) : (
                         <Text style={styles.buttonText}>Post</Text>
                     )}
@@ -261,7 +267,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#F26647",
         alignSelf: "center",
         alignItems: "center",
-        justifyContent: 'center',
+        justifyContent: "center",
         borderRadius: 11,
         marginTop: verticalScale(16),
     },

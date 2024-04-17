@@ -3,7 +3,6 @@ import {
     Text,
     TextInput,
     ScrollView,
-    Image,
     Pressable,
     Alert,
     StyleSheet,
@@ -17,6 +16,7 @@ import { endpoints } from "../../api_services/endpoints";
 import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
+import { Image } from "expo-image";
 
 export default function ReviewHireScreen({ navigation, route }) {
     const { gigId, applicantId } = route.params;
@@ -108,32 +108,33 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 "     Negotiable"}
                         </Text>
                     </View>
-
-                    <Text style={styles.middle_item_group}>
-                        Duration:{" "}
-                        {subtractDateAndFormat(
-                            new Date(data.endDateTime),
-                            new Date(data.dateTime)
-                        )}
-                    </Text>
+                    {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                        <Text style={styles.middle_item_group}>
+                            Duration:{" "}
+                            {subtractDateAndFormat(
+                                new Date(data.endDateTime),
+                                new Date(data.dateTime)
+                            )}
+                        </Text>
+                    ): null}
                   {data?.recurringType  ?  <Text style={styles.middle_item_group}>
-                        <Entypo name="cycle" size={20} color="black" />{" "}
-                        {capitalizeFirstLetter(data?.recurringType)}
+                            <Entypo name="cycle" size={20} color="black" />{" "}
+                            {capitalizeFirstLetter(data?.recurringType)}
                     </Text> : undefined }
                 {showDate ?    <Text style={styles.middle_item_group}>
                         <AntDesign name="calendar" size={24} color="black" />{" "}
-                        {new Date(data.dateTime).toLocaleDateString()}
+                            {new Date(data.dateTime).toLocaleDateString()}
                     </Text> : undefined}
                  {showDate ?   <Text style={styles.middle_item_group}>
-                        <AntDesign
-                            name="clockcircleo"
-                            size={24}
-                            color="black"
-                        />{" "}
+                            <AntDesign
+                                name="clockcircleo"
+                                size={24}
+                                color="black"
+                            />{" "}
                         {new Date(data.dateTime).toLocaleTimeString(undefined, {
-                            hour: "numeric",
-                            minute: "numeric",
-                            dayPeriod: "short",
+                                    hour: "numeric",
+                                    minute: "numeric",
+                                    dayPeriod: "short",
                         })}
                     </Text> : undefined}
                     {showAddress ? (

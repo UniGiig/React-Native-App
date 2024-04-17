@@ -67,7 +67,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         paddingVertical: "4%",
                         width: "98%",
                         borderRadius: 10,
-                        alignSelf: 'center',
+                        alignSelf: "center",
                         backgroundColor: "rgb(235,235,235)",
                         borderShadow: 10,
                     }}
@@ -109,22 +109,37 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             justifyContent: "space-between",
                         }}
                     >
-                        <Text
+                        <View
                             style={{
-                                color: "red",
-                                fontSize: 16,
-                                fontWeight: "700",
+                                flexDirection: "row",
+                                marginHorizontal: 10,
+                                marginTop: 4,
+                                // justifyContent: "space-between",
                             }}
                         >
-                            ${data.price}/hr
-                        </Text>
-                        <Text>|</Text>
-                        <Text style={{ fontSize: 16, fontWeight: "400" }}>
-                            {subtractDateAndFormat(
-                                new Date(data.endDateTime),
-                                new Date(data.dateTime)
-                            )}
-                        </Text>
+                            <Text
+                                style={{
+                                    color: "red",
+                                    fontSize: 16,
+                                    fontWeight: "700",
+                                }}
+                            >
+                                ${data?.price}/hr
+                            </Text>
+                            {data.recurringType === "onetime" &&
+                            !data.isDateTimeFlexible ? (
+                                <Text
+                                    style={{ fontSize: 16, fontWeight: "400" }}
+                                >
+                                    {" "}
+                                    |{" "}
+                                    {subtractDateAndFormat(
+                                        new Date(data?.endDateTime),
+                                        new Date(data?.dateTime)
+                                    )}
+                                </Text>
+                            ) : null}
+                        </View>
                         <View style={{ alignItems: "center" }}>
                             <Text style={{ fontSize: 16, fontWeight: "700" }}>
                                 {profileInfo.firstName}

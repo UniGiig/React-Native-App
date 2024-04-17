@@ -4,7 +4,6 @@ import {
     View,
     StyleSheet,
     Pressable,
-    Image,
     FlatList,
 } from "react-native";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -32,7 +31,7 @@ import moment from "moment";
 import Loader from "../../components/loader";
 import { moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
-import FastImage from "react-native-fast-image";
+import { Image } from "expo-image";
 import { Entypo } from "@expo/vector-icons";
 
 export default function MyGigs({ navigation, route }) {
@@ -376,6 +375,7 @@ function GigsScheduled({ data, navigation }) {
                             ${data.price}/hr
                         </Text>
 
+                        {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
                         <Text
                             style={{
                                 color: "#263238",
@@ -394,6 +394,7 @@ function GigsScheduled({ data, navigation }) {
                                 new Date(data.dateTime)
                             )}
                         </Text>
+                        ): null}
                     </View>
                 </View>
                 <Pressable
@@ -407,7 +408,7 @@ function GigsScheduled({ data, navigation }) {
                         });
                     }}
                 >
-                    <FastImage
+                    <Image
                         source={
                             data.students?.profilePicture
                                 ? { uri: data.students?.profilePicture }

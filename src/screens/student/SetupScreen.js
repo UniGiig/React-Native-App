@@ -3,7 +3,6 @@ import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
     View,
     Text,
-    Image,
     TextInput,
     Pressable,
     Dimensions,
@@ -11,7 +10,6 @@ import {
     StyleSheet,
     ScrollView,
     ActivityIndicator,
-    ImageBackground,
 } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
@@ -21,7 +19,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
 import { boringApiPostRequest } from "../../api_services/apis";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
-import { moderateScale } from "../../constants/responsive";
+import { fontSize, moderateScale } from "../../constants/responsive";
 import RegexInput from "../../components/Input";
 import * as ImagePicker from "expo-image-picker";
 import constants from "../../constants/constants";
@@ -34,6 +32,8 @@ import {
 import FastImage from "react-native-fast-image";
 import * as ImageManipulator from "expo-image-manipulator";
 import TouchableOpacity from "../../components/TouchableOpacity";
+import { Image, ImageBackground } from "expo-image";
+import Spinner from "react-native-loading-spinner-overlay";
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -162,15 +162,16 @@ export default function SetupScreen({ navigation, route }) {
 
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
-            [{ resize: { width: 800 } }],
+            [{ resize: { width: 400, height: 400 } }],
             { compress: 0.1 }
         );
         setProfileImageUri({ uri: compressedImage.uri });
+        setImageLoader(true);
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id + ".png",
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
         const response = await RNS3.put(
@@ -196,6 +197,7 @@ export default function SetupScreen({ navigation, route }) {
                 overrideFunc: true,
             })
         );
+        setImageLoader(false);
     };
 
     const onResend = () => {
@@ -208,28 +210,6 @@ export default function SetupScreen({ navigation, route }) {
     };
 
     useEffect(() => {
-        const fetchAndCompressImage = async () => {
-            try {
-                setImageLoader(true);
-                const compressedImage = await ImageManipulator.manipulateAsync(
-                    reduxProfilePic,
-                    [{ resize: { width: 500 } }],
-                    { compress: 0.1 }
-                );
-                setProfileImage({ uri: compressedImage.uri });
-            } catch (error) {
-                console.error("Error fetching or compressing image:", error);
-            } finally {
-                setImageLoader(false);
-            }
-        };
-
-        if (reduxProfilePic) {
-            fetchAndCompressImage();
-        }
-    }, [reduxProfilePic]);
-
-    useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
             setProfileImageUri("");
             dispatch(updateProfileInfoIfNessacary);
@@ -240,9 +220,7 @@ export default function SetupScreen({ navigation, route }) {
 
     const imageUrl = profileImageUri
         ? profileImageUri
-        : reduxProfilePic
-        ? profileImage
-        : require("../../../assets/white_user.png");
+        : { uri: reduxProfilePic };
 
     return (
         <>
@@ -282,39 +260,18 @@ export default function SetupScreen({ navigation, route }) {
                 <View style={{ justifyContent: "center" }}>
                     <Pressable onPress={pickImage}>
                         <ImageBackground
-                            style={{
-                                alignSelf: "center",
-                                marginTop: "10%",
-                                width: moderateScale(140),
-                                height: moderateScale(140),
-                            }}
+                            source={require("../../../assets/white_user.png")}
+                            style={styles.imageBackgroundContainer}
                             imageStyle={{
-                                borderRadius: moderateScale(140) / 2,
+                                borderRadius: moderateScale(150) / 2,
                             }}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
-                            source={imageUrl}
                         >
-                            {imageLoader && (
-                                <View
-                                    style={{
-                                        alignSelf: "center",
-                                        width: moderateScale(140),
-                                        height: moderateScale(140),
-                                        borderRadius: moderateScale(140) / 2,
-                                        backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                        justifyContent: "center",
-                                    }}
-                                >
-                                    <ActivityIndicator
-                                        size={"small"}
-                                        color={"#fff"}
-                                    />
-                                </View>
-                            )}
+                            <Image
+                                style={styles.imageBackgroundContainer}
+                                source={imageUrl}
+                            />
                         </ImageBackground>
-
-                        <FastImage
+                        <Image
                             style={{
                                 position: "relative",
                                 alignSelf: "center",
@@ -535,6 +492,11 @@ export default function SetupScreen({ navigation, route }) {
                     </BottomSheetView>
                 </BottomSheet>
             </BlurView>
+            <Spinner
+                visible={imageLoader}
+                textContent={"Loading..."}
+                textStyle={styles.spinnerTextStyle}
+            />
             {/* )} */}
         </>
     );
@@ -552,5 +514,15 @@ const styles = StyleSheet.create({
         paddingLeft: 15,
         paddingTop: 10,
         paddingBottom: 10,
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        width: moderateScale(150),
+        height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
+    },
+    spinnerTextStyle: {
+        color: "#FFF",
+        fontSize: fontSize(15),
     },
 });

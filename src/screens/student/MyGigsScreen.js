@@ -573,7 +573,8 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                 ${data.price}/hr
                             </Text>
 
-                            <Text
+                            {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                                <Text
                                 style={{
                                     color: "#263238",
                                     fontFamily: "Poppins",
@@ -591,6 +592,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                     new Date(data.dateTime)
                                 )}
                             </Text>
+                            ): null}
                         </View>
                     </View>
                 </View>

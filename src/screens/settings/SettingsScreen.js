@@ -8,11 +8,9 @@ import {
     View,
     Alert,
     Pressable,
-    Image,
     ScrollView,
     StyleSheet,
     Linking,
-    ActivityIndicator,
 } from "react-native";
 import { memo, useEffect, useRef, useState } from "react";
 import React from "react";
@@ -43,9 +41,9 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
-import { ImageBackground } from "react-native";
 import * as Updates from "expo-updates";
-import { useIsFocused } from "@react-navigation/native";
+import { Image, ImageBackground } from "expo-image";
+import Spinner from "react-native-loading-spinner-overlay";
 
 const data = [
     {
@@ -123,8 +121,6 @@ export default function SettingsScreen({ navigation }) {
     const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [imageLoader, setImageLoader] = useState(false);
-    const isFocused = useIsFocused();
-    const [profileImage, setProfileImage] = useState(null);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
     const pickImage = async () => {
@@ -133,7 +129,7 @@ export default function SettingsScreen({ navigation }) {
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 0.1,
+            quality: 0.01,
         });
 
         if (!result?.assets?.length) {
@@ -143,16 +139,16 @@ export default function SettingsScreen({ navigation }) {
 
         const compressedImage = await ImageManipulator.manipulateAsync(
             originalUri,
-            [{ resize: { width: 800 } }],
-            { compress: 0.1 }
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.01 }
         );
-
         setProfileImageUri({ uri: compressedImage.uri });
+        setImageLoader(true);
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id + ".png",
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
         const response = await RNS3.put(
@@ -178,7 +174,7 @@ export default function SettingsScreen({ navigation }) {
                 overrideFunc: true,
             })
         );
-
+        setImageLoader(false);
         // setImage({ uri: result.assets[0].uri })
     };
 
@@ -191,28 +187,6 @@ export default function SettingsScreen({ navigation }) {
         });
         return unsubscribe;
     }, []);
-
-    useEffect(() => {
-        const fetchAndCompressImage = async () => {
-            try {
-                setImageLoader(true);
-                const compressedImage = await ImageManipulator.manipulateAsync(
-                    reduxProfilePic,
-                    [{ resize: { width: 500 } }],
-                    { compress: 0.1 }
-                );
-                setProfileImage({ uri: compressedImage.uri });
-            } catch (error) {
-                console.error("Error fetching or compressing image:", error);
-            } finally {
-                setImageLoader(false);
-            }
-        };
-
-        if (reduxProfilePic) {
-            fetchAndCompressImage();
-        }
-    }, [reduxProfilePic]);
 
     const closeAccount = async () => {
         apis.putApiCall(
@@ -293,18 +267,6 @@ export default function SettingsScreen({ navigation }) {
                                 !Updates.isEmergencyLaunch && "not"
                             } an emergency launch. The build type is ${
                                 process.env.EXPO_PUBLIC_CHANNEL_NAME
-                            } on ${process.env.EAS_BUILD_PROFILE}``Build ${
-                                Updates.runtimeVersion
-                            } on channel ${Updates.channel} and are ${
-                                Updates.isEmbeddedLaunch
-                                    ? "on the default build"
-                                    : "using update " + Updates.updateId
-                            } we have a ${
-                                Updates.checkAutomatically
-                            }. This is ${
-                                !Updates.isEmergencyLaunch && "not"
-                            } an emergency launch. The build type is ${
-                                process.env.EXPO_PUBLIC_CHANNEL_NAME
                             } on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
@@ -326,9 +288,7 @@ export default function SettingsScreen({ navigation }) {
 
     const imageUrl = profileImageUri
         ? profileImageUri
-        : reduxProfilePic
-        ? profileImage
-        : require("../../../assets/white_user.png");
+        : { uri: reduxProfilePic };
 
     return (
         <View style={{ flex: 1 }}>
@@ -338,29 +298,19 @@ export default function SettingsScreen({ navigation }) {
             >
                 <Pressable onPress={pickImage}>
                     <ImageBackground
+                        source={require("../../../assets/white_user.png")}
                         style={styles.imageBackgroundContainer}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
                         imageStyle={{ borderRadius: moderateScale(150) / 2 }}
-                        source={imageUrl}
                     >
-                        {imageLoader && (
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        )}
+                        <Image
+                            style={{
+                                alignSelf: "center",
+                                width: moderateScale(150),
+                                height: moderateScale(150),
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                            source={imageUrl}
+                        />
                     </ImageBackground>
 
                     <Image
@@ -387,7 +337,11 @@ export default function SettingsScreen({ navigation }) {
                     <Text style={styles.logoutButtonText}>Log Out</Text>
                 </Pressable>
             </ScrollView>
-            <Loader />
+            <Spinner
+                visible={imageLoader}
+                textContent={"Loading..."}
+                textStyle={styles.spinnerTextStyle}
+            />
         </View>
     );
 }
@@ -477,5 +431,9 @@ const styles = StyleSheet.create({
         marginTop: "10%",
         width: moderateScale(150),
         height: moderateScale(150),
+    },
+    spinnerTextStyle: {
+        color: "#FFF",
+        fontSize: fontSize(15),
     },
 });
