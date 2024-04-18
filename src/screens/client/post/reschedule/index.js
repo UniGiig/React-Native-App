@@ -41,7 +41,7 @@ const months = [
     "December",
 ];
 
-const Reschedule = ({route, navigation}) => {
+const Reschedule = ({ route, navigation }) => {
     const { item } = route.params;
     const showPickerStart = useSelector(
         state => state.rescheduleReducer.showPickerStart
@@ -123,9 +123,7 @@ const Reschedule = ({route, navigation}) => {
             isShowMobileNo: item.isShowMobileNo,
             isShowLocation: item.isShowLocation,
             comment: text,
-            dateTime: ` ${moment(gigDate).format(
-                "YYYY/MM/DD"
-            )} ${startTime}`,
+            dateTime: ` ${moment(gigDate).format("YYYY/MM/DD")} ${startTime}`,
             endDateTime: `${moment(gigEndDate).format(
                 "YYYY/MM/DD"
             )} ${endTime}`,

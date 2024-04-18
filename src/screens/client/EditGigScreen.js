@@ -8,6 +8,7 @@ import {
     Switch,
     StyleSheet,
     Alert,
+    ActivityIndicator,
 } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -77,6 +78,7 @@ export default function EditGigScreen({ navigation, route }) {
         { label: "Weekly", value: "weekly" },
         { label: "Monthly", value: "monthly" },
     ]);
+    const [isLoading, setLoading] = useState(false);
 
     const [location, setLocation] = useState(
         /** @type {Location.LocationObject} */ ({})
@@ -94,6 +96,7 @@ export default function EditGigScreen({ navigation, route }) {
     };
 
     const onPostPress = () => {
+        setLoading(true);
         apis.putApiCall(
             `${endpoints.putGig}${data._id}`,
             {
@@ -113,11 +116,15 @@ export default function EditGigScreen({ navigation, route }) {
                 isInPerson: inPerson,
             },
             token,
-            handleNavigation
+            handleNavigation,
+            () => {
+                setLoading(false);
+            }
         );
     };
 
     function handleNavigation() {
+        setLoading(false);
         Toast.show("Your gig is successfully posted", {
             duration: Toast.durations.LONG,
         });
@@ -548,6 +555,7 @@ export default function EditGigScreen({ navigation, route }) {
                             marginTop: "10%",
                             marginBottom: 30,
                         }}
+                        disabled={isLoading}
                         onPress={() => {
                             if (
                                 !(
@@ -567,22 +575,26 @@ export default function EditGigScreen({ navigation, route }) {
                                 );
                                 return;
                             }
-                            Toast.show("Gig successfully updated", {
-                                duration: Toast.durations.LONG,
-                            });
+                            // Toast.show("Gig successfully updated", {
+                            //     duration: Toast.durations.LONG,
+                            // });
                             onPostPress();
                         }}
                     >
-                        <Text
-                            style={{
-                                fontSize: 22,
-                                alignSelf: "center",
-                                color: "#FFF",
-                                fontFamily: "PoppinsBold",
-                            }}
-                        >
-                            Update
-                        </Text>
+                        {isLoading ? (
+                            <ActivityIndicator />
+                        ) : (
+                            <Text
+                                style={{
+                                    fontSize: 22,
+                                    alignSelf: "center",
+                                    color: "#FFF",
+                                    fontFamily: "PoppinsBold",
+                                }}
+                            >
+                                Update
+                            </Text>
+                        )}
                     </Pressable>
                 </View>
             </KeyboardAwareScrollView>

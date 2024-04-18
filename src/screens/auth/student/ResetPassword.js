@@ -27,7 +27,7 @@ export const ResetPassword = ({ navigation, route }) => {
     const [email, setEmail] = useState("");
     const [error, setError] = useState(null);
     const [emailOtp, setEmailOtp] = useState(false);
-    const [loader, setLoader] = useState(false);
+    const [isLoading, setLoading] = useState(false);
 
     const handleSubmit = e => {
         if (!isValid) {
@@ -35,22 +35,22 @@ export const ResetPassword = ({ navigation, route }) => {
             return;
         }
         setError("");
-        setLoader(true);
+        setLoading(true);
         Keyboard.dismiss();
         dispatch(
             apiPostRequest({
                 endPoint: endpoints.requestResetPassword,
                 data: { email },
                 action: () => {
-                    setLoader(false);
+                    setLoading(false);
                 },
                 success: () => {
-                    setLoader(false);
+                    setLoading(false);
                     setEmailOtp(true);
                 },
                 failure: e => {
                     setError(e);
-                    setLoader(false);
+                    setLoading(false);
                 },
             })
         );
@@ -115,14 +115,18 @@ export const ResetPassword = ({ navigation, route }) => {
                     </Text>
                 </View>
             )}
-            <Pressable onPress={handleSubmit} style={{ width: "80%" }}>
+            <Pressable
+                disabled={isLoading}
+                onPress={handleSubmit}
+                style={{ width: "80%" }}
+            >
                 <LinearGradient
                     colors={["#F26647", "#E91B1B"]}
                     style={styles.buttonView}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                 >
-                    {loader ? (
+                    {isLoading ? (
                         <ActivityIndicator size={"small"} color={"#fff"} />
                     ) : (
                         <Text style={styles.buttonText}>Next</Text>

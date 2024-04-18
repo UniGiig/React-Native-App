@@ -1,11 +1,5 @@
 // /@ts-check
-import {
-    Text,
-    View,
-    StyleSheet,
-    Pressable,
-    FlatList,
-} from "react-native";
+import { Text, View, StyleSheet, Pressable, FlatList } from "react-native";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Svg, { Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -375,26 +369,27 @@ function GigsScheduled({ data, navigation }) {
                             ${data.price}/hr
                         </Text>
 
-                        {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
-                        <Text
-                            style={{
-                                color: "#263238",
-                                fontFamily: "Poppins",
-                                fontSize: 15,
-                                fontStyle: "normal",
-                                fontWeight: "400",
-                                lineHeight: 34,
-                                letterSpacing: 0.15,
-                                paddingLeft: "2%",
-                            }}
-                        >
-                            {"  "}|{" "}
-                            {subtractDateAndFormat(
-                                new Date(data.endDateTime),
-                                new Date(data.dateTime)
-                            )}
-                        </Text>
-                        ): null}
+                        {data?.recurringType === "onetime" &&
+                        !data?.isDateTimeFlexible ? (
+                            <Text
+                                style={{
+                                    color: "#263238",
+                                    fontFamily: "Poppins",
+                                    fontSize: 15,
+                                    fontStyle: "normal",
+                                    fontWeight: "400",
+                                    lineHeight: 34,
+                                    letterSpacing: 0.15,
+                                    paddingLeft: "2%",
+                                }}
+                            >
+                                {"  "}|{" "}
+                                {subtractDateAndFormat(
+                                    new Date(data.endDateTime),
+                                    new Date(data.dateTime)
+                                )}
+                            </Text>
+                        ) : null}
                     </View>
                 </View>
                 <Pressable
@@ -849,7 +844,6 @@ function GigsRequest({ data: item, navigation }) {
                     alignItems: "center",
                     justifyContent: "center",
                 }}
-
                 onPress={() =>
                     navigation.navigate("Applicants", {
                         gigId: item._id,

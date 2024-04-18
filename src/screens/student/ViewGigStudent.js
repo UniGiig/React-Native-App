@@ -125,26 +125,27 @@ export default function ViewGigStudent({ route, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                {data?.recurringType === "onetime" &&
+                !data?.isDateTimeFlexible ? (
                     <Text
-                    style={{
-                        color: "#000",
-                        fontFamily: "Poppins",
-                        fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "500",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                    }}
-                >
-                    {" "}
-                    |{" "}
-                    {subtractDateAndFormat(
-                        new Date(data.endDateTime),
-                        new Date(data.dateTime)
-                    )}
-                </Text>
-                ): null}
+                        style={{
+                            color: "#000",
+                            fontFamily: "Poppins",
+                            fontSize: 15,
+                            fontStyle: "normal",
+                            fontWeight: "500",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                        }}
+                    >
+                        {" "}
+                        |{" "}
+                        {subtractDateAndFormat(
+                            new Date(data.endDateTime),
+                            new Date(data.dateTime)
+                        )}
+                    </Text>
+                ) : null}
             </View>
 
             {data?.recurringType ? (
@@ -189,7 +190,7 @@ export default function ViewGigStudent({ route, navigation }) {
                             fontFamily: "Poppins",
                             fontSize: 15,
                             fontStyle: "normal",
-                            fontWeight: '400',
+                            fontWeight: "400",
                             lineHeight: 34,
                             letterSpacing: 0.13,
                             marginLeft: "5%",
@@ -207,12 +208,7 @@ export default function ViewGigStudent({ route, navigation }) {
 
             {showDate && (
                 <View style={styles.bottom_item_group}>
-                    <Svg
-                        width={24}
-                        height={24}
-                        viewBox="0 0 19 19"
-                        fill="none"
-                    >
+                    <Svg width={24} height={24} viewBox="0 0 19 19" fill="none">
                         <Path
                             d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
                             fill="#000"

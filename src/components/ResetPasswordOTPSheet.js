@@ -192,7 +192,7 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                                 }}
                             />
                         </View>
-                        <TouchableOpacity onPress={submitOTP}>
+                        <TouchableOpacity disabled={loader} onPress={submitOTP}>
                             <LinearGradient
                                 colors={["#F26647", "#E91B1B"]}
                                 style={{

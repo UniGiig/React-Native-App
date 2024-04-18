@@ -113,10 +113,10 @@ export default function MyGigs({ navigation }) {
                             styles.baseFilterView,
                             selectedFilter === "Scheduled"
                                 ? {
-                                    ...styles.activeFilterView,
-                                    borderTopRightRadius: 0,
-                                    borderBottomRightRadius: 0,
-                                }
+                                      ...styles.activeFilterView,
+                                      borderTopRightRadius: 0,
+                                      borderBottomRightRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -138,9 +138,9 @@ export default function MyGigs({ navigation }) {
                             styles.baseFilterView,
                             selectedFilter === "Pending"
                                 ? {
-                                    ...styles.activeFilterView,
-                                    borderRadius: 0,
-                                }
+                                      ...styles.activeFilterView,
+                                      borderRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -162,10 +162,10 @@ export default function MyGigs({ navigation }) {
                             styles.baseFilterView,
                             selectedFilter === "Past"
                                 ? {
-                                    ...styles.activeFilterView,
-                                    borderTopLeftRadius: 0,
-                                    borderBottomLeftRadius: 0,
-                                }
+                                      ...styles.activeFilterView,
+                                      borderTopLeftRadius: 0,
+                                      borderBottomLeftRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -520,15 +520,14 @@ function GigsContainer({ data, navigation, isScheduled }) {
 
     return (
         <View style={styles.container}>
-            <View style={{
-                width:'100%',
-                paddingHorizontal: 15,
-                paddingTop: 15,
-            }}>
-
-                <View
-                    style={styles.headerContainer}
-                >
+            <View
+                style={{
+                    width: "100%",
+                    paddingHorizontal: 15,
+                    paddingTop: 15,
+                }}
+            >
+                <View style={styles.headerContainer}>
                     <View
                         style={{
                             flexDirection: "row",
@@ -597,7 +596,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                         </View>
                     </View>
 
-                    <Pressable >
+                    <Pressable>
                         <Image
                             source={
                                 data.client?.profilePicture
@@ -641,7 +640,6 @@ function GigsContainer({ data, navigation, isScheduled }) {
                     </Pressable>
                 </View>
 
-                           
                 {data?.recurringType ? (
                     <View style={styles.middle_item_group}>
                         <Entypo name="cycle" size={20} color="black" />
@@ -694,7 +692,6 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                     }
                                 )}
                             </Text>
-                           
                         </View>
                     </>
                 ) : null}
@@ -766,7 +763,11 @@ const styles = StyleSheet.create({
         alignSelf: "center",
         marginTop: "5%",
     },
-    headerContainer: { width: '100%', flexDirection: "row", justifyContent: "space-between" },
+    headerContainer: {
+        width: "100%",
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
     bottom_item_group: {
         flexDirection: "row",
         // alignContent: 'center',
@@ -777,9 +778,9 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignSelf: "flex-start",
         alignItems: "center",
-        justifyContent: 'flex-start',
+        justifyContent: "flex-start",
         marginBottom: "5%",
-        width: '100%',
+        width: "100%",
     },
     middle_item_text: {
         color: "#263238",
@@ -788,7 +789,7 @@ const styles = StyleSheet.create({
         fontStyle: "normal",
         fontWeight: "400",
         letterSpacing: 0.13,
-        width: '85%',
-        marginLeft: 15
+        width: "85%",
+        marginLeft: 15,
     },
 });

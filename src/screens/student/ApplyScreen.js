@@ -7,6 +7,7 @@ import {
     ScrollView,
     Alert,
     TextInput,
+    ActivityIndicator,
 } from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
@@ -29,6 +30,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
     const token = useSelector(state => state.auth.token);
     const profileInfo = useSelector(state => state.auth.profileInfo);
     const [whyHireYou, setWhyHireYou] = useState("");
+    const [isLoading, setLoading] = useState(false);
     const image = profileInfo?.profilePicture
         ? { uri: profileInfo.profilePicture }
         : constants.defaultProfilePic;
@@ -277,12 +279,13 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         marginBottom: 25,
                         paddingBottom: "4%",
                     }}
+                    disabled={isLoading}
                     onPress={() => {
                         if (!whyHireYou.length) {
                             Alert.alert("Error", "Please enter why hire you");
                             return;
                         }
-
+                        setLoading(true);
                         boringApiPostRequest({
                             endPoint: endpoints.applyGig,
                             data: {
@@ -291,28 +294,34 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             },
                             token: token,
                             success: () => {
+                                setLoading(false);
                                 Alert.alert(
                                     "Applied to Gig",
                                     "You have succesfully aplied to your gig!"
                                 );
-                                dispatch(updatePendingGigs)
+                                dispatch(updatePendingGigs);
                                 navigation.navigate("Home");
                             },
                             failure: e => {
+                                setLoading(false);
                                 navigation.navigate("Home");
                             },
                         });
                     }}
                 >
-                    <Text
-                        style={{
-                            fontSize: 18,
-                            color: "#FFF",
-                            fontWeight: "700",
-                        }}
-                    >
-                        Submit
-                    </Text>
+                    {isLoading ? (
+                        <ActivityIndicator />
+                    ) : (
+                        <Text
+                            style={{
+                                fontSize: 18,
+                                color: "#FFF",
+                                fontWeight: "700",
+                            }}
+                        >
+                            Submit
+                        </Text>
+                    )}
                 </Pressable>
             </View>
         </KeyboardAwareScrollView>
