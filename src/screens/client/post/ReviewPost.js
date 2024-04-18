@@ -111,7 +111,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 </View>
 
-                {(postData?.recurringType === "onetime" && !postData?.isDateTimeFlexible) ? (
+                {(postData?.recurringType === "onetime" && !postData?.dateTimeFlexible) ? (
                     <Text style={styles.durationText}>
                         Duration:{" "}
                         {subtractDateAndFormat(
