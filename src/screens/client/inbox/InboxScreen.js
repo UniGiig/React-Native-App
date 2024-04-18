@@ -14,29 +14,45 @@ import { useIsFocused } from "@react-navigation/native";
 export default function InboxScreen({ navigation }) {
     const token = useSelector(state => state.auth.token);
     const isFocused = useIsFocused();
+    const messageList = useSelector(state => state.auth.messageList);
     const [data, setData] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
     const userId = useSelector(state => state.auth.tokenData._id);
     const userType = useSelector(state => state.auth.isClient);
 
-    async function getChatList() {
-        const docRef = await firestore()
-            .collection("chatSession")
-            .where("client_id", "==", userId)
-            .orderBy("lastMessage", "desc")
-            .get();
+    // useEffect(() => {
+    //     function onResult(querySnapshot) {
+    //         let chatArray = [];
+    //         querySnapshot.forEach(documentSnapshot => {
+    //             let spanshotData = documentSnapshot?.data();
+    //             if (spanshotData) {
+    //                 chatArray?.push(spanshotData);
+    //             }
 
-        const temp = docRef.docs.map(doc => doc.data());
-        setData(temp);
-    }
+    //             chatArray.sort(function (a, b) {
+    //                 return b.createdAt - a.createdAt;
+    //             });
 
-    useEffect(() => {
-        getChatList();
-    }, [isFocused]);
+    //             setData(chatArray);
+    //         });
+    //     }
+    //     function onError(error) {
+    //         console.log(error);
+    //     }
+
+    //     const unsubscribe = firestore()
+    //         .collection("chatSession")
+    //         .where("client_id", "==", userId)
+    //         .orderBy("lastMessage", "desc")
+    //         .onSnapshot(onResult, onError);
+    //     return () => unsubscribe();
+    // }, [isFocused]);
 
     const refresh = () => {
         setRefreshing(true);
-        getChatList().then(() => setRefreshing(false));
+        setTimeout(() => {
+            setRefreshing(false);
+        }, 1000);
     };
 
     const EmptyList = () => (
@@ -70,9 +86,11 @@ export default function InboxScreen({ navigation }) {
     return (
         <View style={styles.container}>
             <FlatList
-                data={data}
+                data={messageList}
+                extraData={messageList}
                 renderItem={({ item }) => (
                     <Job
+                        key={item?.toString()}
                         data={item}
                         navigation={navigation}
                         userId={item.userId}

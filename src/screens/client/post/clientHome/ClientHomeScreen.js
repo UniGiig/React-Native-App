@@ -26,6 +26,7 @@ import { Entypo, Ionicons } from "@expo/vector-icons";
 import { updateProfileInfoIfNessacary } from "../../../../redux/reducers/authReducer";
 import { makeGetNotificationAPIRequest } from "../../../../redux/action/notificationAction";
 import { capitalizeFirstLetter } from "../../../../utils/handleSetup";
+import firestore from "@react-native-firebase/firestore";
 
 export default function ClientHomeScreen({ navigation }) {
     const notificationUnreadCount = useSelector(
@@ -41,6 +42,7 @@ export default function ClientHomeScreen({ navigation }) {
             " " +
             state.auth.profileInfo?.lastName
     );
+    const userId = useSelector(state => state.auth.tokenData._id);
     const [query, setQuery] = useState("");
     const [filteredData, setFilteredData] = useState([]);
     useEffect(() => {
@@ -105,7 +107,20 @@ export default function ClientHomeScreen({ navigation }) {
         }
         messaging()
             .getToken()
-            .then(fcmToken => {
+            .then(async fcmToken => {
+                const docRef = await firestore()
+                    .collection("chatSession")
+                    .where("client_id", "==", userId)
+                    .get();
+
+                // Iterate over each document to update pushNotificationKey
+                docRef.forEach(async doc => {
+                    const data = doc.data();
+                    const newData = { ...data };
+                    newData[userId].pushNotificationKey = fcmToken;
+                    // Update the document in Firestore
+                    await doc.ref.update(newData);
+                });
                 apis.postApiCall(
                     endpoints.shared.pushNotification,
                     { pushKey: fcmToken },

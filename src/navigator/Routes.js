@@ -4,6 +4,7 @@ import {
     NavigationContainer,
     getFocusedRouteNameFromRoute,
     useNavigationContainerRef,
+    useIsFocused,
 } from "@react-navigation/native";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { useReduxDevToolsExtension } from "@react-navigation/devtools";
@@ -18,7 +19,7 @@ import ClientPostStack from "../screens/client/post/ClientPostStack";
 import { SafeAreaView, StatusBar, View, useColorScheme } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AuthScreen from "../screens/auth/AuthScreen";
 import ClientAuthScreen from "../screens/auth/client/PhoneNumberScreen";
@@ -38,18 +39,25 @@ import { ResetPassword } from "../screens/auth/student/ResetPassword";
 import { NewPassword } from "../screens/auth/student/NewPassword";
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import messaging from "@react-native-firebase/messaging";
+import firestore from "@react-native-firebase/firestore";
+import { setUnreadCount, setMessageList } from "../redux/reducers/authReducer";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 const TopTabs = createMaterialTopTabNavigator();
 const RootStack = createStackNavigator();
 SplashScreen.preventAutoHideAsync();
+import PushNotification from "../notification";
 
 export default function Routes() {
     const insets = useSafeAreaInsets();
+    const dispatch = useDispatch();
 
     const loggedIn = useSelector(state => state.auth.isLogin);
     const isClient = useSelector(state => state.auth.isClient);
+    const userId = useSelector(state => state.auth.tokenData._id);
+
+    const countMessages = useSelector(state => state.auth.unreadCount);
 
     const navigationRef = useNavigationContainerRef();
     const routeNameRef = useRef();
@@ -76,26 +84,61 @@ export default function Routes() {
         }
     }, [fontsLoaded]);
 
-    useEffect(() => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-            // const newMessage = `${remoteMessage?.notification?.title}`;
-            // showMessage({
-            //     message: newMessage,
-            //     description: remoteMessage?.notification?.body,
-            //     type: "default",
-            //     backgroundColor: colors.LINEAR_GRADIENT2,
-            //     color: "white",
-            // });
-        });
+    // useEffect(() => {
+    //     const unsubscribe = messaging().onMessage(async remoteMessage => {
+    //         const newMessage = `${remoteMessage?.notification?.title}`;
+    //         console.log("🚀 ~ unsubscribe ~ newMessage:", newMessage);
+    //         showMessage({
+    //             message: newMessage,
+    //             description: remoteMessage?.notification?.body,
+    //             type: "default",
+    //             backgroundColor: colors.LINEAR_GRADIENT2,
+    //             color: "white",
+    //         });
+    //     });
 
-        return unsubscribe;
-    }, []);
+    //     return unsubscribe;
+    // }, []);
 
     useEffect(() => {
         if (error) {
             console.error(error);
         }
     }, [error]);
+
+    useEffect(() => {
+        if (userId) {
+            function onResult(querySnapshot) {
+                console.log("Test Route");
+
+                let chatCount = 0;
+                let chatArray = [];
+
+                querySnapshot.forEach(documentSnapshot => {
+                    let spanshotData = documentSnapshot?.data();
+                    if (spanshotData) {
+                        chatCount += spanshotData[userId]?.unread || 0;
+                    }
+                    chatArray.push(spanshotData);
+                });
+                chatArray.sort(function (a, b) {
+                    return b.createdAt - a.createdAt;
+                });
+                dispatch(setUnreadCount(chatCount));
+                dispatch(setMessageList(chatArray));
+            }
+            function onError(error) {
+                console.log(error);
+            }
+
+            const unsubscribe = firestore()
+                .collection("chatSession")
+                .where(isClient ? "client_id" : "userId", "==", userId)
+                .orderBy("lastMessage", "desc")
+                .onSnapshot(onResult, onError);
+            return () => unsubscribe();
+        }
+    }, [userId]);
 
     if (!fontsLoaded) {
         return null;
@@ -210,7 +253,8 @@ export default function Routes() {
                                         route,
                                         focused,
                                         color,
-                                        size
+                                        size,
+                                        countMessages
                                     );
                                 },
                             };
@@ -255,7 +299,13 @@ export default function Routes() {
                         screenOptions={({ route }) => ({
                             headerShown: false, // or false, depending on your logic
                             tabBarIcon: ({ focused, color, size }) => {
-                                return iconSetup(route, focused, color, size);
+                                return iconSetup(
+                                    route,
+                                    focused,
+                                    color,
+                                    size,
+                                    countMessages
+                                );
                             },
                         })}
                     >
@@ -301,13 +351,14 @@ export default function Routes() {
                         />
                     </Tab.Navigator>
                 )}
+                <PushNotification navigationRef={navigationRef} />
             </NavigationContainer>
             <FlashMessage position="top" />
         </View>
     );
 }
 
-function iconSetup(route, focused, color, size) {
+function iconSetup(route, focused, color, size, unreadCount) {
     let Component, icon;
     switch (route.name) {
         case "Home":
@@ -337,5 +388,27 @@ function iconSetup(route, focused, color, size) {
             Component = Ionicons;
             icon = "settings";
     }
-    return <Component name={icon} size={size} color={color} />;
+
+    return (
+        <View>
+            <Component name={icon} size={size} color={color} />
+            {unreadCount > 0 &&
+                (route.name == "Inbox" ||
+                    (route.name == "Inbox Stack" && (
+                        <View
+                            style={{
+                                backgroundColor: "red",
+                                position: "absolute",
+                                top: -3,
+                                height: 10,
+                                width: 10,
+                                right: -3,
+                                borderRadius: 10,
+                            }}
+                        />
+                    )))}
+        </View>
+    );
+
+    //return <Component name={icon} size={size} color={color} />;
 }
