@@ -51,12 +51,20 @@ export default function ClientSignUp2({ navigation, route }) {
         );
     }
 
+
+    const queryfinal = useRef({
+        key: constants.googleAPIKey,
+        language: "en",
+    }).current;
+
+
     const openTnc = () => {
         Linking.openURL("https://www.unigiig.com/terms_conditions");
     };
     const openPolicy = () => {
         Linking.openURL("https://www.unigiig.com/privacy-policy");
     };
+
     return (
         <KeyboardAwareScrollView
             extraHeight={verticalScale(140)}
@@ -132,7 +140,7 @@ export default function ClientSignUp2({ navigation, route }) {
             >
                 <GooglePlacesAutocomplete
                     enablePoweredByContainer={true}
-                    query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                    query={queryfinal} // that is Aarav's API token
                     onPress={(data, detail) => {
                         setAddress(data.description);
                     }}

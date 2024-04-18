@@ -1,7 +1,7 @@
 import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert, TouchableOpacity } from "react-native";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
-import { useEffect, useCallback, useState, useMemo } from "react";
+import { useEffect, useCallback, useState, useMemo, useRef } from "react";
 import { setCategory } from "../../../redux/reducers/postScreenReducer";
 import { useDispatch, useSelector } from "react-redux";
 import { categories } from "../../../../staticData";
@@ -124,6 +124,11 @@ export default function HomeScreen({ navigation }) {
        navigation.navigate("Notification") 
     }
 
+    const queryfinal = useRef({
+        key: constants.googleAPIKey,
+        language: "en",
+    }).current;
+
     return (
         <View style={{ flex: 1, paddingHorizontal: 10 }}>
             <View style={{ flexDirection: "row", marginTop: "2%" }}>
@@ -154,7 +159,7 @@ export default function HomeScreen({ navigation }) {
 
                     <GooglePlacesAutocomplete
                         enablePoweredByContainer={false}
-                        query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                        query={queryfinal} // that is Aarav's API token
                         onPress={(data, detail) => {
                             setAddress(data.description);
                         }}

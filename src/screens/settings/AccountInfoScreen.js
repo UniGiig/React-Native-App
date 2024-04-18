@@ -140,9 +140,16 @@ export default function AccountInfoScreen({ navigation }) {
         );
     };
 
+
+    const queryfinal = useRef({
+        key: constants.googleAPIKey,
+        language: "en",
+    }).current;
+
     const imageUrl = profileImageUri
         ? profileImageUri
         : { uri: reduxProfilePic };
+
 
     return (
         <ScrollView
@@ -273,7 +280,7 @@ export default function AccountInfoScreen({ navigation }) {
             <Text style={styles.textStyle}>Address</Text>
             <GooglePlacesAutocomplete
                 enablePoweredByContainer={false}
-                query={{ key: constants.googleAPIKey, language: "en" }} // that is Aarav's API token
+                query={queryfinal} // that is Aarav's API token
                 onPress={(data, detail) => {
                     setUserData({
                         ...userData,

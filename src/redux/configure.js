@@ -6,7 +6,13 @@ import rootReducer from "./reducers";
 function configure() {
     const store = configureStore({
         reducer: rootReducer,
-        middleware: current => [...current()],
+        //middleware: current => [...current()],
+      
+        // to prevent serializable issue need to add  serializableCheck: false property 
+        middleware: getDefaultMiddleware =>
+          getDefaultMiddleware({
+              serializableCheck: false,
+          }),
     });
     persistStore(store);
     return store;
