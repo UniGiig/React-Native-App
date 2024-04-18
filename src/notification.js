@@ -77,7 +77,6 @@ const PushNotification = ({ navigationRef }) => {
 
     // Handle user clicking on a notification and open the screen
     const handleNotificationClick = async response => {
-        console.log("🚀 ~ handleNotificationClick ~ response:", JSON.stringify(response));
         const isAppOpen = response?.notification?.request?.content?.data;
         const data_ = {
             isClient: isAppOpen ? response?.notification?.request?.content?.data?.isClient : response?.notification?.request?.trigger?.payload?.isClient,
@@ -114,7 +113,6 @@ const PushNotification = ({ navigationRef }) => {
                 fcmToken: finalObj[finalObj.client_id]?.pushNotificationKey,
             }
         }
-
         navigationRef.navigate("Inbox Stack", {
             screen: "Chat",
             params: params,
@@ -127,15 +125,16 @@ const PushNotification = ({ navigationRef }) => {
         const notification = {
             title: remoteMessage.notification.title,
             body: remoteMessage.notification.body,
-            data: remoteMessage.data, // optional data payload
+            data: remoteMessage?.data, // optional data payload
         };
-
+        
         // Schedule the notification with a null trigger to show immediately
-        if (navigationRef?.current?.getCurrentRoute()?.name !== 'Chat')
+       if (navigationRef?.current?.getCurrentRoute()?.name !== 'Chat' || navigationRef?.current?.getCurrentRoute()?.params?.theadID !== remoteMessage?.data?.theadId){
             await Notifications.scheduleNotificationAsync({
                 content: notification,
                 trigger: null,
             });
+        }
     };
 
     // return <View/>;

@@ -26,6 +26,7 @@ const initialState = {
      */
     profileInfo: {},
     unreadCount: 0,
+    messageList: [],
 };
 
 export const authSlice = createSlice({
@@ -59,6 +60,9 @@ export const authSlice = createSlice({
         setUnreadCount: (state, action) => {
             state.unreadCount = action.payload;
         },
+        setMessageList: (state, action) => {
+            state.messageList = action.payload;
+        },
     },
 });
 
@@ -71,6 +75,7 @@ export const {
     updateProfileData,
     appLoader,
     setUnreadCount,
+    setMessageList,
 } = authSlice.actions;
 
 export default authSlice.reducer;

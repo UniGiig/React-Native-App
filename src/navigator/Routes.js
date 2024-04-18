@@ -40,7 +40,7 @@ import { NewPassword } from "../screens/auth/student/NewPassword";
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import messaging from "@react-native-firebase/messaging";
 import firestore from "@react-native-firebase/firestore";
-import { setUnreadCount } from "../redux/reducers/authReducer";
+import { setUnreadCount, setMessageList } from "../redux/reducers/authReducer";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -109,14 +109,23 @@ export default function Routes() {
     useEffect(() => {
         if (userId) {
             function onResult(querySnapshot) {
-                let chatArray = 0;
+                console.log("Test Route");
+
+                let chatCount = 0;
+                let chatArray = [];
+
                 querySnapshot.forEach(documentSnapshot => {
                     let spanshotData = documentSnapshot?.data();
                     if (spanshotData) {
-                        chatArray += spanshotData[userId]?.unread || 0;
+                        chatCount += spanshotData[userId]?.unread || 0;
                     }
+                    chatArray.push(spanshotData);
                 });
-                dispatch(setUnreadCount(chatArray));
+                chatArray.sort(function (a, b) {
+                    return b.createdAt - a.createdAt;
+                });
+                dispatch(setUnreadCount(chatCount));
+                dispatch(setMessageList(chatArray));
             }
             function onError(error) {
                 console.log(error);
@@ -127,7 +136,7 @@ export default function Routes() {
                 .where(isClient ? "client_id" : "userId", "==", userId)
                 .orderBy("lastMessage", "desc")
                 .onSnapshot(onResult, onError);
-            return unsubscribe;
+            return () => unsubscribe();
         }
     }, [userId]);
 

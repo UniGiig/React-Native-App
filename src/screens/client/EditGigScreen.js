@@ -1,5 +1,5 @@
 // /@ts-check
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     View,
     Text,
@@ -153,6 +153,11 @@ export default function EditGigScreen({ navigation, route }) {
         })();
     }, [location?.coords?.latitude, location?.coords?.longitude]);
 
+    const queryfinal = useRef({
+        key: constants.googleAPIKey,
+        language: "en",
+    }).current;
+    
     return (
         <>
             <KeyboardAwareScrollView
@@ -499,10 +504,7 @@ export default function EditGigScreen({ navigation, route }) {
                         >
                             <GooglePlacesAutocomplete
                                 enablePoweredByContainer={true}
-                                query={{
-                                    key: constants.googleAPIKey,
-                                    language: "en",
-                                }} // that is Aarav's API token
+                                query={queryfinal} // that is Aarav's API token
                                 onPress={(data, detail) => {
                                     setAddress(data.description);
                                 }}

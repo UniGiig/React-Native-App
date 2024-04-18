@@ -64,7 +64,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
                         justifyContent: "space-between",
                     }}
                 >
-                    <View style={{ flexDirection: "column" }}>
+                    <View
+                        style={{ flexDirection: "column", paddingRight: "5%" }}
+                    >
                         <Text numberOfLines={2} style={styles.nameText}>
                             {data[isClient ? data.userId : data.client_id].name}
                         </Text>
@@ -85,7 +87,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
                     <View
                         style={{
                             justifyContent: "center",
-                            paddingRight: "2%",
+                            position: "absolute",
+                            right: 5,
+                            top: 20,
                         }}
                     >
                         {unReadCount > 0 && (
@@ -138,6 +142,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFF",
         flexDirection: "row",
         marginVertical: verticalScale(10),
+        paddingBottom: verticalScale(10),
         padding: moderateScale(3),
     },
     unReadcontainer: {
@@ -155,6 +160,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#d2d2d2",
         flexDirection: "row",
         marginVertical: verticalScale(10),
+        paddingBottom: verticalScale(10),
         padding: moderateScale(3),
     },
     profileImage: {

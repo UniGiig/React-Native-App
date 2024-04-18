@@ -52,7 +52,6 @@ export default function ChatScreen({ navigation, route }) {
     const profilePicture =
         useSelector(state => state.auth.profileInfo?.profilePicture) ||
         route.params.profilePicture;
-    const userId = useSelector(state => state.auth.tokenData._id);
     const userType = useSelector(state => state.auth.isClient);
 
     const [chatSession, setChatSession] = useState({});
@@ -92,7 +91,7 @@ export default function ChatScreen({ navigation, route }) {
             dispatch(updateApplicantsForGigIfNecessary(gigId));
             dispatch(updateProfileInfoIfNessacary);
         }
-    }, []);
+    }, [route?.params]);
 
     useEffect(() => {
         function onResult(querySnapshot) {
@@ -106,8 +105,8 @@ export default function ChatScreen({ navigation, route }) {
             .collection("chatSession")
             .doc(theadID)
             .onSnapshot(onResult, onError);
-        return unsubscribe;
-    }, [isFocused]);
+        return () => unsubscribe();
+    }, [isFocused, route?.params]);
 
     async function getChat() {
         firestore()
@@ -145,7 +144,7 @@ export default function ChatScreen({ navigation, route }) {
                 });
             });
         return () => subscriber();
-    }, []);
+    }, [route?.params]);
 
     useEffect(() => {
         const subscriber = firestore()
@@ -163,7 +162,7 @@ export default function ChatScreen({ navigation, route }) {
                 setMessages(snapMessages);
             });
         return () => subscriber();
-    }, []);
+    }, [route?.params]);
 
     function viewProfile() {
         if (authData.isClient) {
@@ -181,7 +180,11 @@ export default function ChatScreen({ navigation, route }) {
             getChat();
         });
         return unsubscribe;
-    }, [navigation]);
+    }, [navigation, route?.params]);
+
+    useEffect(() => {
+        if (route?.params) getChat();
+    }, [route?.params]);
 
     const sendPushNotification = async message => {
         try {
@@ -197,7 +200,7 @@ export default function ChatScreen({ navigation, route }) {
                     },
                     data: {
                         isClient: userType,
-                        theadId: theadID
+                        theadId: theadID,
                     },
                 },
                 {
@@ -253,11 +256,12 @@ export default function ChatScreen({ navigation, route }) {
                     response.docs.map(doc => {
                         const data = doc.data();
                         const newData = { ...data };
+                        let chatCount = ~~newData[opposingId].unread;
+
                         (newData.lastMessage = text),
                             (newData.createdAt = new Date()),
                             (newData.isRead = false),
-                            (newData[opposingId].unread =
-                                newData[opposingId].unread + 1),
+                            (newData[opposingId].unread = chatCount + 1),
                             doc.ref.update(newData);
                     });
                 })
@@ -482,7 +486,7 @@ export default function ChatScreen({ navigation, route }) {
                         <TouchableOpacity
                             onPress={() =>
                                 validateUserSetup(
-                                    apply(gig),
+                                    apply(gig || {}),
                                     navigation,
                                     authData,
                                     dispatch
