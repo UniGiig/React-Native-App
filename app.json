@@ -2,7 +2,7 @@
   "expo": {
     "name": "Unigiig",
     "slug": "Unigiig",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/app_logo.png",
     "userInterfaceStyle": "light",
@@ -36,7 +36,7 @@
           }
         }
       },
-      "buildNumber": "3"
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {

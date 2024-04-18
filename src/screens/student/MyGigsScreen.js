@@ -93,7 +93,7 @@ export default function MyGigs({ navigation }) {
                         android: { elevation: 5 },
                     }),
                     width: "80%",
-                    borderRadius: 8,
+                    borderRadius: 11,
                     backgroundColor: "#FFF",
                     alignSelf: "center",
                     marginTop: "5%",
@@ -103,7 +103,6 @@ export default function MyGigs({ navigation }) {
                     style={{
                         flexDirection: "row",
                         width: "100%",
-                        backgroundColor: "#FFF",
                         alignSelf: "center",
                         justifyContent: "center",
                     }}
@@ -113,7 +112,11 @@ export default function MyGigs({ navigation }) {
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Scheduled"
-                                ? styles.activeFilterView
+                                ? {
+                                      ...styles.activeFilterView,
+                                      borderTopRightRadius: 0,
+                                      borderBottomRightRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -134,7 +137,10 @@ export default function MyGigs({ navigation }) {
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Pending"
-                                ? styles.activeFilterView
+                                ? {
+                                      ...styles.activeFilterView,
+                                      borderRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -155,7 +161,11 @@ export default function MyGigs({ navigation }) {
                         style={[
                             styles.baseFilterView,
                             selectedFilter === "Past"
-                                ? styles.activeFilterView
+                                ? {
+                                      ...styles.activeFilterView,
+                                      borderTopLeftRadius: 0,
+                                      borderBottomLeftRadius: 0,
+                                  }
                                 : styles.inactiveFilterView,
                         ]}
                     >
@@ -563,7 +573,8 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                 ${data.price}/hr
                             </Text>
 
-                            <Text
+                            {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                                <Text
                                 style={{
                                     color: "#263238",
                                     fontFamily: "Poppins",
@@ -581,6 +592,7 @@ function GigsContainer({ data, navigation, isScheduled }) {
                                     new Date(data.dateTime)
                                 )}
                             </Text>
+                            ): null}
                         </View>
                     </View>
                 </View>
@@ -629,17 +641,15 @@ function GigsContainer({ data, navigation, isScheduled }) {
                 </Pressable>
             </View>
 
-         {data?.recurringType ?   <View style={styles.middle_item_group}>
-         <Entypo
-                    name="cycle"
-                    size={20}
-                    color="black"
-                />
+            {data?.recurringType ? (
+                <View style={styles.middle_item_group}>
+                    <Entypo name="cycle" size={20} color="black" />
 
-                        <Text style={styles.middle_item_text}>
-                            {capitalizeFirstLetter(data.recurringType)}
-                        </Text>
-                    </View> : undefined}
+                    <Text style={styles.middle_item_text}>
+                        {capitalizeFirstLetter(data.recurringType)}
+                    </Text>
+                </View>
+            ) : undefined}
 
             {showDate ? (
                 <>
@@ -720,12 +730,15 @@ const styles = StyleSheet.create({
         borderRadius: 11,
         backgroundColor: "rgba(237.5, 64.5, 49, 1)",
     },
-    inactiveFilterView: {},
+    inactiveFilterView: {
+        borderRadius: 11,
+        backgroundColor: "#FFF",
+    },
     baseFilterView: {
         padding: 5,
         flexGrow: 1,
         paddingVertical: 10,
-        width: "35%"
+        width: "35%",
     },
     container: {
         ...Platform.select({

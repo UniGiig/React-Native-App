@@ -21,15 +21,25 @@ import {
 } from "../constants/responsive";
 import messaging from "@react-native-firebase/messaging";
 import { appLoader, login } from "../redux/reducers/authReducer";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import TouchableOpacity from "./TouchableOpacity";
 
-export default function OTPSheet({ number, navigation, isModal, setModal }) {
-    const [otp, setOtp] = useState("");
+export default function OTPSheet({
+    number,
+    navigation,
+    isModal,
+    setModal,
+    tempData,
+    sendOTP,
+}) {
+    const otpRef = useRef(null);
     const sheetRef = useRef(null);
     const snapPoints = useMemo(() => ["75%"], []);
     const dispatch = useDispatch();
     const clientAuthData = useSelector(state => state.otpData);
     const [error, setError] = useState("");
-    const otpRef = useRef(null);
+    const [otp, setOtp] = useState("");
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
 
     const handleOTPChange = async value => {
         setOtp(value);
@@ -52,13 +62,7 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
                     dispatch(appLoader(false));
                     setError(error);
                 },
-                success: data => {
-                    setModal(false);
-                    data.data.userSignup && messaging().requestPermission();
-                    data.data.userSignup &&
-                        navigation.navigate("Client Sign Up 1");
-                    dispatch(appLoader(false));
-                },
+                success,
                 action: data => {
                     setModal(false);
                     dispatch(appLoader(false));
@@ -75,6 +79,13 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
         // navigation.navigate("Client Sign Up 1");
     }
 
+    const success = async data => {
+        setModal(false);
+        data.data.userSignup && messaging().requestPermission();
+        data.data.userSignup && navigation.navigate("Client Sign Up 1");
+        await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
+        dispatch(appLoader(false));
+    };
     const handleCellTextChange = async (text, i) => {
         const clippedText = await Clipboard.getStringAsync();
         // const clippedText = "123456";
@@ -97,6 +108,15 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
         ),
         []
     );
+
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        sendOTP();
+    };
 
     return (
         <Modal
@@ -154,10 +174,29 @@ export default function OTPSheet({ number, navigation, isModal, setModal }) {
                                 marginHorizontal: 4,
                             }}
                         />
-                        {/* <Text style={{ color: "#000", textAlign: "center", fontSize: 14, fontFamily: "PoppinsBold", fontWeight: '500', lineHeight: 27, textDecorationLine: "underline", paddingVertical: 30 }}>Resend Code</Text> */}
+                        <TouchableOpacity onPress={onResend}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    textAlign: "center",
+                                    fontSize: 14,
+                                    fontFamily: "PoppinsBold",
+                                    fontWeight: "500",
+                                    lineHeight: 27,
+                                    textDecorationLine: "underline",
+                                    paddingVertical: 30,
+                                }}
+                            >
+                                Resend Code
+                            </Text>
+                        </TouchableOpacity>
                         {error && (
                             <Text
-                                style={{ width: "80%", marginVertical: "4%", color: '#E91B1B' }}
+                                style={{
+                                    width: "80%",
+                                    marginVertical: "4%",
+                                    color: "#E91B1B",
+                                }}
                             >
                                 {error}
                             </Text>

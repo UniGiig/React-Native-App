@@ -1,4 +1,4 @@
-import { Dimensions, Text, View, Keyboard } from "react-native";
+import { Dimensions, Text, View, Keyboard, StyleSheet } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { SharedStyles } from "../screens/SharedStyles";
@@ -14,7 +14,8 @@ import { BlurView } from "expo-blur";
 import { moderateScale } from "../constants/responsive";
 import { KeyboardAvoidingView } from "react-native";
 
-export default function EmailOTPSheet({ navigation }) {
+export default function EmailOTPSheet({ navigation, sendOtp }) {
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
     const token = useSelector(state => state.auth.token);
     const studentAuthData = useSelector(state => state.otpData);
     const sheetRef = useRef(null);
@@ -43,6 +44,14 @@ export default function EmailOTPSheet({ navigation }) {
         sheetRef.current?.snapToIndex(0);
     });
 
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        sendOtp();
+    };
     return (
         <BlurView
             intensity={5}
@@ -134,7 +143,7 @@ export default function EmailOTPSheet({ navigation }) {
                             </Svg>
                         </View>
                     </View>
-                    {error && <Text style={{color: '#EC3229'}}>{error}</Text>}
+                    {error && <Text style={{ color: "#EC3229" }}>{error}</Text>}
                     <Text
                         style={{
                             color: "rgba(26, 28, 31, 0.58)",
@@ -148,40 +157,46 @@ export default function EmailOTPSheet({ navigation }) {
                         Please enter the 6 digit code sent to{"\n"}
                         {studentAuthData.email}
                     </Text>
-                    <KeyboardAvoidingView style={{marginTop: -20}} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-                    <View style={{ flexDirection: "row", paddingTop: 30 }}>
-                        <OtpInputs
-                            handleChange={setOtp}
-                            numberOfInputs={6}
-                            style={{ flexDirection: "row" }}
-                            inputStyles={{
-                                textAlign: "center",
-                                width: 46,
-                                height: 49,
-                                borderRadius: 9,
-                                borderWidth: 1,
-                                borderStyle: "solid",
-                                borderColor: "rgba(0, 0, 0, 0.28)",
-                                marginRight: 7,
-                            }}
-                        />
-                    </View>
-                    </KeyboardAvoidingView>
-                    <Text
-                        style={{
-                            color: "#000",
-                            textAlign: "center",
-                            fontSize: 14,
-                            fontFamily: "PoppinsBold",
-                            fontWeight: "500",
-                            lineHeight: 27,
-                            textDecorationLine: "underline",
-                            paddingTop: 30,
-                            paddingBottom: 30,
-                        }}
+
+                    <KeyboardAvoidingView
+                        style={{ marginTop: -20 }}
+                        behavior={Platform.OS === "ios" ? "padding" : "height"}
                     >
-                        Resend Code
-                    </Text>
+                        <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                            <OtpInputs
+                                handleChange={setOtp}
+                                numberOfInputs={6}
+                                style={{ flexDirection: "row" }}
+                                inputStyles={{
+                                    textAlign: "center",
+                                    width: 46,
+                                    height: 49,
+                                    borderRadius: 9,
+                                    borderWidth: 1,
+                                    borderStyle: "solid",
+                                    borderColor: "rgba(0, 0, 0, 0.28)",
+                                    marginRight: 7,
+                                }}
+                            />
+                        </View>
+                    </KeyboardAvoidingView>
+                    <TouchableOpacity onPress={onResend}>
+                        <Text
+                            style={{
+                                color: "#000",
+                                textAlign: "center",
+                                fontSize: 14,
+                                fontFamily: "PoppinsBold",
+                                fontWeight: "500",
+                                lineHeight: 27,
+                                textDecorationLine: "underline",
+                                paddingTop: 30,
+                                paddingBottom: 30,
+                            }}
+                        >
+                            Resend Code
+                        </Text>
+                    </TouchableOpacity>
                     <TouchableOpacity onPress={submitOTP}>
                         <LinearGradient
                             colors={["#F26647", "#E91B1B"]}
@@ -191,7 +206,7 @@ export default function EmailOTPSheet({ navigation }) {
                                 height: 58.748,
                                 justifyContent: "center",
                                 alignItems: "center",
-                                                            }}
+                            }}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                         >
@@ -206,8 +221,25 @@ export default function EmailOTPSheet({ navigation }) {
                             </Text>
                         </LinearGradient>
                     </TouchableOpacity>
+
+                    <Text style={styles.note}>
+                        Didn't get the code? Please check your junk/spam folder
+                        for the email.
+                    </Text>
                 </View>
             </BottomSheet>
         </BlurView>
     );
 }
+
+const styles = StyleSheet.create({
+    note: {
+        width: 319,
+        color: "rgba(26, 28, 31, 0.58)",
+        textAlign: "center",
+        fontSize: 15,
+        fontFamily: "PoppinsRegular",
+        lineHeight: 20,
+        marginTop: 20,
+    },
+});

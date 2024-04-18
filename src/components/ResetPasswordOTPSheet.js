@@ -6,6 +6,7 @@ import {
     ActivityIndicator,
     Platform,
     Pressable,
+    StyleSheet,
 } from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
@@ -41,11 +42,11 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                 action: () => {
                     setLoader(false);
                 },
-                success: (response) => {
+                success: response => {
                     setLoader(false);
                     navigation.navigate("New Password", {
                         email: data?.email,
-                        jwt: response?.data?.jwt
+                        jwt: response?.data?.jwt,
                     });
                 },
                 failure: e => {
@@ -77,150 +78,170 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                 backgroundColor: "rgba(0, 0, 0, 0.6)",
             }}
         >
-                <Pressable style={{flex: 1}} onPress={() => Keyboard.dismiss()}>
-            <BottomSheet snapPoints={["80%", "93%"]} index={0} ref={sheetRef}>
-                <View
-                    style={{
-                        width: "100%",
-                        borderRadius: 40,
-                        backgroundColor: "#FFF",
-                        alignItems: "center",
-                        paddingTop: "1%",
-                    }}
+            <Pressable style={{ flex: 1 }} onPress={() => Keyboard.dismiss()}>
+                <BottomSheet
+                    snapPoints={["80%", "93%"]}
+                    index={0}
+                    ref={sheetRef}
                 >
                     <View
                         style={{
-                            width: moderateScale(100),
-                            height: moderateScale(100),
-                            borderRadius: 191,
-                            backgroundColor: "rgba(0, 0, 0, 0.05)",
-                            justifyContent: "center",
+                            width: "100%",
+                            borderRadius: 40,
+                            backgroundColor: "#FFF",
                             alignItems: "center",
+                            paddingTop: "1%",
                         }}
                     >
-                        <View>
-                            <Svg
-                                width={60}
-                                height={40}
-                                viewBox="0 0 100 80"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <Path
-                                    d="M4.279 4.464V.644a3.82 3.82 0 00-3.82 3.82h3.82zm91.671 0h3.82a3.82 3.82 0 00-3.82-3.82v3.82zM4.279 8.284H95.95V.644H4.279v7.64zm87.851-3.82V65.58h7.64V4.464h-7.64zm-6.366 67.48h-71.3v7.64h71.3v-7.64zM8.098 65.58V4.464H.458V65.58h7.64zm6.366 6.366a6.368 6.368 0 01-6.366-6.366H.458a14.005 14.005 0 0014.006 14.005v-7.64zm77.666-6.366a6.368 6.368 0 01-6.366 6.366v7.639A14.005 14.005 0 0099.77 65.579h-7.64z"
-                                    fill="#EC3229"
-                                />
-                                <Path
-                                    d="M5.162 5.264L50.114 49.29 93.551 6.274"
-                                    stroke="#EC3229"
-                                    strokeWidth={8.5}
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </Svg>
-                            <Svg
-                                width={25}
-                                height={26}
-                                viewBox="0 0 25 26"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                style={{
-                                    position: "absolute",
-                                    top: -10,
-                                    right: -10,
-                                }}
-                            >
-                                <Circle
-                                    cx={12.4419}
-                                    cy={12.7674}
-                                    r={12.3953}
-                                    fill="#fff"
-                                />
-                            </Svg>
-                            <Svg
-                                width={6}
-                                height={11}
-                                viewBox="0 0 6 11"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                style={{
-                                    position: "absolute",
-                                    top: -2.5,
-                                    right: 0,
-                                }}
-                            >
-                                <Path
-                                    d="M3.065 3.53l-1.59.72-.99-2.235L3.8.5h1.905V11h-2.64V3.53z"
-                                    fill="#EC3229"
-                                />
-                            </Svg>
-                        </View>
-                    </View>
-                    <Text
-                        style={{
-                            color: "rgba(26, 28, 31, 0.58)",
-                            textAlign: "center",
-                            fontSize: 17,
-                            fontFamily: "PoppinsRegular",
-                            lineHeight: 27,
-                            paddingTop: 30,
-                        }}
-                    >
-                        Please enter the 6 digit code sent to{"\n"}
-                        {data?.email}
-                    </Text>
-                    <View style={{ flexDirection: "row", paddingTop: 30 }}>
-                        <OtpInputs
-                            handleChange={setOtp}
-                            numberOfInputs={6}
-                            style={{ flexDirection: "row" }}
-                            inputStyles={{
-                                textAlign: "center",
-                                width: 46,
-                                height: 49,
-                                borderRadius: 9,
-                                borderWidth: 1,
-                                borderStyle: "solid",
-                                borderColor: "rgba(0, 0, 0, 0.28)",
-                                marginRight: 7,
-                                marginBottom: 30,
-                            }}
-                        />
-                    </View>
-                    <TouchableOpacity onPress={submitOTP}>
-                        <LinearGradient
-                            colors={["#F26647", "#E91B1B"]}
+                        <View
                             style={{
-                                borderRadius: 11,
-                                width: 319,
-                                height: 58.748,
+                                width: moderateScale(100),
+                                height: moderateScale(100),
+                                borderRadius: 191,
+                                backgroundColor: "rgba(0, 0, 0, 0.05)",
                                 justifyContent: "center",
                                 alignItems: "center",
                             }}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
                         >
-                            {loader ? (
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            ) : (
-                                <Text
+                            <View>
+                                <Svg
+                                    width={60}
+                                    height={40}
+                                    viewBox="0 0 100 80"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <Path
+                                        d="M4.279 4.464V.644a3.82 3.82 0 00-3.82 3.82h3.82zm91.671 0h3.82a3.82 3.82 0 00-3.82-3.82v3.82zM4.279 8.284H95.95V.644H4.279v7.64zm87.851-3.82V65.58h7.64V4.464h-7.64zm-6.366 67.48h-71.3v7.64h71.3v-7.64zM8.098 65.58V4.464H.458V65.58h7.64zm6.366 6.366a6.368 6.368 0 01-6.366-6.366H.458a14.005 14.005 0 0014.006 14.005v-7.64zm77.666-6.366a6.368 6.368 0 01-6.366 6.366v7.639A14.005 14.005 0 0099.77 65.579h-7.64z"
+                                        fill="#EC3229"
+                                    />
+                                    <Path
+                                        d="M5.162 5.264L50.114 49.29 93.551 6.274"
+                                        stroke="#EC3229"
+                                        strokeWidth={8.5}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                </Svg>
+                                <Svg
+                                    width={25}
+                                    height={26}
+                                    viewBox="0 0 25 26"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
                                     style={{
-                                        fontFamily: "PoppinsBold",
-                                        fontSize: 20,
-                                        color: "#fff",
+                                        position: "absolute",
+                                        top: -10,
+                                        right: -10,
                                     }}
                                 >
-                                    Verify
-                                </Text>
-                            )}
-                        </LinearGradient>
-                    </TouchableOpacity>
-                </View>
-            </BottomSheet>
+                                    <Circle
+                                        cx={12.4419}
+                                        cy={12.7674}
+                                        r={12.3953}
+                                        fill="#fff"
+                                    />
+                                </Svg>
+                                <Svg
+                                    width={6}
+                                    height={11}
+                                    viewBox="0 0 6 11"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    style={{
+                                        position: "absolute",
+                                        top: -2.5,
+                                        right: 0,
+                                    }}
+                                >
+                                    <Path
+                                        d="M3.065 3.53l-1.59.72-.99-2.235L3.8.5h1.905V11h-2.64V3.53z"
+                                        fill="#EC3229"
+                                    />
+                                </Svg>
+                            </View>
+                        </View>
+                        <Text
+                            style={{
+                                color: "rgba(26, 28, 31, 0.58)",
+                                textAlign: "center",
+                                fontSize: 17,
+                                fontFamily: "PoppinsRegular",
+                                lineHeight: 27,
+                                paddingTop: 30,
+                            }}
+                        >
+                            Please enter the 6 digit code sent to{"\n"}
+                            {data?.email}
+                        </Text>
+                        <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                            <OtpInputs
+                                handleChange={setOtp}
+                                numberOfInputs={6}
+                                style={{ flexDirection: "row" }}
+                                inputStyles={{
+                                    textAlign: "center",
+                                    width: 46,
+                                    height: 49,
+                                    borderRadius: 9,
+                                    borderWidth: 1,
+                                    borderStyle: "solid",
+                                    borderColor: "rgba(0, 0, 0, 0.28)",
+                                    marginRight: 7,
+                                    marginBottom: 30,
+                                }}
+                            />
+                        </View>
+                        <TouchableOpacity onPress={submitOTP}>
+                            <LinearGradient
+                                colors={["#F26647", "#E91B1B"]}
+                                style={{
+                                    borderRadius: 11,
+                                    width: 319,
+                                    height: 58.748,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                }}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
+                            >
+                                {loader ? (
+                                    <ActivityIndicator
+                                        size={"small"}
+                                        color={"#fff"}
+                                    />
+                                ) : (
+                                    <Text
+                                        style={{
+                                            fontFamily: "PoppinsBold",
+                                            fontSize: 20,
+                                            color: "#fff",
+                                        }}
+                                    >
+                                        Verify
+                                    </Text>
+                                )}
+                            </LinearGradient>
+                        </TouchableOpacity>
+                        <Text style={styles.note}>
+                            Didn't get the code? Please check your junk/spam
+                            folder for the email.
+                        </Text>
+                    </View>
+                </BottomSheet>
             </Pressable>
         </BlurView>
     );
 };
+
+const styles = StyleSheet.create({
+    note: {
+        width: 319,
+        color: "rgba(26, 28, 31, 0.58)",
+        textAlign: "center",
+        fontSize: 15,
+        fontFamily: "PoppinsRegular",
+        lineHeight: 20,
+        marginTop: 20,
+    },
+});

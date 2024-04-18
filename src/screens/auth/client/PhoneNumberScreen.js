@@ -29,9 +29,10 @@ export default function PhoneNumberScreen({ navigation }) {
     const [phoneNumber, setPhoneNumber] = useState("");
     const [isModal, setModal] = useState(true);
     const isValidNumber = useRef(false);
+    const [tempData, setTempData] = useState({});
     const dispatch = useDispatch();
 
-    async function loginRequest() {
+    const loginRequest = async () => {
         if (!phoneNumber) {
             Toast.show("Please enter your mobile number", {
                 duration: 5000,
@@ -69,13 +70,14 @@ export default function PhoneNumberScreen({ navigation }) {
                 })
             );
         }
-    }
+    };
     async function success(res) {
         // alert(JSON.stringify(res.data))
         let tempData = res.data;
         tempData.isClient = true;
+        setTempData(tempData);
         try {
-            await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
+            // await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
             setOtpScreen(true);
             setModal(true);
         } catch (e) {
@@ -181,6 +183,8 @@ export default function PhoneNumberScreen({ navigation }) {
                     number={phoneNumber}
                     isModal={isModal}
                     setModal={setModal}
+                    tempData={tempData}
+                    sendOTP={loginRequest}
                 />
             )}
         </>

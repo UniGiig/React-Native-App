@@ -1,13 +1,5 @@
 // /@ts-check
-import {
-    Text,
-    View,
-    Pressable,
-    Image,
-    ScrollView,
-    StyleSheet,
-    ActivityIndicator,
-} from "react-native";
+import { Text, View, Pressable, ScrollView, StyleSheet } from "react-native";
 import { TextInput } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import constants from "../../constants/constants";
@@ -21,7 +13,9 @@ import * as ImagePicker from "expo-image-picker";
 import { RNS3 } from "react-native-aws3";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
-import { ImageBackground } from "react-native";
+import * as ImageManipulator from "expo-image-manipulator";
+import { Image, ImageBackground } from "expo-image";
+import Loader from "../../components/loader";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -45,7 +39,6 @@ export default function AccountInfoScreen({ navigation }) {
     const isClient = useSelector(state => state.auth.isClient);
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
-
 
     // Get the data from the API to prepopulate the fields
     useEffect(() => {
@@ -73,18 +66,26 @@ export default function AccountInfoScreen({ navigation }) {
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.01,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.01 }
+        );
+    
+        setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
-            name: tokenData._id + ".png",
+            uri: compressedImage.uri,
+            name: tokenData._id  + "-" + Date.now() + ".png",
             type: "image/png",
         };
 
@@ -139,11 +140,17 @@ export default function AccountInfoScreen({ navigation }) {
         );
     };
 
+
     const queryfinal = useRef({
         key: constants.googleAPIKey,
         language: "en",
     }).current;
-    
+
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : { uri: reduxProfilePic };
+
+
     return (
         <ScrollView
             style={{
@@ -158,39 +165,14 @@ export default function AccountInfoScreen({ navigation }) {
             <View style={{ justifyContent: "center" }}>
                 <Pressable onPress={pickImage}>
                     <ImageBackground
-                        style={{
-                            alignSelf: "center",
-                            width: moderateScale(150),
-                            height: moderateScale(150),
-                        }}
+                        source={require("../../../assets/white_user.png")}
+                        style={styles.imageBackgroundContainer}
                         imageStyle={{ borderRadius: moderateScale(150) / 2 }}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
-                        source={
-                            profileImageUri
-                                ? profileImageUri
-                                : reduxProfilePic
-                                ? { uri: reduxProfilePic }
-                                : require("../../../assets/white_user.png")
-                        }
                     >
-                        {imageLoader && (
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        )}
+                        <Image
+                            style={styles.imageBackgroundContainer}
+                            source={imageUrl}
+                        />
                     </ImageBackground>
                     <Image
                         style={{
@@ -350,6 +332,7 @@ export default function AccountInfoScreen({ navigation }) {
                     Update
                 </Text>
             </Pressable>
+            <Loader />
         </ScrollView>
     );
 }
@@ -374,5 +357,11 @@ const styles = StyleSheet.create({
     },
     disabledTextInput: {
         backgroundColor: "rgba(25, 25, 25, .05)",
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        width: moderateScale(150),
+        height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
     },
 });

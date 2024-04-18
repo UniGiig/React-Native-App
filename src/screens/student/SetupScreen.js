@@ -3,7 +3,6 @@ import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
     View,
     Text,
-    Image,
     TextInput,
     Pressable,
     Dimensions,
@@ -11,7 +10,6 @@ import {
     StyleSheet,
     ScrollView,
     ActivityIndicator,
-    ImageBackground,
 } from "react-native";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import Svg, { Path } from "react-native-svg";
@@ -21,7 +19,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { endpoints } from "../../api_services/endpoints";
 import { boringApiPostRequest } from "../../api_services/apis";
 import { apiPostRequest } from "../../redux/reducers/otpDataReducer";
-import { moderateScale } from "../../constants/responsive";
+import { fontSize, moderateScale } from "../../constants/responsive";
 import RegexInput from "../../components/Input";
 import * as ImagePicker from "expo-image-picker";
 import constants from "../../constants/constants";
@@ -32,6 +30,10 @@ import {
     updateProfileInfoIfNessacary,
 } from "../../redux/reducers/authReducer";
 import FastImage from "react-native-fast-image";
+import * as ImageManipulator from "expo-image-manipulator";
+import TouchableOpacity from "../../components/TouchableOpacity";
+import { Image, ImageBackground } from "expo-image";
+import Spinner from "react-native-loading-spinner-overlay";
 
 export default function SetupScreen({ navigation, route }) {
     const profileInfo = useSelector(state => state.auth.profileInfo) || {};
@@ -48,6 +50,8 @@ export default function SetupScreen({ navigation, route }) {
     const [otpError, setOtpError] = useState(false);
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
+    const [profileImage, setProfileImage] = useState(null);
+    const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
 
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
@@ -127,23 +131,47 @@ export default function SetupScreen({ navigation, route }) {
         });
     }
 
+    async function resendOTP(e) {
+        boringApiPostRequest({
+            endPoint: endpoints.auth.student.studentSetup,
+            token,
+            data: {
+                firstName,
+                lastName,
+                countryCode: "1",
+                mobileNo: String(phone),
+                zipcode: String(zipcode),
+            },
+            success: () => {},
+            failure: setError,
+        });
+    }
+
     const pickImage = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.1,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.1 }
+        );
+        setProfileImageUri({ uri: compressedImage.uri });
+        setImageLoader(true);
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
-            name: tokenData._id + ".png",
+            uri: compressedImage.uri,
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
         const response = await RNS3.put(
@@ -169,6 +197,16 @@ export default function SetupScreen({ navigation, route }) {
                 overrideFunc: true,
             })
         );
+        setImageLoader(false);
+    };
+
+    const onResend = () => {
+        var delta = new Date().getTime() - lastClickTime;
+        if (delta < 5000) {
+            return;
+        }
+        setLastClickTime(new Date().getTime());
+        resendOTP();
     };
 
     useEffect(() => {
@@ -182,9 +220,7 @@ export default function SetupScreen({ navigation, route }) {
 
     const imageUrl = profileImageUri
         ? profileImageUri
-        : reduxProfilePic
-        ? { uri: reduxProfilePic }
-        : require("../../../assets/white_user.png");
+        : { uri: reduxProfilePic };
 
     return (
         <>
@@ -224,39 +260,18 @@ export default function SetupScreen({ navigation, route }) {
                 <View style={{ justifyContent: "center" }}>
                     <Pressable onPress={pickImage}>
                         <ImageBackground
-                            style={{
-                                alignSelf: "center",
-                                marginTop: "10%",
-                                width: moderateScale(140),
-                                height: moderateScale(140),
-                            }}
+                            source={require("../../../assets/white_user.png")}
+                            style={styles.imageBackgroundContainer}
                             imageStyle={{
-                                borderRadius: moderateScale(140) / 2,
+                                borderRadius: moderateScale(150) / 2,
                             }}
-                            onLoadStart={() => setImageLoader(true)}
-                            onLoadEnd={() => setImageLoader(false)}
-                            source={imageUrl}
                         >
-                            {imageLoader && (
-                                <View
-                                    style={{
-                                        alignSelf: "center",
-                                        width: moderateScale(140),
-                                        height: moderateScale(140),
-                                        borderRadius: moderateScale(140) / 2,
-                                        backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                        justifyContent: "center",
-                                    }}
-                                >
-                                    <ActivityIndicator
-                                        size={"small"}
-                                        color={"#fff"}
-                                    />
-                                </View>
-                            )}
+                            <Image
+                                style={styles.imageBackgroundContainer}
+                                source={imageUrl}
+                            />
                         </ImageBackground>
-
-                        <FastImage
+                        <Image
                             style={{
                                 position: "relative",
                                 alignSelf: "center",
@@ -315,7 +330,7 @@ export default function SetupScreen({ navigation, route }) {
                     pattern="[0-9]{6,16}"
                 />
 
-                {error && <Text style={{color: '#E91B1B'}}>{error}</Text>}
+                {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
 
                 <Pressable
                     style={{
@@ -432,20 +447,22 @@ export default function SetupScreen({ navigation, route }) {
                                 }}
                             />
                         </View>
-                        <Text
-                            style={{
-                                color: "#000",
-                                textAlign: "center",
-                                fontSize: 14,
-                                fontWeight: "500",
-                                lineHeight: 27,
-                                textDecorationLine: "underline",
-                                paddingTop: 30,
-                                paddingBottom: 30,
-                            }}
-                        >
-                            Resend Code
-                        </Text>
+                        <TouchableOpacity onPress={onResend}>
+                            <Text
+                                style={{
+                                    color: "#000",
+                                    textAlign: "center",
+                                    fontSize: 14,
+                                    fontWeight: "500",
+                                    lineHeight: 27,
+                                    textDecorationLine: "underline",
+                                    paddingTop: 30,
+                                    paddingBottom: 30,
+                                }}
+                            >
+                                Resend Code
+                            </Text>
+                        </TouchableOpacity>
                         {/* <TouchableOpacity onPress={submitOTP}>
                             <LinearGradient
                                 colors={["#F26647", "#E91B1B"]}
@@ -475,6 +492,11 @@ export default function SetupScreen({ navigation, route }) {
                     </BottomSheetView>
                 </BottomSheet>
             </BlurView>
+            <Spinner
+                visible={imageLoader}
+                textContent={"Loading..."}
+                textStyle={styles.spinnerTextStyle}
+            />
             {/* )} */}
         </>
     );
@@ -492,5 +514,15 @@ const styles = StyleSheet.create({
         paddingLeft: 15,
         paddingTop: 10,
         paddingBottom: 10,
+    },
+    imageBackgroundContainer: {
+        alignSelf: "center",
+        width: moderateScale(150),
+        height: moderateScale(150),
+        borderRadius: moderateScale(150) / 2,
+    },
+    spinnerTextStyle: {
+        color: "#FFF",
+        fontSize: fontSize(15),
     },
 });

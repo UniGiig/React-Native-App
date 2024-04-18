@@ -8,11 +8,9 @@ import {
     View,
     Alert,
     Pressable,
-    Image,
     ScrollView,
     StyleSheet,
     Linking,
-    ActivityIndicator,
 } from "react-native";
 import { memo, useEffect, useRef, useState } from "react";
 import React from "react";
@@ -22,9 +20,10 @@ import {
     SimpleLineIcons,
     FontAwesome,
     Entypo,
-    MaterialIcons
+    MaterialIcons,
 } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import * as ImageManipulator from "expo-image-manipulator";
 import { RNS3 } from "react-native-aws3";
 import constants from "../../constants/constants";
 import { endpoints } from "../../api_services/endpoints";
@@ -42,8 +41,9 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import apis from "../../api_services/apis";
 import Toast from "react-native-root-toast";
 import { colors } from "../../constants/colors";
-import { ImageBackground } from "react-native";
 import * as Updates from "expo-updates";
+import { Image, ImageBackground } from "expo-image";
+import Spinner from "react-native-loading-spinner-overlay";
 
 const data = [
     {
@@ -73,6 +73,12 @@ const data = [
         iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
     },
     {
+        name: "Rate the app",
+        destination: "",
+        url: "https://itunes.apple.com/us/app/unigiig/id6468635934",
+        iconUrl: <FontAwesome name="apple" size={24} color="red" />,
+    },
+    {
         name: "Support",
         destination: "",
         url: "https://www.unigiig.com/contact",
@@ -82,7 +88,13 @@ const data = [
         name: "Dev Info",
         type: "dev-info",
         destination: "",
-        iconUrl: <MaterialIcons name="perm-device-information" size={24} color="red" />,
+        iconUrl: (
+            <MaterialIcons
+                name="perm-device-information"
+                size={24}
+                color="red"
+            />
+        ),
     },
     {
         name: "Close your account",
@@ -106,31 +118,37 @@ export default function SettingsScreen({ navigation }) {
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
     );
-        const [tmpState, setTmpState] = useState(0);
+    const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
-        const [imageLoader, setImageLoader] = useState(false);
-
+    const [imageLoader, setImageLoader] = useState(false);
     const dispatch = useDispatch();
     const dateRef = useRef(new Date());
-
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.01,
         });
 
         if (!result?.assets?.length) {
             return;
         }
-        setProfileImageUri({ uri: result.assets[0].uri });
+        const originalUri = result.assets[0].uri;
+
+        const compressedImage = await ImageManipulator.manipulateAsync(
+            originalUri,
+            [{ resize: { width: 400, height: 400 } }],
+            { compress: 0.01 }
+        );
+        setProfileImageUri({ uri: compressedImage.uri });
+        setImageLoader(true);
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
-            uri: result.assets[0].uri,
-            name: tokenData._id + ".png",
+            uri: compressedImage.uri,
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
         const response = await RNS3.put(
@@ -156,7 +174,7 @@ export default function SettingsScreen({ navigation }) {
                 overrideFunc: true,
             })
         );
-
+        setImageLoader(false);
         // setImage({ uri: result.assets[0].uri })
     };
 
@@ -237,9 +255,19 @@ export default function SettingsScreen({ navigation }) {
                     } else if (item.type === "dev-info") {
                         Alert.alert(
                             "Development Info",
-                            `Build ${Updates.runtimeVersion} on channel ${Updates.channel} and are ${Updates.isEmbeddedLaunch
-                                ? "on the default build"
-                                : "using update " + Updates.updateId} we have a ${Updates.checkAutomatically}. This is ${!Updates.isEmergencyLaunch && "not"} an emergency launch.`
+                            `Build ${Updates.runtimeVersion} on channel ${
+                                Updates.channel
+                            } and are ${
+                                Updates.isEmbeddedLaunch
+                                    ? "on the default build"
+                                    : "using update " + Updates.updateId
+                            } we have a ${
+                                Updates.checkAutomatically
+                            }. This is ${
+                                !Updates.isEmergencyLaunch && "not"
+                            } an emergency launch. The build type is ${
+                                process.env.EXPO_PUBLIC_CHANNEL_NAME
+                            } on ${process.env.EAS_BUILD_PROFILE}`
                         );
                     }
                 } else {
@@ -258,6 +286,10 @@ export default function SettingsScreen({ navigation }) {
         </Pressable>
     ));
 
+    const imageUrl = profileImageUri
+        ? profileImageUri
+        : { uri: reduxProfilePic };
+
     return (
         <View style={{ flex: 1 }}>
             <LinearGradient
@@ -266,35 +298,19 @@ export default function SettingsScreen({ navigation }) {
             >
                 <Pressable onPress={pickImage}>
                     <ImageBackground
+                        source={require("../../../assets/white_user.png")}
                         style={styles.imageBackgroundContainer}
-                        onLoadStart={() => setImageLoader(true)}
-                        onLoadEnd={() => setImageLoader(false)}
                         imageStyle={{ borderRadius: moderateScale(150) / 2 }}
-                        source={
-                            profileImageUri
-                                ? profileImageUri
-                                : reduxProfilePic
-                                ? { uri: reduxProfilePic }
-                                : require("../../../assets/white_user.png")
-                        }
                     >
-                        {imageLoader && (
-                            <View
-                                style={{
-                                    alignSelf: "center",
-                                    width: moderateScale(150),
-                                    height: moderateScale(150),
-                                    borderRadius: moderateScale(150) / 2,
-                                    backgroundColor: "rgba(0, 0, 0, 0.2)",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <ActivityIndicator
-                                    size={"small"}
-                                    color={"#fff"}
-                                />
-                            </View>
-                        )}
+                        <Image
+                            style={{
+                                alignSelf: "center",
+                                width: moderateScale(150),
+                                height: moderateScale(150),
+                                borderRadius: moderateScale(150) / 2,
+                            }}
+                            source={imageUrl}
+                        />
                     </ImageBackground>
 
                     <Image
@@ -314,14 +330,18 @@ export default function SettingsScreen({ navigation }) {
             {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
                 {data.map(item => (
-                    <SettingsItem item={item} key={data.indexOf(item)}/>
+                    <SettingsItem item={item} key={data.indexOf(item)} />
                 ))}
 
                 <Pressable style={styles.logoutButton} onPress={showAlert}>
                     <Text style={styles.logoutButtonText}>Log Out</Text>
                 </Pressable>
             </ScrollView>
-            <Loader />
+            <Spinner
+                visible={imageLoader}
+                textContent={"Loading..."}
+                textStyle={styles.spinnerTextStyle}
+            />
         </View>
     );
 }
@@ -379,7 +399,7 @@ const styles = StyleSheet.create({
         fontSize: fontSize(13),
         fontWeight: "400",
         marginLeft: moderateScale(10),
-        marginTop: 4
+        marginTop: 4,
     },
     arrowIcon: {
         name: "arrow-right",
@@ -411,5 +431,9 @@ const styles = StyleSheet.create({
         marginTop: "10%",
         width: moderateScale(150),
         height: moderateScale(150),
+    },
+    spinnerTextStyle: {
+        color: "#FFF",
+        fontSize: fontSize(15),
     },
 });

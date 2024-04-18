@@ -1,6 +1,14 @@
 // /@ts-check
 import { useRef, useState } from "react";
-import { View, Text, Image, TextInput, StyleSheet } from "react-native";
+import {
+    View,
+    Text,
+    Image,
+    TextInput,
+    StyleSheet,
+    Pressable,
+    Linking,
+} from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import TouchableOpacity from "../../../components/TouchableOpacity";
 import { LinearGradient } from "expo-linear-gradient";
@@ -14,6 +22,7 @@ import constants from "../../../constants/constants";
 import React from "react";
 import { moderateScale, verticalScale } from "../../../constants/responsive";
 import messaging from "@react-native-firebase/messaging";
+import { colors } from "../../../constants/colors";
 
 export default function ClientSignUp2({ navigation, route }) {
     const [firstName, setFirstName] = useState("");
@@ -42,10 +51,19 @@ export default function ClientSignUp2({ navigation, route }) {
         );
     }
 
+
     const queryfinal = useRef({
         key: constants.googleAPIKey,
         language: "en",
     }).current;
+
+
+    const openTnc = () => {
+        Linking.openURL("https://www.unigiig.com/terms_conditions");
+    };
+    const openPolicy = () => {
+        Linking.openURL("https://www.unigiig.com/privacy-policy");
+    };
 
     return (
         <KeyboardAwareScrollView
@@ -139,6 +157,51 @@ export default function ClientSignUp2({ navigation, route }) {
                     }}
                 />
             </View>
+            <View
+                style={{
+                    width: moderateScale(280),
+                    marginTop: 25,
+                    alignItems: "center",
+                }}
+            >
+                <Text style={styles.tandc}>
+                    By signing-up, I agree to UniGiig’s
+                </Text>
+                <View
+                    style={{
+                        flexDirection: "row",
+                    }}
+                >
+                    <Pressable onPress={openTnc}>
+                        <Text
+                            style={[
+                                styles.tandc,
+                                { color: colors.PRIMARY_COLOR },
+                            ]}
+                        >
+                            Terms & Conditions
+                        </Text>
+                    </Pressable>
+                    <Text
+                        style={{
+                            fontSize: 15,
+                        }}
+                    >
+                        {" "}
+                        and{" "}
+                    </Text>
+                    <Pressable onPress={openPolicy}>
+                        <Text
+                            style={[
+                                styles.tandc,
+                                { color: colors.PRIMARY_COLOR },
+                            ]}
+                        >
+                            Privacy Policy
+                        </Text>
+                    </Pressable>
+                </View>
+            </View>
             <TouchableOpacity onPress={finishClientSignUp}>
                 <LinearGradient
                     colors={["#F26647", "#E91B1B"]}
@@ -149,7 +212,7 @@ export default function ClientSignUp2({ navigation, route }) {
                         height: 58.748,
                         justifyContent: "center",
                         alignItems: "center",
-                        marginTop: 25,
+                        marginTop: 10,
                     }}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
@@ -177,5 +240,9 @@ const styles = StyleSheet.create({
         paddingVertical: 20,
         paddingLeft: 20,
         alignSelf: "center",
+    },
+    tandc: {
+        fontSize: 15,
+        textAlign: "center",
     },
 });

@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { moderateScale, verticalScale } from "../../constants/responsive";
 import { Entypo } from "@expo/vector-icons";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
+import { LinearGradient } from "expo-linear-gradient";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
@@ -16,8 +17,8 @@ export default function ViewGigClient({ route, navigation }) {
             reduxPath || (state => state.clientData.scheduledGigs[gigId])
         ) || gigData;
 
-        const showAddress = data?.isShowLocation && data?.address?.length > 0;
-        const showDate = !data?.isDateTimeFlexible;
+    const showAddress = data?.isShowLocation && data?.address?.length > 0;
+    const showDate = !data?.isDateTimeFlexible;
 
     const AddressView = () => {
         return (
@@ -59,163 +60,136 @@ export default function ViewGigClient({ route, navigation }) {
         );
     };
 
+    const onUnlistClick = () => {
+        navigation.navigate("Unlist Screen", {
+            gigId: data,
+            gigData: data,
+        });
+    };
     return (
-        <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1, marginHorizontal: "8%" }}>
-            <Text
-                style={{
-                    width: 289,
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 22,
-                    fontStyle: "normal",
-                    fontWeight: "700",
-                    lineHeight: 28,
-                    letterSpacing: -0.102,
-                    marginTop: "6%",
-                }}
-            >
-                {data.title}
-            </Text>
+        <ScrollView
+            showsVerticalScrollIndicator={false}
+            style={{ flex: 1, padding: 15 }}
+        >
+            <Text style={styles.title}>{data.title}</Text>
 
             <Text
                 style={{
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 18,
-                    fontStyle: "normal",
-                    fontWeight: "500",
-                    lineHeight: 34,
-                    letterSpacing: 0.13,
                     marginTop: "3%",
                 }}
-            >
-            </Text>
+            />
             <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Text style={styles.price}>${data.price}/hr</Text>
-                <Text
-                    style={{
-                        color: "#000",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "500",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        marginLeft: "5%",
-                    }}
-                >
-                    |{"    "}
-                    {subtractDateAndFormat(
-                        new Date(data.endDateTime),
-                        new Date(data.dateTime)
-                    )}
-                </Text>
+
+                {data?.recurringType === "onetime" &&
+                !data?.isDateTimeFlexible ? (
+                    <Text
+                        style={styles.time}
+                    >
+                        |{"    "}
+                        {subtractDateAndFormat(
+                            new Date(data.endDateTime),
+                            new Date(data.dateTime)
+                        )}
+                    </Text>
+                ) : null}
             </View>
 
-            {data?.recurringType ?   <View>
-                <Entypo
-                    name="cycle"
-                    size={20}
-                    color="black"
-                    style={{ marginTop: "5%" }}
-                />
-
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        marginLeft: "10%",
-                        marginTop: "-8%",
-                    }}
-                >
-                    {capitalizeFirstLetter(data?.recurringType)}
-                </Text>
-            </View> : undefined}
-
-           {showDate && <View
-                style={{
-                    marginTop: "4%",
-                    flexDirection: "row",
-                    alignItems: "center",
-                }}
-            >
-                <Svg
-                    width={24}
-                    height={24}
-                    viewBox="0 0 17 17"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <Path
-                        d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                        fill="#000"
+            {data?.recurringType ? (
+                <View>
+                    <Entypo
+                        name="cycle"
+                        size={20}
+                        color="black"
+                        style={{ marginTop: "5%" }}
                     />
-                </Svg>
 
-                <Text
+                    <Text style={styles.recurring}>
+                        {capitalizeFirstLetter(data?.recurringType)}
+                    </Text>
+                </View>
+            ) : undefined}
+
+            {showDate && (
+                <View
                     style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: 400,
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        marginLeft: "5%",
+                        marginTop: "4%",
+                        flexDirection: "row",
+                        alignItems: "center",
                     }}
                 >
-                    {new Date(data.dateTime).toLocaleDateString()}
-                </Text>
-            </View>}
+                    <Svg
+                        width={24}
+                        height={24}
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <Path
+                            d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                            fill="#000"
+                        />
+                    </Svg>
 
-           {showDate && <View
-                style={{
-                    marginTop: "5%",
-                    flexDirection: "row",
-                    alignItems: "center",
-                }}
-            >
-                <Svg
-                    width={24}
-                    height={24}
-                    viewBox="0 0 19 19"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <Path
-                        d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                        fill="#000"
-                    />
-                </Svg>
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 18,
+                            fontStyle: "normal",
+                            fontWeight: 400,
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            marginLeft: "5%",
+                        }}
+                    >
+                        {new Date(data.dateTime).toLocaleDateString()}
+                    </Text>
+                </View>
+            )}
 
-                <Text
+            {showDate && (
+                <View
                     style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        letterSpacing: 0.13,
-                        marginLeft: "5%",
+                        marginTop: "5%",
+                        flexDirection: "row",
+                        alignItems: "center",
                     }}
                 >
-         {new Date(data.dateTime).toLocaleTimeString(undefined, {
-                        hour: "numeric",
-                        minute: "numeric",
-                        dayPeriod: "short",
-                    })}
-                </Text>
-            </View>}
+                    <Svg
+                        width={24}
+                        height={24}
+                        viewBox="0 0 19 19"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <Path
+                            d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                            fill="#000"
+                        />
+                    </Svg>
 
-            {showAddress ? (
-                <AddressView />
-            ) : null}
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 18,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            letterSpacing: 0.13,
+                            marginLeft: "5%",
+                        }}
+                    >
+                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                            hour: "numeric",
+                            minute: "numeric",
+                            dayPeriod: "short",
+                        })}
+                    </Text>
+                </View>
+            )}
 
+            {showAddress ? <AddressView /> : null}
 
             {data.isVirtual && (
                 <Text style={styles.descText}>
@@ -263,38 +237,71 @@ export default function ViewGigClient({ route, navigation }) {
                 {data.description}
             </Text>
 
-            <Pressable
-                style={{
-                    width: "100%",
-                    height: 58,
-                    borderRadius: 11,
-                    backgroundColor: "rgba(237.5, 64.5, 49, 1)",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginTop: "12%",
-                }}
-                onPress={() => {
-                    navigation.navigate("Edit Screen", {
-                        gigId: route.params.gigId,
-                        ...route.params,
-                    });
-                }}
-            >
-                <Text
-                    style={{
-                        color: "#FFF",
-                        textAlign: "center",
-                        fontFamily: "PoppinsBold",
-                        fontSize: 20,
-                        fontStyle: "normal",
-                        fontWeight: "700",
-                        alignSelf: "center",
-                        fontFamily: "PoppinsBold",
+            <View style={styles.btnWrapper}>
+                <Pressable
+                    style={[
+                        styles.editBtn,
+                        data.status === "unlist" ? { width: "100%" } : {},
+                    ]}
+                    onPress={() => {
+                        navigation.navigate("Edit Screen", {
+                            gigId: route.params.gigId,
+                            ...route.params,
+                        });
                     }}
                 >
-                    Edit
-                </Text>
-            </Pressable>
+                    <Text
+                        style={{
+                            color: "#FFF",
+                            textAlign: "center",
+                            fontFamily: "PoppinsBold",
+                            fontSize: 20,
+                            fontStyle: "normal",
+                            fontWeight: "700",
+                            alignSelf: "center",
+                            fontFamily: "PoppinsBold",
+                        }}
+                    >
+                        Edit
+                    </Text>
+                </Pressable>
+                {data.status !== "unlist" ? (
+                    <Pressable
+                        style={{
+                            width: "48%",
+                            height: 58,
+                            borderRadius: 11,
+                            backgroundColor: "grey",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            marginTop: "12%",
+                        }}
+                        onPress={onUnlistClick}
+                    >
+                        <LinearGradient
+                            colors={["grey"]}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={[styles.baseSelector]}
+                        >
+                            <Text
+                                style={{
+                                    color: "#FFF",
+                                    textAlign: "center",
+                                    fontFamily: "PoppinsBold",
+                                    fontSize: 20,
+                                    fontStyle: "normal",
+                                    fontWeight: "700",
+                                    alignSelf: "center",
+                                    fontFamily: "PoppinsBold",
+                                }}
+                            >
+                                Unlist
+                            </Text>
+                        </LinearGradient>
+                    </Pressable>
+                ) : null}
+            </View>
         </ScrollView>
     );
 }
@@ -316,5 +323,57 @@ const styles = {
         fontWeight: "400",
         letterSpacing: 0.13,
         marginTop: "5%",
+    },
+    btnWrapper: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
+    baseSelector: {
+        borderRadius: 12,
+        height: "100%",
+        width: "100%",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    title: {
+        width: 289,
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 22,
+        fontStyle: "normal",
+        fontWeight: "700",
+        lineHeight: 28,
+        letterSpacing: -0.102,
+        marginTop: "6%",
+    },
+    time: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 18,
+        fontStyle: "normal",
+        fontWeight: "500",
+        lineHeight: 34,
+        letterSpacing: 0.13,
+        marginLeft: "5%",
+    },
+    recurring: {
+        color: "#263238",
+        fontFamily: "Poppins",
+        fontSize: 18,
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: 34,
+        letterSpacing: 0.13,
+        marginLeft: "10%",
+        marginTop: "-8%",
+    },
+    editBtn: {
+        width: "48%",
+        height: 58,
+        borderRadius: 11,
+        backgroundColor: "rgba(237.5, 64.5, 49, 1)",
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: "12%",
     },
 };

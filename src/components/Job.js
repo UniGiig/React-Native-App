@@ -104,7 +104,7 @@ export default function Job({ data, userData, navigation }) {
     };
 
     return (
-        <View
+        <Pressable
             style={{
                 ...Platform.select({
                     ios: {
@@ -123,17 +123,12 @@ export default function Job({ data, userData, navigation }) {
                 alignSelf: "center",
                 marginTop: "8%",
             }}
+            onPress={e => {
+                navigation.navigate("ViewGigStudent", JSON.stringify(data));
+            }}
         >
             <View style={{ flexDirection: "row" }}>
-                <Pressable
-                    onPress={e => {
-                        navigation.navigate(
-                            "ViewGigStudent",
-                            JSON.stringify(data)
-                        );
-                    }}
-                    style={{ width: "60%" }}
-                >
+                <View style={{ width: "60%" }}>
                     <Text
                         style={{
                             color: "#000",
@@ -149,7 +144,7 @@ export default function Job({ data, userData, navigation }) {
                     >
                         {data.title}
                     </Text>
-                </Pressable>
+                </View>
                 <View
                     style={{
                         flexDirection: "row",
@@ -285,115 +280,117 @@ export default function Job({ data, userData, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.15,
-                    }}
-                >
-                    {" "}
-                    | {data.duration}
-                </Text>
+                {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 15,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.15,
+                        }}
+                    >
+                        {" "}
+                        | {data.duration}
+                    </Text>
+                ): null}
             </View>
 
-           {data?.recurringType ? <View style={styles.iconLabelContainer}>
-           <Entypo
-                    name="cycle"
-                    size={16}
-                    color="black"
-                />
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        paddingLeft: "3%",
-                    }}
-                >
-                    {capitalizeFirstLetter(data.recurringType)}
-                </Text>
-            </View> : undefined}
-          {showDate ?  <View style={styles.iconLabelContainer}>
-                <Svg
-                    width={17}
-                    height={17}
-                    viewBox="0 0 17 17"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <Path
-                        d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                        fill="#000"
-                    />
-                </Svg>
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        paddingLeft: "3%",
-                    }}
-                >
-                    {data.date.toLocaleDateString(undefined, {
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                    })}
-                </Text>
-            </View> : null}
-
-         {showDate ? <View style={styles.iconLabelContainer}>
-                <Svg
-                    width={19}
-                    height={19}
-                    viewBox="0 0 19 19"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <Path
-                        d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                        fill="#000"
-                    />
-                </Svg>
-
-                <Text
-                    style={{
-                        color: "#263238",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 34,
-                        letterSpacing: 0.13,
-                        alignSelf: "flex-start",
-                        paddingLeft: "3%",
-                    }}
-                >
-                    {new Date(data.dateTime).toLocaleTimeString(undefined, {
-                        hour: "numeric",
-                        minute: "numeric",
-                        dayPeriod: "short",
-                    })}
-                </Text>
-            </View> : null}
-
-            {showAddress ? (
-                <AddressView />
+            {data?.recurringType ? (
+                <View style={styles.iconLabelContainer}>
+                    <Entypo name="cycle" size={16} color="black" />
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            paddingLeft: "3%",
+                        }}
+                    >
+                        {capitalizeFirstLetter(data.recurringType)}
+                    </Text>
+                </View>
+            ) : undefined}
+            {showDate ? (
+                <View style={styles.iconLabelContainer}>
+                    <Svg
+                        width={17}
+                        height={17}
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <Path
+                            d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                            fill="#000"
+                        />
+                    </Svg>
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            paddingLeft: "3%",
+                        }}
+                    >
+                        {data.date.toLocaleDateString(undefined, {
+                            weekday: "long",
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                        })}
+                    </Text>
+                </View>
             ) : null}
+
+            {showDate ? (
+                <View style={styles.iconLabelContainer}>
+                    <Svg
+                        width={19}
+                        height={19}
+                        viewBox="0 0 19 19"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <Path
+                            d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                            fill="#000"
+                        />
+                    </Svg>
+
+                    <Text
+                        style={{
+                            color: "#263238",
+                            fontFamily: "Poppins",
+                            fontSize: 13,
+                            fontStyle: "normal",
+                            fontWeight: "400",
+                            lineHeight: 34,
+                            letterSpacing: 0.13,
+                            alignSelf: "flex-start",
+                            paddingLeft: "3%",
+                        }}
+                    >
+                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                            hour: "numeric",
+                            minute: "numeric",
+                            dayPeriod: "short",
+                        })}
+                    </Text>
+                </View>
+            ) : null}
+
+            {showAddress ? <AddressView /> : null}
 
             <Text
                 style={{
@@ -404,8 +401,8 @@ export default function Job({ data, userData, navigation }) {
                     fontWeight: "400",
                     lineHeight: 34,
                     letterSpacing: 0.1,
-                    alignSelf: 'flex-end',
-                    marginRight: '4%',
+                    alignSelf: "flex-end",
+                    marginRight: "4%",
                     marginTop: "-2%",
                 }}
             >
@@ -413,7 +410,7 @@ export default function Job({ data, userData, navigation }) {
                 {subtractDateAndFormat(new Date(), new Date(data.createdAt))}{" "}
                 ago
             </Text>
-        </View>
+        </Pressable>
     );
 }
 
