@@ -21,6 +21,7 @@ import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 import axios from "axios";
+import { useIsFocused } from "@react-navigation/native";
 
 /**
  * @function ChatScreen
@@ -42,6 +43,7 @@ import axios from "axios";
  * @returns {React.Component}
  */
 export default function ChatScreen({ navigation, route }) {
+    const isFocused = useIsFocused();
     const gigId = route?.params?.gigId;
     const gig = route?.params?.gig;
     const authData = useSelector(state => state.auth);
@@ -50,6 +52,7 @@ export default function ChatScreen({ navigation, route }) {
     const profilePicture =
         useSelector(state => state.auth.profileInfo?.profilePicture) ||
         route.params.profilePicture;
+    const userType = useSelector(state => state.auth.isClient);
 
     const [chatSession, setChatSession] = useState({});
 
@@ -88,7 +91,22 @@ export default function ChatScreen({ navigation, route }) {
             dispatch(updateApplicantsForGigIfNecessary(gigId));
             dispatch(updateProfileInfoIfNessacary);
         }
-    }, []);
+    }, [route?.params]);
+
+    useEffect(() => {
+        function onResult(querySnapshot) {
+            setChatSession(querySnapshot.data());
+        }
+        function onError(error) {
+            console.log(error);
+        }
+
+        const unsubscribe = firestore()
+            .collection("chatSession")
+            .doc(theadID)
+            .onSnapshot(onResult, onError);
+        return () => unsubscribe();
+    }, [isFocused, route?.params]);
 
     async function getChat() {
         firestore()
@@ -97,7 +115,6 @@ export default function ChatScreen({ navigation, route }) {
             .orderBy("createdAt", "desc")
             .get()
             .then(querySnapShot => {
-                dataDump();
                 const newmsg = querySnapShot.docs.map(doc => ({
                     data: doc.data(),
                     _id: doc.data()._id,
@@ -109,16 +126,25 @@ export default function ChatScreen({ navigation, route }) {
                 }));
                 setMessages(newmsg);
             });
-
-        firestore()
-            .collection("chatSession")
-            .doc(theadID)
-            .get()
-            .then(doc => {
-                // Alert.alert(doc.data())
-                doc.exists && setChatSession(doc.data());
-            });
     }
+
+    // To reset unread count while chat screen open
+    useEffect(() => {
+        const subscriber = firestore()
+            .collection("chatSession")
+            .where("theadId", "==", theadID)
+            .onSnapshot(docs => {
+                docs.docs.map(doc => {
+                    const data = doc.data();
+                    const newData = { ...data };
+                    newData[
+                        authData.isClient ? client_id : studentId
+                    ].unread = 0;
+                    doc.ref.update(newData);
+                });
+            });
+        return () => subscriber();
+    }, [route?.params]);
 
     useEffect(() => {
         const subscriber = firestore()
@@ -136,7 +162,7 @@ export default function ChatScreen({ navigation, route }) {
                 setMessages(snapMessages);
             });
         return () => subscriber();
-    }, []);
+    }, [route?.params]);
 
     function viewProfile() {
         if (authData.isClient) {
@@ -154,9 +180,11 @@ export default function ChatScreen({ navigation, route }) {
             getChat();
         });
         return unsubscribe;
-    }, [navigation]);
+    }, [navigation, route?.params]);
 
-    const dataDump = () => {};
+    useEffect(() => {
+        if (route?.params) getChat();
+    }, [route?.params]);
 
     const sendPushNotification = async message => {
         try {
@@ -169,6 +197,10 @@ export default function ChatScreen({ navigation, route }) {
                         title: `${loginUser?.profileInfo?.firstName} ${loginUser?.profileInfo?.lastName}`,
                         body:
                             message || "You have received a new chat message.",
+                    },
+                    data: {
+                        isClient: userType,
+                        theadId: theadID,
                     },
                 },
                 {
@@ -185,11 +217,20 @@ export default function ChatScreen({ navigation, route }) {
     };
 
     // Send the message
-    const onSend = useCallback(async (messages = []) => {
-        const { _id, createdAt, text, user } = messages[0];
+    const onSendMessage = async (messages = []) => {
+        const { text } = messages[0];
         sendPushNotification(text);
-        dataDump();
-        firestore().collection("chats").add({
+
+        await addMessageToChatList(messages[0]);
+
+        await addMessageToChatSession(messages[0]);
+    };
+
+    // To pour message to chat list
+    const addMessageToChatList = async message => {
+        const { _id, createdAt, text, user } = message;
+
+        await firestore().collection("chats").add({
             _id,
             createdAt,
             text,
@@ -200,23 +241,41 @@ export default function ChatScreen({ navigation, route }) {
             client_id: client_id,
             thredID: theadID,
         });
+    };
 
-        firestore()
-            .collection("chatSession")
-            .doc(theadID)
-            .update({
-                lastMessage: text,
-                createdAt: new Date(),
-                isRead: false,
-            })
-            .then(() => {});
-    }, []);
+    // To Update latest message and add unread count to chat session
+    const addMessageToChatSession = async message => {
+        const { text } = message;
+
+        setTimeout(async () => {
+            await firestore()
+                .collection("chatSession")
+                .where("theadId", "==", theadID)
+                .get()
+                .then(response => {
+                    response.docs.map(doc => {
+                        const data = doc.data();
+                        const newData = { ...data };
+                        let chatCount = ~~newData[opposingId].unread;
+
+                        (newData.lastMessage = text),
+                            (newData.createdAt = new Date()),
+                            (newData.isRead = false),
+                            (newData[opposingId].unread = chatCount + 1),
+                            doc.ref.update(newData);
+                    });
+                })
+                .catch(err => {
+                    console.log("🚀 ~ onSendMessage ~ theadID:", err);
+                });
+        }, 400);
+    };
 
     const renderChat = useCallback(() => {
         return (
             <GiftedChat
                 messages={chats}
-                onSend={onSend}
+                onSend={onSendMessage}
                 showUserAvatar={profilePicture != ""}
                 user={{
                     _id: currentUserId,
@@ -427,7 +486,7 @@ export default function ChatScreen({ navigation, route }) {
                         <TouchableOpacity
                             onPress={() =>
                                 validateUserSetup(
-                                    apply(gig),
+                                    apply(gig || {}),
                                     navigation,
                                     authData,
                                     dispatch
