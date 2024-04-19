@@ -145,7 +145,7 @@ export default function StudentSignUp2({ navigation, route }) {
             >
                 <Pressable onPress={e => {
                      Linking.openURL(
-                            "https://www.unigiig.com/term_conditions"
+                            "https://www.unigiig.com/terms_conditions"
                         );
                 }}>
                     <Text
