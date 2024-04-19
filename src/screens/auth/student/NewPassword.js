@@ -1,4 +1,11 @@
-import { View, Text, TextInput, StyleSheet, Pressable, ActivityIndicator } from "react-native";
+import {
+    View,
+    Text,
+    TextInput,
+    StyleSheet,
+    Pressable,
+    ActivityIndicator,
+} from "react-native";
 import React, { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, {
@@ -16,7 +23,7 @@ export const NewPassword = ({ navigation, route }) => {
     const dispatch = useDispatch();
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-    const email =  route?.params?.email;
+    const email = route?.params?.email;
     const jwt = route?.params?.jwt;
     const [error, setError] = useState(null);
     const [loader, setLoader] = useState(false);
@@ -37,7 +44,7 @@ export const NewPassword = ({ navigation, route }) => {
         if (password !== confirmPassword) {
             setError("Password does not match");
             return;
-        }        
+        }
         setError("");
         setLoader(true);
         dispatch(
@@ -51,7 +58,10 @@ export const NewPassword = ({ navigation, route }) => {
                 success: () => {
                     setLoader(false);
                     navigation.pop(2);
-                    Toast.show('Your password has been reset successfully', 5000)
+                    Toast.show(
+                        "Your password has been reset successfully",
+                        5000
+                    );
                 },
                 failure: e => {
                     setError(e);
@@ -63,9 +73,7 @@ export const NewPassword = ({ navigation, route }) => {
 
     return (
         <View style={styles.container}>
-           <Text style={styles.hintText}>
-                Create a new password!
-            </Text>
+            <Text style={styles.hintText}>Create a new password!</Text>
             <TextInput
                 style={styles.inputStyles}
                 value={password}
@@ -122,14 +130,18 @@ export const NewPassword = ({ navigation, route }) => {
                             fontWeight: "400",
                             paddingLeft: 10,
                             maxWidth: "95%",
-                            marginTop: 2
+                            marginTop: 2,
                         }}
                     >
                         {error}
                     </Text>
                 </View>
             )}
-            <Pressable onPress={handleSubmit} style={{ width: "80%" }}>
+            <Pressable
+                disabled={loader}
+                onPress={handleSubmit}
+                style={{ width: "80%" }}
+            >
                 <LinearGradient
                     colors={["#F26647", "#E91B1B"]}
                     style={styles.buttonView}

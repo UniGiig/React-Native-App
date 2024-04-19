@@ -6,6 +6,7 @@ import {
     Pressable,
     Alert,
     StyleSheet,
+    ActivityIndicator,
 } from "react-native";
 import { useState, useEffect } from "react";
 import { AntDesign, Entypo } from "@expo/vector-icons";
@@ -21,16 +22,17 @@ import { Image } from "expo-image";
 export default function ReviewHireScreen({ navigation, route }) {
     const { gigId, applicantId } = route.params;
     const token = useSelector(state => state.auth.token);
-    const [error, setError] = useState(false);
-
     const allApplicants = useSelector(
         state => state.clientData.applicants[gigId]
     );
     const gigInfo =
-        useSelector(state =>
-            state.clientData.requestsGigs.find(val => val._id === gigId)
+        useSelector(
+            state =>
+                state.clientData.requestsGigs.find(val => val._id === gigId) ||
+                state.clientData.pastGigs.find(val => val._id === gigId)
         ) || {};
-
+    const [error, setError] = useState(false);
+    const [isLoading, setLoading] = useState(false);
     const applicantInfo = allApplicants.find(
         applicant => applicant._id === applicantId
     );
@@ -108,7 +110,8 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 "     Negotiable"}
                         </Text>
                     </View>
-                    {(data?.recurringType === "onetime" && !data?.isDateTimeFlexible) ? (
+                    {data?.recurringType === "onetime" &&
+                    !data?.isDateTimeFlexible ? (
                         <Text style={styles.middle_item_group}>
                             Duration:{" "}
                             {subtractDateAndFormat(
@@ -116,27 +119,40 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 new Date(data.dateTime)
                             )}
                         </Text>
-                    ): null}
-                  {data?.recurringType  ?  <Text style={styles.middle_item_group}>
+                    ) : null}
+                    {data?.recurringType ? (
+                        <Text style={styles.middle_item_group}>
                             <Entypo name="cycle" size={20} color="black" />{" "}
                             {capitalizeFirstLetter(data?.recurringType)}
-                    </Text> : undefined }
-                {showDate ?    <Text style={styles.middle_item_group}>
-                        <AntDesign name="calendar" size={24} color="black" />{" "}
+                        </Text>
+                    ) : undefined}
+                    {showDate ? (
+                        <Text style={styles.middle_item_group}>
+                            <AntDesign
+                                name="calendar"
+                                size={24}
+                                color="black"
+                            />{" "}
                             {new Date(data.dateTime).toLocaleDateString()}
-                    </Text> : undefined}
-                 {showDate ?   <Text style={styles.middle_item_group}>
+                        </Text>
+                    ) : undefined}
+                    {showDate ? (
+                        <Text style={styles.middle_item_group}>
                             <AntDesign
                                 name="clockcircleo"
                                 size={24}
                                 color="black"
                             />{" "}
-                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
+                            {new Date(data.dateTime).toLocaleTimeString(
+                                undefined,
+                                {
                                     hour: "numeric",
                                     minute: "numeric",
                                     dayPeriod: "short",
-                        })}
-                    </Text> : undefined}
+                                }
+                            )}
+                        </Text>
+                    ) : undefined}
                     {showAddress ? (
                         <Text style={styles.middle_item_group}>
                             <Entypo name="map" size={24} color="black" />{" "}
@@ -157,7 +173,9 @@ export default function ReviewHireScreen({ navigation, route }) {
                         borderRadius: 11,
                         marginTop: 15,
                     }}
+                    disabled={isLoading}
                     onPress={() => {
+                        setLoading(true);
                         boringApiPostRequest({
                             endPoint: endpoints.client.hireStudent,
                             data: {
@@ -166,6 +184,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                             },
                             token: token,
                             success: () => {
+                                setLoading(false);
                                 Alert.alert(
                                     "You have succesfully hired " +
                                         applicantInfo.firstName +
@@ -175,20 +194,27 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 );
                                 navigation.navigate("Client Home Screen");
                             },
-                            failure: setError,
+                            failure: e => {
+                                setError(e);
+                                setLoading(false);
+                            },
                         });
                     }}
                 >
-                    <Text
-                        style={{
-                            fontSize: 20,
-                            alignSelf: "center",
-                            color: "#FFF",
-                            fontFamily: "PoppinsBold",
-                        }}
-                    >
-                        Hire
-                    </Text>
+                    {isLoading ? (
+                        <ActivityIndicator />
+                    ) : (
+                        <Text
+                            style={{
+                                fontSize: 20,
+                                alignSelf: "center",
+                                color: "#FFF",
+                                fontFamily: "PoppinsBold",
+                            }}
+                        >
+                            Hire
+                        </Text>
+                    )}
                 </Pressable>
             </View>
         </ScrollView>

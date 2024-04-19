@@ -32,7 +32,6 @@ import React from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export default function PostScreen({ navigation, route }) {
-
     const [gigTitle, setGigTitle] = useState("");
     const [gigDescription, setGigDescription] = useState("");
     const [gigPrice, setGigPrice] = useState(0);
@@ -240,7 +239,7 @@ export default function PostScreen({ navigation, route }) {
                         </View>
                     ) : null}
 
-                    {flexDate || value !== 'onetime'  ? null : (
+                    {flexDate || value !== "onetime" ? null : (
                         <View
                             style={{
                                 flexDirection: "row",
@@ -313,7 +312,7 @@ export default function PostScreen({ navigation, route }) {
                         </View>
                     )}
                     {/* <Text>{date.toLocaleString()}</Text> */}
-                    {flexDate || value !== 'onetime' ? null : (
+                    {flexDate || value !== "onetime" ? null : (
                         <View
                             style={{
                                 flexDirection: "row",
@@ -564,7 +563,8 @@ export default function PostScreen({ navigation, route }) {
                                     gigTitle &&
                                     gigPrice &&
                                     gigDescription &&
-                                    value && (!showAddress || address)
+                                    value &&
+                                    (!showAddress || address)
                                 )
                             ) {
                                 Alert.alert(

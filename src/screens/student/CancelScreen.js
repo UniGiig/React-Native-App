@@ -1,9 +1,17 @@
-import { View, Text, TextInput, Pressable, ScrollView } from "react-native";
+import {
+    View,
+    Text,
+    TextInput,
+    Pressable,
+    ScrollView,
+    ActivityIndicator,
+} from "react-native";
 import { fontSize } from "../../constants/responsive";
 import { useSelector } from "react-redux";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useState } from "react";
+import Toast from "react-native-root-toast";
 
 export default function CancelScreen({
     route: {
@@ -12,10 +20,26 @@ export default function CancelScreen({
     navigation,
 }) {
     const [description, setDescription] = useState("");
-
+    const token = useSelector(state => state.auth.token);
+    const [isLoading, setLoading] = useState(false);
     const submit = () => {
-        apis.postApiCall(endpoints.student.cancel, { Id: gigId, reason: description }, token, (res) => {})
-        navigation.goBack();
+        setLoading(true);
+        apis.postApiCall(
+            endpoints.student.cancel,
+            { Id: gigId, reason: description },
+            token,
+            () => {
+                setLoading(false);
+                Toast.show("Gig successfully cancelled", {
+                    duration: Toast.durations.LONG,
+                });
+                navigation.goBack();
+            },
+            () => {
+                setLoading(false);
+                navigation.goBack();
+            }
+        );
     };
 
     return (
@@ -77,17 +101,24 @@ export default function CancelScreen({
                             marginTop: "5%",
                         }}
                         onPress={submit}
+                        disabled={isLoading}
                     >
-                        <Text
-                            style={{
-                                fontSize: fontSize(17),
-                                fontFamily: "PoppinsBold",
-                                alignItems: "center",
-                                color: "#FFF",
-                            }}
-                        >
-                            Yes, Cancel
-                        </Text>
+                        {isLoading ? (
+                            <ActivityIndicator
+                                style={{ height: 30, width: 30 }}
+                            />
+                        ) : (
+                            <Text
+                                style={{
+                                    fontSize: fontSize(17),
+                                    fontFamily: "PoppinsBold",
+                                    alignItems: "center",
+                                    color: "#FFF",
+                                }}
+                            >
+                                Yes, Cancel
+                            </Text>
+                        )}
                     </Pressable>
 
                     <Pressable

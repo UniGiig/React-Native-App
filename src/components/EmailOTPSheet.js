@@ -1,4 +1,11 @@
-import { Dimensions, Text, View, Keyboard, StyleSheet } from "react-native";
+import {
+    Dimensions,
+    Text,
+    View,
+    Keyboard,
+    StyleSheet,
+    ActivityIndicator,
+} from "react-native";
 import { useRef, useState } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { SharedStyles } from "../screens/SharedStyles";
@@ -22,16 +29,24 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
 
     const [otp, setOtp] = useState("");
     const [error, setError] = useState("");
+    const [isLoading, setLoading] = useState(false);
 
     const submitOTP = () => {
+        setLoading(true);
         boringApiPostRequest({
             endPoint: endpoints.verifyEmailOtp,
             data: {
                 email: studentAuthData.email,
                 otp,
             },
-            failure: setError,
-            success: () => navigation.navigate("Student Sign Up 1"),
+            failure: e => {
+                setError(e);
+                setLoading(false);
+            },
+            success: () => {
+                navigation.navigate("Student Sign Up 1");
+                setLoading(false);
+            },
             token,
         });
     };
@@ -197,7 +212,7 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                             Resend Code
                         </Text>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={submitOTP}>
+                    <TouchableOpacity disabled={isLoading} onPress={submitOTP}>
                         <LinearGradient
                             colors={["#F26647", "#E91B1B"]}
                             style={{
@@ -210,15 +225,19 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                         >
-                            <Text
-                                style={{
-                                    fontFamily: "PoppinsBold",
-                                    fontSize: 20,
-                                    color: "#fff",
-                                }}
-                            >
-                                Verify
-                            </Text>
+                            {isLoading ? (
+                                <ActivityIndicator />
+                            ) : (
+                                <Text
+                                    style={{
+                                        fontFamily: "PoppinsBold",
+                                        fontSize: 20,
+                                        color: "#fff",
+                                    }}
+                                >
+                                    Verify
+                                </Text>
+                            )}
                         </LinearGradient>
                     </TouchableOpacity>
 

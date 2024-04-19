@@ -51,7 +51,7 @@ export default function SetupScreen({ navigation, route }) {
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [profileImage, setProfileImage] = useState(null);
     const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
-
+    const [isLoading, setLoading] = useState(false);
     const dateRef = useRef(new Date());
     const dispatch = useDispatch();
 
@@ -111,6 +111,7 @@ export default function SetupScreen({ navigation, route }) {
 
     async function handleNext(e) {
         Keyboard.dismiss();
+        setLoading(true);
         boringApiPostRequest({
             endPoint: endpoints.auth.student.studentSetup,
             token,
@@ -122,11 +123,15 @@ export default function SetupScreen({ navigation, route }) {
                 zipcode: String(zipcode),
             },
             success: () => {
+                setLoading(false);
                 setBottomSheetOpen(true);
                 sheetRef.current?.snapToIndex(0);
                 setBlurDisplay(999999);
             },
-            failure: setError,
+            failure: e => {
+                setError(e);
+                setLoading(false);
+            },
         });
     }
 
@@ -342,20 +347,25 @@ export default function SetupScreen({ navigation, route }) {
                         marginTop: 15,
                         marginBottom: 25,
                     }}
+                    disabled={isLoading}
                     onPress={handleNext}
                     // onPress={navigation.navigate("Set Up 2", route.params)}
                 >
-                    <Text
-                        style={{
-                            fontSize: 22,
-                            alignSelf: "center",
-                            color: "#FFFFFF",
-                            fontFamily: "Poppins",
-                            fontWeight: "bold",
-                        }}
-                    >
-                        Next
-                    </Text>
+                    {isLoading ? (
+                        <ActivityIndicator />
+                    ) : (
+                        <Text
+                            style={{
+                                fontSize: 22,
+                                alignSelf: "center",
+                                color: "#FFFFFF",
+                                fontFamily: "Poppins",
+                                fontWeight: "bold",
+                            }}
+                        >
+                            Next
+                        </Text>
+                    )}
                 </Pressable>
             </ScrollView>
             {/* {bottomSheetOpen && ( */}

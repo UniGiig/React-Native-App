@@ -1,4 +1,4 @@
-import { Text, View, FlatList, Pressable } from "react-native";
+import { Text, View, FlatList, Pressable, StyleSheet } from "react-native";
 import { useEffect, useState } from "react";
 import Svg, {
     Path,
@@ -20,6 +20,8 @@ import {
     createChatThreadIfNessacaryThunk,
 } from "../../../utils/handleSetup";
 import { Image } from "expo-image";
+import { colors } from "../../../constants/colors";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
@@ -43,7 +45,7 @@ export default function ApplicantsScreen({ navigation, route }) {
     }, [navigation]);
 
     return (
-        <>
+        <View style={{ flex: 1, backgroundColor: colors.BACKGROUND }}>
             <View style={{ width: "85%", alignSelf: "center" }}>
                 <Text
                     style={{
@@ -64,15 +66,15 @@ export default function ApplicantsScreen({ navigation, route }) {
                         color: "#E91B1B",
                         fontFamily: "Poppins",
                         fontSize: 16,
-                        fontStyle: "normal",
-                        fontWeight: 700,
+                        fontWeight: "bold",
                         lineHeight: 34,
                         letterSpacing: 0.16,
                         alignSelf: "center",
                         marginTop: "4%",
                     }}
                 >
-                    {data.length} applicant{data.length > 1 && "s"}
+                    {data.length} student{data.length > 1 && "s"}{" "}
+                    {data.length > 1 ? "are" : "is"} interested
                 </Text>
             </View>
             <FlatList
@@ -86,7 +88,7 @@ export default function ApplicantsScreen({ navigation, route }) {
                 )}
                 data={data}
             />
-        </>
+        </View>
     );
 }
 
@@ -99,7 +101,6 @@ function Job({ item, navigation, token, title }) {
             applicantId: item._id,
         });
     };
-
     return (
         <View
             style={{
@@ -111,7 +112,7 @@ function Job({ item, navigation, token, title }) {
                     },
                     android: { elevation: 5 },
                 }),
-                width: "80%",
+                width: "87%",
                 borderRadius: 10,
                 backgroundColor: "#FFF",
                 justifyContent: "center",
@@ -119,26 +120,14 @@ function Job({ item, navigation, token, title }) {
                 marginTop: "5%",
             }}
         >
-            <View
-                style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    width: "100%",
-                }}
-            >
+            <View style={styles.cardHeader}>
                 <Pressable
                     onPress={() =>
                         navigation.navigate("Profile Screen", {
                             userId: item._id,
                         })
                     }
-                    style={{
-                        flexDirection: "row",
-                        justifyContent: "space-evenly",
-                        alignItems: "center",
-                        alignSelf: "flex-start",
-                        marginTop: "5%",
-                    }}
+                    style={styles.ProfileContainer}
                 >
                     <Image
                         style={{
@@ -150,96 +139,73 @@ function Job({ item, navigation, token, title }) {
                         source={item.profilePicture}
                     />
 
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "Poppins",
-                            fontSize: 17,
-                            fontStyle: "normal",
-                            fontWeight: 700,
-                            lineHeight: 24,
-                            width: "52%",
-                            marginLeft: "6%",
-                        }}
-                    >
+                    <Text style={styles.nameTxt}>
                         {item.firstName} {item.lastName}
                     </Text>
                 </Pressable>
                 {/* This onpress is over complex - it uses the chat function to create data to pass to navigation.navigate. It's using an IIFE to avoid repetition */}
-                <Pressable
-                    onPress={() => {
-                        dispatch(
-                            createChatThreadIfNessacaryThunk(
-                                item.gigId,
-                                item,
-                                title,
-                                item._id,
-                                {
-                                    name: item.firstName + " " + item.lastName,
-                                    profilePicture: item.profilePicture.uri,
-                                    pushNotificationKey:
-                                        item?.pushNotificationKey,
-                                }
-                            )
-                        );
-                        (c => navigation.navigate(c.route, c.data))(
-                            chat(
-                                item.gigId,
-                                item,
-                                item._id,
-                                title,
-                                `${item.firstName} ${item.lastName}`,
-                                false,
-                                item?.pushNotificationKey
-                            )
-                        );
-                    }}
-                    style={{
-                        alignSelf: "flex-end",
-                        alignContent: "center",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                >
-                    <Svg
-                        width={70}
-                        height={70}
-                        viewBox="0 0 70 70"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        // style={{ marginLeft: "70%", marginTop: "-12.5%" }}
-                        style={{ position: "relative" }}
-                    >
-                        <G filter="url(#filter0_d_379_1917)">
-                            {}
-                            <Circle
-                                cx={33}
-                                cy={33}
-                                r={20.5}
-                                stroke="#000"
-                                strokeOpacity={0.26}
-                            />
-                        </G>
-                    </Svg>
-
-                    <Svg
-                        width={24}
-                        height={23}
-                        viewBox="0 0 24 23"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        // style={{ marginLeft: "76.25%", marginTop: "-14.25%" }}
-                        style={{ position: "relative", top: -47 }}
-                    >
-                        <Path
-                            d="M8 8.625h8m-8 3.833h6m4-8.625c.796 0 1.559.303 2.121.842.563.54.879 1.27.879 2.033v7.667c0 .762-.316 1.494-.879 2.033A3.068 3.068 0 0118 17.25h-5l-5 2.875V17.25H6a3.068 3.068 0 01-2.121-.842A2.816 2.816 0 013 14.375V6.708c0-.762.316-1.493.879-2.033A3.067 3.067 0 016 3.833h12z"
-                            stroke="#000"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+                {item.status === "scheduled" ? (
+                    <View style={styles.hiredContainer}>
+                        <MaterialCommunityIcons
+                            name="text-box-check-outline"
+                            size={20}
+                            color={colors.GREEN}
                         />
-                    </Svg>
-                </Pressable>
+                        <Text style={styles.HiredTxt}>Hired</Text>
+                    </View>
+                ) : (
+                    <Pressable
+                        onPress={() => {
+                            dispatch(
+                                createChatThreadIfNessacaryThunk(
+                                    item.gigId,
+                                    item,
+                                    title,
+                                    item._id,
+                                    {
+                                        name:
+                                            item.firstName +
+                                            " " +
+                                            item.lastName,
+                                        profilePicture: item.profilePicture.uri,
+                                        pushNotificationKey:
+                                            item?.pushNotificationKey,
+                                    }
+                                )
+                            );
+                            (c => navigation.navigate(c.route, c.data))(
+                                chat(
+                                    item.gigId,
+                                    item,
+                                    item._id,
+                                    title,
+                                    `${item.firstName} ${item.lastName}`,
+                                    false,
+                                    item?.pushNotificationKey
+                                )
+                            );
+                        }}
+                        style={styles.chatContainer}
+                    >
+                        <Svg
+                            width={28}
+                            height={28}
+                            viewBox="0 0 24 23"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            // style={{ marginLeft: "76.25%", marginTop: "-14.25%" }}
+                            style={{ position: "relative" }}
+                        >
+                            <Path
+                                d="M8 8.625h8m-8 3.833h6m4-8.625c.796 0 1.559.303 2.121.842.563.54.879 1.27.879 2.033v7.667c0 .762-.316 1.494-.879 2.033A3.068 3.068 0 0118 17.25h-5l-5 2.875V17.25H6a3.068 3.068 0 01-2.121-.842A2.816 2.816 0 013 14.375V6.708c0-.762.316-1.493.879-2.033A3.067 3.067 0 016 3.833h12z"
+                                stroke="#000"
+                                strokeWidth={2}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </Svg>
+                    </Pressable>
+                )}
             </View>
 
             <Text
@@ -320,32 +286,169 @@ function Job({ item, navigation, token, title }) {
                     {item.whyHireMe}
                 </Text>
             </View>
-
-            <Pressable
-                onPress={hireStudent}
-                style={{
-                    width: "100%",
-                    paddingVertical: "4%",
-                    borderBottomLeftRadius: 10,
-                    borderBottomRightRadius: 10,
-                    backgroundColor: "rgba(237.5, 64.5, 49, 1)",
-                }}
-            >
-                <Text
+            {item.status === "scheduled" ? (
+                <Pressable
+                    onPress={() => {
+                        dispatch(
+                            createChatThreadIfNessacaryThunk(
+                                item.gigId,
+                                item,
+                                title,
+                                item._id,
+                                {
+                                    name: item.firstName + " " + item.lastName,
+                                    profilePicture: item.profilePicture.uri,
+                                    pushNotificationKey:
+                                        item?.pushNotificationKey,
+                                }
+                            )
+                        );
+                        (c => navigation.navigate(c.route, c.data))(
+                            chat(
+                                item.gigId,
+                                item,
+                                item._id,
+                                title,
+                                `${item.firstName} ${item.lastName}`,
+                                false,
+                                item?.pushNotificationKey
+                            )
+                        );
+                    }}
+                    style={styles.chatNowContainer}
+                >
+                    <Svg
+                        width={23}
+                        height={23}
+                        viewBox="0 0 24 23"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{ marginRight: 10 }}
+                    >
+                        <Path
+                            d="M8 8.625h8m-8 3.833h6m4-8.625c.796 0 1.559.303 2.121.842.563.54.879 1.27.879 2.033v7.667c0 .762-.316 1.494-.879 2.033A3.068 3.068 0 0118 17.25h-5l-5 2.875V17.25H6a3.068 3.068 0 01-2.121-.842A2.816 2.816 0 013 14.375V6.708c0-.762.316-1.493.879-2.033A3.067 3.067 0 016 3.833h12z"
+                            stroke="#FFF"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </Svg>
+                    <Text style={styles.chatNowTxt}>Chat Now</Text>
+                </Pressable>
+            ) : (
+                <Pressable
+                    onPress={hireStudent}
                     style={{
-                        color: "#FFF",
-                        fontFamily: "Poppins",
-                        fontSize: 17,
-                        fontStyle: "normal",
-                        fontWeight: "700",
-                        letterSpacing: 0.17,
-                        marginTop: "2.25%",
-                        marginLeft: "38.5%",
+                        width: "100%",
+                        paddingVertical: "4%",
+                        borderBottomLeftRadius: 10,
+                        borderBottomRightRadius: 10,
+                        backgroundColor: "rgba(237.5, 64.5, 49, 1)",
                     }}
                 >
-                    Hire Now
-                </Text>
-            </Pressable>
+                    <Text
+                        style={{
+                            color: "#FFF",
+                            fontFamily: "Poppins",
+                            fontSize: 17,
+                            fontStyle: "normal",
+                            fontWeight: "700",
+                            letterSpacing: 0.17,
+                            marginTop: "2.25%",
+                            marginLeft: "38.5%",
+                        }}
+                    >
+                        Hire Now
+                    </Text>
+                </Pressable>
+            )}
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    cardHeader: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        width: "100%",
+        padding: 15,
+    },
+    ProfileContainer: {
+        width: "72%",
+        flexDirection: "row",
+        justifyContent: "flex-start",
+        alignItems: "center",
+    },
+    nameTxt: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 17,
+        fontStyle: "normal",
+        fontWeight: 700,
+        lineHeight: 24,
+        width: "70%",
+        marginLeft: 10,
+    },
+    hiredContainer: {
+        // height: 30,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: colors.BACKGROUND,
+        borderRadius: 100,
+        paddingVertical: 8,
+        paddingHorizontal: 10,
+        borderRadius: 100,
+        borderWidth: 1,
+        borderColor: colors.GREEN_LIGHT,
+        ...Platform.select({
+            ios: {
+                shadowColor: "#000",
+                shadowOpacity: 0.15,
+                shadowRadius: 5,
+                shadowOffset: 10,
+            },
+            android: { elevation: 5 },
+        }),
+    },
+    HiredTxt: { color: colors.GREEN, marginLeft: 3, fontWeight: "bold" },
+    chatContainer: {
+        height: 40,
+        width: 40,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: colors.BACKGROUND,
+        padding: 23,
+        borderRadius: 100,
+        borderWidth: 0.6,
+        borderColor: colors.BORDER,
+        ...Platform.select({
+            ios: {
+                shadowColor: "#000",
+                shadowOpacity: 0.15,
+                shadowRadius: 5,
+                shadowOffset: 10,
+            },
+            android: { elevation: 5 },
+        }),
+    },
+    chatNowContainer: {
+        width: "100%",
+        paddingVertical: "4%",
+        borderBottomLeftRadius: 10,
+        borderBottomRightRadius: 10,
+        backgroundColor: "rgba(0,0,0,0.79)",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    chatNowTxt: {
+        color: "#FFF",
+        fontFamily: "Poppins",
+        fontSize: 17,
+        fontStyle: "normal",
+        fontWeight: "700",
+        letterSpacing: 0.17,
+    },
+});
