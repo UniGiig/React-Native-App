@@ -21,6 +21,7 @@ export const endpoints = {
     postGig: "/gig/",
     putGig: "/gig?id=",
     unlistGig: "/gig/unlist",
+    completeGig: "/gig/mark-complete",
     userSetup: "/user/student/isSetup",
     applyGig: "/studentGig/apply",
     student: {
@@ -80,6 +81,4 @@ export const basicEndpoints = [
     endpoints.resetPassword,
 ];
 
-export const antiToastEndpoints = [
-    endpoints.studentLogin
-]
+export const antiToastEndpoints = [endpoints.studentLogin];

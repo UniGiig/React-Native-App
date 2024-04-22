@@ -16,10 +16,34 @@ export const makeRescheduleAPIRequest =
                     duration: Toast.durations.LONG,
                 });
                 dispatch(appLoader(false));
-                successCallback()
+                successCallback();
             },
             error => {
                 dispatch(appLoader(false));
+            }
+        );
+    };
+
+export const makeCompleteGigRequest =
+    (params, successCallback) => (dispatch, getState) => {
+        const token = getState().auth.token;
+        dispatch(appLoader(true));
+        apis.putApiCall(
+            `${endpoints.completeGig}`,
+            params,
+            token,
+            data => {
+                Toast.show("Your gig is marked as completed. ", {
+                    duration: Toast.durations.LONG,
+                });
+                dispatch(appLoader(false));
+                successCallback(data);
+            },
+            error => {
+                dispatch(appLoader(false));
+                Toast.show("Sorry: some error occured. ", {
+                    duration: Toast.durations.LONG,
+                });
             }
         );
     };

@@ -69,7 +69,10 @@ export default function ReviewPostScreen({ navigation, route }) {
                 token: token,
                 action: foundGig(),
                 success: handleNavigation,
-                failure: Alert.alert,
+                failure: e => {
+                    Alert.alert(e);
+                    setLoader(false);
+                },
             })
         );
     }
@@ -80,6 +83,7 @@ export default function ReviewPostScreen({ navigation, route }) {
         });
         dispatch(foundGig());
         dispatch(updateRequestGigs);
+        setLoader(false);
         navigation.reset({
             index: 0,
             routes: [
@@ -89,7 +93,6 @@ export default function ReviewPostScreen({ navigation, route }) {
                 },
             ],
         });
-        setLoader(false);
     }
 
     return (
@@ -111,7 +114,8 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 </View>
 
-                {(postData?.recurringType === "onetime" && !postData?.isDateTimeFlexible) ? (
+                {postData?.recurringType === "onetime" &&
+                !postData?.dateTimeFlexible ? (
                     <Text style={styles.durationText}>
                         Duration:{" "}
                         {subtractDateAndFormat(
@@ -119,7 +123,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                             new Date(postData.startDate)
                         )}
                     </Text>
-                ): null}
+                ) : null}
                 {!postData.dateTimeFlexible ? (
                     <Text style={styles.calendarIcon}>
                         <AntDesign

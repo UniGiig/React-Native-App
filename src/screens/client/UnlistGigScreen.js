@@ -131,6 +131,7 @@ export default function UnlistGigScreen({ navigation, route }) {
                             borderRadius: 11,
                             marginBottom: 23,
                         }}
+                        disabled={loader}
                         onPress={() => {
                             // if (
                             //     !
