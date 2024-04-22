@@ -77,7 +77,7 @@ export default function PhoneNumberScreen({ navigation }) {
         tempData.isClient = true;
         setTempData(tempData);
         try {
-            // await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
+            await AsyncStorage.setItem("UserInfo", JSON.stringify(tempData));
             setOtpScreen(true);
             setModal(true);
         } catch (e) {

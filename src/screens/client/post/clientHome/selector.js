@@ -1,9 +1,15 @@
 import { useSelector } from "react-redux";
+import { useMemo } from "react";
 
 const useSelect = () => {
-    const Data = useSelector(state => [...state.clientData.requestsGigs, ...state.clientData.scheduledGigs, ...state.clientData.pastGigs]);
+    const requestsGigs = useSelector(state => state.clientData.requestsGigs);
+    const scheduleGigs = useSelector(state => state.clientData.scheduledGigs);
+    const pastGigs = useSelector(state => state.clientData.pastGigs);
 
-    return Data;
+    // Memoize the selector result
+    const memoizedData = useMemo(() => [...requestsGigs, ...scheduleGigs, ...pastGigs], [requestsGigs,scheduleGigs,pastGigs]);
+
+    return memoizedData;
 };
 
 export default useSelect;
