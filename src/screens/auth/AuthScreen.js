@@ -10,7 +10,6 @@ import { verticalScale, windowWidth } from "../../constants/responsive";
 import { login, setToken } from "../../redux/reducers/authReducer";
 import crashlytics from "@react-native-firebase/crashlytics";
 import messaging from "@react-native-firebase/messaging";
-// import FastImage from "react-native-fast-image";
 import * as Application from "expo-application";
 import { Image } from "expo-image";
 import constants from "../../constants/constants";
