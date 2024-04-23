@@ -23,4 +23,5 @@ export const colors = {
     FONT_PRIMARY: "#263238",
     FONT_SECONDORY: "#81888b",
     BORDER: "#8f8f8f",
+    MODAL_BG: "rgba(0, 0, 0, 0.5)",
 };
