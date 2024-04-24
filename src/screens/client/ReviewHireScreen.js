@@ -42,6 +42,7 @@ export default function ReviewHireScreen({ navigation, route }) {
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
     const showDate = !data?.isDateTimeFlexible;
 
+    const title = data.title;
     return (
         <ScrollView>
             <View
@@ -77,7 +78,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                         fontWeight: "500",
                     }}
                 >
-                    {data.title}
+                    {title}
                 </Text>
 
                 <View
@@ -189,7 +190,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                     "You have succesfully hired " +
                                         applicantInfo.firstName +
                                         " for " +
-                                        data.title +
+                                        title +
                                         "."
                                 );
                                 navigation.navigate("Client Home Screen");

@@ -124,8 +124,8 @@ export default function RateScreen({
                 >
                     <Image
                         source={
-                            student.profilePicture
-                                ? { uri: student.profilePicture }
+                            student?.profilePicture
+                                ? { uri: student?.profilePicture }
                                 : constants.defaultProfilePic
                         }
                         style={{ alignSelf: "center" }}
@@ -234,8 +234,8 @@ export default function RateScreen({
 
                         <Image
                             source={
-                                student.profilePicture
-                                    ? { uri: student.profilePicture }
+                                student?.profilePicture
+                                    ? { uri: student?.profilePicture }
                                     : constants.defaultProfilePic
                             }
                         />
