@@ -133,7 +133,7 @@ export default function Routes() {
 
             const unsubscribe = firestore()
                 .collection("chatSession")
-                .where(isClient ? "client_id" : "userId", "==", userId)
+                .where(isClient === false ? "userId" : "client_id", "==", userId)
                 .orderBy("lastMessage", "desc")
                 .onSnapshot(onResult, onError);
             return () => unsubscribe();

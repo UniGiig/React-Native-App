@@ -21,7 +21,8 @@ import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 import axios from "axios";
-import { useIsFocused } from "@react-navigation/native";
+import { useFocusEffect, useIsFocused } from "@react-navigation/native";
+import { setIsClick } from "../redux/reducers/notificationReducer";
 
 /**
  * @function ChatScreen
@@ -91,7 +92,7 @@ export default function ChatScreen({ navigation, route }) {
             dispatch(updateApplicantsForGigIfNecessary(gigId));
             dispatch(updateProfileInfoIfNessacary);
         }
-    }, [route?.params]);
+    }, [gigId]);
 
     useEffect(() => {
         function onResult(querySnapshot) {
@@ -106,27 +107,28 @@ export default function ChatScreen({ navigation, route }) {
             .doc(theadID)
             .onSnapshot(onResult, onError);
         return () => unsubscribe();
-    }, [isFocused, route?.params]);
+    }, []);
 
-    async function getChat() {
-        firestore()
-            .collection("chats")
-            .where("thredID", "==", theadID)
-            .orderBy("createdAt", "desc")
-            .get()
-            .then(querySnapShot => {
-                const newmsg = querySnapShot.docs.map(doc => ({
-                    data: doc.data(),
-                    _id: doc.data()._id,
-                    // True id:
-                    // _id: doc.id,
-                    createdAt: doc.data().createdAt.toDate(),
-                    text: doc.data().text,
-                    user: doc.data().user,
-                }));
-                setMessages(newmsg);
-            });
-    }
+    // async function getChat() {
+    //     firestore()
+    //         .collection("chats")
+    //         .where("thredID", "==", theadID)
+    //         .orderBy("createdAt", "desc")
+    //         .get()
+    //         .then(querySnapShot => {
+    //             console.log("🚀 ~ getChat ~ querySnapShot:");
+    //             const newmsg = querySnapShot.docs.map(doc => ({
+    //                 data: doc.data(),
+    //                 _id: doc.data()._id,
+    //                 // True id:
+    //                 // _id: doc.id,
+    //                 createdAt: doc.data().createdAt.toDate(),
+    //                 text: doc.data().text,
+    //                 user: doc.data().user,
+    //             }));
+    //             setMessages(newmsg);
+    //         });
+    // }
 
     // To reset unread count while chat screen open
     useEffect(() => {
@@ -137,14 +139,20 @@ export default function ChatScreen({ navigation, route }) {
                 docs.docs.map(doc => {
                     const data = doc.data();
                     const newData = { ...data };
-                    newData[
-                        authData.isClient ? client_id : studentId
-                    ].unread = 0;
-                    doc.ref.update(newData);
+                    let checkCount =
+                        newData[authData.isClient ? client_id : studentId]
+                            .unread;
+
+                    if (checkCount != 0) {
+                        newData[
+                            authData.isClient ? client_id : studentId
+                        ].unread = 0;
+                        doc.ref.update(newData);
+                    }
                 });
             });
         return () => subscriber();
-    }, [route?.params]);
+    }, [theadID]);
 
     useEffect(() => {
         const subscriber = firestore()
@@ -162,7 +170,7 @@ export default function ChatScreen({ navigation, route }) {
                 setMessages(snapMessages);
             });
         return () => subscriber();
-    }, [route?.params]);
+    }, [theadID]);
 
     function viewProfile() {
         if (authData.isClient) {
@@ -174,17 +182,22 @@ export default function ChatScreen({ navigation, route }) {
         // navigation.navigate("View Job", gigId);
     }
 
-    useEffect(() => {
-        const unsubscribe = navigation.addListener("focus", () => {
-            // Screen was focused
-            getChat();
-        });
-        return unsubscribe;
-    }, [navigation, route?.params]);
+    // useEffect(() => {
+    //     const unsubscribe = navigation.addListener("focus", () => {
+    //         // Screen was focused
+    //         getChat();
+    //     });
+    //     return unsubscribe;
+    // }, [navigation]);
 
-    useEffect(() => {
-        if (route?.params) getChat();
-    }, [route?.params]);
+    // useEffect(() => {
+    //     if (isClick){
+    //         // setTimeout(() => {
+    //         //     getChat();
+    //         // }, 250);
+    //         // dispatch(setIsClick(false));
+    //     } 
+    // }, [isClick]);
 
     const sendPushNotification = async message => {
         try {
