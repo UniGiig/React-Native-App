@@ -21,7 +21,13 @@ export default function MyGigsStack() {
                 component={MyGigs}
             />
             <Stack.Screen name="Chat Screen" component={ChatScreen} />
-            <Stack.Screen name="ViewGigStudent" component={ViewGigStudent} />
+            <Stack.Screen
+                name="ViewGigStudent"
+                component={ViewGigStudent}
+                options={{
+                    title: "View Gig",
+                }}
+            />
             <Stack.Screen name="Cancel" component={CancelScreen} />
         </Stack.Navigator>
     );

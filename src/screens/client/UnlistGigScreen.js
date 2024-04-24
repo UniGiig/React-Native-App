@@ -57,9 +57,6 @@ export default function UnlistGigScreen({ navigation, route }) {
             },
             () => {
                 setLoader(false);
-                Toast.show("Something went wrong", {
-                    duration: Toast.durations.LONG,
-                });
             }
         );
     };

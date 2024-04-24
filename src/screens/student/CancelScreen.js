@@ -28,7 +28,7 @@ export default function CancelScreen({
             return;
         }
         setLoading(true);
-        apis.postApiCall(
+        apis.putApiCall(
             endpoints.student.cancel,
             { Id: gigId, reason: description },
             token,
@@ -39,7 +39,7 @@ export default function CancelScreen({
                 });
                 navigation.goBack();
             },
-            () => {
+            err => {
                 setLoading(false);
                 navigation.goBack();
             }

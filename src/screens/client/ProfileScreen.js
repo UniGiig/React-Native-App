@@ -11,33 +11,9 @@ export default function ProfileScreen({
         params: { userId },
     },
 }) {
-    const sample_data = {
-        name: "Miekie K.",
-        stars: "5.0",
-        description:
-            "Lorem ipsum dolor sit amet consectetur. Cum viverra turpis elementum curabitur cursus sed vitae sed viverra. Molestie in viverra senectus sodales enim. Molestie est eu leo urna arcu gravida. Morbi adipiscing feugiat diam sed et adipiscing. Aenean nunc scelerisque tellus neque felis. Mattis suscipit habitant pellentesque mauris.",
-    };
-
     const token = useSelector(state => state.auth.token);
 
     const [data, setData] = useState({});
-
-    const sample_ratings = [
-        {
-            description: "Need a birthday planner help",
-            stars: "0.0",
-            date: "19 June 2023",
-            details:
-                "Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra.",
-        },
-        {
-            description: "Need a shopping helper for me",
-            stars: "0.0",
-            date: "3 June 2023",
-            details:
-                "Lorem ipsum dolor sit amet consectetur. Cim viverra turpis elementum curabitur cursus sed vitae sed viverra.",
-        },
-    ];
 
     const [ratings, setRatings] = useState([]);
 
@@ -73,7 +49,8 @@ export default function ProfileScreen({
                     <Header data={data} ratings={ratings} />
                 )}
                 renderItem={({ item }) => {
-                    return <Profile data={item} />;
+                    // return <Profile data={item} />;
+                    return <></>;
                 }}
             />
         </>
@@ -174,7 +151,7 @@ const Header = ({ data, ratings }) => (
             {data.description || "No Data Found"}
         </Text>
 
-        <Text
+        {/* <Text
             style={{
                 color: "#000",
                 fontFamily: "Poppins",
@@ -188,7 +165,7 @@ const Header = ({ data, ratings }) => (
             }}
         >
             Reviews({ratings.length})
-        </Text>
+        </Text> */}
     </>
 );
 
@@ -227,7 +204,7 @@ function Profile({ data: contents }) {
                     marginTop: "4%",
                 }}
             >
-                {contents.description}
+                {contents.clientReview}
             </Text>
 
             <View
@@ -237,7 +214,7 @@ function Profile({ data: contents }) {
                     alignItems: "center",
                 }}
             >
-                {contents?.rating?.length ? (
+                {contents?.clientRating?.length ? (
                     <View style={{ flexDirection: "row" }}>
                         {Array(Number(contents.rating))
                             .fill(0)
@@ -266,7 +243,7 @@ function Profile({ data: contents }) {
                         letterSpacing: -0.084,
                     }}
                 >
-                    {contents.rating}.0
+                    {contents.clientRating}.0
                 </Text>
 
                 <Text
@@ -298,7 +275,7 @@ function Profile({ data: contents }) {
                     marginTop: "1%",
                 }}
             >
-                {contents.review}
+                {contents.clientReview}
             </Text>
         </View>
     );

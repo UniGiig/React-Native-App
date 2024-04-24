@@ -48,7 +48,7 @@ export default function StudentHomeStack() {
                 name="ViewGigStudent"
                 component={ViewGigStudent}
                 options={{
-                    title: "View Job",
+                    title: "View Gig",
                 }}
             />
             <Stack.Screen name="Chat Screen" component={ChatScreen} />
