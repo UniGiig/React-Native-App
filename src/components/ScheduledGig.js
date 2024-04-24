@@ -113,13 +113,12 @@ export default ScheduledGig = ({ data, navigation }) => {
                         {data.status === "unlist" ? (
                             <Text
                                 style={{
-                                    position: "absolute",
-                                    bottom: -60,
+                                    marginTop: 10,
                                     color: colors.PRIMARY_COLOR,
                                     fontWeight: "bold",
                                 }}
                             >
-                                Unisted
+                                Unlisted
                             </Text>
                         ) : null}
                     </Pressable>

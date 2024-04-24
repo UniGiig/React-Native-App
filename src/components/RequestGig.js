@@ -13,16 +13,16 @@ import { colors } from "../constants/colors";
 export default GigsPast = ({ item, navigation }) => {
     const showAddress = item?.isShowLocation && item?.address?.length > 0;
     return (
-        <View
-            style={styles.container}
-            onPress={() =>
-                navigation.navigate("ViewGigClient", {
-                    gigId: item._id,
-                    gigData: JSON.parse(JSON.stringify(item)),
-                })
-            }
-        >
-            <Pressable style={styles.headerContainer}>
+        <View style={styles.container}>
+            <Pressable
+                onPress={() =>
+                    navigation.navigate("ViewGigClient", {
+                        gigId: item._id,
+                        gigData: JSON.parse(JSON.stringify(item)),
+                    })
+                }
+                style={styles.headerContainer}
+            >
                 <Text style={styles.title}>{item.title}</Text>
 
                 {showAddress ? <AddressView address={item.address} /> : null}

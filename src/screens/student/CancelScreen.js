@@ -23,6 +23,10 @@ export default function CancelScreen({
     const token = useSelector(state => state.auth.token);
     const [isLoading, setLoading] = useState(false);
     const submit = () => {
+        if (!description) {
+            Toast.show("Please enter reason for cancellation");
+            return;
+        }
         setLoading(true);
         apis.postApiCall(
             endpoints.student.cancel,

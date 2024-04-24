@@ -49,16 +49,20 @@ export default function ClientHomeScreen({ navigation }) {
     useEffect(() => {
         let gigs = [...homeScheduledGigs, ...homeActiveGigs];
         setGigList(gigs);
-    }, [homeActiveGigs]);
+    }, [homeActiveGigs, homeScheduledGigs]);
 
     useEffect(() => {
         query &&
             apis.getApiCall(
-                endpoints.client.clientRequest,
+                endpoints.client.clientGigs,
                 "?search=" + query,
                 token,
                 res => {
-                    setFilteredData(res.data.data.data);
+                    let gigs = [
+                        ...res?.data?.data?.scheduledGigs?.data,
+                        ...res?.data?.data?.activeGigs?.data,
+                    ];
+                    setFilteredData(gigs);
                 }
             );
     }, [query]);
@@ -283,9 +287,7 @@ export default function ClientHomeScreen({ navigation }) {
                             alignItems: "center",
                             justifyContent: "center",
                         }}
-                        onPress={() => {
-                            console.log(data);
-                        }}
+                        onPress={() => {}}
                     >
                         <Svg
                             width={25}

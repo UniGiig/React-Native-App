@@ -18,7 +18,9 @@ export default AddressView = ({ address }) => {
                     fill="#000"
                 />
             </Svg>
-            <Text style={styles.address}>{address}</Text>
+            <Text numberOfLines={1} style={styles.address}>
+                {address}
+            </Text>
         </View>
     );
 };

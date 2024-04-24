@@ -30,6 +30,7 @@ import { endpoints } from "../../api_services/endpoints";
 import messaging from "@react-native-firebase/messaging";
 import { makeGetNotificationAPIRequest } from "../../redux/action/notificationAction";
 import firestore from "@react-native-firebase/firestore";
+import StudentGig from "../../components/StudentGig";
 
 export default function HomeScreen({ navigation, route }) {
     const dispatch = useDispatch();
@@ -91,18 +92,24 @@ export default function HomeScreen({ navigation, route }) {
     const userId = useSelector(state => state.auth.tokenData._id);
     const userData = useSelector(userDataSelector);
     // const [DATA, setData] = useState([])
-    const reduxGigs = useSelector(state => state.studentData.otherGigs);
-
-    const DATA = (query || selectedItem ? filteredData : reduxGigs).map(
-        item => ({
-            ...item,
-            date: new Date(item.dateTime),
-            duration: subtractDateAndFormat(
-                new Date(item.endDateTime),
-                new Date(item.dateTime)
-            ),
-        })
+    const [allGigs, setAllGigs] = useState([]);
+    const { studentActiveGigs, studentScheduledGigs } = useSelector(
+        state => state.studentData
     );
+
+    useEffect(() => {
+        let gigs = [...studentScheduledGigs, ...studentActiveGigs];
+        setAllGigs(gigs);
+    }, [studentActiveGigs, studentScheduledGigs]);
+
+    const DATA = (query || selectedItem ? filteredData : allGigs).map(item => ({
+        ...item,
+        date: new Date(item.dateTime),
+        duration: subtractDateAndFormat(
+            new Date(item.endDateTime),
+            new Date(item.dateTime)
+        ),
+    }));
     const [refreshing, setRefreshing] = useState(false);
 
     const [location, setLocation] = useState(null);
@@ -179,7 +186,11 @@ export default function HomeScreen({ navigation, route }) {
                 url,
                 token,
                 res => {
-                    setFilteredData(res.data.data.data);
+                    let gigList = [
+                        ...res?.data?.data?.scheduledGigs?.data,
+                        ...res?.data?.data?.activeGigs?.data,
+                    ];
+                    setFilteredData(gigList);
                 }
                 // e => Toast.show(e)
             );
@@ -234,9 +245,21 @@ export default function HomeScreen({ navigation, route }) {
     return (
         <FlatList
             data={DATA}
-            renderItem={({ item }) => (
-                <Job data={item} userData={userData} navigation={navigation} />
-            )}
+            renderItem={({ item }) =>
+                item?.applyStatus === "scheduled" ? (
+                    <StudentGig
+                        data={item}
+                        isScheduled={true}
+                        navigation={navigation}
+                    />
+                ) : (
+                    <Job
+                        data={item}
+                        userData={userData}
+                        navigation={navigation}
+                    />
+                )
+            }
             ListHeaderComponent={
                 <Header
                     sortBestMatches={sortBestMatches}

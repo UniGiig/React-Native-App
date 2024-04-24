@@ -138,7 +138,7 @@ const Header = ({ data, ratings }) => (
                 }}
             >
                 {" "}
-                {Math.round(data.stars*10) /10 || "0"}
+                {Math.round(data.stars * 10) / 10 || "0"}
             </Text>
         </View>
         <Text
@@ -184,7 +184,7 @@ const Header = ({ data, ratings }) => (
                 lineHeight: 24,
                 letterSpacing: -0.102,
                 marginLeft: "10%",
-                marginTop: "3%"
+                marginTop: "3%",
             }}
         >
             Reviews({ratings.length})
@@ -230,22 +230,30 @@ function Profile({ data: contents }) {
                 {contents.description}
             </Text>
 
-            <View style={{ flexDirection: "row", justifyContent: 'space-around', alignItems: 'center' }}>
-                <View style={{ flexDirection: "row" }}>
-                    {Array(Number(contents.rating))
-                        .fill(0)
-                        .map(_ => (
-                            <Image
-                                source={require("../../../assets/Vector.png")}
-                                style={{
-                                    width: 15,
-                                    height: 14,
-                                    marginLeft: "4%",
-                                    marginTop: "2%",
-                                }}
-                            />
-                        ))}
-                </View>
+            <View
+                style={{
+                    flexDirection: "row",
+                    justifyContent: "space-around",
+                    alignItems: "center",
+                }}
+            >
+                {contents?.rating?.length ? (
+                    <View style={{ flexDirection: "row" }}>
+                        {Array(Number(contents.rating))
+                            .fill(0)
+                            .map(_ => (
+                                <Image
+                                    source={require("../../../assets/Vector.png")}
+                                    style={{
+                                        width: 15,
+                                        height: 14,
+                                        marginLeft: "4%",
+                                        marginTop: "2%",
+                                    }}
+                                />
+                            ))}
+                    </View>
+                ) : null}
 
                 <Text
                     style={{

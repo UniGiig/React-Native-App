@@ -20,6 +20,8 @@ const initialState = {
     pastGigs: [],
     otherGigs: [],
     gigsRefreshDate: JSON.stringify(new Date()),
+    studentActiveGigs: [],
+    studentScheduledGigs: [],
 };
 
 export const studentDataSlice = createSlice({
@@ -44,11 +46,12 @@ export const studentDataSlice = createSlice({
         replacePastGigs: (state, action) => {
             state.pastGigs = action.payload;
         },
-        addOtherGigs: (state, action) => {
-            state.otherGigs.concat(action.payload);
-        },
+        // addOtherGigs: (state, action) => {
+        //     state.otherGigs.concat(action.payload);
+        // },
         replaceOtherGigs: (state, action) => {
-            state.otherGigs = action.payload;
+            state.studentActiveGigs = action.payload.activeGigs?.data;
+            state.studentScheduledGigs = action.payload.scheduledGigs?.data;
         },
         /**
          *
@@ -77,7 +80,7 @@ export const {
     addPastGigs,
     addPendingGigs,
     addScheduledGigs,
-    addOtherGigs,
+    // addOtherGigs,
     replacePastGigs,
     replacePendingGigs,
     replaceScheduledGigs,
@@ -116,6 +119,24 @@ const updateGigsNew =
         });
     };
 
+const updateHomeGigsNew =
+    (
+        /** @type {String} */ endpoint,
+        /** @type {(arg0: Array) => any} */ thunk
+    ) =>
+    (dispatch, getState) => {
+        const token = getState().auth.token;
+        apis.getApiCall(endpoint, "", token, data => {
+            if (
+                data.data.data.activeGigs.length ||
+                data.data.data.scheduledGigs.length
+            ) {
+                dispatch(foundGig());
+            }
+            dispatch(thunk(data.data.data));
+        });
+    };
+
 export const updateScheduledGigsIfNecessary = (dispatch, getState) => {
     const { studentData } = getState();
     studentData.scheduledGigs.length <= 0 && dispatch(updateScheduledGigs);
@@ -150,7 +171,7 @@ export const updateOtherGigsIfNecessary = (dispatch, getState) => {
     dispatch(updateOtherGigs);
 };
 
-export const updateOtherGigs = updateGigsNew(
+export const updateOtherGigs = updateHomeGigsNew(
     endpoints.student.redux,
     replaceOtherGigs
 );
