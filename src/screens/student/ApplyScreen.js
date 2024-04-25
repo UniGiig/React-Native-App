@@ -93,7 +93,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 width: "50%",
                             }}
                         >
-                            {item?.title}
+                            {data?.title}
                         </Text>
                         <Image
                             style={{

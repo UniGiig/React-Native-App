@@ -9,9 +9,12 @@ import {
 import { Entypo } from "@expo/vector-icons";
 import { capitalizeFirstLetter } from "../utils/handleSetup";
 import { colors } from "../constants/colors";
+import { updateRequestGigs } from "../redux/reducers/clientDataReducer";
+import { useDispatch } from "react-redux";
 
 export default GigsPast = ({ item, navigation }) => {
     const showAddress = item?.isShowLocation && item?.address?.length > 0;
+    const dispatch = useDispatch();
     return (
         <View style={styles.container}>
             <Pressable
@@ -73,6 +76,7 @@ export default GigsPast = ({ item, navigation }) => {
             </Pressable>
             <Pressable
                 onPress={() => {
+                    dispatch(updateRequestGigs);
                     navigation.navigate("Applicants Screen", {
                         gigId: item._id,
                         gigTitle: item.title,
