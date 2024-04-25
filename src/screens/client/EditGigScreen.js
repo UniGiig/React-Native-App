@@ -118,6 +118,9 @@ export default function EditGigScreen({ navigation, route }) {
             token,
             handleNavigation,
             () => {
+                Toast.show("Your gig is successfully updated", {
+                    duration: Toast.durations.LONG,
+                });
                 setLoading(false);
             }
         );
@@ -164,7 +167,7 @@ export default function EditGigScreen({ navigation, route }) {
         key: constants.googleAPIKey,
         language: "en",
     }).current;
-    
+
     return (
         <>
             <KeyboardAwareScrollView

@@ -23,6 +23,10 @@ export default function CancelScreen({
     const token = useSelector(state => state.auth.token);
     const [isLoading, setLoading] = useState(false);
     const submit = () => {
+        if (!description) {
+            Toast.show("Please enter reason for cancellation");
+            return;
+        }
         setLoading(true);
         apis.putApiCall(
             endpoints.client.cancel,
@@ -101,6 +105,7 @@ export default function CancelScreen({
                             marginTop: "5%",
                         }}
                         disabled={isLoading}
+                        onPress={submit}
                     >
                         {isLoading ? (
                             <ActivityIndicator
@@ -114,7 +119,6 @@ export default function CancelScreen({
                                     alignItems: "center",
                                     color: "#FFF",
                                 }}
-                                onPress={submit}
                             >
                                 Yes, Cancel
                             </Text>
@@ -133,6 +137,7 @@ export default function CancelScreen({
                             marginTop: "5%",
                             borderWidth: 1,
                         }}
+                        onPress={() => navigation.goBack()}
                     >
                         <Text
                             style={{

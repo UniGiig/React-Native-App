@@ -45,6 +45,8 @@ const initialState = {
     scheduledGigs: [],
     requestsGigs: [],
     pastGigs: [],
+    homeActiveGigs: [],
+    homeScheduledGigs: [],
 };
 
 export const clientDataSlice = createSlice({
@@ -69,6 +71,10 @@ export const clientDataSlice = createSlice({
         replacePastGigs: (state, action) => {
             state.pastGigs = action.payload;
         },
+        replaceHomeGigs: (state, action) => {
+            state.homeActiveGigs = action.payload.activeGigs?.data;
+            state.homeScheduledGigs = action.payload.scheduledGigs?.data;
+        },
         /**
          *
          * @param {initialState} state
@@ -81,7 +87,7 @@ export const clientDataSlice = createSlice({
             //     ...(state.applicants[gigId] || []),
             //     ...applicants,
             // ];
-            state.applicants[gigId] = applicants
+            state.applicants[gigId] = applicants;
         },
         clearSlice: () => initialState,
     },
@@ -96,6 +102,7 @@ export const {
     replaceRequestGigs,
     addPastGigs,
     replacePastGigs,
+    replaceHomeGigs,
 } = clientDataSlice.actions;
 
 export default clientDataSlice.reducer;
@@ -116,6 +123,25 @@ const updateGigsNew =
         });
     };
 
+const updateNewHomeGigs =
+    (
+        /** @type {String} */ endpoint,
+        /** @type {(arg0: Array) => any} */ thunk
+    ) =>
+    (dispatch, getState) => {
+        const token = getState().auth.token;
+        apis.getApiCall(endpoint, "", token, data => {
+            if (
+                data.data.data.activeGigs.length ||
+                data.data.data.scheduledGigs.length
+            ) {
+                // @ts-expect-error
+                dispatch(foundGig());
+            }
+            dispatch(thunk(data.data.data));
+        });
+    };
+
 export const updateApplicantsForGigIfNecessary =
     gigId => (dispatch, getState) => {
         const { clientData } = getState();
@@ -126,7 +152,7 @@ export const updateApplicantsForGigIfNecessary =
                 1000 * 60 * 60 * 24
         ) {
             dispatch(updateApplicantsForGig(gigId));
-        }else{
+        } else {
             dispatch(updateApplicantsForGig(gigId));
         }
     };
@@ -192,4 +218,9 @@ export const updatePastGigsIfNecessary = (dispatch, getState) => {
 export const updatePastGigs = updateGigsNew(
     endpoints.client.clientPast,
     replacePastGigs
+);
+
+export const updateHomeGigs = updateNewHomeGigs(
+    endpoints.client.clientGigs,
+    replaceHomeGigs
 );

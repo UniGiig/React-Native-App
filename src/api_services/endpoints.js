@@ -45,6 +45,7 @@ export const endpoints = {
         rate: "/review/submit",
         // badApplicants: "/studentGig/mine",
         hireStudent: "/gig/hire",
+        clientGigs: "/gig/client/home",
         clientSchedule: "/gig/scheduled",
         clientRequest: "/gig/requests",
         clientPast: "/gig/past",

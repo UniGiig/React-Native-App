@@ -8,6 +8,7 @@ import {
     Alert,
     TextInput,
     ActivityIndicator,
+    Platform,
 } from "react-native";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
@@ -23,6 +24,8 @@ import { AntDesign, Entypo } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
 import { updatePendingGigs } from "../../redux/reducers/studentDataReducer";
+import { colors } from "../../constants/colors";
+import { LinearGradient } from "expo-linear-gradient";
 
 export default function ApplyScreen({ navigation, route: { params: data } }) {
     const dispatch = useDispatch();
@@ -39,8 +42,12 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
     const showDate = !data?.isDateTimeFlexible;
 
     return (
-        <KeyboardAwareScrollView>
-            <View style={{ marginHorizontal: 20 }}>
+        <KeyboardAwareScrollView style={{ backgroundColor: colors.BACKGROUND }}>
+            <View
+                style={{
+                    marginHorizontal: 20,
+                }}
+            >
                 <View style={{ justifyContent: "center", marginTop: 8 }}>
                     <Image
                         style={{
@@ -66,16 +73,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                 >
                     Review and Apply
                 </Text>
-                <View
-                    style={{
-                        paddingVertical: "4%",
-                        width: "98%",
-                        borderRadius: 10,
-                        alignSelf: "center",
-                        backgroundColor: "rgb(235,235,235)",
-                        borderShadow: 10,
-                    }}
-                >
+                <View style={styles.mainContainer}>
                     <View
                         style={{
                             flexDirection: "row",
@@ -83,82 +81,92 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             width: "100%",
                         }}
                     >
-                        <Text
-                            style={{
-                                fontSize: 15,
-                                marginLeft: 10,
-                                fontWeight: "600",
-                                lineHeight: 24,
-                                paddingTop: 10,
-                                width: "50%",
-                            }}
-                        >
-                            {item?.title}
-                        </Text>
-                        <Image
-                            style={{
-                                width: 40,
-                                height: 40,
-                                padding: 10,
-                                marginRight: "6%",
-                            }}
-                            source={image}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            marginHorizontal: 10,
-                            marginTop: 4,
-                            justifyContent: "space-between",
-                        }}
-                    >
-                        <View
-                            style={{
-                                flexDirection: "row",
-                                marginHorizontal: 10,
-                                marginTop: 4,
-                                // justifyContent: "space-between",
-                            }}
-                        >
+                        <View style={{ width: "70%" }}>
                             <Text
                                 style={{
-                                    color: "red",
-                                    fontSize: 16,
-                                    fontWeight: "700",
+                                    fontSize: 15,
+                                    fontWeight: "600",
+                                    lineHeight: 24,
+                                    paddingTop: 10,
+                                    width: "100%",
                                 }}
                             >
-                                ${data?.price}/hr
+                                {data?.title}
                             </Text>
-                            {data.recurringType === "onetime" &&
-                            !data.isDateTimeFlexible ? (
-                                <Text
-                                    style={{ fontSize: 16, fontWeight: "400" }}
+                            <View
+                                style={{
+                                    flexDirection: "row",
+                                    marginTop: 4,
+                                    justifyContent: "space-between",
+                                }}
+                            >
+                                <View
+                                    style={{
+                                        flexDirection: "row",
+                                        marginTop: 4,
+                                        // justifyContent: "space-between",
+                                    }}
                                 >
-                                    {" "}
-                                    |{" "}
-                                    {subtractDateAndFormat(
-                                        new Date(data?.endDateTime),
-                                        new Date(data?.dateTime)
-                                    )}
-                                </Text>
-                            ) : null}
+                                    <Text
+                                        style={{
+                                            color: "red",
+                                            fontSize: 16,
+                                            fontWeight: "700",
+                                        }}
+                                    >
+                                        ${data?.price}/hr
+                                    </Text>
+                                    {data.recurringType === "onetime" &&
+                                    !data.isDateTimeFlexible ? (
+                                        <Text
+                                            style={{
+                                                fontSize: 16,
+                                                fontWeight: "400",
+                                            }}
+                                        >
+                                            {" "}
+                                            |{" "}
+                                            {subtractDateAndFormat(
+                                                new Date(data?.endDateTime),
+                                                new Date(data?.dateTime)
+                                            )}
+                                        </Text>
+                                    ) : null}
+                                </View>
+                            </View>
                         </View>
-                        <View style={{ alignItems: "center" }}>
-                            <Text style={{ fontSize: 16, fontWeight: "700" }}>
-                                {profileInfo.firstName}
-                            </Text>
-                            <Text style={{ fontSize: 16, fontWeight: "700" }}>
-                                {profileInfo.lastName}
-                            </Text>
+                        <View
+                            style={{
+                                width: "30%",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Image
+                                style={{
+                                    width: 40,
+                                    height: 40,
+                                    padding: 10,
+                                    marginRight: "6%",
+                                    borderRadius: 100,
+                                }}
+                                source={image}
+                            />
+                            <View style={{ alignItems: "center" }}>
+                                <Text
+                                    style={{ fontSize: 16, fontWeight: "700" }}
+                                >
+                                    {profileInfo.firstName}
+                                </Text>
+                                <Text
+                                    style={{ fontSize: 16, fontWeight: "700" }}
+                                >
+                                    {profileInfo.lastName}
+                                </Text>
+                            </View>
                         </View>
                     </View>
 
-                    <View
-                        style={{
-                            paddingHorizontal: moderateScale(10),
-                        }}
-                    >
+                    <View>
                         {data?.recurringType ? (
                             <Text style={styles.calendarIcon}>
                                 <Entypo
@@ -269,15 +277,11 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                 </View>
                 <Pressable
                     style={{
-                        paddingTop: 15,
-                        width: "85%",
-                        backgroundColor: "#F26647",
-                        alignSelf: "center",
+                        width: "100%",
                         alignItems: "center",
                         borderRadius: 11,
                         marginTop: "6%",
                         marginBottom: 25,
-                        paddingBottom: "4%",
                     }}
                     disabled={isLoading}
                     onPress={() => {
@@ -309,7 +313,36 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         });
                     }}
                 >
-                    {isLoading ? (
+                    <LinearGradient
+                        colors={["#F26647", "#E91B1B"]}
+                        style={{
+                            borderRadius: 11,
+                            backgroundColor:
+                                "linear-gradient(122deg,  0%,  100%)",
+                            width: "100%",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            paddingVertical: 15,
+                        }}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                    >
+                        {isLoading ? (
+                            <ActivityIndicator />
+                        ) : (
+                            <Text
+                                style={{
+                                    fontSize: 18,
+                                    color: "#FFF",
+                                    fontWeight: "700",
+                                }}
+                            >
+                                Submit
+                            </Text>
+                        )}
+                    </LinearGradient>
+
+                    {/* {isLoading ? (
                         <ActivityIndicator />
                     ) : (
                         <Text
@@ -321,7 +354,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         >
                             Submit
                         </Text>
-                    )}
+                    )} */}
                 </Pressable>
             </View>
         </KeyboardAwareScrollView>
@@ -340,5 +373,25 @@ const styles = {
     addressText: {
         fontSize: fontSize(13),
         paddingBottom: "2%",
+    },
+    mainContainer: {
+        padding: 15,
+        width: "100%",
+        borderRadius: 10,
+        backgroundColor: colors.BACKGROUND,
+        ...Platform.select({
+            ios: {
+                shadowColor: "#000",
+                shadowOffset: {
+                    width: 0,
+                    height: 0,
+                },
+                shadowOpacity: 0.15,
+                shadowRadius: 5,
+            },
+            android: {
+                elevation: 5,
+            },
+        }),
     },
 };

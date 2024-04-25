@@ -10,6 +10,9 @@ import ViewGigClient from "./ViewGigClient";
 import Notification from "./post/notiification";
 import EditGigScreen from "./EditGigScreen";
 import UnlistGigScreen from "./UnlistGigScreen";
+import CancelScreen from "./CancelScreen";
+import Reschedule from "./post/reschedule";
+import RateScreen from "./RateScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -85,6 +88,14 @@ export default function ClientHomeStack() {
                         component={Notification}
                         options={{ headerShown: false }}
                     />
+                    <Stack.Screen
+                        name="Reschedule"
+                        component={Reschedule}
+                        options={{ headerShown: false }}
+                    />
+
+                    <Stack.Screen name="Cancel" component={CancelScreen} />
+                    <Stack.Screen name="Rate Screen" component={RateScreen} />
                 </>
             ) : (
                 <Stack.Screen name="Post Screens" component={ClientPostStack} />

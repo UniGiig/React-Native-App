@@ -7,11 +7,15 @@ import {
     ActivityIndicator,
 } from "react-native";
 import { fontSize } from "../../constants/responsive";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { useState } from "react";
 import Toast from "react-native-root-toast";
+import {
+    updateOtherGigsIfNecessary,
+    updateScheduledGigs,
+} from "../../redux/reducers/studentDataReducer";
 
 export default function CancelScreen({
     route: {
@@ -19,12 +23,17 @@ export default function CancelScreen({
     },
     navigation,
 }) {
+    const dispatch = useDispatch();
     const [description, setDescription] = useState("");
     const token = useSelector(state => state.auth.token);
     const [isLoading, setLoading] = useState(false);
     const submit = () => {
+        if (!description) {
+            Toast.show("Please enter reason for cancellation");
+            return;
+        }
         setLoading(true);
-        apis.postApiCall(
+        apis.putApiCall(
             endpoints.student.cancel,
             { Id: gigId, reason: description },
             token,
@@ -33,9 +42,11 @@ export default function CancelScreen({
                 Toast.show("Gig successfully cancelled", {
                     duration: Toast.durations.LONG,
                 });
+                dispatch(updateOtherGigsIfNecessary);
+                dispatch(updateScheduledGigs);
                 navigation.goBack();
             },
-            () => {
+            err => {
                 setLoading(false);
                 navigation.goBack();
             }

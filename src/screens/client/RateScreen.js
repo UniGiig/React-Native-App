@@ -8,6 +8,7 @@ import {
     ScrollView,
     Alert,
     StyleSheet,
+    ActivityIndicator,
 } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
 import { boringApiPostRequest } from "../../api_services/apis";
@@ -21,37 +22,36 @@ import { fontSize } from "../../constants/responsive";
 
 export default function RateScreen({
     route: {
-        params: { gigId, studentId },
+        params: { gigId, student },
     },
     navigation,
 }) {
     const list = [1, 2, 3, 4, 5];
     const [stars, setStars] = useState(0);
-    const token = useSelector((state) => state.auth.token);
+    const token = useSelector(state => state.auth.token);
     const [review, setReview] = useState("");
     const [modalVisible, setModalVisible] = useState(false);
-
-    // TODO: Make this work correctly
-    const student = useSelector((state) =>
-        state.clientData.applicants[gigId].find(
-            (applicant) => applicant._id == studentId
-        )
-    );
+    const [loader, setLoader] = useState(false);
 
     const rateGig = () => {
+        setLoader(true);
         boringApiPostRequest({
             endPoint: endpoints.client.rate,
             token,
             data: {
                 rating: stars,
                 review,
-                studentId,
+                studentId: student._id,
                 gigId,
             },
             success: () => {
                 // Alert.alert('Success', 'You have successfully rated the student')
                 // navigation.navigate('MyGigs')
                 setModalVisible(true);
+                setLoader(false);
+            },
+            failure: () => {
+                setLoader(false);
             },
         });
     };
@@ -112,12 +112,13 @@ export default function RateScreen({
                         marginLeft: "15%",
                         marginRight: "15%",
                         marginTop: "10%",
+                        textAlign: "center",
                     }}
                 >
                     <Image
                         source={
-                            student.profilePicture
-                                ? { uri: student.profilePicture }
+                            student?.profilePicture
+                                ? { uri: student?.profilePicture }
                                 : constants.defaultProfilePic
                         }
                         style={{ alignSelf: "center" }}
@@ -126,15 +127,15 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 17,
-                            fontWeight: '400',
+                            fontWeight: "400",
                             lineHeight: 34,
                             color: "#263238",
                             marginTop: "10%",
+                            textAlign: "center",
                         }}
                     >
-                        {" "}
-                        Review the student {student?.firstName}{" "}
-                        {student?.lastName} for their service provided
+                        Please rate {student?.firstName} {student?.lastName} for
+                        their service provided
                     </Text>
 
                     {dynamicStars()}
@@ -142,7 +143,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 15,
-                            fontWeight: '400',
+                            fontWeight: "400",
                             marginTop: "20%",
                             lineHeight: 19.5,
                         }}
@@ -168,7 +169,6 @@ export default function RateScreen({
                     />
                     <Pressable
                         style={{
-                            paddingTop: 15,
                             width: "80%",
                             height: 58,
                             backgroundColor: "rgba(238, 75, 27, 1)",
@@ -180,7 +180,23 @@ export default function RateScreen({
                         }}
                         onPress={rateGig}
                     >
-                        <Text
+                        <LinearGradient
+                            colors={["#F26647", "#E91B1B"]}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={[styles.baseSelector]}
+                        >
+                            {loader ? (
+                                <ActivityIndicator
+                                    size={"small"}
+                                    color={"#FFF"}
+                                    style={{ alignSelf: "center" }}
+                                />
+                            ) : (
+                                <Text style={[styles.buttonTxt]}>Submit</Text>
+                            )}
+                        </LinearGradient>
+                        {/* <Text
                             style={{
                                 fontSize: fontSize(15),
                                 alignItems: "center",
@@ -189,7 +205,7 @@ export default function RateScreen({
                             }}
                         >
                             Submit
-                        </Text>
+                        </Text> */}
                     </Pressable>
                 </View>
             </ScrollView>
@@ -211,8 +227,8 @@ export default function RateScreen({
 
                         <Image
                             source={
-                                student.profilePicture
-                                    ? { uri: student.profilePicture }
+                                student?.profilePicture
+                                    ? { uri: student?.profilePicture }
                                     : constants.defaultProfilePic
                             }
                         />
@@ -233,7 +249,14 @@ export default function RateScreen({
                         <Pressable
                             onPress={() => {
                                 setModalVisible(false);
-                                navigation.navigate("Home Stack");
+                                navigation.reset({
+                                    index: 0,
+                                    routes: [
+                                        {
+                                            name: "Home Stack",
+                                        },
+                                    ],
+                                });
                             }}
                             style={{ marginTop: "5%" }}
                         >
@@ -259,6 +282,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         marginTop: 22,
+        backgroundColor: colors.MODAL_BG,
     },
     modalView: {
         margin: 20,
@@ -298,6 +322,19 @@ const styles = StyleSheet.create({
     },
     modalTitleText: {
         fontSize: 20,
+        fontFamily: "PoppinsBold",
+    },
+    baseSelector: {
+        borderRadius: 12,
+        height: "100%",
+        width: "100%",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    buttonTxt: {
+        color: "#FFF",
+        lineHeight: 28,
+        fontSize: 18,
         fontFamily: "PoppinsBold",
     },
 });

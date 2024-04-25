@@ -6,6 +6,7 @@ import {
     TextInput,
     Pressable,
     TouchableOpacity,
+    Alert,
 } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -84,7 +85,22 @@ const Reschedule = ({ route, navigation }) => {
         }
     }
 
-    function rescheduleGig() {
+    function onReschedule() {
+        Alert.alert(
+            "This will change the original gig time too.",
+            "Are you sure you want to continue?",
+            [
+                {
+                    text: "Yes, continue",
+                    onPress: rescheduleGig,
+                    style: "default",
+                },
+                { text: "Cancel", style: "cancel" },
+            ]
+        );
+    }
+
+    function validateReschedule() {
         if (gigDate === originalDate.current) {
             Toast.show("please select start date", {
                 duration: 5000,
@@ -111,7 +127,10 @@ const Reschedule = ({ route, navigation }) => {
             });
             return;
         }
+        onReschedule();
+    }
 
+    function rescheduleGig() {
         let params = {
             gigId: item._id,
             title: item.title,
@@ -130,6 +149,7 @@ const Reschedule = ({ route, navigation }) => {
             isDateTimeFlexible: true,
             isVirtual: item?.isVirtual,
             isInPerson: item?.isInPerson,
+            recurringType: item.recurringType,
         };
         dispatch(
             makeRescheduleAPIRequest(params, () => {
@@ -304,7 +324,7 @@ const Reschedule = ({ route, navigation }) => {
                 />
 
                 <Pressable
-                    onPress={rescheduleGig}
+                    onPress={validateReschedule}
                     style={styles.rescheduleButton}
                 >
                     <Text style={styles.rescheduleButtonText}>Reschedule</Text>

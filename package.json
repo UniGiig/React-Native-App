@@ -69,6 +69,7 @@
     "react-native-google-places-autocomplete": "^2.5.1",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-loading-spinner-overlay": "^3.0.1",
+    "react-native-material-menu": "^2.0.0",
     "react-native-modal-datetime-picker": "^17.1.0",
     "react-native-otp-inputs": "^7.4.0",
     "react-native-pager-view": "6.2.0",
