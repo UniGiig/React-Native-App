@@ -33,24 +33,6 @@ export default function MyGigs({ navigation, route }) {
     const applicants = useSelector(state => state.clientData.applicants);
     const dispatch = useDispatch();
 
-    // This represents what the code expects to see in each gig object
-    const tmpData = [].map(item => ({
-        ...item,
-        userId: applicants?.[item._id]?.[0],
-        date: new Date(item.dateTime),
-        endDateTime: new Date(item.endDateTime),
-        // expiry: new Date(
-        //     new Date(item.createdAt).getTime() + 1000 * 60 * 60 * 24 * 15
-        // ),
-        profilePic: applicants?.[item?._id]?.[0]?.profilePicture
-            ? { uri: applicants[item._id][0]?.profilePicture }
-            : constants.defaultProfilePic,
-        name:
-            applicants?.[item._id]?.[0]?.firstName +
-            " " +
-            applicants?.[item._id]?.[0]?.lastName,
-    }));
-
     useEffect(() => {
         //callApi()
         onSchedulePress();
@@ -512,40 +494,40 @@ function GigsPast({ data: contents, navigation }) {
                     justifyContent: "space-evenly",
                 }}
             >
-                <Pressable
-                    onPress={e => {
-                        // TODO: Make this work
-                        dispatch(
-                            createChatThreadIfNessacaryThunk(
-                                contents._id,
-                                contents,
-                                contents.title,
-                                contents.students?._id,
-                                {
-                                    name:
-                                        contents.students.firstName +
-                                        " " +
-                                        contents.students.lastName,
-                                    profilePicture:
-                                        contents.students.profilePicture,
-                                    pushNotificationKey:
-                                        contents?.students?.pushNotificationKey,
-                                }
-                            )
-                        );
-                        navigation.navigate(
-                            "Chat Screen",
-                            chat(
-                                contents._id,
-                                contents,
-                                contents.students?._id,
-                                contents.title,
-                                contents.students?.firstName,
-                                false,
-                                contents?.students?.pushNotificationKey
-                            ).data
-                        );
-                    }}
+                <View
+                // onPress={e => {
+                //     // TODO: Make this work
+                //     dispatch(
+                //         createChatThreadIfNessacaryThunk(
+                //             contents._id,
+                //             contents,
+                //             contents.title,
+                //             contents.students?._id,
+                //             {
+                //                 name:
+                //                     contents.students.firstName +
+                //                     " " +
+                //                     contents.students.lastName,
+                //                 profilePicture:
+                //                     contents.students.profilePicture,
+                //                 pushNotificationKey:
+                //                     contents?.students?.pushNotificationKey,
+                //             }
+                //         )
+                //     );
+                //     navigation.navigate(
+                //         "Chat Screen",
+                //         chat(
+                //             contents._id,
+                //             contents,
+                //             contents.students?._id,
+                //             contents.title,
+                //             contents.students?.firstName,
+                //             false,
+                //             contents?.students?.pushNotificationKey
+                //         ).data
+                //     );
+                // }}
                 >
                     {/* <Svg
                         width={34}
@@ -565,7 +547,7 @@ function GigsPast({ data: contents, navigation }) {
                         </G>
                     </Svg> */}
                     <Text style={{ color: colors.BACKGROUND }}>View Gig</Text>
-                </Pressable>
+                </View>
             </View>
         </Pressable>
     );
