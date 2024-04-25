@@ -24,7 +24,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { colors } from "../../constants/colors.js";
 import apis from "../../api_services/apis.js";
 import { endpoints } from "../../api_services/endpoints";
+import { updateHomeGigs } from "../../redux/reducers/clientDataReducer.js";
 export default function UnlistGigScreen({ navigation, route }) {
+    const dispatch = useDispatch();
     const { gigId, gigData = {} } = route.params;
     const data = useSelector(state => state.clientData.scheduledGigs[gigId]);
     const token = useSelector(state => state.auth.token);
@@ -39,12 +41,13 @@ export default function UnlistGigScreen({ navigation, route }) {
                 Id: gigData._id || data._id,
             },
             token,
-            () => {
+            res => {
                 setLoader(false);
                 Toast.show("Gig successfully unlisted", {
                     duration: Toast.durations.LONG,
                 });
                 apis.getApiCall(endpoints.client.clientRequest, "", token);
+                dispatch(updateHomeGigs);
                 navigation.reset({
                     index: 0,
                     routes: [

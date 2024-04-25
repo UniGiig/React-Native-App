@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
-import { Text, View, Image, FlatList, Alert } from "react-native";
+import {
+    Text,
+    View,
+    Image,
+    FlatList,
+    Alert,
+    StyleSheet,
+    Platform,
+} from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
 import apis, { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import constants from "../../constants/constants";
+import { colors } from "../../constants/colors";
 
 export default function ProfileScreen({
     route: {
@@ -42,18 +51,22 @@ export default function ProfileScreen({
     }, [userId]);
 
     return (
-        <>
+        <View style={{ flex: 1, backgroundColor: colors.BACKGROUND }}>
             <FlatList
                 data={ratings}
                 ListHeaderComponent={() => (
                     <Header data={data} ratings={ratings} />
                 )}
                 renderItem={({ item }) => {
-                    // return <Profile data={item} />;
-                    return <></>;
+                    return <Profile data={item} />;
+                }}
+                contentContainerStyle={{
+                    backgroundColor: colors.BACKGROUND,
+                    paddingHorizontal: 15,
+                    paddingBottom: 40,
                 }}
             />
-        </>
+        </View>
     );
 }
 
@@ -65,30 +78,10 @@ const Header = ({ data, ratings }) => (
                     ? { uri: data.profilePicture }
                     : constants.defaultProfilePic
             }
-            style={{
-                width: 97,
-                height: 97,
-                borderRadius: 97,
-                alignSelf: "center",
-                marginTop: "6%",
-            }}
+            style={styles.profilePicture}
         />
 
-        <Text
-            style={{
-                color: "#000",
-                fontFamily: "Poppins",
-                fontSize: 19,
-                fontStyle: "normal",
-                fontWeight: "700",
-                lineHeight: 24,
-                letterSpacing: -0.114,
-                alignSelf: "center",
-                marginTop: "4%",
-            }}
-        >
-            {data.name}
-        </Text>
+        <Text style={styles.studentName}>{data.name}</Text>
 
         <View style={{ flexDirection: "row", alignSelf: "center" }}>
             <Svg
@@ -104,179 +97,170 @@ const Header = ({ data, ratings }) => (
                 />
             </Svg>
 
-            <Text
-                style={{
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 19,
-                    fontStyle: "normal",
-                    fontWeight: "700",
-                    letterSpacing: -0.114,
-                }}
-            >
+            <Text style={styles.averageRating}>
                 {" "}
                 {Math.round(data.stars * 10) / 10 || "0"}
             </Text>
         </View>
-        <Text
-            style={{
-                color: "#000",
-                fontFamily: "Poppins",
-                fontSize: 15,
-                fontStyle: "normal",
-                fontWeight: "700",
-                lineHeight: 24,
-                letterSpacing: -0.09,
-                marginLeft: "10%",
-                marginTop: "5%",
-            }}
-        >
-            About Me
-        </Text>
+        <Text style={styles.aboutMe}>About Me</Text>
 
-        <Text
-            style={{
-                width: "80%",
-                color: "rgba(0,0,0,0.91)",
-                fontFamily: "Poppins",
-                fontSize: 14,
-                fontStyle: "normal",
-                fontWeight: "400",
-                lineHeight: 24,
-                letterSpacing: -0.084,
-                marginLeft: "10%",
-                // marginTop: "3%"
-            }}
-        >
-            {data.description || "No Data Found"}
-        </Text>
+        <Text style={styles.aboutMeTxt}>{data.description || ""}</Text>
 
-        {/* <Text
-            style={{
-                color: "#000",
-                fontFamily: "Poppins",
-                fontSize: 17,
-                fontStyle: "normal",
-                fontWeight: "700",
-                lineHeight: 24,
-                letterSpacing: -0.102,
-                marginLeft: "10%",
-                marginTop: "3%",
-            }}
-        >
-            Reviews({ratings.length})
-        </Text> */}
+        <Text style={styles.noOfReview}>Reviews({ratings.length})</Text>
     </>
 );
 
 function Profile({ data: contents }) {
     return (
-        <View
-            style={{
-                ...Platform.select({
-                    ios: {
-                        shadowColor: "#000",
-                        shadowOffset: { width: 0, height: 0 },
-                        shadowOpacity: 0.14,
-                        shadowRadius: 11,
-                    },
-                    android: { elevation: 11 },
-                }),
-                width: 335,
-                height: 151,
-                borderRadius: 7,
-                backgroundColor: "#FFF",
-                boxShadow: "rgba(0,0,0,0.12)",
-                alignSelf: "center",
-                marginTop: "5%",
-            }}
-        >
-            <Text
-                style={{
-                    color: "#000",
-                    fontFamily: "Poppins",
-                    fontSize: 16,
-                    fontStyle: "normal",
-                    fontWeight: "700",
-                    lineHeight: 24,
-                    letterSpacing: -0.096,
-                    marginLeft: "4%",
-                    marginTop: "4%",
-                }}
-            >
-                {contents.clientReview}
-            </Text>
+        <View style={styles.reviewContainer}>
+            <Text style={styles.reviewTxt}>{contents.review}</Text>
 
-            <View
-                style={{
-                    flexDirection: "row",
-                    justifyContent: "space-around",
-                    alignItems: "center",
-                }}
-            >
-                {contents?.clientRating?.length ? (
-                    <View style={{ flexDirection: "row" }}>
+            <View style={styles.ratingContainer}>
+                {contents?.rating?.length ? (
+                    <View
+                        style={{ flexDirection: "row", alignItems: "center" }}
+                    >
                         {Array(Number(contents.rating))
                             .fill(0)
                             .map(_ => (
                                 <Image
                                     source={require("../../../assets/Vector.png")}
-                                    style={{
-                                        width: 15,
-                                        height: 14,
-                                        marginLeft: "4%",
-                                        marginTop: "2%",
-                                    }}
+                                    style={styles.star}
                                 />
                             ))}
                     </View>
                 ) : null}
-
-                <Text
-                    style={{
-                        color: "#000",
-                        fontFamily: "Poppins",
-                        fontSize: 14,
-                        fontStyle: "normal",
-                        fontWeight: "700",
-                        lineHeight: 24,
-                        letterSpacing: -0.084,
-                    }}
-                >
-                    {contents.clientRating}.0
-                </Text>
-
-                <Text
-                    style={{
-                        color: "#000",
-                        fontFamily: "Poppins",
-                        fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
-                        lineHeight: 24,
-                        letterSpacing: -0.078,
-                    }}
-                >
-                    | {new Date(contents.createdAt).toLocaleString()}
+                <Text style={styles.ratingTxt}>{contents.rating}.0</Text>
+                <Text style={{ marginHorizontal: 10 }}>|</Text>
+                <Text style={styles.createDate}>
+                    {new Date(contents.createdAt).toLocaleString()}
                 </Text>
             </View>
-            <Text
-                style={{
-                    width: 319,
-                    height: 72,
-                    color: "rgba(0,0,0,0.91)",
-                    fontFamily: "Poppins",
-                    fontSize: 14,
-                    fontStyle: "normal",
-                    fontWeight: "400",
-                    lineHeight: 24,
-                    letterSpacing: -0.084,
-                    marginLeft: "4.5%",
-                    marginTop: "1%",
-                }}
-            >
-                {contents.clientReview}
-            </Text>
+            <Text style={styles.description}>{contents.review}</Text>
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    profilePicture: {
+        width: 97,
+        height: 97,
+        borderRadius: 100,
+        alignSelf: "center",
+        marginTop: "6%",
+    },
+    studentName: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 19,
+        fontStyle: "normal",
+        fontWeight: "700",
+        lineHeight: 24,
+        letterSpacing: -0.114,
+        alignSelf: "center",
+        marginTop: "4%",
+    },
+    averageRating: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 19,
+        fontStyle: "normal",
+        fontWeight: "700",
+        letterSpacing: -0.114,
+    },
+    aboutMe: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 15,
+        fontWeight: "bold",
+        lineHeight: 24,
+        letterSpacing: -0.09,
+        marginTop: 30,
+        marginBottom: 8,
+    },
+    aboutMeTxt: {
+        width: "100%",
+        color: "rgba(0,0,0,0.91)",
+        fontFamily: "Poppins",
+        fontSize: 14,
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: 24,
+        letterSpacing: -0.084,
+    },
+    noOfReview: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 17,
+        fontStyle: "normal",
+        fontWeight: "700",
+        lineHeight: 24,
+        letterSpacing: -0.102,
+        marginVertical: 8,
+    },
+    reviewContainer: {
+        ...Platform.select({
+            ios: {
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.14,
+                shadowRadius: 11,
+            },
+            android: { elevation: 11 },
+        }),
+        width: "100%",
+        borderRadius: 7,
+        backgroundColor: colors.BACKGROUND,
+        boxShadow: "rgba(0,0,0,0.12)",
+        alignSelf: "center",
+        marginTop: 10,
+        padding: 15,
+    },
+    reviewTxt: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 16,
+        fontStyle: "normal",
+        fontWeight: "700",
+        lineHeight: 24,
+        letterSpacing: -0.096,
+    },
+    ratingContainer: {
+        flexDirection: "row",
+        justifyContent: "flex-start",
+        alignItems: "center",
+        marginVertical: 10,
+    },
+    star: {
+        width: 15,
+        height: 14,
+        marginRight: 6,
+    },
+    ratingTxt: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 14,
+        fontWeight: "bold",
+        lineHeight: 24,
+        letterSpacing: -0.084,
+    },
+    createDate: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 10,
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: 24,
+        letterSpacing: -0.078,
+    },
+    description: {
+        width: "100%",
+        color: "rgba(0,0,0,0.91)",
+        fontFamily: "Poppins",
+        fontSize: 14,
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: 24,
+        letterSpacing: -0.084,
+    },
+});

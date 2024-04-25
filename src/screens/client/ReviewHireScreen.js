@@ -20,7 +20,7 @@ import { capitalizeFirstLetter } from "../../utils/handleSetup";
 import { Image } from "expo-image";
 
 export default function ReviewHireScreen({ navigation, route }) {
-    const { gigId, applicantId } = route.params;
+    const { gigId, applicantId, whyHireMe } = route.params;
     const token = useSelector(state => state.auth.token);
     const allApplicants = useSelector(
         state => state.clientData.applicants[gigId]
@@ -54,7 +54,12 @@ export default function ReviewHireScreen({ navigation, route }) {
                 }}
             >
                 <Image
-                    style={{ alignSelf: "center", width: 138, height: 138 }}
+                    style={{
+                        alignSelf: "center",
+                        width: 138,
+                        height: 138,
+                        borderRadius: 100,
+                    }}
                     source={
                         applicantInfo.profilePicture
                             ? { uri: applicantInfo.profilePicture }
@@ -160,6 +165,14 @@ export default function ReviewHireScreen({ navigation, route }) {
                             {data.address}
                         </Text>
                     ) : undefined}
+
+                    {whyHireMe ? (
+                        <Text
+                            style={[styles.middle_item_group, { fontSize: 15 }]}
+                        >
+                            {whyHireMe}
+                        </Text>
+                    ) : null}
                 </View>
 
                 {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
@@ -184,7 +197,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 gigId,
                             },
                             token: token,
-                            success: () => {
+                            success: res => {
                                 setLoading(false);
                                 Alert.alert(
                                     "You have succesfully hired " +
@@ -198,6 +211,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                             failure: e => {
                                 setError(e);
                                 setLoading(false);
+                                navigation.navigate("Client Home Screen");
                             },
                         });
                     }}

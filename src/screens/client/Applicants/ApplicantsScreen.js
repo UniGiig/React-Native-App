@@ -99,6 +99,7 @@ function Job({ item, navigation, token, title }) {
         navigation.navigate("Review Hire", {
             gigId: item.gigId,
             applicantId: item._id,
+            whyHireMe: item.whyHireMe,
         });
     };
     return (
