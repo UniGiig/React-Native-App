@@ -72,7 +72,9 @@ export default GigsScheduledBottomBar = ({ data, navigation }) => {
             <Pressable
                 style={styles.bottom_item_group}
                 onPress={() => {
-                    navigation.navigate("Cancel", { _id: data._id });
+                    navigation.navigate("Cancel", {
+                        _id: data?.students?.applicationId,
+                    });
                 }}
             >
                 <Svg width={16} height={16} viewBox="0 0 20 20" fill="none">
