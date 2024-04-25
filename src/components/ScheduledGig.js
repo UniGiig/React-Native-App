@@ -48,7 +48,7 @@ export default ScheduledGig = ({ data, navigation }) => {
                 dispatch(updateScheduledGigs);
                 navigation.navigate("Rate Screen", {
                     gigId: data._id,
-                    studentId: data.students?._id,
+                    student: data.students,
                 });
             })
         );

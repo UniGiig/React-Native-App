@@ -132,11 +132,6 @@ export default function StudentGig({ data, navigation, isScheduled }) {
             ) : (
                 <StdAppliedBottom data={data} navigation={navigation} />
             )}
-            {/* {isScheduled ? (
-                <GigsScheduledBottomBar data={data} navigation={navigation} />
-            ) : (
-                <GigsAppliedBottomBar data={data} navigation={navigation} />
-            )} */}
         </View>
     );
 }
@@ -176,6 +171,7 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
     },
     headerLeft: {
+        width: "70%",
         flexDirection: "row",
         justifyContent: "space-between",
         alignSelf: "flex-start",
@@ -236,7 +232,7 @@ const styles = StyleSheet.create({
         alignSelf: "flex-start",
         alignItems: "center",
         justifyContent: "flex-start",
-        marginBottom: "5%",
+        marginBottom: 6,
         width: "100%",
     },
     middle_item_text: {

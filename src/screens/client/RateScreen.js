@@ -22,7 +22,7 @@ import { fontSize } from "../../constants/responsive";
 
 export default function RateScreen({
     route: {
-        params: { gigId, studentId },
+        params: { gigId, student },
     },
     navigation,
 }) {
@@ -33,13 +33,6 @@ export default function RateScreen({
     const [modalVisible, setModalVisible] = useState(false);
     const [loader, setLoader] = useState(false);
 
-    // TODO: Make this work correctly
-    const student = useSelector(state =>
-        state.clientData.applicants[gigId]?.find(
-            applicant => applicant._id == studentId
-        )
-    );
-
     const rateGig = () => {
         setLoader(true);
         boringApiPostRequest({
@@ -48,7 +41,7 @@ export default function RateScreen({
             data: {
                 rating: stars,
                 review,
-                studentId,
+                studentId: student._id,
                 gigId,
             },
             success: () => {
@@ -141,8 +134,8 @@ export default function RateScreen({
                             textAlign: "center",
                         }}
                     >
-                        Review the student {student?.firstName}{" "}
-                        {student?.lastName} for their service provided
+                        Please rate {student?.firstName} {student?.lastName} for
+                        their service provided
                     </Text>
 
                     {dynamicStars()}
