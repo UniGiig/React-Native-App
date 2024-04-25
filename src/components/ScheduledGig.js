@@ -78,7 +78,7 @@ export default ScheduledGig = ({ data, navigation }) => {
                                 ${data.price}/hr
                             </Text>
 
-                            {data?.recurringType === "onetime" &&
+                            {/* {data?.recurringType === "onetime" &&
                             !data?.isDateTimeFlexible ? (
                                 <Text style={styles.timeTxt}>
                                     {"  "}|{" "}
@@ -87,7 +87,7 @@ export default ScheduledGig = ({ data, navigation }) => {
                                         new Date(data.dateTime)
                                     )}
                                 </Text>
-                            ) : null}
+                            ) : null} */}
                         </View>
                     </View>
                     <Pressable
@@ -276,9 +276,9 @@ export default ScheduledGig = ({ data, navigation }) => {
                     style={
                         data?.isDateTimeFlexible === false &&
                         data?.recurringType === "onetime"
-                            ? { height: 50, borderRadius: 10 }
+                            ? { height: 86, borderRadius: 10 }
                             : {
-                                  height: 100,
+                                  height: 43,
                                   borderRadius: 10,
                               }
                     }
