@@ -5,8 +5,8 @@ const aws_s3_options = {
     keyPrefix: "profilePics/",
     bucket: "unigiig",
     region: "us-west-1",
-    accessKey: "AKIA2TKGHSWUYFNYCHJE",
-    secretKey: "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",
+    accessKey: "AKIA2TKGHSWURT52B4UE",
+    secretKey: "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",
     successActionStatus: 201,
 }
 
@@ -19,7 +19,7 @@ export default {
         otpData: 'otpData',
         auth: 'auth'
     },
-    googleAPIKey: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0",
+    googleAPIKey: "AIzaSyDPC3yZ-QAlPGlAz1TGeFieJ0B67pKKowg",
     aws_s3_options,
     // @ts-expect-error
     defaultProfilePic: require('../../assets/bxs_user.png'),
