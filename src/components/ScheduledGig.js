@@ -273,10 +273,15 @@ export default ScheduledGig = ({ data, navigation }) => {
                     onRequestClose={() => {
                         setShowMenu(false);
                     }}
-                    style={{
-                        height: 100,
-                        borderRadius: 10,
-                    }}
+                    style={
+                        data?.isDateTimeFlexible === false &&
+                        data?.recurringType === "onetime"
+                            ? { height: 50, borderRadius: 10 }
+                            : {
+                                  height: 100,
+                                  borderRadius: 10,
+                              }
+                    }
                 >
                     {data?.isDateTimeFlexible === false &&
                     data?.recurringType === "onetime" ? (
@@ -322,7 +327,9 @@ export default ScheduledGig = ({ data, navigation }) => {
                         }}
                         onPress={() => {
                             setShowMenu(false);
-                            navigation.navigate("Cancel", { _id: data._id });
+                            navigation.navigate("Cancel", {
+                                _id: data.students?.applicationId,
+                            });
                         }}
                     >
                         <View style={styles.menu}>
