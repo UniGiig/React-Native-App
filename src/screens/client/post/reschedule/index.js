@@ -131,6 +131,8 @@ const Reschedule = ({ route, navigation }) => {
     }
 
     function rescheduleGig() {
+        var tempEndDate = gigEndDate ? gigEndDate : gigDate;
+
         let params = {
             gigId: item._id,
             title: item.title,
@@ -143,7 +145,7 @@ const Reschedule = ({ route, navigation }) => {
             isShowLocation: item.isShowLocation,
             comment: text,
             dateTime: ` ${moment(gigDate).format("YYYY/MM/DD")} ${startTime}`,
-            endDateTime: `${moment(gigEndDate).format(
+            endDateTime: `${moment(tempEndDate).format(
                 "YYYY/MM/DD"
             )} ${endTime}`,
             isDateTimeFlexible: true,

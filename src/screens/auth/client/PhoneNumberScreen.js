@@ -45,9 +45,14 @@ export default function PhoneNumberScreen({ navigation }) {
             });
             return;
         } else {
+            var tempPhone = phoneNumber;
+            if (tempPhone.charAt(0) === "1") {
+                tempPhone = tempPhone.slice(1);
+            }
+            setPhoneNumber(tempPhone);
             const data = {
                 countryCode: "1",
-                phoneNumber,
+                phoneNumber: tempPhone,
             };
             setLoading(true);
             dispatch(
@@ -55,7 +60,7 @@ export default function PhoneNumberScreen({ navigation }) {
                     endPoint: endpoints.clientAuth,
                     data: {
                         countryCode: "1",
-                        mobileNo: phoneNumber,
+                        mobileNo: tempPhone,
                         deviceToken: await messaging().getToken(),
                         deviceId:
                             Application.androidId ||

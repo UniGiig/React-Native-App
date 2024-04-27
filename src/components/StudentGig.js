@@ -38,13 +38,13 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                                     ${data.price}/hr
                                 </Text>
 
-                                <Text style={styles.totalHour}>
+                                {/* <Text style={styles.totalHour}>
                                     {"  "}|{" "}
                                     {subtractDateAndFormat(
                                         new Date(data.endDateTime),
                                         new Date(data.dateTime)
                                     )}
-                                </Text>
+                                </Text> */}
                             </View>
                         </View>
                     </View>
