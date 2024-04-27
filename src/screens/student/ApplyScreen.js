@@ -81,7 +81,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             width: "100%",
                         }}
                     >
-                        <View style={{ width: "70%" }}>
+                        <View style={{ width: "65%" }}>
                             <Text
                                 style={{
                                     fontSize: 15,
@@ -137,29 +137,29 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         </View>
                         <View
                             style={{
-                                width: "30%",
+                                width: "35%",
                                 alignItems: "center",
                             }}
                         >
                             <Image
                                 style={{
-                                    width: 40,
-                                    height: 40,
+                                    width: 65,
+                                    height: 65,
                                     padding: 10,
                                     marginRight: "6%",
                                     borderRadius: 100,
                                 }}
                                 source={image}
                             />
-                            <View style={{ alignItems: "center" }}>
+                            <View>
                                 <Text
-                                    style={{ fontSize: 16, fontWeight: "700" }}
+                                    style={{
+                                        fontSize: 16,
+                                        fontWeight: "700",
+                                        textAlign: "center",
+                                    }}
                                 >
-                                    {profileInfo.firstName}
-                                </Text>
-                                <Text
-                                    style={{ fontSize: 16, fontWeight: "700" }}
-                                >
+                                    {profileInfo.firstName}{" "}
                                     {profileInfo.lastName}
                                 </Text>
                             </View>
@@ -341,20 +341,6 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             </Text>
                         )}
                     </LinearGradient>
-
-                    {/* {isLoading ? (
-                        <ActivityIndicator />
-                    ) : (
-                        <Text
-                            style={{
-                                fontSize: 18,
-                                color: "#FFF",
-                                fontWeight: "700",
-                            }}
-                        >
-                            Submit
-                        </Text>
-                    )} */}
                 </Pressable>
             </View>
         </KeyboardAwareScrollView>

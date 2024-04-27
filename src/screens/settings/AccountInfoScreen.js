@@ -1,5 +1,12 @@
 // /@ts-check
-import { Text, View, Pressable, ScrollView, StyleSheet } from "react-native";
+import {
+    Text,
+    View,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    ActivityIndicator,
+} from "react-native";
 import { TextInput } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import constants from "../../constants/constants";
@@ -16,6 +23,8 @@ import crashlytics from "@react-native-firebase/crashlytics";
 import * as ImageManipulator from "expo-image-manipulator";
 import { Image, ImageBackground } from "expo-image";
 import Loader from "../../components/loader";
+import { colors } from "../../constants/colors";
+import { LinearGradient } from "expo-linear-gradient";
 
 export default function AccountInfoScreen({ navigation }) {
     const [userData, setUserData] = useState({
@@ -29,7 +38,7 @@ export default function AccountInfoScreen({ navigation }) {
     });
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
-
+    const [isLoading, setLoading] = useState(false);
     const reduxProfilePic = useSelector(
         state => state.auth.profileInfo?.profilePicture
     );
@@ -57,7 +66,9 @@ export default function AccountInfoScreen({ navigation }) {
                     phoneNumber: item.mobileNo,
                     address: item.address,
                 });
-            }, err => {});
+            },
+            err => {}
+        );
     }, [token]);
 
     const pickImage = async () => {
@@ -79,13 +90,13 @@ export default function AccountInfoScreen({ navigation }) {
             [{ resize: { width: 400, height: 400 } }],
             { compress: 0.01 }
         );
-    
+
         setProfileImageUri({ uri: compressedImage.uri });
         crashlytics().log("Image upload request: " + JSON.stringify(result));
 
         const modifiedImage = {
             uri: compressedImage.uri,
-            name: tokenData._id  + "-" + Date.now() + ".png",
+            name: tokenData._id + "-" + Date.now() + ".png",
             type: "image/png",
         };
 
@@ -120,6 +131,7 @@ export default function AccountInfoScreen({ navigation }) {
     };
 
     const updateProfile = () => {
+        setLoading(true);
         apis.putApiCall(
             endpoints.shared.updateProfileData,
             {
@@ -133,13 +145,16 @@ export default function AccountInfoScreen({ navigation }) {
             },
             token,
             async res => {
+                setLoading(false);
                 dispatch(updateProfileInfo);
 
                 navigation.goBack();
+            },
+            () => {
+                setLoading(false);
             }
         );
     };
-
 
     const queryfinal = useRef({
         key: constants.googleAPIKey,
@@ -150,19 +165,24 @@ export default function AccountInfoScreen({ navigation }) {
         ? profileImageUri
         : { uri: reduxProfilePic };
 
-
     return (
         <ScrollView
-            style={{
-                alignSelf: "center",
-                marginTop: "3%",
-                paddingHorizontal: moderateScale(20),
-            }}
             keyboardDismissMode="on-drag"
             keyboardShouldPersistTaps="handled"
             automaticallyAdjustKeyboardInsets
+            contentContainerStyle={{
+                paddingHorizontal: 20,
+                paddingBottom: 30,
+                backgroundColor: colors.BACKGROUND,
+            }}
         >
-            <View style={{ justifyContent: "center" }}>
+            <View
+                style={{
+                    marginVertical: 10,
+                    justifyContent: "center",
+                    alignItems: "center",
+                }}
+            >
                 <Pressable onPress={pickImage}>
                     <ImageBackground
                         source={require("../../../assets/white_user.png")}
@@ -227,8 +247,8 @@ export default function AccountInfoScreen({ navigation }) {
                             borderWidth: 1,
                             borderStyle: "solid",
                             borderColor: "rgba(0, 0, 0, 0.22)",
-                            marginTop: 3,
-                            paddingLeft: 15,
+                            paddingLeft: 10,
+                            paddingTop: 15,
                         }}
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
@@ -307,30 +327,33 @@ export default function AccountInfoScreen({ navigation }) {
                 }}
             />
 
-            <Pressable
-                style={{
-                    paddingTop: 15,
-                    width: 319,
-                    height: 58,
-                    backgroundColor: "#F26647",
-
-                    alignItems: "center",
-                    borderRadius: 11,
-                    marginTop: 20,
-                    marginBottom: 25,
-                }}
-                onPress={updateProfile}
-            >
-                <Text
+            <Pressable style={styles.btn} onPress={updateProfile}>
+                <LinearGradient
+                    colors={["#F26647", "#E91B1B"]}
                     style={{
-                        fontSize: 25,
-                        fontWeight: "600",
+                        borderRadius: 11,
+                        width: "100%",
+                        height: 58.748,
+                        justifyContent: "center",
                         alignItems: "center",
-                        color: "white",
                     }}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
                 >
-                    Update
-                </Text>
+                    {isLoading ? (
+                        <ActivityIndicator />
+                    ) : (
+                        <Text
+                            style={{
+                                fontFamily: "PoppinsBold",
+                                fontSize: 20,
+                                color: "#fff",
+                            }}
+                        >
+                            Update
+                        </Text>
+                    )}
+                </LinearGradient>
             </Pressable>
             <Loader />
         </ScrollView>
@@ -344,6 +367,7 @@ const styles = StyleSheet.create({
         fontWeight: "500",
         lineHeight: 34,
         letterSpacing: 0.14,
+        marginTop: 10,
     },
     textInput: {
         height: 53,
@@ -351,9 +375,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: "rgba(0, 0, 0, 0.22)",
-        marginTop: 2,
-        marginBottom: 8,
-        paddingLeft: 15,
+        paddingLeft: 10,
     },
     disabledTextInput: {
         backgroundColor: "rgba(25, 25, 25, .05)",
@@ -363,5 +385,14 @@ const styles = StyleSheet.create({
         width: moderateScale(150),
         height: moderateScale(150),
         borderRadius: moderateScale(150) / 2,
+    },
+    btn: {
+        width: "100%",
+        height: 58,
+        backgroundColor: "#F26647",
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 11,
+        marginTop: 30,
     },
 });

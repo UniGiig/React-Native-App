@@ -20,6 +20,7 @@ import OtpInputs from "react-native-otp-inputs";
 import { BlurView } from "expo-blur";
 import { moderateScale } from "../constants/responsive";
 import { KeyboardAvoidingView } from "react-native";
+import { colors } from "../constants/colors";
 
 export default function EmailOTPSheet({ navigation, sendOtp }) {
     const [lastClickTime, setLastClickTime] = useState(new Date().getTime());
@@ -83,11 +84,11 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
             <BottomSheet snapPoints={["70%", "83%"]} index={0} ref={sheetRef}>
                 <View
                     style={{
-                        width: "100%",
+                        flex: 1,
                         borderRadius: 40,
-                        backgroundColor: "#FFF",
+                        backgroundColor: colors.BACKGROUND,
                         alignItems: "center",
-                        paddingTop: "1%",
+                        padding: 15,
                     }}
                 >
                     <View
@@ -163,10 +164,10 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                         style={{
                             color: "rgba(26, 28, 31, 0.58)",
                             textAlign: "center",
-                            fontSize: 17,
+                            fontSize: 15,
                             fontFamily: "PoppinsRegular",
-                            lineHeight: 27,
-                            paddingTop: 30,
+                            lineHeight: 20,
+                            marginVertical: 10,
                         }}
                     >
                         Please enter the 6 digit code sent to{"\n"}
@@ -174,10 +175,11 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                     </Text>
 
                     <KeyboardAvoidingView
-                        style={{ marginTop: -20 }}
                         behavior={Platform.OS === "ios" ? "padding" : "height"}
                     >
-                        <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                        <View
+                            style={{ flexDirection: "row", marginVertical: 10 }}
+                        >
                             <OtpInputs
                                 handleChange={setOtp}
                                 numberOfInputs={6}
@@ -203,10 +205,10 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                                 fontSize: 14,
                                 fontFamily: "PoppinsBold",
                                 fontWeight: "500",
-                                lineHeight: 27,
+                                lineHeight: 20,
                                 textDecorationLine: "underline",
-                                paddingTop: 30,
-                                paddingBottom: 30,
+                                marginTop: 10,
+                                marginBottom: 20,
                             }}
                         >
                             Resend Code
@@ -256,7 +258,7 @@ const styles = StyleSheet.create({
         width: 319,
         color: "rgba(26, 28, 31, 0.58)",
         textAlign: "center",
-        fontSize: 15,
+        fontSize: 14,
         fontFamily: "PoppinsRegular",
         lineHeight: 20,
         marginTop: 20,

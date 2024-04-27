@@ -328,6 +328,6 @@ const styles = StyleSheet.create({
         letterSpacing: -0.09,
         textDecorationLine: "underline",
         alignSelf: "center",
-        marginTop: "4%",
+        marginVertical: 15,
     },
 });

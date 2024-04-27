@@ -58,7 +58,7 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                             }
                             style={styles.profileContainer}
                         />
-                        <View style="flex: 1;">
+                        <View style={{ marginTop: 2 }}>
                             <Text style={styles.firstName}>
                                 {data.client.firstName}
                             </Text>

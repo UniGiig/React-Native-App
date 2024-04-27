@@ -18,6 +18,8 @@ import { subtractDateAndFormat } from "../../utils/date";
 import constants from "../../constants/constants";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
 import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { colors } from "../../constants/colors";
 
 export default function ReviewHireScreen({ navigation, route }) {
     const { gigId, applicantId, whyHireMe } = route.params;
@@ -33,206 +35,266 @@ export default function ReviewHireScreen({ navigation, route }) {
         ) || {};
     const [error, setError] = useState(false);
     const [isLoading, setLoading] = useState(false);
+    const [comment, setComment] = useState("");
+
     const applicantInfo = allApplicants.find(
         applicant => applicant._id === applicantId
     );
-
     const data = gigInfo;
-
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
     const showDate = !data?.isDateTimeFlexible;
-
     const title = data.title;
+
     return (
-        <ScrollView>
-            <View
-                style={{
-                    paddingRight: 20,
-                    paddingLeft: 20,
-                    alignItems: "center",
-                    marginTop: "4%",
-                }}
-            >
-                <Image
-                    style={{
-                        alignSelf: "center",
-                        width: 138,
-                        height: 138,
-                        borderRadius: 100,
-                    }}
-                    source={
-                        applicantInfo.profilePicture
-                            ? { uri: applicantInfo.profilePicture }
-                            : constants.defaultProfilePic
-                    }
-                />
-
-                <Text
-                    style={{
-                        fontSize: 17,
-                        fontFamily: "PoppinsBold",
-                        paddingTop: "8%",
-                    }}
-                >
-                    {applicantInfo.firstName} {applicantInfo.lastName}
-                </Text>
-                <Text
-                    style={{
-                        paddingTop: "8%",
-                        fontSize: 20,
-                        fontWeight: "500",
-                    }}
-                >
-                    {title}
-                </Text>
-
+        <View
+            style={{
+                flex: 1,
+                backgroundColor: colors.BACKGROUND,
+                padding: 20,
+            }}
+        >
+            <ScrollView>
                 <View
                     style={{
-                        alignSelf: "flex-start",
-                        fontSize: 20,
-                        justifyContent: "space-between",
-                        marginVertical: "2%",
+                        width: "100%",
+                        alignItems: "center",
                     }}
                 >
-                    <View
+                    <Image
                         style={{
-                            flexDirection: "row",
-                            fontSize: 20,
-                            paddingTop: "1%",
+                            alignSelf: "center",
+                            width: 140,
+                            height: 140,
+                            borderRadius: 100,
+                        }}
+                        source={
+                            applicantInfo.profilePicture
+                                ? { uri: applicantInfo.profilePicture }
+                                : constants.defaultProfilePic
+                        }
+                    />
+                    <Text
+                        style={{
+                            fontSize: 17,
+                            fontFamily: "PoppinsBold",
+                            marginTop: 20,
                         }}
                     >
-                        <Text
+                        {applicantInfo.firstName} {applicantInfo.lastName}
+                    </Text>
+                </View>
+                <View
+                    style={{
+                        width: "100%",
+                        alignItems: "flex-start",
+                        marginTop: 20,
+                    }}
+                >
+                    <Text
+                        style={{
+                            fontSize: 20,
+                            fontWeight: "500",
+                        }}
+                    >
+                        {title}
+                    </Text>
+
+                    <View
+                        style={{
+                            alignSelf: "flex-start",
+                            fontSize: 20,
+                            justifyContent: "space-between",
+                            marginVertical: 20,
+                            width: "100%",
+                        }}
+                    >
+                        <View
                             style={{
+                                flexDirection: "row",
                                 fontSize: 20,
-                                fontWeight: "700",
-                                letterSpacing: 0.16,
-                                color: "rgba(242,101,72,1)",
+                                paddingTop: "1%",
                             }}
                         >
-                            ${data.price}/hr
-                        </Text>
-                        <Text style={{ fontSize: 20, fontWeight: "semibold" }}>
-                            {data.dateTimeFlexible === true &&
-                                "     Negotiable"}
+                            <Text
+                                style={{
+                                    fontSize: 20,
+                                    fontWeight: "700",
+                                    letterSpacing: 0.16,
+                                    color: "rgba(242,101,72,1)",
+                                }}
+                            >
+                                ${data.price}/hr
+                            </Text>
+                            <Text
+                                style={{ fontSize: 20, fontWeight: "semibold" }}
+                            >
+                                {data.dateTimeFlexible === true &&
+                                    "     Negotiable"}
+                            </Text>
+                        </View>
+                        {data?.recurringType === "onetime" &&
+                        !data?.isDateTimeFlexible ? (
+                            <Text style={styles.middle_item_group}>
+                                Duration:{" "}
+                                {subtractDateAndFormat(
+                                    new Date(data.endDateTime),
+                                    new Date(data.dateTime)
+                                )}
+                            </Text>
+                        ) : null}
+                        {data?.recurringType ? (
+                            <Text style={styles.middle_item_group}>
+                                <Entypo name="cycle" size={20} color="black" />{" "}
+                                {capitalizeFirstLetter(data?.recurringType)}
+                            </Text>
+                        ) : undefined}
+                        {showDate ? (
+                            <Text style={styles.middle_item_group}>
+                                <AntDesign
+                                    name="calendar"
+                                    size={24}
+                                    color="black"
+                                />{" "}
+                                {new Date(data.dateTime).toLocaleDateString()}
+                            </Text>
+                        ) : undefined}
+                        {showDate ? (
+                            <Text style={styles.middle_item_group}>
+                                <AntDesign
+                                    name="clockcircleo"
+                                    size={24}
+                                    color="black"
+                                />{" "}
+                                {new Date(data.dateTime).toLocaleTimeString(
+                                    undefined,
+                                    {
+                                        hour: "numeric",
+                                        minute: "numeric",
+                                        dayPeriod: "short",
+                                    }
+                                )}
+                            </Text>
+                        ) : undefined}
+                        {showAddress ? (
+                            <Text style={styles.middle_item_group}>
+                                <Entypo name="map" size={24} color="black" />{" "}
+                                {data.address}
+                            </Text>
+                        ) : undefined}
+
+                        {whyHireMe ? (
+                            <Text
+                                style={[
+                                    styles.middle_item_group,
+                                    { fontSize: 15 },
+                                ]}
+                            >
+                                {whyHireMe}
+                            </Text>
+                        ) : null}
+
+                        <TextInput
+                            style={{
+                                fontSize: fontSize(12),
+                                width: "100%",
+                                height: verticalScale(76),
+                                borderRadius: 8,
+                                borderWidth: 1,
+                                borderStyle: "solid",
+                                borderColor: "rgba(0, 0, 0, 0.22)",
+                                marginTop: 10,
+                                paddingLeft: 15,
+                                paddingTop: 15,
+                            }}
+                            maxLength={160}
+                            placeholder="Comments(optional)"
+                            placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                            multiline={true}
+                            value={comment}
+                            onChangeText={setComment}
+                        />
+                        <Text
+                            style={{
+                                fontSize: 10,
+                                padding: 6,
+                            }}
+                        >
+                            {comment.length}/160
                         </Text>
                     </View>
-                    {data?.recurringType === "onetime" &&
-                    !data?.isDateTimeFlexible ? (
-                        <Text style={styles.middle_item_group}>
-                            Duration:{" "}
-                            {subtractDateAndFormat(
-                                new Date(data.endDateTime),
-                                new Date(data.dateTime)
-                            )}
-                        </Text>
-                    ) : null}
-                    {data?.recurringType ? (
-                        <Text style={styles.middle_item_group}>
-                            <Entypo name="cycle" size={20} color="black" />{" "}
-                            {capitalizeFirstLetter(data?.recurringType)}
-                        </Text>
-                    ) : undefined}
-                    {showDate ? (
-                        <Text style={styles.middle_item_group}>
-                            <AntDesign
-                                name="calendar"
-                                size={24}
-                                color="black"
-                            />{" "}
-                            {new Date(data.dateTime).toLocaleDateString()}
-                        </Text>
-                    ) : undefined}
-                    {showDate ? (
-                        <Text style={styles.middle_item_group}>
-                            <AntDesign
-                                name="clockcircleo"
-                                size={24}
-                                color="black"
-                            />{" "}
-                            {new Date(data.dateTime).toLocaleTimeString(
-                                undefined,
-                                {
-                                    hour: "numeric",
-                                    minute: "numeric",
-                                    dayPeriod: "short",
-                                }
-                            )}
-                        </Text>
-                    ) : undefined}
-                    {showAddress ? (
-                        <Text style={styles.middle_item_group}>
-                            <Entypo name="map" size={24} color="black" />{" "}
-                            {data.address}
-                        </Text>
-                    ) : undefined}
-
-                    {whyHireMe ? (
-                        <Text
-                            style={[styles.middle_item_group, { fontSize: 15 }]}
+                    <Pressable
+                        style={{
+                            width: "100%",
+                            height: 50,
+                            backgroundColor: "#F26647",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            borderRadius: 10,
+                            marginTop: 15,
+                        }}
+                        disabled={isLoading}
+                        onPress={() => {
+                            setLoading(true);
+                            boringApiPostRequest({
+                                endPoint: endpoints.client.hireStudent,
+                                data: {
+                                    applicantId,
+                                    gigId,
+                                },
+                                token: token,
+                                success: res => {
+                                    setLoading(false);
+                                    Alert.alert(
+                                        "You have succesfully hired " +
+                                            applicantInfo.firstName +
+                                            " for " +
+                                            title +
+                                            "."
+                                    );
+                                    navigation.navigate("Client Home Screen");
+                                },
+                                failure: e => {
+                                    setError(e);
+                                    setLoading(false);
+                                    navigation.navigate("Client Home Screen");
+                                },
+                            });
+                        }}
+                    >
+                        <LinearGradient
+                            colors={["#F26647", "#E91B1B"]}
+                            style={{
+                                borderRadius: 11,
+                                backgroundColor:
+                                    "linear-gradient(122deg,  0%,  100%)",
+                                width: "100%",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                paddingVertical: 15,
+                            }}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
                         >
-                            {whyHireMe}
-                        </Text>
-                    ) : null}
+                            {isLoading ? (
+                                <ActivityIndicator />
+                            ) : (
+                                <Text
+                                    style={{
+                                        fontSize: 18,
+                                        color: "#FFF",
+                                        fontWeight: "700",
+                                    }}
+                                >
+                                    Hire
+                                </Text>
+                            )}
+                        </LinearGradient>
+                    </Pressable>
                 </View>
 
                 {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
-
-                <Pressable
-                    style={{
-                        width: 300,
-                        height: 50,
-                        backgroundColor: "#F26647",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 11,
-                        marginTop: 15,
-                    }}
-                    disabled={isLoading}
-                    onPress={() => {
-                        setLoading(true);
-                        boringApiPostRequest({
-                            endPoint: endpoints.client.hireStudent,
-                            data: {
-                                applicantId,
-                                gigId,
-                            },
-                            token: token,
-                            success: res => {
-                                setLoading(false);
-                                Alert.alert(
-                                    "You have succesfully hired " +
-                                        applicantInfo.firstName +
-                                        " for " +
-                                        title +
-                                        "."
-                                );
-                                navigation.navigate("Client Home Screen");
-                            },
-                            failure: e => {
-                                setError(e);
-                                setLoading(false);
-                                navigation.navigate("Client Home Screen");
-                            },
-                        });
-                    }}
-                >
-                    {isLoading ? (
-                        <ActivityIndicator />
-                    ) : (
-                        <Text
-                            style={{
-                                fontSize: 20,
-                                alignSelf: "center",
-                                color: "#FFF",
-                                fontFamily: "PoppinsBold",
-                            }}
-                        >
-                            Hire
-                        </Text>
-                    )}
-                </Pressable>
-            </View>
-        </ScrollView>
+            </ScrollView>
+        </View>
     );
 }
 

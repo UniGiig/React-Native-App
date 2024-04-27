@@ -31,6 +31,7 @@ import messaging from "@react-native-firebase/messaging";
 import { makeGetNotificationAPIRequest } from "../../redux/action/notificationAction";
 import firestore from "@react-native-firebase/firestore";
 import StudentGig from "../../components/StudentGig";
+import { colors } from "../../constants/colors";
 
 export default function HomeScreen({ navigation, route }) {
     const dispatch = useDispatch();
@@ -100,6 +101,7 @@ export default function HomeScreen({ navigation, route }) {
     useEffect(() => {
         let gigs = [...studentScheduledGigs, ...studentActiveGigs];
         setAllGigs(gigs);
+        console.log(JSON.stringify(studentActiveGigs));
     }, [studentActiveGigs, studentScheduledGigs]);
 
     const DATA = (query || selectedItem ? filteredData : allGigs).map(item => ({
@@ -283,6 +285,7 @@ export default function HomeScreen({ navigation, route }) {
                 setRefreshing(false);
             }}
             refreshing={refreshing}
+            contentContainerStyle={{ backgroundColor: colors.BACKGROUND }}
         />
     );
 }
@@ -670,78 +673,79 @@ export function Header({
 
             <View
                 style={{
+                    width: "100%",
                     flexDirection: "row",
-                    justifyContent: "space-evenly",
-                    top: "2%",
+                    justifyContent: "center",
+                    marginTop: 10,
                 }}
             >
-                <Text
-                    style={[
-                        styles.baseSelector,
-                        sortBestMatches
-                            ? styles.inactiveSelector
-                            : styles.activeSelector,
-                    ]}
-                    onPress={() => setSortBestMatches(false)}
+                <View
+                    style={{
+                        width: "80%",
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                    }}
                 >
-                    Most Recent
-                </Text>
-
-                <Text
-                    style={[
-                        styles.baseSelector,
-                        sortBestMatches
-                            ? styles.activeSelector
-                            : styles.inactiveSelector,
-                    ]}
-                    onPress={() => setSortBestMatches(true)}
-                >
-                    Best Matches
-                </Text>
+                    <Pressable
+                        style={[
+                            styles.selector,
+                            !sortBestMatches ? styles.activeSelector : {},
+                        ]}
+                        onPress={() => setSortBestMatches(false)}
+                    >
+                        <Text
+                            style={[
+                                styles.activeTxt,
+                                !sortBestMatches
+                                    ? { color: colors.BACKGROUND }
+                                    : {},
+                            ]}
+                        >
+                            Most Recent
+                        </Text>
+                    </Pressable>
+                    <Pressable
+                        style={[
+                            styles.selector,
+                            sortBestMatches ? styles.activeSelector : {},
+                        ]}
+                        onPress={() => setSortBestMatches(true)}
+                    >
+                        <Text
+                            style={[
+                                styles.activeTxt,
+                                sortBestMatches
+                                    ? { color: colors.BACKGROUND }
+                                    : {},
+                            ]}
+                        >
+                            Best Matches
+                        </Text>
+                    </Pressable>
+                </View>
             </View>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    inactiveSelector: {
-        color: "rgba(0, 0, 0, 1)",
-        // marginTop: "-11.56%",
-        // marginLeft: "52.5%",
-        borderColor: "black",
+    selector: {
+        height: 48,
+        width: "46%",
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: colors.SECONDORY_COLOR,
     },
     activeSelector: {
-        color: "white",
-        // marginTop: "4%",
-        // marginLeft: "6.5%",
-        borderColor: "rgba(273.5,64.5,49,1)",
-        overflow: "hidden",
-        backgroundColor: "rgba(273.5, 64.5, 49, 1)",
-        ...Platform.select({
-            ios: {
-                shadowColor: "#000",
-                shadowOffset: {
-                    width: 0,
-                    height: 0,
-                },
-                shadowOpacity: 0.14,
-                shadowRadius: 5,
-            },
-            android: {
-                elevation: 5,
-            },
-        }),
+        backgroundColor: colors.PRIMARY_COLOR,
+        borderColor: colors.PRIMARY_COLOR,
     },
-    baseSelector: {
-        borderWidth: 1,
-        borderRadius: 12,
+    activeTxt: {
         fontSize: 13,
         fontStyle: "normal",
-        height: 48,
-        padding: 5,
-        width: 166,
         letterSpacing: 0.13,
-        textAlign: "center",
         lineHeight: 34,
         fontWeight: 600,
     },

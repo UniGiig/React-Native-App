@@ -1,4 +1,11 @@
-import { Text, View, Platform, Pressable, StyleSheet } from "react-native";
+import {
+    Text,
+    View,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Alert,
+} from "react-native";
 import Svg, {
     Path,
     G,
@@ -144,14 +151,20 @@ export default function Job({ data, userData, navigation }) {
                             // viewBox="0 0 39 39"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
-                            onPress={() =>
-                                validateUserSetup(
-                                    apply(data),
-                                    navigation,
-                                    userData,
-                                    dispatch
-                                )
-                            }
+                            onPress={() => {
+                                if (data?.isUserApplied) {
+                                    Alert.alert(
+                                        "You have already applied to this gig"
+                                    );
+                                } else {
+                                    validateUserSetup(
+                                        apply(data),
+                                        navigation,
+                                        userData,
+                                        dispatch
+                                    );
+                                }
+                            }}
                         >
                             <Circle
                                 cx={19.5}
@@ -191,12 +204,30 @@ export default function Job({ data, userData, navigation }) {
                     </View>
                 </View>
             </View>
-            <View style={{ flexDirection: "row", alignSelf: "flex-start" }}>
-                <Text style={styles.price}>${data.price}/hr</Text>
+            <View
+                style={{
+                    width: "100%",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    marginTop: 15,
+                }}
+            >
+                <View style={{ flexDirection: "row", alignSelf: "flex-start" }}>
+                    <Text style={styles.price}>${data.price}/hr</Text>
 
-                {data?.recurringType === "onetime" &&
-                !data?.isDateTimeFlexible ? (
-                    <Text style={styles.duration}> | {data.duration}</Text>
+                    {data?.recurringType === "onetime" &&
+                    !data?.isDateTimeFlexible ? (
+                        <Text style={styles.duration}> | {data.duration}</Text>
+                    ) : null}
+                </View>
+                {data?.isUserApplied ? (
+                    <Text
+                        style={{
+                            color: colors.GREEN,
+                        }}
+                    >
+                        Applied
+                    </Text>
                 ) : null}
             </View>
 
