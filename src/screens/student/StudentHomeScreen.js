@@ -101,7 +101,6 @@ export default function HomeScreen({ navigation, route }) {
     useEffect(() => {
         let gigs = [...studentScheduledGigs, ...studentActiveGigs];
         setAllGigs(gigs);
-        console.log(JSON.stringify(studentActiveGigs));
     }, [studentActiveGigs, studentScheduledGigs]);
 
     const DATA = (query || selectedItem ? filteredData : allGigs).map(item => ({
