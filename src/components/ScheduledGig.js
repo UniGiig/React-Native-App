@@ -169,7 +169,7 @@ export default ScheduledGig = ({ data, navigation }) => {
                         </Svg>
 
                         <Text style={styles.endTimeTxt}>
-                            {moment(data.endDateTime).format("h:mm: a")}
+                            {moment(data.dateTime).format("h:mm: a")}
                         </Text>
                     </View>
                 ) : undefined}
