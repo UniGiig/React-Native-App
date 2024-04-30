@@ -24,7 +24,7 @@ export default GigsPast = ({ data, navigation }) => {
     const onRate = () => {
         navigation.navigate("Rate Screen", {
             gigId: data._id,
-            student: data.students,
+            student: data.hiredStudent,
         });
     };
 
@@ -34,14 +34,15 @@ export default GigsPast = ({ data, navigation }) => {
                 data._id,
                 data,
                 data.title,
-                data.students?._id,
+                data.hiredStudent?._id,
                 {
                     name:
-                        data.students?.firstName +
+                        data.hiredStudent?.firstName +
                         " " +
-                        data.students?.lastName,
-                    profilePicture: data.students?.profilePicture,
-                    pushNotificationKey: data?.students?.pushNotificationKey,
+                        data.hiredStudent?.lastName,
+                    profilePicture: data.hiredStudent?.profilePicture,
+                    pushNotificationKey:
+                        data?.hiredStudent?.pushNotificationKey,
                 }
             )
         );
@@ -241,7 +242,7 @@ export default GigsPast = ({ data, navigation }) => {
             </Pressable>
 
             <View style={styles.footer}>
-                {data.status === "expired" ? null : (
+                {data?.hiredStudent?._id ? (
                     <Pressable onPress={onChat}>
                         <View style={styles.bottom_item_group}>
                             <Svg
@@ -263,7 +264,7 @@ export default GigsPast = ({ data, navigation }) => {
                             <Text style={styles.footerTxt}>Chat</Text>
                         </View>
                     </Pressable>
-                )}
+                ) : null}
 
                 {/* <Pressable style={styles.bottom_item_group} onPress={onRelist}>
                     <Svg
@@ -284,7 +285,7 @@ export default GigsPast = ({ data, navigation }) => {
                     </Text>
                 </Pressable> */}
 
-                {data.status === "expired" ? null : (
+                {data?.hiredStudent?._id && !data?.review?._id ? (
                     <Pressable
                         style={styles.bottom_item_group}
                         onPress={onRate}
@@ -306,7 +307,7 @@ export default GigsPast = ({ data, navigation }) => {
                             Rate
                         </Text>
                     </Pressable>
-                )}
+                ) : null}
             </View>
         </View>
     );
@@ -342,7 +343,7 @@ const styles = StyleSheet.create({
     },
     footer: {
         width: "100%",
-        paddingVertical: 10,
+        // paddingVertical: 10,
         borderBottomLeftRadius: 10,
         borderBottomRightRadius: 10,
         backgroundColor: "rgba(0,0,0,0.79)",
@@ -370,6 +371,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
+        paddingVertical: 10,
     },
     footerTxt: {
         color: "#FFF",
