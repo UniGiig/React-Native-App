@@ -46,7 +46,8 @@ export default function ProfileScreen({
             token,
             data => {
                 setRatings(data.data.data.data);
-            }
+            },
+            err => {}
         );
     }, [userId]);
 
@@ -113,7 +114,32 @@ const Header = ({ data, ratings }) => (
 function Profile({ data: contents }) {
     return (
         <View style={styles.reviewContainer}>
-            <Text style={styles.reviewTxt}>{contents.review}</Text>
+            <View
+                style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginBottom: 15,
+                }}
+            >
+                <Image
+                    source={
+                        contents.client?.profilePicture
+                            ? {
+                                  uri: contents.client?.profilePicture,
+                              }
+                            : constants.defaultProfilePic
+                    }
+                    style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: 100,
+                    }}
+                />
+                <Text style={styles.userNameTxt}>
+                    {contents?.client?.firstName} {contents?.client?.lastName}
+                </Text>
+            </View>
+            <Text style={styles.reviewTxt}>{contents?.gigs?.title}</Text>
 
             <View style={styles.ratingContainer}>
                 {contents?.rating?.length ? (
@@ -262,5 +288,9 @@ const styles = StyleSheet.create({
         fontWeight: "400",
         lineHeight: 24,
         letterSpacing: -0.084,
+    },
+    userNameTxt: {
+        fontSize: 12,
+        marginLeft: 10,
     },
 });

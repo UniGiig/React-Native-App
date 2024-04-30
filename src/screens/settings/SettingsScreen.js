@@ -21,6 +21,7 @@ import {
     FontAwesome,
     Entypo,
     MaterialIcons,
+    MaterialCommunityIcons,
 } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -50,27 +51,13 @@ const data = [
         name: "Account Info",
         destination: "Account Info",
         iconUrl: <Ionicons name="person" size={24} color="red" />,
+        param: {},
     },
-    // {
-    //     name: "Saved Gigs",
-    //     destination: "",
-    //     iconUrl: <FontAwesome name="flag" size={24} color="red" />,
-    // },
-    // {
-    //     name: "Notification Preferences",
-    //     destination: "",
-    //     iconUrl: <FontAwesome name="bell" size={24} color="red" />,
-    // },
-    // {
-    //     name: "Login & Security",
-    //     destination: "",
-    //     iconUrl: <Entypo name="lock" size={24} color="red" />,
-    // },
     {
         name: "Data & Privacy",
         destination: "",
         url: "https://www.unigiig.com/privacy-policy",
-        iconUrl: <Ionicons name="md-person-sharp" size={24} color="red" />,
+        iconUrl: <Ionicons name="file-tray-stacked" size={24} color="red" />,
     },
     {
         name: "Rate the app",
@@ -101,10 +88,14 @@ const data = [
         destination: "Close Account",
         type: "close-account",
         iconUrl: <FontAwesome name="flag" size={24} color="red" />,
+        param: {},
     },
 ];
 
 export default function SettingsScreen({ navigation }) {
+    const dateRef = useRef(new Date());
+    const dispatch = useDispatch();
+    const isClient = useSelector(state => state.auth.isClient);
     const tokenData = useSelector(state => state.auth.tokenData);
     const token = useSelector(state => state.auth.token);
     const userId = useSelector(state => state.auth.tokenData._id);
@@ -121,8 +112,34 @@ export default function SettingsScreen({ navigation }) {
     const [tmpState, setTmpState] = useState(0);
     const [profileImageUri, setProfileImageUri] = useState(null);
     const [imageLoader, setImageLoader] = useState(false);
-    const dispatch = useDispatch();
-    const dateRef = useRef(new Date());
+    const [menuList, setMenuList] = useState(data);
+
+    useEffect(() => {
+        if (!isClient) {
+            let newData = [...data];
+            let account = newData.shift();
+            newData = [
+                account,
+                {
+                    name: "My Profile",
+                    destination: "My Profile",
+                    iconUrl: (
+                        <MaterialCommunityIcons
+                            name="account-star"
+                            size={24}
+                            color="red"
+                        />
+                    ),
+                    param: {
+                        userId: userId,
+                    },
+                },
+                ...newData,
+            ];
+            setMenuList(newData);
+        }
+    }, [isClient]);
+
     const pickImage = async () => {
         // No permissions request is necessary for launching the image library
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -272,7 +289,7 @@ export default function SettingsScreen({ navigation }) {
                     }
                 } else {
                     (item.destination &&
-                        navigation.navigate(item.destination)) ||
+                        navigation.navigate(item.destination, item.param)) ||
                         (item.url && Linking.openURL(item.url));
                 }
             }}
@@ -329,8 +346,8 @@ export default function SettingsScreen({ navigation }) {
             </LinearGradient>
             {/* <Pressable onPress={() => crashlytics().crash()}><Text>Crash</Text></Pressable> */}
             <ScrollView style={styles.container}>
-                {data.map(item => (
-                    <SettingsItem item={item} key={data.indexOf(item)} />
+                {menuList.map(item => (
+                    <SettingsItem item={item} key={menuList.indexOf(item)} />
                 ))}
 
                 <Pressable style={styles.logoutButton} onPress={showAlert}>
@@ -367,25 +384,11 @@ const styles = StyleSheet.create({
         borderBottomEndRadius: moderateScale(15),
         borderBottomStartRadius: moderateScale(15),
     },
-    headerText: {
-        color: "white",
-        fontSize: fontSize(15),
-        fontWeight: "300",
-        alignSelf: "center",
-        marginTop: verticalScale(30),
-    },
     profileImage: {
         alignSelf: "center",
         marginTop: verticalScale(30),
         width: 100,
         height: 100,
-    },
-    profileName: {
-        color: "white",
-        fontSize: fontSize(15),
-        fontWeight: "300",
-        marginTop: verticalScale(20),
-        alignSelf: "center",
     },
     menuItemContainer: {
         flexDirection: "row",

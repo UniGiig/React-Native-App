@@ -1,4 +1,13 @@
-import { Text, View, FlatList, Image, StyleSheet, Pressable, Alert, TouchableOpacity } from "react-native";
+import {
+    Text,
+    View,
+    FlatList,
+    Image,
+    StyleSheet,
+    Pressable,
+    Alert,
+    TouchableOpacity,
+} from "react-native";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useEffect, useCallback, useState, useMemo, useRef } from "react";
@@ -8,19 +17,24 @@ import { categories } from "../../../../staticData";
 import Svg, { Path, G } from "react-native-svg";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../../constants/constants";
-import { colors } from '../../../constants/colors'
+import { colors } from "../../../constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
 import { SharedStyles } from "../../SharedStyles";
 import { fontSize } from "../../../constants/responsive";
-import { updatePastGigs, updateRequestGigs, updateScheduledGigs } from "../../../redux/reducers/clientDataReducer";
+import {
+    updateHomeGigs,
+    updatePastGigs,
+    updateRequestGigs,
+    updateScheduledGigs,
+} from "../../../redux/reducers/clientDataReducer";
 import { makeGetNotificationAPIRequest } from "../../../redux/action/notificationAction";
 
 export default function HomeScreen({ navigation }) {
     const [location, setLocation] = useState(null);
     const [errorMsg, setErrorMsg] = useState(null);
     const [refreshing, setRefreshing] = useState(false);
-    const [selected, setSelected] = useState('');
-    const data = categories
+    const [selected, setSelected] = useState("");
+    const data = categories;
     const dispatch = useDispatch();
     const hasGig = useSelector(state => state.auth.hasGigs);
     const notificationUnreadCount = useSelector(
@@ -31,16 +45,17 @@ export default function HomeScreen({ navigation }) {
     useEffect(() => {
         (async () => {
             // const permission = await Location.getForegroundPermissionsAsync()
-            const permission = await Location.requestForegroundPermissionsAsync()
+            const permission =
+                await Location.requestForegroundPermissionsAsync();
             if (!permission.granted) {
                 // Don't ask for permissions on screen navigation.
-                return
+                return;
             }
             const location = await Location.getCurrentPositionAsync({});
-            setLocation(location)
-        })()
-        checkForGigs()
-    }, [])
+            setLocation(location);
+        })();
+        checkForGigs();
+    }, []);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener("focus", () => {
@@ -53,13 +68,21 @@ export default function HomeScreen({ navigation }) {
     useEffect(() => {
         (async () => {
             if (location?.coords) {
-                const { coords } = location
+                const { coords } = location;
                 // It's free, but it's slow
-                const response = await Location.reverseGeocodeAsync(coords)
-                setAddress(response[0].name + ', ' + response[0].city + ', ' + response[0].region + ', ' + response[0].postalCode)
+                const response = await Location.reverseGeocodeAsync(coords);
+                setAddress(
+                    response[0].name +
+                        ", " +
+                        response[0].city +
+                        ", " +
+                        response[0].region +
+                        ", " +
+                        response[0].postalCode
+                );
             }
-        })()
-    }, [location?.coords?.latitude, location?.coords?.longitude])
+        })();
+    }, [location?.coords?.latitude, location?.coords?.longitude]);
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -70,58 +93,90 @@ export default function HomeScreen({ navigation }) {
 
         let location = await Location.getCurrentPositionAsync({});
         setLocation(location);
-    }
+    };
 
-    const checkForGigs = (cb = () => { }) => {
-        !hasGig && dispatch(updateRequestGigs)
-        !hasGig && dispatch(updateScheduledGigs)
-        !hasGig && dispatch(updatePastGigs)
-        cb()
-    }
+    const checkForGigs = (cb = () => {}) => {
+        !hasGig && dispatch(updateRequestGigs);
+        !hasGig && dispatch(updateScheduledGigs);
+        !hasGig && dispatch(updatePastGigs);
+        !hasGig && dispatch(updateHomeGigs);
+        cb();
+    };
 
     function selectTask(index) {
-        setSelected(index)
+        setSelected(index);
     }
 
     const Footer = () => (
         <Pressable
             style={{
-                width: '90%',
-                alignSelf: 'center',
+                width: "90%",
+                alignSelf: "center",
                 borderRadius: 50,
-                overflow: 'hidden',
-                margin: 5
+                overflow: "hidden",
+                margin: 5,
             }}
             onPress={() => {
-                const selectedCategory = data[selected]?.title
+                const selectedCategory = data[selected]?.title;
                 if (!selectedCategory) {
-                    Alert.alert("Please select a category")
-                    return
+                    Alert.alert("Please select a category");
+                    return;
                 }
-                dispatch(setCategory(selectedCategory))
-                navigation.navigate('Post Screen', { address })
+                dispatch(setCategory(selectedCategory));
+                navigation.navigate("Post Screen", { address });
             }}
         >
-            <LinearGradient {...colors.LINEAR_GRADIENT} style={SharedStyles.linearGradientButton}>
-                <Text style={{ fontSize: 25, alignItems: "center", color: "#FFF", fontFamily: "PoppinsBold", }} >Next</Text>
+            <LinearGradient
+                {...colors.LINEAR_GRADIENT}
+                style={SharedStyles.linearGradientButton}
+            >
+                <Text
+                    style={{
+                        fontSize: 25,
+                        alignItems: "center",
+                        color: "#FFF",
+                        fontFamily: "PoppinsBold",
+                    }}
+                >
+                    Next
+                </Text>
             </LinearGradient>
         </Pressable>
-    )
+    );
 
-    const renderItem = useCallback(({ item, index }) => {
-        return <Pressable
-            onPress={() => selectTask(index)}
-            style={[styles.boxContainer, { backgroundColor: selected === index ? "#F26647" : "white" }, item.wide && {
-                width: '92%'
-            }]}
-        >
-            <Image resizeMode="contain" source={item.source} />
-            <Text style={[styles.textStyle, selected === index && styles.selectedTextStyle]}>{item.title}</Text>
-        </Pressable>
-    }, [selected])
+    const renderItem = useCallback(
+        ({ item, index }) => {
+            return (
+                <Pressable
+                    onPress={() => selectTask(index)}
+                    style={[
+                        styles.boxContainer,
+                        {
+                            backgroundColor:
+                                selected === index ? "#F26647" : "white",
+                        },
+                        item.wide && {
+                            width: "92%",
+                        },
+                    ]}
+                >
+                    <Image resizeMode="contain" source={item.source} />
+                    <Text
+                        style={[
+                            styles.textStyle,
+                            selected === index && styles.selectedTextStyle,
+                        ]}
+                    >
+                        {item.title}
+                    </Text>
+                </Pressable>
+            );
+        },
+        [selected]
+    );
 
-    function onBellPress(){
-       navigation.navigate("Notification") 
+    function onBellPress() {
+        navigation.navigate("Notification");
     }
 
     const queryfinal = useRef({
@@ -180,7 +235,7 @@ export default function HomeScreen({ navigation }) {
                             resizeMode="contain"
                             source={require("../../../../assets/_ic_bell.png")}
                         /> */}
-                        {notificationUnreadCount > 0 &&
+                        {notificationUnreadCount > 0 && (
                             <View
                                 style={{
                                     backgroundColor: "red",
@@ -203,7 +258,8 @@ export default function HomeScreen({ navigation }) {
                                 >
                                     {notificationUnreadCount}
                                 </Text>
-                            </View>}
+                            </View>
+                        )}
                         <Ionicons
                             name="md-notifications"
                             size={26}
@@ -212,7 +268,7 @@ export default function HomeScreen({ navigation }) {
                     </TouchableOpacity>
                 </View>
             </View>
-            <Text style={{ fontSize: fontSize(18), fontFamily: "PoppinsBold", }}>
+            <Text style={{ fontSize: fontSize(18), fontFamily: "PoppinsBold" }}>
                 Let's Get Your Tasks Done!
             </Text>
 
@@ -253,12 +309,14 @@ const styles = StyleSheet.create({
         margin: "4%",
         backgroundColor: "#F26647",
         borderRadius: 10,
-        alignItems: 'center',
-        justifyContent: 'center'
-    }, textStyle: {
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    textStyle: {
         fontSize: 15,
-        color: "black"
-    }, selectedTextStyle: {
-        color: "#FFF"
-    }
-})
+        color: "black",
+    },
+    selectedTextStyle: {
+        color: "#FFF",
+    },
+});

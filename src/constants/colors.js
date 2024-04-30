@@ -22,6 +22,7 @@ export const colors = {
     GREEN_LIGHT: "#b4f5a2",
     FONT_PRIMARY: "#263238",
     FONT_SECONDORY: "#81888b",
+    FONT_WHITE: "#FFF",
     BORDER: "#8f8f8f",
     MODAL_BG: "rgba(0, 0, 0, 0.5)",
 };

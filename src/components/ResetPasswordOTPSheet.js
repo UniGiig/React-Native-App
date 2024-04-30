@@ -20,6 +20,7 @@ import { BlurView } from "expo-blur";
 import { endpoints } from "../api_services/endpoints";
 import { apiPostRequest } from "../redux/reducers/otpDataReducer";
 import { moderateScale } from "../constants/responsive";
+import { colors } from "../constants/colors";
 
 export const ResetPasswordOTPSheet = ({ navigation, data }) => {
     const dispatch = useDispatch();
@@ -86,11 +87,11 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                 >
                     <View
                         style={{
-                            width: "100%",
+                            flex: 1,
                             borderRadius: 40,
-                            backgroundColor: "#FFF",
+                            backgroundColor: colors.BACKGROUND,
                             alignItems: "center",
-                            paddingTop: "1%",
+                            padding: 15,
                         }}
                     >
                         <View
@@ -165,16 +166,18 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                             style={{
                                 color: "rgba(26, 28, 31, 0.58)",
                                 textAlign: "center",
-                                fontSize: 17,
+                                fontSize: 15,
                                 fontFamily: "PoppinsRegular",
-                                lineHeight: 27,
-                                paddingTop: 30,
+                                lineHeight: 20,
+                                marginVertical: 10,
                             }}
                         >
                             Please enter the 6 digit code sent to{"\n"}
                             {data?.email}
                         </Text>
-                        <View style={{ flexDirection: "row", paddingTop: 30 }}>
+                        <View
+                            style={{ flexDirection: "row", marginVertical: 10 }}
+                        >
                             <OtpInputs
                                 handleChange={setOtp}
                                 numberOfInputs={6}
@@ -188,7 +191,7 @@ export const ResetPasswordOTPSheet = ({ navigation, data }) => {
                                     borderStyle: "solid",
                                     borderColor: "rgba(0, 0, 0, 0.28)",
                                     marginRight: 7,
-                                    marginBottom: 30,
+                                    marginBottom: 15,
                                 }}
                             />
                         </View>
@@ -239,7 +242,7 @@ const styles = StyleSheet.create({
         width: 319,
         color: "rgba(26, 28, 31, 0.58)",
         textAlign: "center",
-        fontSize: 15,
+        fontSize: 14,
         fontFamily: "PoppinsRegular",
         lineHeight: 20,
         marginTop: 20,
