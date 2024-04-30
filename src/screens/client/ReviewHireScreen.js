@@ -1,17 +1,15 @@
 import {
     View,
     Text,
-    TextInput,
     ScrollView,
     Pressable,
     Alert,
     StyleSheet,
     ActivityIndicator,
 } from "react-native";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AntDesign, Entypo } from "@expo/vector-icons";
-import { verticalScale, fontSize } from "../../constants/responsive";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
 import { subtractDateAndFormat } from "../../utils/date";
@@ -35,7 +33,6 @@ export default function ReviewHireScreen({ navigation, route }) {
         ) || {};
     const [error, setError] = useState(false);
     const [isLoading, setLoading] = useState(false);
-    const [comment, setComment] = useState("");
 
     const applicantInfo = allApplicants.find(
         applicant => applicant._id === applicantId
@@ -192,35 +189,6 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 {whyHireMe}
                             </Text>
                         ) : null}
-
-                        <TextInput
-                            style={{
-                                fontSize: fontSize(12),
-                                width: "100%",
-                                height: verticalScale(76),
-                                borderRadius: 8,
-                                borderWidth: 1,
-                                borderStyle: "solid",
-                                borderColor: "rgba(0, 0, 0, 0.22)",
-                                marginTop: 10,
-                                paddingLeft: 15,
-                                paddingTop: 15,
-                            }}
-                            maxLength={160}
-                            placeholder="Comments(optional)"
-                            placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                            multiline={true}
-                            value={comment}
-                            onChangeText={setComment}
-                        />
-                        <Text
-                            style={{
-                                fontSize: 10,
-                                padding: 6,
-                            }}
-                        >
-                            {comment.length}/160
-                        </Text>
                     </View>
                     <Pressable
                         style={{

@@ -154,7 +154,7 @@ export default function Job({ data, userData, navigation }) {
                             onPress={() => {
                                 if (data?.isUserApplied) {
                                     Alert.alert(
-                                        "You have already applied to this gig"
+                                        "You have already applied for this gig"
                                     );
                                 } else {
                                     validateUserSetup(
