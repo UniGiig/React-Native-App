@@ -17,6 +17,7 @@ export const endpoints = {
     studentRequest: "",
     studentApplied: "",
 
+    checkVersion: "/version?deviceType=",
     gigInfo: "/gig/?id=",
     postGig: "/gig/",
     putGig: "/gig?id=",
