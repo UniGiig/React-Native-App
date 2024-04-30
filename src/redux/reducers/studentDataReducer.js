@@ -128,8 +128,8 @@ const updateHomeGigsNew =
         const token = getState().auth.token;
         apis.getApiCall(endpoint, "", token, data => {
             if (
-                data.data.data.activeGigs.length ||
-                data.data.data.scheduledGigs.length
+                data.data.data.activeGigs?.data?.length ||
+                data.data.data.scheduledGigs?.data?.length
             ) {
                 dispatch(foundGig());
             }

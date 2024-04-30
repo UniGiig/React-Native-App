@@ -10,6 +10,7 @@ import constants from "../constants/constants";
 import { useDispatch, useSelector } from "react-redux";
 
 export default function Job({ data, navigation, userId, isClient, isChat }) {
+    const { studentActiveGigs } = useSelector(state => state.studentData);
     let checkIdForCount = isClient ? data.client_id : data.userId;
 
     let unReadCount = data[checkIdForCount]?.unread
@@ -20,7 +21,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
 
     function navigateChat() {
         const opposingId = isClient ? data.userId : data.client_id;
+        const gig = studentActiveGigs.find(item => item?._id === data.gigId);
         navigation.navigate("Chat", {
+            gig,
             gigId: data.gigId,
             userId: opposingId,
             profilePicture: data[opposingId].profilePicture,

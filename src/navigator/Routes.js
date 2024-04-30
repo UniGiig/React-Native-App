@@ -2,13 +2,10 @@ import {
     DarkTheme,
     DefaultTheme,
     NavigationContainer,
-    getFocusedRouteNameFromRoute,
     useNavigationContainerRef,
-    useIsFocused,
 } from "@react-navigation/native";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { useReduxDevToolsExtension } from "@react-navigation/devtools";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import ClientInboxStack from "../screens/client/inbox/InboxStack";
 import { Ionicons, FontAwesome5, AntDesign } from "@expo/vector-icons";
@@ -16,7 +13,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import StudentHomeStack from "../screens/student/StudentHomeStack";
 import StudentInboxStack from "../screens/student/StudentInboxStack";
 import ClientPostStack from "../screens/client/post/ClientPostStack";
-import { SafeAreaView, StatusBar, View, useColorScheme } from "react-native";
+import NetInfo from "@react-native-community/netinfo";
+import {
+    Linking,
+    Platform,
+    StatusBar,
+    View,
+    useColorScheme,
+} from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
 import { useSelector, useDispatch } from "react-redux";
@@ -37,17 +41,18 @@ import { isDevice } from "expo-device";
 import analytics from "@react-native-firebase/analytics";
 import { ResetPassword } from "../screens/auth/student/ResetPassword";
 import { NewPassword } from "../screens/auth/student/NewPassword";
-import FlashMessage, { showMessage } from "react-native-flash-message";
-import messaging from "@react-native-firebase/messaging";
+import FlashMessage from "react-native-flash-message";
 import firestore from "@react-native-firebase/firestore";
 import { setUnreadCount, setMessageList } from "../redux/reducers/authReducer";
+import * as Application from "expo-application";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
-const TopTabs = createMaterialTopTabNavigator();
-const RootStack = createStackNavigator();
 SplashScreen.preventAutoHideAsync();
 import PushNotification from "../notification";
+import UpdateModal from "../components/UpdateModal";
+import apis from "../api_services/apis";
+import { endpoints } from "../api_services/endpoints";
 
 export default function Routes() {
     const insets = useSafeAreaInsets();
@@ -56,7 +61,7 @@ export default function Routes() {
     const loggedIn = useSelector(state => state.auth.isLogin);
     const isClient = useSelector(state => state.auth.isClient);
     const userId = useSelector(state => state.auth.tokenData._id);
-
+    const token = useSelector(state => state.auth.token);
     const countMessages = useSelector(state => state.auth.unreadCount);
 
     const navigationRef = useNavigationContainerRef();
@@ -64,7 +69,21 @@ export default function Routes() {
 
     const currentTheme = useColorScheme();
 
-    // useReduxDevToolsExtension(ref)
+    const [isConnected, setConnected] = useState(false);
+    const [isLoading, setLoading] = useState(false);
+    const [updateDetail, setUpdateDetail] = useState({ isUpdate: false });
+
+    useEffect(() => {
+        NetInfo.addEventListener(networkState => {
+            setConnected(networkState.isConnected);
+        });
+    }, []);
+
+    useEffect(() => {
+        if (isConnected) {
+            checkUpdate();
+        }
+    }, [isConnected]);
 
     // Fonts
     const [fontsLoaded, error] = useFonts({
@@ -133,7 +152,11 @@ export default function Routes() {
 
             const unsubscribe = firestore()
                 .collection("chatSession")
-                .where(isClient === false ? "userId" : "client_id", "==", userId)
+                .where(
+                    isClient === false ? "userId" : "client_id",
+                    "==",
+                    userId
+                )
                 .orderBy("lastMessage", "desc")
                 .onSnapshot(onResult, onError);
             return () => unsubscribe();
@@ -142,6 +165,59 @@ export default function Routes() {
 
     if (!fontsLoaded) {
         return null;
+    }
+
+    function checkUpdate() {
+        setLoading(true);
+        const device = `${Platform.OS}`;
+        apis.getApiCall(
+            `${endpoints.checkVersion}`,
+            device,
+            token,
+            res => {
+                setUpdateDetail(updateChecker(res?.data?.data));
+                setLoading(false);
+            },
+            err => {
+                console.log(err);
+                setLoading(false);
+            }
+        );
+    }
+
+    function updateChecker(data) {
+        const updateData = {
+            ...data,
+        };
+        const appVersion = Application.nativeApplicationVersion;
+        const buildVersion = Application.nativeBuildVersion;
+        // buildVersion
+        if (data.version !== appVersion || buildVersion < data.buildVersion) {
+            updateData.isUpdate = true;
+        } else {
+            updateData.isUpdate = false;
+        }
+        if (Platform.OS === "ios") {
+            updateData.appUrl =
+                "https://itunes.apple.com/us/app/unigiig/id6468635934";
+        } else {
+            updateData.appUrl = "";
+        }
+        return updateData;
+    }
+
+    function closeModal() {
+        setUpdateDetail({ isUpdate: false });
+    }
+
+    function downloadApp() {
+        Linking.canOpenURL(updateDetail.appUrl)
+            .then(() => {
+                Linking.openURL(updateDetail.appUrl);
+            })
+            .catch(err => {
+                console.log(err);
+            });
     }
 
     return (
@@ -354,6 +430,11 @@ export default function Routes() {
                 <PushNotification navigationRef={navigationRef} />
             </NavigationContainer>
             <FlashMessage position="top" />
+            <UpdateModal
+                updateDetail={updateDetail}
+                closeModal={closeModal}
+                downloadApp={downloadApp}
+            />
         </View>
     );
 }

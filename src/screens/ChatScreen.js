@@ -196,7 +196,7 @@ export default function ChatScreen({ navigation, route }) {
     //         //     getChat();
     //         // }, 250);
     //         // dispatch(setIsClick(false));
-    //     } 
+    //     }
     // }, [isClick]);
 
     const sendPushNotification = async message => {
@@ -495,7 +495,7 @@ export default function ChatScreen({ navigation, route }) {
                         marginRight: "2%",
                     }}
                 >
-                    {!authData.isClient && (
+                    {!authData.isClient && gig && (
                         <TouchableOpacity
                             onPress={() =>
                                 validateUserSetup(
