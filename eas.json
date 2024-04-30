@@ -36,7 +36,9 @@
         "EXPO_PUBLIC_CHANNEL_NAME": "public"
       },
       "autoIncrement": true,
-      "image": "sdk-49"
+      "ios": {
+        "image": "sdk-49"
+      }
     }
   },
   "cli": {
