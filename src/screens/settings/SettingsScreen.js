@@ -48,27 +48,6 @@ import Spinner from "react-native-loading-spinner-overlay";
 
 const data = [
     {
-        name: "Account Info",
-        destination: "Account Info",
-        iconUrl: <Ionicons name="person" size={24} color="red" />,
-        param: {},
-    },
-    // {
-    //     name: "Saved Gigs",
-    //     destination: "",
-    //     iconUrl: <FontAwesome name="flag" size={24} color="red" />,
-    // },
-    // {
-    //     name: "Notification Preferences",
-    //     destination: "",
-    //     iconUrl: <FontAwesome name="bell" size={24} color="red" />,
-    // },
-    // {
-    //     name: "Login & Security",
-    //     destination: "",
-    //     iconUrl: <Entypo name="lock" size={24} color="red" />,
-    // },
-    {
         name: "Data & Privacy",
         destination: "",
         url: "https://www.unigiig.com/privacy-policy",
@@ -130,8 +109,14 @@ export default function SettingsScreen({ navigation }) {
     const [menuList, setMenuList] = useState(data);
 
     useEffect(() => {
+        let newData = [...data];
         if (!isClient) {
-            let newData = [...data];
+            newData.unshift({
+                name: "Account Info",
+                destination: "Account Info",
+                iconUrl: <Ionicons name="person" size={24} color="red" />,
+                param: {},
+            });
             newData.unshift({
                 name: "My Profile",
                 destination: "My Profile",
@@ -146,8 +131,15 @@ export default function SettingsScreen({ navigation }) {
                     userId: userId,
                 },
             });
-            setMenuList(newData);
+        } else {
+            newData.unshift({
+                name: "Account Info",
+                destination: "Account Info",
+                iconUrl: <Ionicons name="person" size={24} color="red" />,
+                param: {},
+            });
         }
+        setMenuList(newData);
     }, [isClient]);
 
     const pickImage = async () => {
@@ -394,25 +386,11 @@ const styles = StyleSheet.create({
         borderBottomEndRadius: moderateScale(15),
         borderBottomStartRadius: moderateScale(15),
     },
-    headerText: {
-        color: "white",
-        fontSize: fontSize(15),
-        fontWeight: "300",
-        alignSelf: "center",
-        marginTop: verticalScale(30),
-    },
     profileImage: {
         alignSelf: "center",
         marginTop: verticalScale(30),
         width: 100,
         height: 100,
-    },
-    profileName: {
-        color: "white",
-        fontSize: fontSize(15),
-        fontWeight: "300",
-        marginTop: verticalScale(20),
-        alignSelf: "center",
     },
     menuItemContainer: {
         flexDirection: "row",
