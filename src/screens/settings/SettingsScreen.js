@@ -48,6 +48,12 @@ import Spinner from "react-native-loading-spinner-overlay";
 
 const data = [
     {
+        name: "Account Info",
+        destination: "Account Info",
+        iconUrl: <Ionicons name="person" size={24} color="red" />,
+        param: {},
+    },
+    {
         name: "Data & Privacy",
         destination: "",
         url: "https://www.unigiig.com/privacy-policy",
@@ -109,37 +115,29 @@ export default function SettingsScreen({ navigation }) {
     const [menuList, setMenuList] = useState(data);
 
     useEffect(() => {
-        let newData = [...data];
         if (!isClient) {
-            newData.unshift({
-                name: "Account Info",
-                destination: "Account Info",
-                iconUrl: <Ionicons name="person" size={24} color="red" />,
-                param: {},
-            });
-            newData.unshift({
-                name: "My Profile",
-                destination: "My Profile",
-                iconUrl: (
-                    <MaterialCommunityIcons
-                        name="account-star"
-                        size={24}
-                        color="red"
-                    />
-                ),
-                param: {
-                    userId: userId,
+            let newData = [...data];
+            let account = newData.shift();
+            newData = [
+                account,
+                {
+                    name: "My Profile",
+                    destination: "My Profile",
+                    iconUrl: (
+                        <MaterialCommunityIcons
+                            name="account-star"
+                            size={24}
+                            color="red"
+                        />
+                    ),
+                    param: {
+                        userId: userId,
+                    },
                 },
-            });
-        } else {
-            newData.unshift({
-                name: "Account Info",
-                destination: "Account Info",
-                iconUrl: <Ionicons name="person" size={24} color="red" />,
-                param: {},
-            });
+                ...newData,
+            ];
+            setMenuList(newData);
         }
-        setMenuList(newData);
     }, [isClient]);
 
     const pickImage = async () => {
