@@ -32,10 +32,11 @@
     "production": {
       "channel": "production",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://44.211.74.183:4300/api/v1",
+        "EXPO_PUBLIC_API_URL": "http://api.unigiig.com:4300/api/v1",
         "EXPO_PUBLIC_CHANNEL_NAME": "public"
       },
-      "autoIncrement": true
+      "autoIncrement": true,
+      "image": "sdk-49"
     }
   },
   "cli": {
