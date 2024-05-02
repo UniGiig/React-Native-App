@@ -5,6 +5,7 @@ import {
     ScrollView,
     Pressable,
     TouchableOpacity,
+    Alert,
 } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -334,14 +335,24 @@ export default function ViewGigStudent({ route, navigation }) {
                 }}
             >
                 <TouchableOpacity
-                    onPress={() =>
-                        validateUserSetup(
-                            apply(data),
-                            navigation,
-                            authData,
-                            dispatch
-                        )
-                    }
+                    onPress={() => {
+                        if (data.applyStatus === "completed") {
+                            Alert.alert("Cannot apply to a past gig");
+                        } else if (data?.applyStatus === "scheduled") {
+                            Alert.alert("This gig is already scheduled");
+                        } else if (data?.isUserApplied) {
+                            Alert.alert(
+                                "You have already applied for this gig"
+                            );
+                        } else {
+                            validateUserSetup(
+                                apply(data),
+                                navigation,
+                                authData,
+                                dispatch
+                            );
+                        }
+                    }}
                     style={{ marginTop: "5%", width: "45%" }}
                 >
                     <LinearGradient
