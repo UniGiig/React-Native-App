@@ -1,4 +1,11 @@
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+    Alert,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../utils/date";
 import useGlobalState from "../../StateContext";
@@ -22,10 +29,14 @@ export default GigsPast = ({ data, navigation }) => {
     const onRelist = () => {};
 
     const onRate = () => {
-        navigation.navigate("Rate Screen", {
-            gigId: data._id,
-            student: data.hiredStudent,
-        });
+        if (data?.hiredStudent?._id && !data?.review?._id) {
+            navigation.navigate("Rate Screen", {
+                gigId: data._id,
+                student: data.hiredStudent,
+            });
+        } else {
+            Alert.alert("You have already rated this gig work");
+        }
     };
 
     const onChat = e => {
@@ -50,11 +61,11 @@ export default GigsPast = ({ data, navigation }) => {
             chat(
                 data._id,
                 data,
-                data.students?._id,
+                data.hiredStudent?._id,
                 data.title,
-                data.students?.firstName,
+                data.hiredStudent?.firstName,
                 false,
-                data?.students?.pushNotificationKey
+                data?.hiredStudent?.pushNotificationKey
             )
         );
     };
@@ -134,7 +145,7 @@ export default GigsPast = ({ data, navigation }) => {
                             alignItems: "center",
                         }}
                     >
-                        {data?.students?._id ? (
+                        {data?.hiredStudent?._id ? (
                             <Pressable
                                 style={{
                                     width: "100%",
@@ -143,15 +154,15 @@ export default GigsPast = ({ data, navigation }) => {
                                 }}
                                 onPress={e => {
                                     navigation.navigate("Profile Screen", {
-                                        userId: data?.students?._id,
+                                        userId: data?.hiredStudent?._id,
                                     });
                                 }}
                             >
                                 <Image
                                     source={
-                                        data.students?.profilePicture
+                                        data.hiredStudent?.profilePicture
                                             ? {
-                                                  uri: data.students
+                                                  uri: data.hiredStudent
                                                       ?.profilePicture,
                                               }
                                             : constants.defaultProfilePic
@@ -174,14 +185,14 @@ export default GigsPast = ({ data, navigation }) => {
                                         textAlign: "center",
                                     }}
                                 >
-                                    {data.students?.firstName}
+                                    {data.hiredStudent?.firstName}
                                 </Text>
                             </Pressable>
                         ) : null}
 
                         <Text
                             style={[
-                                { fontWeight: "bold" },
+                                { fontWeight: "bold", fontSize: 13 },
                                 data?.status === "unlist"
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
@@ -285,7 +296,7 @@ export default GigsPast = ({ data, navigation }) => {
                     </Text>
                 </Pressable> */}
 
-                {data?.hiredStudent?._id && !data?.review?._id ? (
+                {data?.hiredStudent?._id ? (
                     <Pressable
                         style={styles.bottom_item_group}
                         onPress={onRate}
