@@ -13,12 +13,16 @@ import {
 import { AntDesign } from "@expo/vector-icons";
 import { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import constants from "../../constants/constants";
 import { colors } from "../../constants/colors";
 import { fontSize } from "../../constants/responsive";
+import {
+    updatePastGigs,
+    updateScheduledGigs,
+} from "../../redux/reducers/clientDataReducer";
 
 export default function RateScreen({
     route: {
@@ -26,6 +30,7 @@ export default function RateScreen({
     },
     navigation,
 }) {
+    const dispatch = useDispatch();
     const list = [1, 2, 3, 4, 5];
     const [stars, setStars] = useState(0);
     const token = useSelector(state => state.auth.token);
@@ -47,6 +52,8 @@ export default function RateScreen({
             success: () => {
                 // Alert.alert('Success', 'You have successfully rated the student')
                 // navigation.navigate('MyGigs')
+                dispatch(updateScheduledGigs);
+                dispatch(updatePastGigs);
                 setModalVisible(true);
                 setLoader(false);
             },
