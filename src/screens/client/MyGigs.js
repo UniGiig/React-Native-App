@@ -60,7 +60,7 @@ export default function MyGigs({ navigation, route }) {
                             ...item,
                             expiry: new Date(
                                 new Date(item.createdAt).getTime() +
-                                    1000 * 60 * 60 * 24 * 30
+                                    1000 * 60 * 60 * 24 * 90
                             ),
                         }}
                         navigation={navigation}
