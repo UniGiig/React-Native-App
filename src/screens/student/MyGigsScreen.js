@@ -15,17 +15,27 @@ import {
 } from "../../redux/reducers/studentDataReducer";
 import { fontSize } from "../../constants/responsive";
 import StudentGig from "../../components/StudentGig";
-export default function MyGigs({ navigation }) {
+import { useIsFocused } from "@react-navigation/native";
+export default function MyGigs({ navigation, route }) {
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
     const pendingGigs = useSelector(state => state.studentData.pendingGigs);
     const pastGigs = useSelector(state => state.studentData.pastGigs);
-
+    const isFocused = useIsFocused();
     const [refreshing, setRefreshing] = useState(false);
     const dispatch = useDispatch();
 
     useEffect(() => {
-        onSchedulePress();
+        if (route?.params?.isFromNotification === true) {
+            setSelectedFilter("Pending");
+        } else if (route?.params?.isFromNotificationforPast === true) {
+            setSelectedFilter("Past");
+        } else {
+            onSchedulePress();
+        }
+    }, [isFocused]);
+
+    useEffect(() => {
         dispatch(updateGigsIfNecessary);
     }, []);
 

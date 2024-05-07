@@ -8,6 +8,7 @@ import { moderateScale, verticalScale } from "../../constants/responsive";
 import { Entypo } from "@expo/vector-icons";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
 import { LinearGradient } from "expo-linear-gradient";
+import { colors } from "../../constants/colors";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
@@ -81,11 +82,13 @@ export default function ViewGigClient({ route, navigation }) {
             <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Text style={styles.price}>${data.price}/hr</Text>
 
-                {data?.recurringType === "onetime" &&
-                !data?.isDateTimeFlexible ? (
-                    <Text
-                        style={styles.time}
-                    >
+                {data?.duration ? (
+                    <Text style={styles.time}>
+                        |{"   "} {data.duration}
+                    </Text>
+                ) : data?.recurringType === "onetime" &&
+                  !data?.isDateTimeFlexible ? (
+                    <Text style={styles.time}>
                         |{"    "}
                         {subtractDateAndFormat(
                             new Date(data.endDateTime),
@@ -279,7 +282,10 @@ export default function ViewGigClient({ route, navigation }) {
                         onPress={onUnlistClick}
                     >
                         <LinearGradient
-                            colors={["grey"]}
+                            colors={[
+                                colors.SECONDORY_COLOR,
+                                colors.SECONDORY_COLOR,
+                            ]}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
                             style={[styles.baseSelector]}

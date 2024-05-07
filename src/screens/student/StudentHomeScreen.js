@@ -106,10 +106,12 @@ export default function HomeScreen({ navigation, route }) {
     const DATA = (query || selectedItem ? filteredData : allGigs).map(item => ({
         ...item,
         date: new Date(item.dateTime),
-        duration: subtractDateAndFormat(
-            new Date(item.endDateTime),
-            new Date(item.dateTime)
-        ),
+        duration:
+            item?.duration ||
+            subtractDateAndFormat(
+                new Date(item.endDateTime),
+                new Date(item.dateTime)
+            ),
     }));
     const [refreshing, setRefreshing] = useState(false);
 

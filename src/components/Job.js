@@ -215,10 +215,7 @@ export default function Job({ data, userData, navigation }) {
                 <View style={{ flexDirection: "row", alignSelf: "flex-start" }}>
                     <Text style={styles.price}>${data.price}/hr</Text>
 
-                    {data?.recurringType === "onetime" &&
-                    !data?.isDateTimeFlexible ? (
-                        <Text style={styles.duration}> | {data.duration}</Text>
-                    ) : null}
+                    <Text style={styles.duration}> | {data.duration}</Text>
                 </View>
                 {data?.isUserApplied ? (
                     <Text

@@ -129,8 +129,12 @@ export default function ReviewHireScreen({ navigation, route }) {
                                     "     Negotiable"}
                             </Text>
                         </View>
-                        {data?.recurringType === "onetime" &&
-                        !data?.isDateTimeFlexible ? (
+                        {data?.duration ? (
+                            <Text style={styles.middle_item_group}>
+                                Duration: {data?.duration}
+                            </Text>
+                        ) : data?.recurringType === "onetime" &&
+                          !data?.isDateTimeFlexible ? (
                             <Text style={styles.middle_item_group}>
                                 Duration:{" "}
                                 {subtractDateAndFormat(

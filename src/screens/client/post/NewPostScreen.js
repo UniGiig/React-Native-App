@@ -30,6 +30,7 @@ import { colors } from "../../../constants/colors.js";
 import Checkbox from "expo-checkbox";
 import React from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { subtractDateAndFormat } from "../../../utils/date.js";
 
 export default function PostScreen({ navigation, route }) {
     const [gigTitle, setGigTitle] = useState("");
@@ -65,6 +66,8 @@ export default function PostScreen({ navigation, route }) {
     const [location, setLocation] = useState(
         /** @type {Location.LocationObject} */ ({})
     );
+
+    const [duration, setDuration] = useState(0);
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -122,6 +125,17 @@ export default function PostScreen({ navigation, route }) {
         language: "en",
     }).current;
 
+    const checkDuration = () => {
+        if (value === "onetime" && !flexDate) {
+            return true;
+        } else {
+            if (duration) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    };
     return (
         <>
             <KeyboardAwareScrollView
@@ -234,7 +248,12 @@ export default function PostScreen({ navigation, route }) {
                             </Text>
                             <Switch
                                 value={flexDate}
-                                onValueChange={() => setFlexDate(!flexDate)}
+                                onValueChange={() => {
+                                    setFlexDate(!flexDate);
+                                    if (flexDate) {
+                                        setDuration(0);
+                                    }
+                                }}
                             />
                         </View>
                     ) : null}
@@ -354,6 +373,17 @@ export default function PostScreen({ navigation, route }) {
                             />
                         </View>
                     )}
+
+                    {value === "onetime" && !flexDate ? null : (
+                        <TextInput
+                            style={styles.input}
+                            placeholder="Duration in hours"
+                            placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                            onChangeText={setDuration}
+                            inputMode="decimal"
+                        />
+                    )}
+
                     <TextInput
                         style={{
                             width: "100%",
@@ -564,7 +594,8 @@ export default function PostScreen({ navigation, route }) {
                                     gigPrice &&
                                     gigDescription &&
                                     value &&
-                                    (!showAddress || address)
+                                    (!showAddress || address) &&
+                                    checkDuration()
                                 )
                             ) {
                                 Alert.alert(
@@ -584,28 +615,49 @@ export default function PostScreen({ navigation, route }) {
                                     "Please select at least one option, Virtual or In Person"
                                 );
                                 return;
+                            } else if (
+                                (value !== "onetime" || flexDate) &&
+                                !Number(duration)
+                            ) {
+                                Alert.alert("Duration must be numeric");
+                                return;
                             }
-                            dispatch(
-                                updateGigInfo({
-                                    title: gigTitle,
-                                    description: gigDescription,
-                                    dateTimeFlexible: flexDate,
-                                    startDate: startTimeChanged
-                                        ? JSON.stringify(date)
-                                        : roundToLast15Minutes(date),
-                                    endDate: endTimeChanged
-                                        ? JSON.stringify(endDate)
-                                        : roundToLast15Minutes(endDate),
-                                    recurringType: value,
-                                    price: gigPrice,
-                                    priceNegotiable: isPriceNegotiable,
-                                    showNumber: false,
-                                    showAddress: showAddress,
-                                    isVirtual,
-                                    isInPerson: inPerson,
-                                    address,
-                                })
-                            );
+
+                            let param = {
+                                title: gigTitle,
+                                description: gigDescription,
+                                dateTimeFlexible: flexDate,
+                                startDate: startTimeChanged
+                                    ? JSON.stringify(date)
+                                    : roundToLast15Minutes(date),
+                                endDate: endTimeChanged
+                                    ? JSON.stringify(endDate)
+                                    : roundToLast15Minutes(endDate),
+                                recurringType: value,
+                                price: gigPrice,
+                                priceNegotiable: isPriceNegotiable,
+                                showNumber: false,
+                                showAddress: showAddress,
+                                isVirtual,
+                                isInPerson: inPerson,
+                                address,
+                                duration: `${duration} hour(s)`,
+                            };
+                            if (value === "onetime" && !flexDate) {
+                                const startDt = startTimeChanged
+                                    ? JSON.stringify(date)
+                                    : roundToLast15Minutes(date);
+
+                                const endDt = endTimeChanged
+                                    ? JSON.stringify(endDate)
+                                    : roundToLast15Minutes(endDate);
+
+                                param.duration = subtractDateAndFormat(
+                                    new Date(JSON.parse(endDt)),
+                                    new Date(JSON.parse(startDt))
+                                );
+                            }
+                            dispatch(updateGigInfo(param));
                             navigation.navigate("Review Post");
                         }}
                     >
@@ -633,5 +685,18 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         width: "100%",
+    },
+    input: {
+        width: "100%",
+        height: 53,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: "rgba(0, 0, 0, 0.22)",
+        marginTop: 15,
+        paddingLeft: 15,
+        paddingVertical: 5,
+        fontSize: fontSize(11),
+        fontFamily: "Poppins",
     },
 });

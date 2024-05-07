@@ -23,7 +23,7 @@ import {
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
-import { updatePendingGigs } from "../../redux/reducers/studentDataReducer";
+import { updateOtherGigs } from "../../redux/reducers/studentDataReducer";
 import { colors } from "../../constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
 
@@ -116,12 +116,20 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     >
                                         ${data?.price}/hr
                                     </Text>
-                                    {data.recurringType === "onetime" &&
-                                    !data.isDateTimeFlexible ? (
+                                    {data?.duration ? (
                                         <Text
                                             style={{
                                                 fontSize: 16,
-                                                fontWeight: "400",
+                                            }}
+                                        >
+                                            {" "}
+                                            | {data?.duration}
+                                        </Text>
+                                    ) : data.recurringType === "onetime" &&
+                                      !data.isDateTimeFlexible ? (
+                                        <Text
+                                            style={{
+                                                fontSize: 16,
                                             }}
                                         >
                                             {" "}
@@ -303,7 +311,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     "Applied to Gig",
                                     "You have succesfully aplied to your gig!"
                                 );
-                                dispatch(updatePendingGigs);
+                                dispatch(updateOtherGigs);
                                 navigation.navigate("Home");
                             },
                             failure: e => {

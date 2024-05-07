@@ -126,21 +126,14 @@ export default function ViewGigStudent({ route, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                {data?.recurringType === "onetime" &&
-                !data?.isDateTimeFlexible ? (
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "Poppins",
-                            fontSize: 15,
-                            fontStyle: "normal",
-                            fontWeight: "500",
-                            lineHeight: 34,
-                            letterSpacing: 0.13,
-                        }}
-                    >
-                        {" "}
-                        |{" "}
+                {data?.duration ? (
+                    <Text style={styles.duration}>
+                        {"  "}| {data?.duration}
+                    </Text>
+                ) : data?.recurringType === "onetime" &&
+                  !data?.isDateTimeFlexible ? (
+                    <Text style={styles.duration}>
+                        {"  "}|{"  "}
                         {subtractDateAndFormat(
                             new Date(data.endDateTime),
                             new Date(data.dateTime)
@@ -337,7 +330,7 @@ export default function ViewGigStudent({ route, navigation }) {
                 <TouchableOpacity
                     onPress={() => {
                         if (data.applyStatus === "completed") {
-                            Alert.alert("Cannot apply to a past gig");
+                            Alert.alert("Sorry, you can't apply to a past gig");
                         } else if (data?.applyStatus === "scheduled") {
                             Alert.alert("This gig is already scheduled");
                         } else if (data?.isUserApplied) {
@@ -443,5 +436,14 @@ const styles = {
         width: "100%",
         justifyContent: "center",
         alignItems: "center",
+    },
+    duration: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 15,
+        fontStyle: "normal",
+        // fontWeight: "500",
+        lineHeight: 34,
+        letterSpacing: 0.13,
     },
 };

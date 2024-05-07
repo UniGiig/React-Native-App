@@ -16,7 +16,6 @@ import { AntDesign, Entypo } from "@expo/vector-icons";
 import { endpoints } from "../../../api_services/endpoints";
 import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
 import { foundGig } from "../../../redux/reducers/authReducer";
-import { subtractDateAndFormat } from "../../../utils/date";
 import constants from "../../../constants/constants";
 import {
     fontSize,
@@ -65,6 +64,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     isDateTimeFlexible: postData.dateTimeFlexible,
                     isVirtual: postData.isVirtual,
                     isInPerson: postData.isInPerson,
+                    duration: postData.duration,
                 },
                 token: token,
                 action: foundGig(),
@@ -114,16 +114,10 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 </View>
 
-                {postData?.recurringType === "onetime" &&
-                !postData?.dateTimeFlexible ? (
-                    <Text style={styles.durationText}>
-                        Duration:{" "}
-                        {subtractDateAndFormat(
-                            new Date(postData.endDate),
-                            new Date(postData.startDate)
-                        )}
-                    </Text>
-                ) : null}
+                <Text style={styles.durationText}>
+                    Duration: {postData.duration}
+                </Text>
+
                 {!postData.dateTimeFlexible ? (
                     <Text style={styles.calendarIcon}>
                         <AntDesign
