@@ -35,7 +35,6 @@ import ClientMyGigsStack from "../screens/client/ClientMyGigsStack";
 import ClientHomeStack from "../screens/client/ClientHomeStack";
 import StudentMyGigsStack from "../screens/student/MyGigsStack";
 import SettingsStack from "../screens/settings/SettingsStack";
-import { createStackNavigator } from "@react-navigation/stack";
 import { colors } from "../constants/colors";
 import { isDevice } from "expo-device";
 import analytics from "@react-native-firebase/analytics";
@@ -94,6 +93,7 @@ export default function Routes() {
         MazzardBold3: require("../../assets/MazzardBold3.otf"),
         PoppinsRegular: require("../../assets/PoppinsRegular.ttf"),
         PoppinsBold: require("../../assets/PoppinsBold.ttf"),
+        PoppinsSemiBold: require("../../assets/Poppins-SemiBold.ttf"),
         "Sk-Modernist": require("../../assets/Sk-Modernist-Regular.otf"),
     });
 
@@ -128,8 +128,6 @@ export default function Routes() {
     useEffect(() => {
         if (userId) {
             function onResult(querySnapshot) {
-                console.log("Test Route");
-
                 let chatCount = 0;
                 let chatArray = [];
 

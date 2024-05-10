@@ -80,7 +80,6 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: 15,
         fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.15,
         paddingLeft: "2%",

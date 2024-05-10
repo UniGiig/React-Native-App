@@ -248,11 +248,11 @@ async function createChatThread(data, user_id_info, navigation) {
 const styles = StyleSheet.create({
     activefilterText: {
         color: "#FFF",
-        fontWeight: "700",
+        fontFamily: "PoppinsBold",
     },
     inactiveFilterText: {
         color: "#263238",
-        fontWeight: "400",
+        fontFamily: "Poppins",
     },
     baseFilterText: {
         lineHeight: 34,
@@ -322,18 +322,14 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: fontSize(14),
-        fontStyle: "normal",
-        fontWeight: "400",
         letterSpacing: 0.13,
         width: "85%",
         marginLeft: 15,
     },
     totalGigsTxt: {
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 24,
         letterSpacing: -0.09,
         textDecorationLine: "underline",

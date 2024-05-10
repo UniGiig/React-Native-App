@@ -69,7 +69,6 @@ export default function MyGigs({ navigation, route }) {
             } else {
                 return <PastGig data={item} navigation={navigation} />;
             }
-            return <></>;
         },
         [selectedFilter, scheduleGigs, pastGigs, requestsGigs]
     );
@@ -206,10 +205,8 @@ export default function MyGigs({ navigation, route }) {
             <Text
                 style={{
                     color: "#000",
-                    fontFamily: "Poppins",
+                    fontFamily: "PoppinsBold",
                     fontSize: 15,
-                    fontStyle: "normal",
-                    fontWeight: "700",
                     lineHeight: 24,
                     letterSpacing: -0.09,
                     textDecorationLine: "underline",
@@ -235,19 +232,16 @@ export default function MyGigs({ navigation, route }) {
 const styles = StyleSheet.create({
     activefilterText: {
         color: "#FFF",
-        fontWeight: "700",
+        fontFamily: "PoppinSemiBold",
     },
     inactiveFilterText: {
         color: "#263238",
-        fontWeight: "700",
+        fontFamily: "Poppins",
     },
     baseFilterText: {
         lineHeight: 34,
         letterSpacing: 0.13,
         alignSelf: "center",
-        fontStyle: "normal",
-        // width: "33%",
-        fontFamily: "Poppins",
         fontSize: 13,
     },
     activeFilterView: {
@@ -278,10 +272,8 @@ const styles = StyleSheet.create({
     },
     firstNameTxt: {
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 20,
         letterSpacing: -0.078,
         textAlign: "center",
@@ -302,8 +294,6 @@ const styles = StyleSheet.create({
         color: colors.BACKGROUND,
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         letterSpacing: 0.15,
         marginLeft: 7,
     },

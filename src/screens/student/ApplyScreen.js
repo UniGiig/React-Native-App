@@ -65,7 +65,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         textAlign: "center",
                         color: "rgba(0, 0, 0, 0.75)",
                         fontSize: 21,
-                        fontWeight: "600",
+                        fontFamily: "PoppinsSemiBold",
                         lineHeight: 31,
                         marginTop: 20,
                         marginBottom: 20,
@@ -85,7 +85,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             <Text
                                 style={{
                                     fontSize: 15,
-                                    fontWeight: "600",
+                                    fontFamily: "PoppinsSemiBold",
                                     lineHeight: 24,
                                     paddingTop: 10,
                                     width: "100%",
@@ -111,7 +111,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                         style={{
                                             color: "red",
                                             fontSize: 16,
-                                            fontWeight: "700",
+                                            fontFamily: "PoppinsBold",
                                         }}
                                     >
                                         ${data?.price}/hr
@@ -162,9 +162,10 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             <View>
                                 <Text
                                     style={{
-                                        fontSize: 16,
-                                        fontWeight: "700",
+                                        fontSize: 13,
+                                        fontFamily: "PoppinsSemiBold",
                                         textAlign: "center",
+                                        marginTop: 6,
                                     }}
                                 >
                                     {profileInfo.firstName}{" "}
@@ -342,7 +343,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 style={{
                                     fontSize: 18,
                                     color: "#FFF",
-                                    fontWeight: "700",
+                                    fontFamily: "PoppinsSemiBold",
                                 }}
                             >
                                 Submit

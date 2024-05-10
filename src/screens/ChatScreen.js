@@ -468,7 +468,6 @@ export default function ChatScreen({ navigation, route }) {
                                 color: "#000",
                                 fontFamily: "PoppinsRegular",
                                 fontSize: 19,
-                                fontWeight: "500",
                             }}
                         >
                             {userName || route.params?.name}
@@ -480,7 +479,6 @@ export default function ChatScreen({ navigation, route }) {
                                 color: "#000",
                                 fontFamily: "PoppinsRegular",
                                 fontSize: 14,
-                                fontWeight: "500",
                             }}
                         >
                             {gigTitle || route.params?.title}

@@ -90,7 +90,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                     <Text
                         style={{
                             fontSize: 20,
-                            fontWeight: "500",
+                            fontFamily: "PoppinsSemiBold",
                         }}
                     >
                         {title}
@@ -115,7 +115,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                             <Text
                                 style={{
                                     fontSize: 20,
-                                    fontWeight: "700",
+                                    fontFamily: "PoppinsBold",
                                     letterSpacing: 0.16,
                                     color: "rgba(242,101,72,1)",
                                 }}
@@ -123,7 +123,10 @@ export default function ReviewHireScreen({ navigation, route }) {
                                 ${data.price}/hr
                             </Text>
                             <Text
-                                style={{ fontSize: 20, fontWeight: "semibold" }}
+                                style={{
+                                    fontSize: 20,
+                                    fontFamily: "PoppinsSemiBold",
+                                }}
                             >
                                 {data.dateTimeFlexible === true &&
                                     "     Negotiable"}
@@ -254,7 +257,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                     style={{
                                         fontSize: 18,
                                         color: "#FFF",
-                                        fontWeight: "700",
+                                        fontFamily: "PoppinsSemiBold",
                                     }}
                                 >
                                     Hire

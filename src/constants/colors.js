@@ -1,6 +1,7 @@
 export const colors = {
     PRIMARY_COLOR: "#F26647", //#880808  #F26647
     SECONDORY_COLOR: "rgba(0,0,0,0.79)",
+    GRADIENT_PRIMARY: "rgba(237.5, 64.5, 49, 1)",
     LINEAR_GRADIENT1: "#F26647",
     LINEAR_GRADIENT2: "#E91B1B",
     LINEAR_GRADIENT: {

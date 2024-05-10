@@ -66,14 +66,21 @@ export default function Setup2Screen({ navigation, route }) {
                 <Text
                     style={{
                         fontSize: 25,
-                        fontWeight: "600",
+                        fontFamily: "PoppinsSemiBold",
                         lineHeight: 34,
                         letterSpacing: 0.25,
                     }}
                 >
                     About me
                 </Text>
-                <Text style={{ marginTop: 5, color: "gray", fontSize: 15 }}>
+                <Text
+                    style={{
+                        marginTop: 5,
+                        fontFamily: "Poppins",
+                        color: "gray",
+                        fontSize: 15,
+                    }}
+                >
                     Tell us about yourself, your skills etc.
                 </Text>
                 <Image
@@ -130,7 +137,7 @@ export default function Setup2Screen({ navigation, route }) {
                             ) : (
                                 <Text
                                     style={{
-                                        fontFamily: "PoppinsBold",
+                                        fontFamily: "MazzardBold1",
                                         fontSize: 20,
                                         color: "#fff",
                                     }}

@@ -186,8 +186,7 @@ export default function ClientHomeScreen({ navigation }) {
                             style={{
                                 color: "rgba(0,0,0,0.71)",
                                 fontSize: 15,
-                                fontFamily: "Montserrat",
-                                fontWeight: "600",
+                                fontFamily: "MontserratSemiBold",
                                 marginBottom: "1.5%",
                             }}
                         >
@@ -197,8 +196,7 @@ export default function ClientHomeScreen({ navigation }) {
                             style={{
                                 color: "rgba(0,0,0,0.9)",
                                 fontSize: 18,
-                                fontFamily: "Montserrat",
-                                fontWeight: "800",
+                                fontFamily: "MontserratBold",
                             }}
                         >
                             {name}
@@ -260,8 +258,6 @@ export default function ClientHomeScreen({ navigation }) {
                             paddingLeft: 20,
                             width: "80%",
                             fontSize: 16,
-                            fontStyle: "normal",
-                            fontWeight: "400",
                             letterSpacing: -0.08,
                             marginTop: "8%",
                             borderWidth: 1,
@@ -334,10 +330,8 @@ export default function ClientHomeScreen({ navigation }) {
                 <Text
                     style={{
                         color: "#000",
-                        fontFamily: "Poppins",
+                        fontFamily: "PoppinsBold",
                         fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: 700,
                         lineHeight: 24,
                         letterSpacing: 0.09,
                         paddingHorizontal: 10,

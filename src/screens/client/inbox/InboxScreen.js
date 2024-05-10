@@ -60,7 +60,7 @@ export default function InboxScreen({ navigation }) {
             <Text
                 style={{
                     textAlign: "center",
-                    fontWeight: "bold",
+                    fontFamily: "PoppinsBold",
                     color: "red",
                     fontSize: 20,
                     marginTop: 10,

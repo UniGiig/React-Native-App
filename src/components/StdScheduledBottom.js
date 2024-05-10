@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: 16,
         fontStyle: "normal",
-        fontWeight: "400",
+
         lineHeight: 34,
         letterSpacing: 0.15,
     },
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: 16,
         fontStyle: "normal",
-        fontWeight: "400",
+
         lineHeight: 34,
         letterSpacing: 0.15,
         paddingLeft: 8,

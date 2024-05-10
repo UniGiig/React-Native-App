@@ -49,8 +49,6 @@ export default function ViewGigClient({ route, navigation }) {
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 18,
-                        fontStyle: "normal",
-                        fontWeight: "400",
                         letterSpacing: 0.13,
                         marginLeft: "5%",
                     }}
@@ -139,8 +137,6 @@ export default function ViewGigClient({ route, navigation }) {
                             color: "#263238",
                             fontFamily: "Poppins",
                             fontSize: 18,
-                            fontStyle: "normal",
-                            fontWeight: 400,
                             lineHeight: 34,
                             letterSpacing: 0.13,
                             marginLeft: "5%",
@@ -177,8 +173,6 @@ export default function ViewGigClient({ route, navigation }) {
                             color: "#263238",
                             fontFamily: "Poppins",
                             fontSize: 18,
-                            fontStyle: "normal",
-                            fontWeight: "400",
                             letterSpacing: 0.13,
                             marginLeft: "5%",
                         }}
@@ -215,8 +209,6 @@ export default function ViewGigClient({ route, navigation }) {
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "PoppinsBold",
                     fontSize: 18,
-                    fontStyle: "normal",
-                    fontWeight: "900",
                     lineHeight: 20,
                     letterSpacing: -0.084,
                     marginTop: "8%",
@@ -230,8 +222,6 @@ export default function ViewGigClient({ route, navigation }) {
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "Poppins",
                     fontSize: 18,
-                    fontStyle: "normal",
-                    fontWeight: "400",
                     lineHeight: 24,
                     letterSpacing: -0.084,
                     marginTop: "4%",
@@ -257,12 +247,9 @@ export default function ViewGigClient({ route, navigation }) {
                         style={{
                             color: "#FFF",
                             textAlign: "center",
-                            fontFamily: "PoppinsBold",
+                            fontFamily: "PoppinsSemiBold",
                             fontSize: 20,
-                            fontStyle: "normal",
-                            fontWeight: "700",
                             alignSelf: "center",
-                            fontFamily: "PoppinsBold",
                         }}
                     >
                         Edit
@@ -294,12 +281,9 @@ export default function ViewGigClient({ route, navigation }) {
                                 style={{
                                     color: "#FFF",
                                     textAlign: "center",
-                                    fontFamily: "PoppinsBold",
+                                    fontFamily: "PoppinsSemiBold",
                                     fontSize: 20,
-                                    fontStyle: "normal",
-                                    fontWeight: "700",
                                     alignSelf: "center",
-                                    fontFamily: "PoppinsBold",
                                 }}
                             >
                                 Unlist
@@ -314,10 +298,8 @@ export default function ViewGigClient({ route, navigation }) {
 
 const styles = {
     price: {
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsBold",
         fontSize: 16,
-        fontStyle: "normal",
-        fontWeight: "700",
         letterSpacing: 0.16,
         color: "rgba(237.5, 64.5, 49, 1)",
     },
@@ -325,8 +307,6 @@ const styles = {
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 18,
-        fontStyle: "normal",
-        fontWeight: "400",
         letterSpacing: 0.13,
         marginTop: "5%",
     },
@@ -344,10 +324,8 @@ const styles = {
     title: {
         width: 289,
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 22,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 28,
         letterSpacing: -0.102,
         marginTop: "6%",
@@ -356,8 +334,6 @@ const styles = {
         color: "#000",
         fontFamily: "Poppins",
         fontSize: 18,
-        fontStyle: "normal",
-        fontWeight: "500",
         lineHeight: 34,
         letterSpacing: 0.13,
         marginLeft: "5%",
@@ -366,8 +342,6 @@ const styles = {
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 18,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.13,
         marginLeft: "10%",

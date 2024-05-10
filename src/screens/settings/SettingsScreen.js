@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
     userNameTextStyle: {
         color: "white",
         fontSize: fontSize(17),
-        fontWeight: "700",
+        fontFamily: "PoppinsBold",
         marginBottom: verticalScale(20),
         alignSelf: "center",
     },
@@ -400,7 +400,6 @@ const styles = StyleSheet.create({
     },
     menuItemText: {
         fontSize: fontSize(13),
-        fontWeight: "400",
         marginLeft: moderateScale(10),
         marginTop: 4,
     },
@@ -427,7 +426,7 @@ const styles = StyleSheet.create({
         fontSize: fontSize(15),
         alignItems: "center",
         color: "white",
-        fontWeight: "bold",
+        fontFamily: "MazzardBold1",
     },
     imageBackgroundContainer: {
         alignSelf: "center",

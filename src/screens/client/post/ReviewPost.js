@@ -211,14 +211,14 @@ const styles = StyleSheet.create({
         height: moderateScale(138),
     },
     nameText: {
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
         alignSelf: "center",
         marginTop: verticalScale(10),
         fontSize: fontSize(14),
     },
     titleText: {
         fontSize: fontSize(15),
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
         marginTop: verticalScale(20),
     },
     descriptionText: {
@@ -233,13 +233,13 @@ const styles = StyleSheet.create({
     priceText: {
         marginTop: verticalScale(10),
         fontSize: fontSize(16),
-        fontWeight: "700",
+        fontFamily: "PoppinsBold",
         letterSpacing: 0.16,
         color: "rgba(242,101,72,1)",
     },
     negotiableText: {
         fontSize: fontSize(16),
-        fontWeight: "semibold",
+        fontFamily: "PoppinsSemiBold",
         color: "black",
     },
     durationText: {
@@ -273,6 +273,6 @@ const styles = StyleSheet.create({
         fontSize: 22,
         alignSelf: "center",
         color: "white",
-        fontWeight: "bold",
+        fontFamily: "MazzardBold1",
     },
 });

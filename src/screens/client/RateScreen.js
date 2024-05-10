@@ -134,7 +134,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 17,
-                            fontWeight: "400",
+                            fontFamily: "Poppins",
                             lineHeight: 34,
                             color: "#263238",
                             marginTop: "10%",
@@ -150,7 +150,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 15,
-                            fontWeight: "400",
+                            fontFamily: "Poppins",
                             marginTop: "20%",
                             lineHeight: 19.5,
                         }}
@@ -245,7 +245,7 @@ export default function RateScreen({
                         <Text
                             style={{
                                 marginTop: "3%",
-                                fontFamily: "PoppinsBold",
+                                fontFamily: "Poppins",
                                 fontSize: fontSize(15),
                             }}
                         >
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     },
     textStyle: {
         color: "white",
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
         textAlign: "center",
     },
     modalText: {
@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
     },
     modalTitleText: {
         fontSize: 20,
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
     },
     baseSelector: {
         borderRadius: 12,
@@ -342,6 +342,6 @@ const styles = StyleSheet.create({
         color: "#FFF",
         lineHeight: 28,
         fontSize: 18,
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
     },
 });

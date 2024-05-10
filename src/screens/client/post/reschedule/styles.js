@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
         borderColor: "#D3D3D3",
         borderRadius: 5,
         padding: 10,
-        fontFamily: 'Poppins',
+        fontFamily: "Poppins",
         fontSize: fontSize(15),
         marginHorizontal: verticalScale(20),
         width: undefined,
@@ -92,7 +92,6 @@ const styles = StyleSheet.create({
         fontSize: fontSize(15),
         marginBottom: moderateScale(10),
         textAlign: "center",
-        fontWeight: "200",
     },
     row: {
         flexDirection: "row",
@@ -147,7 +146,6 @@ const styles = StyleSheet.create({
     },
     startDateButtonText: {
         lineHeight: verticalScale(25),
-        fontWeight: "bold",
         color: "#00000073",
         fontSize: fontSize(14),
         textAlign: "center",

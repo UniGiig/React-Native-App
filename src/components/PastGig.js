@@ -93,10 +93,8 @@ export default GigsPast = ({ data, navigation }) => {
                                 numberOfLines={2}
                                 style={{
                                     color: "rgba(0,0,0,0.81)",
-                                    fontFamily: "Poppins",
+                                    fontFamily: "PoppinsSemiBold",
                                     fontSize: 15,
-                                    fontStyle: "normal",
-                                    fontWeight: 700,
                                     lineHeight: 24,
                                     letterSpacing: -0.09,
                                 }}
@@ -108,10 +106,8 @@ export default GigsPast = ({ data, navigation }) => {
                         <View style={{ flexDirection: "row" }}>
                             <Text
                                 style={{
-                                    fontFamily: "Poppins",
+                                    fontFamily: "PoppinsBold",
                                     fontSize: 15,
-                                    fontStyle: "normal",
-                                    fontWeight: 700,
                                     lineHeight: 34,
                                     letterSpacing: 0.16,
                                     color: "rgba(238, 65, 49, 1)",
@@ -126,7 +122,6 @@ export default GigsPast = ({ data, navigation }) => {
                                     fontFamily: "Poppins",
                                     fontSize: 15,
                                     fontStyle: "normal",
-                                    fontWeight: 400,
                                     lineHeight: 34,
                                     letterSpacing: 0.15,
                                 }}
@@ -176,10 +171,8 @@ export default GigsPast = ({ data, navigation }) => {
                                 <Text
                                     style={{
                                         color: "#000",
-                                        fontFamily: "Poppins",
+                                        fontFamily: "PoppinsSemiBold",
                                         fontSize: 13,
-                                        fontStyle: "normal",
-                                        fontWeight: 700,
                                         lineHeight: 20,
                                         letterSpacing: -0.078,
                                         textAlign: "center",
@@ -192,7 +185,7 @@ export default GigsPast = ({ data, navigation }) => {
 
                         <Text
                             style={[
-                                { fontWeight: "bold", fontSize: 13 },
+                                { fontFamily: "PoppinsSemiBold", fontSize: 13 },
                                 data?.status === "unlist"
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
@@ -372,8 +365,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: 400,
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: 10,
@@ -388,8 +379,6 @@ const styles = StyleSheet.create({
         color: "#FFF",
         fontFamily: "Poppins",
         fontSize: 16,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.15,
     },

@@ -258,8 +258,7 @@ export default function EditGigScreen({ navigation, route }) {
                                 style={{
                                     color: "#000000",
                                     fontSize: 13,
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
+                                    fontFamily: "Poppins",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -284,7 +283,6 @@ export default function EditGigScreen({ navigation, route }) {
                             <Text
                                 style={{
                                     fontSize: fontSize(12),
-                                    fontWeight: "300",
                                     alignSelf: "center",
                                 }}
                             >
@@ -335,7 +333,6 @@ export default function EditGigScreen({ navigation, route }) {
                             <Text
                                 style={{
                                     fontSize: fontSize(12),
-                                    fontWeight: "300",
                                     alignSelf: "center",
                                 }}
                             >
@@ -389,8 +386,6 @@ export default function EditGigScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontSize: fontSize(12),
-                                fontStyle: "normal",
-                                fontWeight: "500",
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                             }}
@@ -425,8 +420,6 @@ export default function EditGigScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -452,8 +445,6 @@ export default function EditGigScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -479,8 +470,6 @@ export default function EditGigScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -592,7 +581,7 @@ export default function EditGigScreen({ navigation, route }) {
                                     fontSize: 22,
                                     alignSelf: "center",
                                     color: "#FFF",
-                                    fontFamily: "PoppinsBold",
+                                    fontFamily: "PoppinsSemiBold",
                                 }}
                             >
                                 Update

@@ -181,7 +181,6 @@ export default function OTPSheet({
                                     textAlign: "center",
                                     fontSize: 14,
                                     fontFamily: "PoppinsBold",
-                                    fontWeight: "500",
                                     lineHeight: 27,
                                     textDecorationLine: "underline",
                                     paddingVertical: 30,

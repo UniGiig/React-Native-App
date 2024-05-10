@@ -32,12 +32,9 @@ export default function StudentSignUp2({ navigation, route }) {
     const dispatch = useDispatch();
 
     async function handleStudentSignUp(e) {
-
         if (!isChecked) {
-                return Alert.alert(
-                    "Must accept terms and conditions"
-                );
-            }
+            return Alert.alert("Must accept terms and conditions");
+        }
 
         dispatch(
             apiPostRequest({
@@ -99,41 +96,40 @@ export default function StudentSignUp2({ navigation, route }) {
                 style={styles.flatListStyle}
                 keyExtractor={item => item.id}
             />
-              <View
+            <View
+                style={{
+                    flexDirection: "row",
+                    paddingTop: 12,
+                    width: "75%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    alignSelf: "center",
+                }}
+            >
+                <Checkbox
                     style={{
-                        flexDirection: "row",
-                        paddingTop: 12,
-                        width: "75%",
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        alignSelf: 'center',
+                        alignSelf: "center",
+                        marginRight: 10,
+                        width: 15,
+                        height: 15,
+                    }}
+                    value={isChecked}
+                    onValueChange={setIsChecked}
+                    hitSlop={10}
+                />
+                <Text
+                    style={{
+                        color: "rgba(0, 0, 0, 0.62)",
+                        fontSize: 12,
+                        fontFamily: "Poppins",
+                        lineHeight: 18,
+                        paddingTop: 15,
                     }}
                 >
-                    <Checkbox
-                        style={{
-                            alignSelf: "center",
-                            marginRight: 10,
-                            width: 15,
-                            height: 15,
-                        }}
-                        value={isChecked}
-                        onValueChange={setIsChecked}
-                        hitSlop={10}
-                    />
-                    <Text
-                        style={{
-                            color: "rgba(0, 0, 0, 0.62)",
-                            fontSize: 12,
-                            fontFamily: "Poppins",
-                            fontStyle: "normal",
-                            fontWeight: "400",
-                            lineHeight: 18,
-                            paddingTop: 15,
-                        }}
-                    >
-                        By signing up, I agree to UniGiig’s privacy policy and terms & conditions.
-                    </Text>
-                </View>
+                    By signing up, I agree to UniGiig’s privacy policy and terms
+                    & conditions.
+                </Text>
+            </View>
             <View
                 style={{
                     alignSelf: "center",
@@ -143,18 +139,18 @@ export default function StudentSignUp2({ navigation, route }) {
                     marginVertical: 16,
                 }}
             >
-                <Pressable onPress={e => {
-                     Linking.openURL(
+                <Pressable
+                    onPress={e => {
+                        Linking.openURL(
                             "https://www.unigiig.com/terms_conditions"
                         );
-                }}>
+                    }}
+                >
                     <Text
                         style={{
                             color: "#000",
-                            fontFamily: "PoppinsBold",
+                            fontFamily: "MazzardBold1",
                             fontSize: 13,
-                            fontStyle: "normal",
-                            fontWeight: "500",
                             textDecorationLine: "underline",
                         }}
                     >
@@ -171,10 +167,8 @@ export default function StudentSignUp2({ navigation, route }) {
                     <Text
                         style={{
                             color: "#000",
-                            fontFamily: "PoppinsBold",
+                            fontFamily: "MazzardBold1",
                             fontSize: 13,
-                            fontStyle: "normal",
-                            fontWeight: "500",
                             textDecorationLine: "underline",
                         }}
                     >
@@ -189,7 +183,7 @@ export default function StudentSignUp2({ navigation, route }) {
                     borderRadius: 11,
                     overflow: "hidden",
                     alignSelf: "center",
-                    marginBottom: verticalScale(24)
+                    marginBottom: verticalScale(24),
                 }}
             >
                 <LinearGradient
@@ -300,10 +294,8 @@ const styles = StyleSheet.create({
     },
     headingText: {
         color: "#263238",
-        fontFamily: "PoppinsBold",
+        fontFamily: "MazzardBold2",
         fontSize: 20,
-        fontStyle: "normal",
-        fontWeight: "600",
         lineHeight: 34,
         letterSpacing: 0.25,
         textAlign: "center",

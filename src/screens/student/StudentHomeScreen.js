@@ -428,8 +428,6 @@ export function Header({
                             paddingLeft: 20,
                             fontSize: 16,
                             width: "88%",
-                            fontStyle: "normal",
-                            fontWeight: "400",
                             letterSpacing: -0.08,
                             borderWidth: 1,
                             borderColor: "rgba(0, 0, 0, 0.3)",
@@ -605,8 +603,7 @@ export function Header({
                     style={{
                         color: "rgba(0,0,0,0.71)",
                         fontSize: 16,
-                        fontStyle: "normal",
-                        fontWeight: 600,
+                        fontFamily: "PoppinsSemiBold",
                         lineHeight: 34,
                         letterSpacing: 0.16,
                         marginTop: "2%",
@@ -745,9 +742,8 @@ const styles = StyleSheet.create({
     },
     activeTxt: {
         fontSize: 13,
-        fontStyle: "normal",
+        fontFamily: "PoppinsSemiBold",
         letterSpacing: 0.13,
         lineHeight: 34,
-        fontWeight: 600,
     },
 });

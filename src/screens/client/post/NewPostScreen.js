@@ -236,12 +236,10 @@ export default function PostScreen({ navigation, route }) {
                             <Text
                                 style={{
                                     color: "#000000",
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                     fontSize: fontSize(12),
-                                    fontFamily: "MazzardH-Black",
+                                    fontFamily: "MazzardRegular",
                                 }}
                             >
                                 Flexible with Date and Time{" "}
@@ -271,7 +269,6 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     fontSize: fontSize(12),
                                     fontFamily: "Poppins",
-                                    fontWeight: "300",
                                     alignSelf: "center",
                                     width: "24%",
                                 }}
@@ -344,7 +341,6 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     fontSize: fontSize(12),
                                     fontFamily: "Poppins",
-                                    fontWeight: "300",
                                     alignSelf: "center",
                                     width: "24%",
                                 }}
@@ -416,9 +412,7 @@ export default function PostScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontSize: fontSize(12),
-                                fontFamily: "MazzardH-Black",
-                                fontStyle: "normal",
-                                fontWeight: "500",
+                                fontFamily: "MazzardRegular",
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                             }}
@@ -453,9 +447,7 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontFamily: "MazzardH-Black",
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
+                                    fontFamily: "MazzardRegular",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -481,9 +473,7 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontFamily: "MazzardH-Black",
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
+                                    fontFamily: "MazzardRegular",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -508,8 +498,6 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -664,9 +652,8 @@ export default function PostScreen({ navigation, route }) {
                         <Text
                             style={{
                                 fontSize: fontSize(20),
-                                fontFamily: "MazzardH-Black",
+                                fontFamily: "MazzardBold1",
                                 color: "#FFF",
-                                fontWeight: "bold",
                             }}
                         >
                             Next
