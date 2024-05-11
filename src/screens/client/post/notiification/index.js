@@ -14,14 +14,26 @@ import RenderItem from "./renderItem";
 import apis from "../../../../api_services/apis";
 import { endpoints } from "../../../../api_services/endpoints";
 import { setData } from "../../../../redux/reducers/notificationReducer";
+import {
+    replaceHomeGigs,
+    replacePastGigs as replacePastGigsClient,
+} from "../../../../redux/reducers/clientDataReducer";
+import {
+    replaceOtherGigs,
+    replacePastGigs,
+    replacePendingGigs,
+    replaceScheduledGigs,
+} from "../../../../redux/reducers/studentDataReducer";
 
-const Notification = props => {
+const Notification = ({ navigation }) => {
+    const dispatch = useDispatch();
     const { notificationList, totalRecord } = useSelect();
+    const { homeActiveGigs } = useSelector(state => state.clientData);
+    const token = useSelector(state => state.auth.token);
+    const isClientUser = useSelector(state => state.auth.isClient);
+    const userId = useSelector(state => state.auth.tokenData._id);
     const [isRefresh, setRefresh] = useState(false);
     const [pageNumber, setPageNumber] = useState(1);
-
-    const dispatch = useDispatch();
-    const token = useSelector(state => state.auth.token);
 
     useEffect(() => {
         getNotificationData();
@@ -32,7 +44,7 @@ const Notification = props => {
         dispatch(makeGetNotificationAPIRequest(true));
     }
     function goBack() {
-        props.navigation.goBack();
+        navigation.goBack();
     }
     const renderHeader = useCallback(() => {
         return (
@@ -105,6 +117,7 @@ const Notification = props => {
             });
             dispatch(setData(updatedNotificationList));
             dispatch(readNotificationAPIRequest(item?._id));
+            navigateToGig(item);
         }
     };
     const renderItem = ({ item }) => {
@@ -115,6 +128,179 @@ const Notification = props => {
             />
         );
     };
+
+    const navigateToGig = async response => {
+        const data_ = {
+            notificationType: response?.notificationType,
+            gigId: response?.otherData?.gigId,
+        };
+        switch (data_?.notificationType) {
+            case "gigCreated":
+                onNewGig(data_);
+                break;
+            case "gigApplied":
+                gigApplied(data_);
+                break;
+            case "studentHired":
+                onStudentHired(data_);
+                break;
+            case "gigCompleted":
+                onGigComplete(data_);
+                break;
+            case "gigCancelled":
+                onGigComplete(data_);
+                break;
+            case "gigRescheduled":
+                onStudentHired(data_);
+                break;
+            case "gigRated":
+                gigRated();
+                break;
+
+            default:
+                break;
+        }
+    };
+
+    const onNewGig = async gigData => {
+        console.log(token);
+        if (isClientUser) {
+            const gig = homeActiveGigs?.find(item => {
+                return item?._id === gigData?.gigId;
+            });
+            if (gig?._id) {
+                navigation.navigate("ViewGigClient", {
+                    gigId: gig._id,
+                    gigData: JSON.parse(JSON.stringify(gig)),
+                });
+            }
+        } else {
+            apis.getApiCall("/gig/", "", token, res => {
+                if (res.data.data.activeGigs?.data?.length) {
+                    const gig = res?.data?.data?.activeGigs?.data?.find(
+                        item => {
+                            return item?._id === gigData?.gigId;
+                        }
+                    );
+                    dispatch(replaceOtherGigs(res.data.data));
+                    if (gig?._id) {
+                        navigation.navigate("Home Stack", {
+                            screen: "ViewGigStudent",
+                            params: JSON.stringify(gig),
+                            initial: false,
+                        });
+                    }
+                }
+            });
+        }
+    };
+
+    const gigApplied = async gigData => {
+        if (isClientUser) {
+            apis.getApiCall("/gig/client/home", "", token, res => {
+                dispatch(replaceHomeGigs(res?.data?.data));
+                const gig = res?.data?.data?.activeGigs?.data?.find(item => {
+                    return item?._id === gigData?.gigId;
+                });
+                if (gig?._id) {
+                    navigation.navigate("Home Stack", {
+                        screen: "Applicants Screen",
+                        params: {
+                            gigId: gig._id,
+                            gigTitle: gig.title,
+                        },
+                        initial: false,
+                    });
+                }
+            });
+        } else {
+            apis.getApiCall("/gig/requests", "", token, res => {
+                dispatch(replacePendingGigs(res?.data?.data?.data));
+                navigation.navigate("Gigs Stack", {
+                    screen: "My Gigs",
+                    params: { isFromNotification: true },
+                    initial: false,
+                });
+            });
+        }
+    };
+
+    const onStudentHired = async gigData => {
+        if (!isClientUser) {
+            apis.getApiCall("/gig/scheduled", "", token, res => {
+                if (res.data.data.data?.length) {
+                    const gig = res?.data.data.data?.find(item => {
+                        return item?._id === gigData?.gigId;
+                    });
+                    dispatch(replaceScheduledGigs(res.data.data.data));
+                    if (gig?._id) {
+                        navigation.navigate("Gigs Stack", {
+                            screen: "ViewGigStudent",
+                            params: JSON.stringify(gig),
+                            initial: false,
+                        });
+                    } else {
+                        navigation.navigate("Gigs Stack", {
+                            screen: "My Gigs",
+                            params: {},
+                            initial: false,
+                        });
+                    }
+                }
+            });
+        }
+    };
+
+    const onGigComplete = async gigData => {
+        if (!isClientUser) {
+            apis.getApiCall("/gig/past", "", token, res => {
+                if (res.data.data.data.length) {
+                    const gig = res?.data.data.data?.find(item => {
+                        return item?._id === gigData?.gigId;
+                    });
+                    dispatch(replacePastGigs(res?.data.data.data));
+                    if (gig?._id) {
+                        navigation.navigate("Gigs Stack", {
+                            screen: "ViewGigStudent",
+                            params: JSON.stringify(gig),
+                            initial: false,
+                        });
+                    } else {
+                        navigation.navigate("Gigs Stack", {
+                            screen: "My Gigs",
+                            params: { isFromNotificationforPast: true },
+                            initial: false,
+                        });
+                    }
+                }
+            });
+        } else {
+            apis.getApiCall("/gig/past", "", token, res => {
+                if (res.data.data.data.length) {
+                    const gig = res?.data.data.data?.find(item => {
+                        return item?._id === gigData?.body?.gigId;
+                    });
+                    dispatch(replacePastGigsClient(res?.data.data.data));
+                    if (gig?._id) {
+                        navigation.navigate("My Gigs Stack", {
+                            screen: "ViewGigClient",
+                            params: { gigId: gig?._id, gigData: gig },
+                            initial: false,
+                        });
+                    }
+                }
+            });
+        }
+    };
+
+    const gigRated = async () => {
+        navigation.navigate("Settings Stack", {
+            screen: "My Profile",
+            params: { userId: userId },
+            initial: false,
+        });
+    };
+
     return (
         <View style={{ flex: 1 }}>
             {renderHeader()}
