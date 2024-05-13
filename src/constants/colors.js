@@ -17,6 +17,7 @@ export const colors = {
         locations: undefined,
     },
     BACKGROUND: "#FFF",
+    BACKGROUND_LIGHT: "rgba(219, 219, 219,0.4)",
     BLACK: "#000",
     RED: "#F00",
     GREEN: "#2aa807",
