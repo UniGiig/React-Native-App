@@ -94,6 +94,8 @@ export default function Routes() {
         PoppinsRegular: require("../../assets/PoppinsRegular.ttf"),
         PoppinsBold: require("../../assets/PoppinsBold.ttf"),
         PoppinsSemiBold: require("../../assets/Poppins-SemiBold.ttf"),
+        MontserratSemiBold: require("../../assets/Montserrat-SemiBold.ttf"),
+        MontserratBold: require("../../assets/Montserrat-ExtraBold.ttf"),
         "Sk-Modernist": require("../../assets/Sk-Modernist-Regular.otf"),
     });
 
