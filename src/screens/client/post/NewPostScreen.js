@@ -10,6 +10,7 @@ import {
     Image,
     Alert,
     KeyboardAvoidingView,
+    Platform,
 } from "react-native";
 import { ScrollView } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
@@ -31,6 +32,7 @@ import Checkbox from "expo-checkbox";
 import React from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { subtractDateAndFormat } from "../../../utils/date.js";
+import moment from "moment";
 
 export default function PostScreen({ navigation, route }) {
     const [gigTitle, setGigTitle] = useState("");
@@ -52,6 +54,12 @@ export default function PostScreen({ navigation, route }) {
     const [address, setAddress] = useState(route?.params?.address || "");
 
     const [changes, setChanges] = useState(0);
+
+    const [isShowStartDate, setShowStartDate] = useState(false);
+    const [isShowStartTime, setShowStartTime] = useState(false);
+    const [isShowEndDate, setShowEndDate] = useState(false);
+    const [isShowEndTime, setShowEndTime] = useState(false);
+
     const dispatch = useDispatch();
 
     const [open, setOpen] = useState(false);
@@ -275,56 +283,87 @@ export default function PostScreen({ navigation, route }) {
                             >
                                 Start Time
                             </Text>
-
-                            <DateTimePicker
-                                minimumDate={new Date()}
-                                mode="date"
-                                value={date}
-                                style={{ width: "38%" }}
-                                onChange={(_, newDate) => {
-                                    setDate(newDate);
-                                    newDate &&
-                                        newDate > endDate &&
-                                        setEndDate(
-                                            new Date(
-                                                newDate.getTime() +
-                                                    60 * 60 * 1000
-                                            )
-                                        );
-                                }}
-                            />
-                            <DateTimePicker
-                                minimumDate={new Date()}
-                                mode="time"
-                                value={date}
-                                style={{ width: "28%" }}
-                                // Can be simplified a bit, but this works and is a clean
-                                // onChange={(event, time) =>
-                                //     setDate(
-                                //         new Date(
-                                //             new Date(date.getTime()).setHours(
-                                //                 time.getHours(),
-                                //                 time.getMinutes(),
-                                //                 time.getSeconds(),
-                                //                 time.getMilliseconds()
-                                //             )
-                                //         )
-                                //     )
-                                // }
-                                minuteInterval={15}
-                                onChange={(_, newDate) => {
-                                    setStartTimeChanged(true);
-                                    setDate(newDate);
-                                    newDate &&
-                                        newDate > endDate &&
-                                        setEndDate(
-                                            new Date(
-                                                newDate.getTime() +
-                                                    60 * 60 * 1000
-                                            )
-                                        );
-                                }}
-                            />
+                            {Platform?.OS === "ios" || isShowStartDate ? (
+                                <DateTimePicker
+                                    minimumDate={new Date()}
+                                    mode="date"
+                                    value={date}
+                                    style={{ width: "38%" }}
+                                    onChange={(_, newDate) => {
+                                        setShowStartDate(false);
+                                        setDate(newDate);
+                                        newDate &&
+                                            newDate > endDate &&
+                                            setEndDate(
+                                                new Date(
+                                                    newDate.getTime() +
+                                                        60 * 60 * 1000
+                                                )
+                                            );
+                                    }}
+                                />
+                            ) : null}
+                            {Platform?.OS === "ios" || isShowStartTime ? (
+                                <DateTimePicker
+                                    minimumDate={new Date()}
+                                    mode="time"
+                                    value={date}
+                                    style={{ width: "28%" }}
+                                    // Can be simplified a bit, but this works and is a clean
+                                    // onChange={(event, time) =>
+                                    //     setDate(
+                                    //         new Date(
+                                    //             new Date(date.getTime()).setHours(
+                                    //                 time.getHours(),
+                                    //                 time.getMinutes(),
+                                    //                 time.getSeconds(),
+                                    //                 time.getMilliseconds()
+                                    //             )
+                                    //         )
+                                    //     )
+                                    // }
+                                    minuteInterval={15}
+                                    onChange={(_, newDate) => {
+                                        setShowStartTime(false);
+                                        setStartTimeChanged(true);
+                                        setDate(newDate);
+                                        newDate &&
+                                            newDate > endDate &&
+                                            setEndDate(
+                                                new Date(
+                                                    newDate.getTime() +
+                                                        60 * 60 * 1000
+                                                )
+                                            );
+                                    }}
+                                />
+                            ) : null}
+                            {Platform?.OS === "ios" ? null : (
+                                <>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() => {
+                                            setShowStartDate(!isShowStartDate);
+                                        }}
+                                    >
+                                        <Text>
+                                            {moment(date)?.format(
+                                                "DD MMM YYYY"
+                                            )}
+                                        </Text>
+                                    </Pressable>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() =>
+                                            setShowStartTime(!isShowStartTime)
+                                        }
+                                    >
+                                        <Text>
+                                            {moment(date)?.format("hh:mm A")}
+                                        </Text>
+                                    </Pressable>
+                                </>
+                            )}
                         </View>
                     )}
                     {/* <Text>{date.toLocaleString()}</Text> */}
@@ -347,26 +386,63 @@ export default function PostScreen({ navigation, route }) {
                             >
                                 End Time
                             </Text>
-                            <DateTimePicker
-                                minimumDate={date}
-                                mode="date"
-                                value={endDate}
-                                style={{ width: "38%" }}
-                                onChange={(_, newDate) => setEndDate(newDate)}
-                            />
-                            <DateTimePicker
-                                minimumDate={date}
-                                mode="time"
-                                minuteInterval={15}
-                                value={endDate}
-                                style={{ width: "28%" }}
-                                onChange={(_, newDate) => {
-                                    setEndTimeChanged(true);
-                                    setEndDate(newDate);
-                                }}
-                                // Can be simplified a bit, but this works and is a clean
-                                // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
-                            />
+                            {Platform?.OS === "ios" || isShowEndDate ? (
+                                <DateTimePicker
+                                    minimumDate={date}
+                                    mode="date"
+                                    value={endDate}
+                                    style={{ width: "38%" }}
+                                    onChange={(_, newDate) => {
+                                        {
+                                            setShowEndDate(false);
+                                            setEndDate(newDate);
+                                        }
+                                    }}
+                                />
+                            ) : null}
+
+                            {Platform?.OS === "ios" || isShowEndTime ? (
+                                <DateTimePicker
+                                    minimumDate={date}
+                                    mode="time"
+                                    minuteInterval={15}
+                                    value={endDate}
+                                    style={{ width: "28%" }}
+                                    onChange={(_, newDate) => {
+                                        setShowEndTime(false);
+                                        setEndTimeChanged(true);
+                                        setEndDate(newDate);
+                                    }}
+                                    // Can be simplified a bit, but this works and is a clean
+                                    // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                                />
+                            ) : null}
+                            {Platform?.OS === "ios" ? null : (
+                                <>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() =>
+                                            setShowEndDate(!isShowEndDate)
+                                        }
+                                    >
+                                        <Text>
+                                            {moment(endDate)?.format(
+                                                "DD MMM YYYY"
+                                            )}
+                                        </Text>
+                                    </Pressable>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() =>
+                                            setShowEndTime(!isShowEndTime)
+                                        }
+                                    >
+                                        <Text>
+                                            {moment(endDate)?.format("hh:mm A")}
+                                        </Text>
+                                    </Pressable>
+                                </>
+                            )}
                         </View>
                     )}
 
@@ -685,5 +761,10 @@ const styles = StyleSheet.create({
         paddingVertical: 5,
         fontSize: fontSize(11),
         fontFamily: "Poppins",
+    },
+    dateTime: {
+        backgroundColor: colors.BACKGROUND_LIGHT,
+        padding: 10,
+        borderRadius: 10,
     },
 });

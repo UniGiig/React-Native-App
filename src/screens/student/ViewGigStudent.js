@@ -22,6 +22,7 @@ import { fontSize, moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
 import { Entypo } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { colors } from "../../constants/colors";
 
 export default function ViewGigStudent({ route, navigation }) {
     const data = JSON.parse(route.params);
@@ -382,7 +383,7 @@ export default function ViewGigStudent({ route, navigation }) {
                         style={[
                             styles.baseSelector,
                             {
-                                backgroundColor: "grey",
+                                backgroundColor: colors.SECONDORY_COLOR,
                             },
                         ]}
                     >
