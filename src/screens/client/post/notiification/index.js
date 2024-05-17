@@ -24,6 +24,7 @@ import {
     replacePendingGigs,
     replaceScheduledGigs,
 } from "../../../../redux/reducers/studentDataReducer";
+import { appLoader } from "../../../../redux/reducers/authReducer";
 
 const Notification = ({ navigation }) => {
     const dispatch = useDispatch();
@@ -117,8 +118,8 @@ const Notification = ({ navigation }) => {
             });
             dispatch(setData(updatedNotificationList));
             dispatch(readNotificationAPIRequest(item?._id));
-            navigateToGig(item);
         }
+        navigateToGig(item);
     };
     const renderItem = ({ item }) => {
         return (
@@ -175,121 +176,175 @@ const Notification = ({ navigation }) => {
                 });
             }
         } else {
-            apis.getApiCall("/gig/", "", token, res => {
-                if (res.data.data.activeGigs?.data?.length) {
-                    const gig = res?.data?.data?.activeGigs?.data?.find(
-                        item => {
-                            return item?._id === gigData?.gigId;
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    if (res.data.data.activeGigs?.data?.length) {
+                        const gig = res?.data?.data?.activeGigs?.data?.find(
+                            item => {
+                                return item?._id === gigData?.gigId;
+                            }
+                        );
+                        dispatch(replaceOtherGigs(res.data.data));
+                        if (gig?._id) {
+                            navigation.navigate("Home Stack", {
+                                screen: "ViewGigStudent",
+                                params: JSON.stringify(gig),
+                                initial: false,
+                            });
                         }
-                    );
-                    dispatch(replaceOtherGigs(res.data.data));
-                    if (gig?._id) {
-                        navigation.navigate("Home Stack", {
-                            screen: "ViewGigStudent",
-                            params: JSON.stringify(gig),
-                            initial: false,
-                        });
                     }
+                },
+                () => {
+                    dispatch(appLoader(false));
                 }
-            });
+            );
         }
     };
 
     const gigApplied = async gigData => {
         if (isClientUser) {
-            apis.getApiCall("/gig/client/home", "", token, res => {
-                dispatch(replaceHomeGigs(res?.data?.data));
-                const gig = res?.data?.data?.activeGigs?.data?.find(item => {
-                    return item?._id === gigData?.gigId;
-                });
-                if (gig?._id) {
-                    navigation.navigate("Home Stack", {
-                        screen: "Applicants Screen",
-                        params: {
-                            gigId: gig._id,
-                            gigTitle: gig.title,
-                        },
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/client/home",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    dispatch(replaceHomeGigs(res?.data?.data));
+                    const gig = res?.data?.data?.activeGigs?.data?.find(
+                        item => {
+                            return item?._id === gigData?.gigId;
+                        }
+                    );
+                    if (gig?._id) {
+                        navigation.navigate("Home Stack", {
+                            screen: "Applicants Screen",
+                            params: {
+                                gigId: gig._id,
+                                gigTitle: gig.title,
+                            },
+                            initial: false,
+                        });
+                    }
+                },
+                () => {
+                    dispatch(appLoader(false));
+                }
+            );
+        } else {
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/requests",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    dispatch(replacePendingGigs(res?.data?.data?.data));
+                    navigation.navigate("Gigs Stack", {
+                        screen: "My Gigs",
+                        params: { isFromNotification: true },
                         initial: false,
                     });
+                },
+                () => {
+                    dispatch(appLoader(false));
                 }
-            });
-        } else {
-            apis.getApiCall("/gig/requests", "", token, res => {
-                dispatch(replacePendingGigs(res?.data?.data?.data));
-                navigation.navigate("Gigs Stack", {
-                    screen: "My Gigs",
-                    params: { isFromNotification: true },
-                    initial: false,
-                });
-            });
+            );
         }
     };
 
     const onStudentHired = async gigData => {
         if (!isClientUser) {
-            apis.getApiCall("/gig/scheduled", "", token, res => {
-                if (res.data.data.data?.length) {
-                    const gig = res?.data.data.data?.find(item => {
-                        return item?._id === gigData?.gigId;
-                    });
-                    dispatch(replaceScheduledGigs(res.data.data.data));
-                    if (gig?._id) {
-                        navigation.navigate("Gigs Stack", {
-                            screen: "ViewGigStudent",
-                            params: JSON.stringify(gig),
-                            initial: false,
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/scheduled",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    if (res.data.data.data?.length) {
+                        const gig = res?.data.data.data?.find(item => {
+                            return item?._id === gigData?.gigId;
                         });
-                    } else {
+                        dispatch(replaceScheduledGigs(res.data.data.data));
                         navigation.navigate("Gigs Stack", {
                             screen: "My Gigs",
                             params: {},
                             initial: false,
                         });
                     }
+                },
+                () => {
+                    dispatch(appLoader(false));
                 }
-            });
+            );
         }
     };
 
     const onGigComplete = async gigData => {
         if (!isClientUser) {
-            apis.getApiCall("/gig/past", "", token, res => {
-                if (res.data.data.data.length) {
-                    const gig = res?.data.data.data?.find(item => {
-                        return item?._id === gigData?.gigId;
-                    });
-                    dispatch(replacePastGigs(res?.data.data.data));
-                    if (gig?._id) {
-                        navigation.navigate("Gigs Stack", {
-                            screen: "ViewGigStudent",
-                            params: JSON.stringify(gig),
-                            initial: false,
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/past",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    if (res.data.data.data.length) {
+                        const gig = res?.data.data.data?.find(item => {
+                            return item?._id === gigData?.gigId;
                         });
-                    } else {
-                        navigation.navigate("Gigs Stack", {
-                            screen: "My Gigs",
-                            params: { isFromNotificationforPast: true },
-                            initial: false,
-                        });
+                        dispatch(replacePastGigs(res?.data.data.data));
+                        if (gig?._id) {
+                            navigation.navigate("Gigs Stack", {
+                                screen: "ViewGigStudent",
+                                params: JSON.stringify(gig),
+                                initial: false,
+                            });
+                        } else {
+                            navigation.navigate("Gigs Stack", {
+                                screen: "My Gigs",
+                                params: { isFromNotificationforPast: true },
+                                initial: false,
+                            });
+                        }
                     }
+                },
+                () => {
+                    dispatch(appLoader(false));
                 }
-            });
+            );
         } else {
-            apis.getApiCall("/gig/past", "", token, res => {
-                if (res.data.data.data.length) {
-                    const gig = res?.data.data.data?.find(item => {
-                        return item?._id === gigData?.body?.gigId;
-                    });
-                    dispatch(replacePastGigsClient(res?.data.data.data));
-                    if (gig?._id) {
-                        navigation.navigate("My Gigs Stack", {
-                            screen: "ViewGigClient",
-                            params: { gigId: gig?._id, gigData: gig },
-                            initial: false,
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/past",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    if (res.data.data.data.length) {
+                        const gig = res?.data.data.data?.find(item => {
+                            return item?._id === gigData?.body?.gigId;
                         });
+                        dispatch(replacePastGigsClient(res?.data.data.data));
+                        if (gig?._id) {
+                            navigation.navigate("My Gigs Stack", {
+                                screen: "ViewGigClient",
+                                params: { gigId: gig?._id, gigData: gig },
+                                initial: false,
+                            });
+                        }
                     }
+                },
+                () => {
+                    dispatch(appLoader(false));
                 }
-            });
+            );
         }
     };
 

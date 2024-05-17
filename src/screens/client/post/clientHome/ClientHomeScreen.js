@@ -23,6 +23,7 @@ import { makeGetNotificationAPIRequest } from "../../../../redux/action/notifica
 import firestore from "@react-native-firebase/firestore";
 import RequestGig from "../../../../components/RequestGig";
 import ScheduledGig from "../../../../components/ScheduledGig";
+import { colors } from "../../../../constants/colors";
 
 export default function ClientHomeScreen({ navigation }) {
     const dispatch = useDispatch();
@@ -252,20 +253,25 @@ export default function ClientHomeScreen({ navigation }) {
                         /> */}
                     </View>
                 </View>
-                <View style={{ alignItems: "center" }}>
+                <View
+                    style={{
+                        flexDirection: "row",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        paddingTop: 20,
+                    }}
+                >
                     <TextInput
                         style={{
                             paddingLeft: 20,
                             width: "80%",
                             fontSize: 16,
                             letterSpacing: -0.08,
-                            marginTop: "8%",
                             borderWidth: 1,
                             borderColor: "black",
                             borderRadius: 12,
                             padding: 5,
                             height: 48,
-                            alignSelf: "center",
                         }}
                         placeholder="Search Gigs"
                         value={query}
@@ -275,13 +281,11 @@ export default function ClientHomeScreen({ navigation }) {
                         style={{
                             width: 48,
                             height: 48,
-                            borderRadius: 8,
-                            backgroundColor: "rgba(0, 0, 0, 0.83)",
-                            position: "absolute",
-                            right: "10%",
-                            top: "40%",
+                            borderRadius: 12,
+                            backgroundColor: colors.SECONDORY_COLOR,
                             alignItems: "center",
                             justifyContent: "center",
+                            marginLeft: -48,
                         }}
                         onPress={() => {}}
                     >

@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     nameText: {
         color: "#000",
         fontFamily: "PoppinsBold",
-        fontSize: fontSize(14),
+        fontSize: 14,
         marginTop: verticalScale(10),
     },
     titleText: {
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     descriptionText: {
         color: "#000",
         fontFamily: "Poppins",
-        fontSize: 11,
+        fontSize: 10,
         lineHeight: 16.5,
     },
     applyButton: {
