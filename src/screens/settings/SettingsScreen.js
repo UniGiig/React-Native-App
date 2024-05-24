@@ -174,6 +174,7 @@ export default function SettingsScreen({ navigation }) {
         );
         crashlytics().log("Image upload response: " + JSON.stringify(response));
         if (response.status !== 201) {
+            setImageLoader(false);
             throw new Error("Failed to upload image to S3");
         }
 
@@ -189,6 +190,9 @@ export default function SettingsScreen({ navigation }) {
                     dateRef.current = new Date();
                 },
                 overrideFunc: true,
+                failure: e => {
+                    setImageLoader(false);
+                },
             })
         );
         setImageLoader(false);
