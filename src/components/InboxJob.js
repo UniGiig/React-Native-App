@@ -39,6 +39,22 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
             navigation.navigate("View Profile", { userId: data.userId });
     }
 
+    const profilePicture =
+        data?.[isClient ? data.userId : data.client_id]?.profilePicture;
+
+    const isValidUrl = () => {
+        var urlPattern = new RegExp(
+            "^(https?:\\/\\/)?" +
+                "((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|" +
+                "((\\d{1,3}\\.){3}\\d{1,3}))" +
+                "(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*" +
+                "(\\?[;&a-z\\d%_.~+=-]*)?" +
+                "(\\#[-a-z\\d_]*)?$",
+            "i"
+        );
+        return urlPattern.test(profilePicture);
+    };
+
     return (
         <Pressable
             style={
@@ -48,11 +64,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
         >
             <Image
                 source={
-                    data?.[isClient ? data.userId : data.client_id]
-                        ?.profilePicture
+                    isValidUrl()
                         ? {
-                              uri: data[isClient ? data.userId : data.client_id]
-                                  .profilePicture,
+                              uri: profilePicture,
                           }
                         : constants.defaultProfilePic
                 }

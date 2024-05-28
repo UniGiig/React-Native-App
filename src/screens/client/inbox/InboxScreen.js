@@ -90,7 +90,6 @@ export default function InboxScreen({ navigation }) {
                 extraData={messageList}
                 renderItem={({ item }) => (
                     <Job
-                        key={item?.toString()}
                         data={item}
                         navigation={navigation}
                         userId={item.userId}
@@ -98,7 +97,7 @@ export default function InboxScreen({ navigation }) {
                     />
                 )}
                 style={{ marginTop: verticalScale(10) }}
-                keyExtractor={item => item.id}
+                keyExtractor={item => item.theadId}
                 contentContainerStyle={{
                     alignItems: "center",
                 }}
