@@ -190,6 +190,8 @@ export default GigsPast = ({ data, navigation }) => {
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
                                     ? { color: colors.GREEN }
+                                    : data?.status === "cancelled"
+                                    ? { color: colors.RED }
                                     : { color: colors.SECONDORY_COLOR },
                             ]}
                         >
@@ -197,6 +199,8 @@ export default GigsPast = ({ data, navigation }) => {
                                 ? "Unlisted"
                                 : data?.status === "completed"
                                 ? "Completed"
+                                : data?.status === "cancelled"
+                                ? "Cancelled"
                                 : data?.status === "expired"
                                 ? "Expired"
                                 : ""}

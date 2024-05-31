@@ -149,7 +149,7 @@ const Notification = ({ navigation }) => {
                 onGigComplete(data_);
                 break;
             case "gigCancelled":
-                onGigComplete(data_);
+                onGigCancelled(data_);
                 break;
             case "gigRescheduled":
                 onStudentHired(data_);
@@ -287,6 +287,68 @@ const Notification = ({ navigation }) => {
     };
 
     const onGigComplete = async gigData => {
+        if (!isClientUser) {
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/past",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    if (res.data.data.data.length) {
+                        const gig = res?.data.data.data?.find(item => {
+                            return item?._id === gigData?.gigId;
+                        });
+                        dispatch(replacePastGigs(res?.data.data.data));
+                        if (gig?._id) {
+                            navigation.navigate("Gigs Stack", {
+                                screen: "ViewGigStudent",
+                                params: JSON.stringify(gig),
+                                initial: false,
+                            });
+                        } else {
+                            navigation.navigate("Gigs Stack", {
+                                screen: "My Gigs",
+                                params: { isFromNotificationforPast: true },
+                                initial: false,
+                            });
+                        }
+                    }
+                },
+                () => {
+                    dispatch(appLoader(false));
+                }
+            );
+        } else {
+            dispatch(appLoader(true));
+            apis.getApiCall(
+                "/gig/past",
+                "",
+                token,
+                res => {
+                    dispatch(appLoader(false));
+                    if (res.data.data.data.length) {
+                        const gig = res?.data.data.data?.find(item => {
+                            return item?._id === gigData?.body?.gigId;
+                        });
+                        dispatch(replacePastGigsClient(res?.data.data.data));
+                        if (gig?._id) {
+                            navigation.navigate("My Gigs Stack", {
+                                screen: "ViewGigClient",
+                                params: { gigId: gig?._id, gigData: gig },
+                                initial: false,
+                            });
+                        }
+                    }
+                },
+                () => {
+                    dispatch(appLoader(false));
+                }
+            );
+        }
+    };
+
+    const onGigCancelled = async gigData => {
         if (!isClientUser) {
             dispatch(appLoader(true));
             apis.getApiCall(

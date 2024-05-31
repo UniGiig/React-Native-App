@@ -123,7 +123,19 @@ export default ScheduledGig = ({ data, navigation }) => {
                         ) : null}
                     </Pressable>
                 </View>
-
+                {
+                    data?.status === "rescheduled" ?
+                    <Text
+                            style={[
+                                { fontFamily: "PoppinsSemiBold", fontSize: 13 },
+                                data?.status === "rescheduled"
+                                    ? { color: colors.SECONDORY_COLOR }
+                                    : null,
+                            ]}
+                        >
+                            {data?.status === "rescheduled" ? "Rescheduled" : ""}
+                        </Text>: null
+                }
                 {data?.recurringType ? (
                     <View style={styles.middle_item_group}>
                         <Entypo name="cycle" size={17} color="black" />
