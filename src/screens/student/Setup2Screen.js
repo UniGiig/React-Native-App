@@ -76,6 +76,9 @@ export default function Setup2Screen({ navigation, route }) {
                 <Text style={{ marginTop: 5, color: "gray", fontSize: 15 }}>
                     Tell us about yourself, your skills etc.
                 </Text>
+                <Text style={{ marginTop: 5, color: "gray", fontSize: 11 }}>
+                    (Please include your LinkedIn)
+                </Text>
                 <Image
                     style={{
                         alignSelf: "center",
