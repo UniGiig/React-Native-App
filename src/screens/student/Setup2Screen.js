@@ -103,7 +103,7 @@ export default function Setup2Screen({ navigation, route }) {
                             paddingTop: 15,
                             paddingLeft: 10,
                         }}
-                        placeholder="Type Here"
+                        placeholder="Introduce yourself, highlight your skills, and drop your LinkedIn profile link"
                         placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                         multiline={true}
                         onChangeText={setDescription}

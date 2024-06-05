@@ -33,7 +33,7 @@ export default ScheduledGig = ({ data, navigation }) => {
     const [isShowMenu, setShowMenu] = useState(false);
 
     const onMarkComplete = () => {
-        Alert.alert("Do you want to mark this gig as completed", "", [
+        Alert.alert("Do you want to mark this gig as completed?", "", [
             { text: "Yes, Completed", onPress: onComplete, style: "default" },
             { text: "Cancel", onPress: () => {}, style: "cancel" },
         ]);
