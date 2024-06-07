@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Platform, Pressable } from "react-native";
+import { View, Text, StyleSheet, Platform, Pressable, TouchableOpacity } from "react-native";
 import React from "react";
 import { colors } from "../constants/colors";
 import { subtractDateAndFormat } from "../utils/date";
@@ -14,8 +14,12 @@ import StdAppliedBottom from "./StdAppliedBottom";
 
 export default function StudentGig({ data, navigation, isScheduled }) {
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
+    const reason = "Reason for cancellation";
+    const [isExpanded, setIsExpanded] = React.useState(false);
+    const toggleExpand = () => {
+        setIsExpanded(!isExpanded);
+    };
     const showDate = !data?.isDateTimeFlexible;
-
     return (
         <View style={styles.container}>
             <View style={styles.mainContainer}>
@@ -68,65 +72,126 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                         </View>
                     </Pressable>
                 </View>
+                <View style={styles.lowerInformation}>
+                    <View style={styles.lowInfoLeftSide}>
+                        {data?.recurringType ? (
+                            <View style={styles.middle_item_group}>
+                                <Entypo name="cycle" size={20} color="black" />
 
-                {data?.recurringType ? (
-                    <View style={styles.middle_item_group}>
-                        <Entypo name="cycle" size={20} color="black" />
+                                <Text style={styles.middle_item_text}>
+                                    {capitalizeFirstLetter(data.recurringType)}
+                                </Text>
+                            </View>
+                        ) : undefined}
 
-                        <Text style={styles.middle_item_text}>
-                            {capitalizeFirstLetter(data.recurringType)}
+                        {showDate ? (
+                            <>
+                                <View style={styles.middle_item_group}>
+                                    <Svg
+                                        width={17}
+                                        height={17}
+                                        viewBox="0 0 17 17"
+                                        fill="none"
+                                    >
+                                        <Path
+                                            d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
+                                            fill="#000"
+                                        />
+                                    </Svg>
+
+                                    <Text style={styles.middle_item_text}>
+                                        {new Date(
+                                            data.dateTime
+                                        ).toLocaleDateString()}
+                                    </Text>
+                                </View>
+                                <View style={styles.middle_item_group}>
+                                    <Svg
+                                        width={19}
+                                        height={19}
+                                        viewBox="0 0 19 19"
+                                        fill="none"
+                                    >
+                                        <Path
+                                            d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
+                                            fill="#000"
+                                        />
+                                    </Svg>
+
+                                    <Text style={styles.middle_item_text}>
+                                        {new Date(
+                                            data.dateTime
+                                        ).toLocaleTimeString(undefined, {
+                                            hour: "numeric",
+                                            minute: "numeric",
+                                            dayPeriod: "short",
+                                        })}
+                                    </Text>
+                                </View>
+                            </>
+                        ) : null}
+
+                        {showAddress ? (
+                            <AddressView address={data.address} />
+                        ) : null}
+                    </View>
+                    <View style={styles.lowInfoRightSide}>
+                        <Text
+                            style={[
+                                {
+                                    fontFamily: "PoppinsSemiBold",
+                                    fontSize: 13,
+                                    flexShrink: 1,
+                                    flexWrap: "wrap",
+                                    textAlign: "right",
+                                },
+                                data?.status === "unlist"
+                                    ? { color: colors.PRIMARY_COLOR }
+                                    : data?.status === "completed"
+                                    ? { color: colors.GREEN }
+                                    : data?.applyStatus === "canceled"
+                                    ? { color: colors.RED }
+                                    : { color: colors.SECONDORY_COLOR },
+                            ]}
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {data?.status === "unlist"
+                                ? "Unlisted"
+                                : data?.status === "completed"
+                                ? "Completed"
+                                : data?.applyStatus === "canceled"
+                                ? "Cancelled by You"
+                                : data?.status === "closed"
+                                ? "Closed"
+                                : data?.status === "expired"
+                                ? "Expired"
+                                : ""}
                         </Text>
                     </View>
-                ) : undefined}
-
-                {showDate ? (
-                    <>
-                        <View style={styles.middle_item_group}>
-                            <Svg
-                                width={17}
-                                height={17}
-                                viewBox="0 0 17 17"
-                                fill="none"
+                </View>
+                {data?.applyStatus === "canceled" && (
+                    <View>
+                        {isExpanded ? (
+                            <Text style={styles.reasonText}>{reason}</Text>
+                        ) : (
+                            <Text
+                                style={styles.reasonText}
+                                numberOfLines={1/2}
+                                ellipsizeMode="tail"
                             >
-                                <Path
-                                    d="M13.458 2.833h-1.416v-.708a.708.708 0 10-1.417 0v.708h-4.25v-.708a.708.708 0 00-1.417 0v.708H3.542a2.125 2.125 0 00-2.125 2.125v8.5a2.125 2.125 0 002.125 2.125h9.916a2.125 2.125 0 002.125-2.125v-8.5a2.125 2.125 0 00-2.125-2.125zm.709 10.625a.709.709 0 01-.709.709H3.542a.708.708 0 01-.709-.709V8.5h11.334v4.958zm0-6.375H2.833V4.958a.708.708 0 01.709-.708h1.416v.708a.708.708 0 101.417 0V4.25h4.25v.708a.708.708 0 101.417 0V4.25h1.416a.708.708 0 01.709.708v2.125z"
-                                    fill="#000"
-                                />
-                            </Svg>
-
-                            <Text style={styles.middle_item_text}>
-                                {new Date(data.dateTime).toLocaleDateString()}
+                                {reason}
                             </Text>
-                        </View>
-                        <View style={styles.middle_item_group}>
-                            <Svg
-                                width={19}
-                                height={19}
-                                viewBox="0 0 19 19"
-                                fill="none"
-                            >
-                                <Path
-                                    d="M9.5 17.417a7.917 7.917 0 110-15.833 7.917 7.917 0 010 15.833zm0-1.584a6.333 6.333 0 100-12.666 6.333 6.333 0 000 12.666zm.792-6.333h3.166v1.583h-4.75V5.542h1.584V9.5z"
-                                    fill="#000"
-                                />
-                            </Svg>
-
-                            <Text style={styles.middle_item_text}>
-                                {new Date(data.dateTime).toLocaleTimeString(
-                                    undefined,
-                                    {
-                                        hour: "numeric",
-                                        minute: "numeric",
-                                        dayPeriod: "short",
-                                    }
-                                )}
+                        )}
+                        <TouchableOpacity onPress={toggleExpand}>
+                            <Text style={styles.toggleText}>
+                                {isExpanded ? "Show Less" : "Show More"}
                             </Text>
-                        </View>
-                    </>
-                ) : null}
-
-                {showAddress ? <AddressView address={data.address} /> : null}
+                        </TouchableOpacity>
+                    </View>
+                )}
             </View>
+
             {isScheduled ? (
                 <StdScheduledBottom data={data} navigation={navigation} />
             ) : (
@@ -169,6 +234,19 @@ const styles = StyleSheet.create({
         width: "100%",
         flexDirection: "row",
         justifyContent: "space-between",
+    },
+    lowerInformation: {
+        flexDirection: "row",
+        justifyContent: "space-around",
+        alignItems: "center",
+        width: "100%",
+    },
+    lowInfoRightSide: {
+        flex: 1,
+    },
+    lowInfoLeftSide: {
+        flex: 1,
+        alignItems: "flex-end",
     },
     headerLeft: {
         width: "70%",
@@ -226,5 +304,14 @@ const styles = StyleSheet.create({
         letterSpacing: 0.13,
         width: "85%",
         marginLeft: 15,
+    },
+    reasonText: {
+        fontSize: 12,
+        color: "#555",
+    },
+    toggleText: {
+        fontSize: 12,
+        color: "#007BFF",
+        marginTop: 5,
     },
 });

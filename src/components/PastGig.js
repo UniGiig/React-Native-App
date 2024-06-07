@@ -185,12 +185,13 @@ export default GigsPast = ({ data, navigation }) => {
 
                         <Text
                             style={[
-                                { fontFamily: "PoppinsSemiBold", fontSize: 13 },
+                                { fontFamily: "PoppinsSemiBold", fontSize: 13},
                                 data?.status === "unlist"
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
                                     ? { color: colors.GREEN }
-                                    : data?.status === "cancelled"
+                                    : data?.hiredStudent?.hiringStatus ===
+                                      "canceled"
                                     ? { color: colors.RED }
                                     : { color: colors.SECONDORY_COLOR },
                             ]}
@@ -199,8 +200,8 @@ export default GigsPast = ({ data, navigation }) => {
                                 ? "Unlisted"
                                 : data?.status === "completed"
                                 ? "Completed"
-                                : data?.status === "cancelled"
-                                ? "Cancelled"
+                                : data?.hiredStudent?.hiringStatus === "canceled"
+                                ? "Canceled"
                                 : data?.status === "expired"
                                 ? "Expired"
                                 : ""}
