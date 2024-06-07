@@ -281,6 +281,13 @@ function Job({ item, navigation, token, title }) {
                         </Svg>
                         <Text style={styles.btnTxt}>Chat</Text>
                     </Pressable>
+                    <View
+                        style={{
+                            height: "100%",
+                            width: 2,
+                            backgroundColor: "white",
+                        }}
+                    />
                     <Pressable style={styles.footerBtn} onPress={hireStudent}>
                         <Svg
                             width={18}
@@ -401,7 +408,7 @@ const styles = StyleSheet.create({
     },
     footerBtn: {
         height: "100%",
-        width: "50%",
+        width: "49%",
         paddingVertical: 10,
         justifyContent: "center",
         alignItems: "center",
