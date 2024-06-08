@@ -33,6 +33,7 @@ import { endpoints } from "../../api_services/endpoints";
 import { foundGig } from "../../redux/reducers/authReducer";
 import apis from "../../api_services/apis.js";
 import moment from "moment";
+import { subtractDateAndFormat } from "../../utils/date.js";
 
 export default function EditGigScreen({ navigation, route }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
@@ -59,16 +60,8 @@ export default function EditGigScreen({ navigation, route }) {
     const [showAddress, setShowAddress] = useState(
         data.isShowLocation || false
     );
-    const [date, setDate] = useState(
-        data.dateTime
-            ? new Date(data.dateTime)
-            : new Date(new Date().getTime() + 2 * 60 * 60 * 1000)
-    );
-    const [endDate, setEndDate] = useState(
-        data.endDateTime
-            ? new Date(data.endDateTime)
-            : new Date(new Date().getTime() + 2 * 60 * 60 * 1000)
-    );
+    const [date, setDate] = useState(null);
+    const [endDate, setEndDate] = useState(null);
     const [address, setAddress] = useState(data.address || "");
     const [changes, setChanges] = useState(0);
 
@@ -90,6 +83,15 @@ export default function EditGigScreen({ navigation, route }) {
     const [isShowStartTime, setShowStartTime] = useState(false);
     const [isShowEndDate, setShowEndDate] = useState(false);
     const [isShowEndTime, setShowEndTime] = useState(false);
+    const [duration, setDuration] = useState(0);
+
+    const startDateTime = data.dateTime
+        ? new Date(data.dateTime)
+        : new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
+
+    const endDateTime = data.endDateTime
+        ? new Date(data.endDateTime)
+        : new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -104,24 +106,37 @@ export default function EditGigScreen({ navigation, route }) {
 
     const onPostPress = () => {
         setLoading(true);
+        const param = {
+            title: gigTitle,
+            description: gigDescription,
+            category: gigData.category,
+            address: address,
+            price: gigPrice,
+            isPriceNegotiable: isPriceNegotiable,
+            isShowMobileNo: showNumber,
+            recurringType: value,
+            isShowLocation: showAddress,
+            dateTime: date || startDateTime,
+            endDateTime: endDate || endDateTime,
+            isDateTimeFlexible: flexDate,
+            isVirtual: isVirtual,
+            isInPerson: inPerson,
+            duration: `${duration} hour(s)`,
+        };
+
+        if (value === "onetime" && !flexDate) {
+            const startDt = JSON.stringify(date || startDateTime);
+            const endDt = JSON.stringify(endDate || endDateTime);
+            param.duration = subtractDateAndFormat(
+                new Date(JSON.parse(endDt)),
+                new Date(JSON.parse(startDt))
+            );
+        }
+
+        console.log(JSON.stringify(param));
         apis.putApiCall(
             `${endpoints.putGig}${data._id}`,
-            {
-                title: gigTitle,
-                description: gigDescription,
-                category: gigData.category,
-                address: address,
-                price: gigPrice,
-                isPriceNegotiable: isPriceNegotiable,
-                isShowMobileNo: showNumber,
-                recurringType: value,
-                isShowLocation: showAddress,
-                dateTime: date,
-                endDateTime: endDate,
-                isDateTimeFlexible: flexDate,
-                isVirtual: isVirtual,
-                isInPerson: inPerson,
-            },
+            param,
             token,
             handleNavigation,
             () => {
@@ -174,6 +189,18 @@ export default function EditGigScreen({ navigation, route }) {
         key: constants.googleAPIKey,
         language: "en",
     }).current;
+
+    const checkDuration = () => {
+        if (value === "onetime" && !flexDate) {
+            return true;
+        } else {
+            if (duration) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    };
 
     return (
         <>
@@ -252,6 +279,7 @@ export default function EditGigScreen({ navigation, route }) {
                         }}
                         containerStyle={{ width: "100%" }}
                     />
+
                     {value === "onetime" ? (
                         <View
                             style={{
@@ -274,7 +302,12 @@ export default function EditGigScreen({ navigation, route }) {
                             </Text>
                             <Switch
                                 value={flexDate}
-                                onValueChange={() => setFlexDate(!flexDate)}
+                                onValueChange={() => {
+                                    setFlexDate(!flexDate);
+                                    if (flexDate) {
+                                        setDuration(0);
+                                    }
+                                }}
                             />
                         </View>
                     ) : null}
@@ -297,9 +330,9 @@ export default function EditGigScreen({ navigation, route }) {
                             </Text>
                             {Platform?.OS === "ios" || isShowStartDate ? (
                                 <DateTimePicker
-                                    minimumDate={new Date()}
+                                    minimumDate={startDateTime}
                                     mode="date"
-                                    value={date}
+                                    value={date || startDateTime}
                                     onChange={(_, newDate) => {
                                         setShowStartDate(false);
                                         setDate(newDate);
@@ -315,9 +348,9 @@ export default function EditGigScreen({ navigation, route }) {
                             ) : null}
                             {Platform?.OS === "ios" || isShowStartTime ? (
                                 <DateTimePicker
-                                    minimumDate={new Date()}
+                                    minimumDate={startDateTime}
                                     mode="time"
-                                    value={date}
+                                    value={date || startDateTime}
                                     minuteInterval={15}
                                     onChange={(_, newDate) => {
                                         setShowStartTime(false);
@@ -360,6 +393,17 @@ export default function EditGigScreen({ navigation, route }) {
                             )}
                         </View>
                     )}
+
+                    {value === "onetime" && !flexDate ? null : (
+                        <TextInput
+                            style={styles.input}
+                            placeholder="Duration in hours"
+                            placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                            onChangeText={setDuration}
+                            inputMode="decimal"
+                        />
+                    )}
+
                     {flexDate ? null : (
                         <View
                             style={{
@@ -379,9 +423,9 @@ export default function EditGigScreen({ navigation, route }) {
 
                             {Platform?.OS === "ios" || isShowEndDate ? (
                                 <DateTimePicker
-                                    minimumDate={date}
+                                    minimumDate={startDateTime}
                                     mode="date"
-                                    value={endDate}
+                                    value={endDate || endDateTime}
                                     onChange={(_, newDate) => {
                                         setShowEndDate(false);
                                         setEndDate(newDate);
@@ -390,10 +434,10 @@ export default function EditGigScreen({ navigation, route }) {
                             ) : null}
                             {Platform?.OS === "ios" || isShowEndTime ? (
                                 <DateTimePicker
-                                    minimumDate={date}
+                                    minimumDate={startDateTime}
                                     mode="time"
                                     minuteInterval={15}
-                                    value={endDate}
+                                    value={endDate || endDateTime}
                                     onChange={(_, newDate) => {
                                         setShowEndTime(false);
                                         setEndDate(newDate);
@@ -612,17 +656,7 @@ export default function EditGigScreen({ navigation, route }) {
                         </View>
                     ) : null}
                     <Pressable
-                        style={{
-                            paddingTop: 15,
-                            width: "100%",
-                            height: 58,
-                            backgroundColor: "#F26647",
-                            alignSelf: "center",
-                            alignItems: "center",
-                            borderRadius: 11,
-                            marginTop: "10%",
-                            marginBottom: 30,
-                        }}
+                        style={styles.updateBtn}
                         disabled={isLoading}
                         onPress={() => {
                             if (
@@ -630,7 +664,8 @@ export default function EditGigScreen({ navigation, route }) {
                                     gigTitle &&
                                     gigPrice &&
                                     gigDescription &&
-                                    (!showAddress || address)
+                                    (!showAddress || address) &&
+                                    checkDuration()
                                 )
                             ) {
                                 Alert.alert(
@@ -640,6 +675,22 @@ export default function EditGigScreen({ navigation, route }) {
                             } else if (!isVirtual && !inPerson) {
                                 Alert.alert(
                                     "Please select at least one option, Virtual or In Person"
+                                );
+                                return;
+                            } else if (
+                                (value !== "onetime" || flexDate) &&
+                                !Number(duration)
+                            ) {
+                                Alert.alert("Duration must be numeric");
+                                return;
+                            } else if (
+                                value === "onetime" &&
+                                !flexDate &&
+                                (date || startDateTime) >=
+                                    (endDate || endDateTime)
+                            ) {
+                                Alert.alert(
+                                    "Start date and time must be before end date and time"
                                 );
                                 return;
                             }
@@ -682,5 +733,29 @@ const styles = StyleSheet.create({
         backgroundColor: colors.BACKGROUND_LIGHT,
         padding: 10,
         borderRadius: 10,
+    },
+    input: {
+        width: "100%",
+        height: 53,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: "rgba(0, 0, 0, 0.22)",
+        marginTop: 15,
+        paddingLeft: 15,
+        paddingVertical: 5,
+        fontSize: fontSize(11),
+        fontFamily: "Poppins",
+    },
+    updateBtn: {
+        paddingTop: 15,
+        width: "100%",
+        height: 58,
+        backgroundColor: "#F26647",
+        alignSelf: "center",
+        alignItems: "center",
+        borderRadius: 11,
+        marginTop: "10%",
+        marginBottom: 30,
     },
 });
