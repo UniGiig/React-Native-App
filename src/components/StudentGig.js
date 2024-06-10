@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, Platform, Pressable, TouchableOpacity } from "react-native";
 import React from "react";
+import {useState, useEffect} from "react";
 import { colors } from "../constants/colors";
 import { subtractDateAndFormat } from "../utils/date";
 import { Image } from "expo-image";
@@ -14,11 +15,24 @@ import StdAppliedBottom from "./StdAppliedBottom";
 
 export default function StudentGig({ data, navigation, isScheduled }) {
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
-    const reason = "Reason for cancellation";
-    const [isExpanded, setIsExpanded] = React.useState(false);
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [showToggle, setShowToggle] = useState(false);
     const toggleExpand = () => {
         setIsExpanded(!isExpanded);
     };
+
+    useEffect(() => {
+        setIsExpanded(false);
+        setShowToggle(false);
+    }, [data]);
+
+    const handleTextLayout = event => {
+        const { lines } = event.nativeEvent;
+        if (lines.length > 1) {
+            setShowToggle(true);
+        }
+    };
+
     const showDate = !data?.isDateTimeFlexible;
     return (
         <View style={styles.container}>
@@ -149,7 +163,8 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
                                     ? { color: colors.GREEN }
-                                    : data?.applyStatus === "canceled"
+                                    : data?.applyStatus ||
+                                      data?.status === "canceled"
                                     ? { color: colors.RED }
                                     : { color: colors.SECONDORY_COLOR },
                             ]}
@@ -162,8 +177,8 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                                 ? "Completed"
                                 : data?.applyStatus === "canceled"
                                 ? "Cancelled by You"
-                                : data?.status === "closed"
-                                ? "Closed"
+                                : data?.status === "canceled"
+                                ? "Cancelled by Client"
                                 : data?.status === "expired"
                                 ? "Expired"
                                 : ""}
@@ -171,23 +186,31 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                     </View>
                 </View>
                 {data?.applyStatus === "canceled" && (
-                    <View>
-                        {isExpanded ? (
-                            <Text style={styles.reasonText}>{reason}</Text>
-                        ) : (
+                    <View style={{ width: "100%", marginTop: 10 }}>
+                        <View style={styles.reasonContainer}>
                             <Text
                                 style={styles.reasonText}
-                                numberOfLines={1/2}
-                                ellipsizeMode="tail"
+                                numberOfLines={isExpanded ? undefined : 1}
+                                ellipsizeMode={isExpanded ? undefined : "tail"}
+                                onTextLayout={
+                                    isExpanded ? undefined : handleTextLayout
+                                }
                             >
-                                {reason}
+                                Reason for Cancelation: {data?.reason}
                             </Text>
+                            {!isExpanded && showToggle && (
+                                <TouchableOpacity onPress={toggleExpand}>
+                                    <Text style={styles.toggleText}>
+                                        Show More
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                        {isExpanded && (
+                            <TouchableOpacity onPress={toggleExpand}>
+                                <Text style={styles.toggleText}>Show Less</Text>
+                            </TouchableOpacity>
                         )}
-                        <TouchableOpacity onPress={toggleExpand}>
-                            <Text style={styles.toggleText}>
-                                {isExpanded ? "Show Less" : "Show More"}
-                            </Text>
-                        </TouchableOpacity>
                     </View>
                 )}
             </View>
@@ -308,10 +331,15 @@ const styles = StyleSheet.create({
     reasonText: {
         fontSize: 12,
         color: "#555",
+        flex: 1,
     },
     toggleText: {
         fontSize: 12,
         color: "#007BFF",
-        marginTop: 5,
+        // marginLeft: 10,
+    },
+    reasonContainer: {
+        flexDirection: "row",
+        alignItems: "center",
     },
 });

@@ -39,6 +39,16 @@ export default function MyGigs({ navigation, route }) {
         dispatch(updateGigsIfNecessary);
     }, []);
 
+    useEffect(() => {
+        if (selectedFilter === "Scheduled") {
+            dispatch(updateScheduledGigsIfNecessary);
+        } else if (selectedFilter === "Pending") {
+            dispatch(updatePendingGigsIfNecessary);
+        } else {
+            dispatch(updatePastGigsIfNecessary);
+        }
+    }, [selectedFilter, scheduledGigs, pendingGigs, pastGigs]);
+
     const data = useMemo(() => {
         if (selectedFilter === "Scheduled") {
             return scheduledGigs;
