@@ -223,7 +223,7 @@ export default function ReviewHireScreen({ navigation, route }) {
                                         "You have succesfully hired " +
                                             applicantInfo.firstName +
                                             " for " +
-                                            title +
+                                            title+
                                             "."
                                     );
                                     navigation.navigate("Client Home Screen");

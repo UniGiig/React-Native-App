@@ -91,7 +91,7 @@ export default function UnlistGigScreen({ navigation, route }) {
                                 fontStyle: "normal",
                             }}
                         >
-                            Are you sure you wasnt to unlist this Gig?
+                            Are you sure you want to unlist this Gig?
                         </Text>
                     </View>
                     {/* <View
