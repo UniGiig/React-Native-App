@@ -92,6 +92,7 @@ const PushNotification = ({ navigationRef }) => {
     // Handle user clicking on a notification and open the screen
     const handleNotificationClick = async response => {
         let isGig = false;
+        console.log("Response in notification system", response)
         if (response?.notification?.request?.content?.data) {
             let gigData = response?.notification?.request?.content?.data;
             isGig = gigData?.hasOwnProperty("notificationType") ? true : false;
@@ -250,10 +251,11 @@ const PushNotification = ({ navigationRef }) => {
 
     const onNewGig = async gigData => {
         console.log(token);
+        console.log(gigData);
         apis.getApiCall("/gig/", "", token, res => {
             if (res.data.data.activeGigs?.data?.length) {
                 const gig = res?.data?.data?.activeGigs?.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 dispatch(replaceOtherGigs(res.data.data));
                 if (gig?._id) {
@@ -272,7 +274,7 @@ const PushNotification = ({ navigationRef }) => {
         apis.getApiCall("/gig/past", "", token, res => {
             if (res.data.data.data.length) {
                 const gig = res?.data.data.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 dispatch(replacePastGigs(res?.data.data.data));
                 if (gig?._id) {
@@ -296,7 +298,7 @@ const PushNotification = ({ navigationRef }) => {
         apis.getApiCall("/gig/scheduled", "", token, res => {
             if (res.data.data.data?.length) {
                 const gig = res?.data.data.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 dispatch(replaceScheduledGigs(res.data.data.data));
                 if (gig?._id) {
@@ -329,7 +331,7 @@ const PushNotification = ({ navigationRef }) => {
             apis.getApiCall("/gig/client/home", "", token, res => {
                 dispatch(replaceHomeGigs(res?.data?.data));
                 const gig = res?.data?.data?.activeGigs?.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 if (gig?._id) {
                     navigationRef.navigate("Home Stack", {
@@ -359,7 +361,7 @@ const PushNotification = ({ navigationRef }) => {
             apis.getApiCall("/gig/past", "", token, res => {
                 if (res.data.data.data.length) {
                     const gig = res?.data.data.data?.find(item => {
-                        return item?._id === gigData?.body?.gigId;
+                        return item?._id === gigData?.gigId;
                     });
                     dispatch(replacePastGigsClient(res?.data.data.data));
                     if (gig?._id) {
