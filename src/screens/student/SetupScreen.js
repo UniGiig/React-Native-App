@@ -242,7 +242,7 @@ export default function SetupScreen({ navigation, route }) {
                     style={{
                         color: "#263238",
                         fontSize: 25,
-                        fontWeight: "600",
+                        fontFamily: "MazzardBold1",
                         lineHeight: 34,
                         letterSpacing: 0.25,
                         paddingTop: 40,
@@ -254,7 +254,7 @@ export default function SetupScreen({ navigation, route }) {
                     style={{
                         color: "rgba(26,28,31,0.58)",
                         fontSize: 13,
-                        fontWeight: "400",
+                        fontFamily: "Poppins",
                         lineHeight: 27,
                     }}
                 >
@@ -359,8 +359,7 @@ export default function SetupScreen({ navigation, route }) {
                                 fontSize: 22,
                                 alignSelf: "center",
                                 color: "#FFFFFF",
-                                fontFamily: "Poppins",
-                                fontWeight: "bold",
+                                fontFamily: "MazzardBold1",
                             }}
                         >
                             Next
@@ -462,7 +461,7 @@ export default function SetupScreen({ navigation, route }) {
                                     color: "#000",
                                     textAlign: "center",
                                     fontSize: 14,
-                                    fontWeight: "500",
+                                    fontFamily: "PoppinsBold",
                                     lineHeight: 27,
                                     textDecorationLine: "underline",
                                     paddingTop: 30,

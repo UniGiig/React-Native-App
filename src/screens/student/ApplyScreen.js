@@ -23,7 +23,7 @@ import {
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
-import { updatePendingGigs } from "../../redux/reducers/studentDataReducer";
+import { updateOtherGigs } from "../../redux/reducers/studentDataReducer";
 import { colors } from "../../constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
 
@@ -65,7 +65,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                         textAlign: "center",
                         color: "rgba(0, 0, 0, 0.75)",
                         fontSize: 21,
-                        fontWeight: "600",
+                        fontFamily: "PoppinsSemiBold",
                         lineHeight: 31,
                         marginTop: 20,
                         marginBottom: 20,
@@ -85,7 +85,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             <Text
                                 style={{
                                     fontSize: 15,
-                                    fontWeight: "600",
+                                    fontFamily: "PoppinsSemiBold",
                                     lineHeight: 24,
                                     paddingTop: 10,
                                     width: "100%",
@@ -111,17 +111,25 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                         style={{
                                             color: "red",
                                             fontSize: 16,
-                                            fontWeight: "700",
+                                            fontFamily: "PoppinsBold",
                                         }}
                                     >
                                         ${data?.price}/hr
                                     </Text>
-                                    {data.recurringType === "onetime" &&
-                                    !data.isDateTimeFlexible ? (
+                                    {data?.duration ? (
                                         <Text
                                             style={{
                                                 fontSize: 16,
-                                                fontWeight: "400",
+                                            }}
+                                        >
+                                            {" "}
+                                            | {data?.duration}
+                                        </Text>
+                                    ) : data.recurringType === "onetime" &&
+                                      !data.isDateTimeFlexible ? (
+                                        <Text
+                                            style={{
+                                                fontSize: 16,
                                             }}
                                         >
                                             {" "}
@@ -154,9 +162,10 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                             <View>
                                 <Text
                                     style={{
-                                        fontSize: 16,
-                                        fontWeight: "700",
+                                        fontSize: 13,
+                                        fontFamily: "PoppinsSemiBold",
                                         textAlign: "center",
+                                        marginTop: 6,
                                     }}
                                 >
                                     {profileInfo.firstName}{" "}
@@ -303,7 +312,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                     "Applied to Gig",
                                     "You have succesfully aplied to your gig!"
                                 );
-                                dispatch(updatePendingGigs);
+                                dispatch(updateOtherGigs);
                                 navigation.navigate("Home");
                             },
                             failure: e => {
@@ -334,7 +343,7 @@ export default function ApplyScreen({ navigation, route: { params: data } }) {
                                 style={{
                                     fontSize: 18,
                                     color: "#FFF",
-                                    fontWeight: "700",
+                                    fontFamily: "PoppinsSemiBold",
                                 }}
                             >
                                 Submit

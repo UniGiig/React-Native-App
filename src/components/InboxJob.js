@@ -39,6 +39,22 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
             navigation.navigate("View Profile", { userId: data.userId });
     }
 
+    const profilePicture =
+        data?.[isClient ? data.userId : data.client_id]?.profilePicture;
+
+    const isValidUrl = () => {
+        var urlPattern = new RegExp(
+            "^(https?:\\/\\/)?" +
+                "((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|" +
+                "((\\d{1,3}\\.){3}\\d{1,3}))" +
+                "(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*" +
+                "(\\?[;&a-z\\d%_.~+=-]*)?" +
+                "(\\#[-a-z\\d_]*)?$",
+            "i"
+        );
+        return urlPattern.test(profilePicture);
+    };
+
     return (
         <Pressable
             style={
@@ -48,11 +64,9 @@ export default function Job({ data, navigation, userId, isClient, isChat }) {
         >
             <Image
                 source={
-                    data?.[isClient ? data.userId : data.client_id]
-                        ?.profilePicture
+                    isValidUrl()
                         ? {
-                              uri: data[isClient ? data.userId : data.client_id]
-                                  .profilePicture,
+                              uri: profilePicture,
                           }
                         : constants.defaultProfilePic
                 }
@@ -176,35 +190,21 @@ const styles = StyleSheet.create({
     },
     nameText: {
         color: "#000",
-        fontFamily: "Poppins",
-        fontSize: fontSize(14),
-        fontStyle: "normal",
-        fontWeight: "700",
+        fontFamily: "PoppinsBold",
+        fontSize: 14,
         marginTop: verticalScale(10),
-    },
-    durationText: {
-        color: "#ADAFBB",
-        textAlign: "right",
-        fontFamily: "Sk-Modernist",
-        fontSize: 12,
-        fontStyle: "normal",
-        fontWeight: "700",
-        marginLeft: "70%",
     },
     titleText: {
         color: "rgba(0,0,0,0.81)",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsBold",
         fontSize: 12,
-        fontWeight: "700",
         marginBottom: verticalScale(10),
         marginRight: moderateScale(10),
     },
     descriptionText: {
         color: "#000",
         fontFamily: "Poppins",
-        fontSize: 11,
-        fontStyle: "normal",
-        fontWeight: "400",
+        fontSize: 10,
         lineHeight: 16.5,
     },
     applyButton: {

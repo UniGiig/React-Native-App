@@ -62,7 +62,7 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                             <Text style={styles.firstName}>
                                 {data.client.firstName}
                             </Text>
-                            <Text style={styles.lastName}>
+                            <Text style={styles.firstName}>
                                 {data.client.lastName}
                             </Text>
                         </View>
@@ -178,18 +178,14 @@ const styles = StyleSheet.create({
     },
     title: {
         color: "rgba(0,0,0,0.81)",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 24,
         letterSpacing: -0.09,
     },
     perHour: {
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsBold",
         fontSize: fontSize(12),
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 28,
         letterSpacing: 0.16,
         color: "rgba(238, 65, 49, 1)",
@@ -198,8 +194,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: fontSize(12),
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 28,
         letterSpacing: 0.15,
         paddingLeft: "2%",
@@ -213,18 +207,8 @@ const styles = StyleSheet.create({
     },
     firstName: {
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "700",
-        alignSelf: "center",
-    },
-    lastName: {
-        color: "#000",
-        fontFamily: "Poppins",
-        fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "700",
         alignSelf: "center",
     },
     middle_item_group: {
@@ -239,8 +223,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: fontSize(14),
-        fontStyle: "normal",
-        fontWeight: "400",
         letterSpacing: 0.13,
         width: "85%",
         marginLeft: 15,

@@ -10,6 +10,7 @@ import {
     Image,
     Alert,
     KeyboardAvoidingView,
+    Platform,
 } from "react-native";
 import { ScrollView } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
@@ -30,6 +31,8 @@ import { colors } from "../../../constants/colors.js";
 import Checkbox from "expo-checkbox";
 import React from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { subtractDateAndFormat } from "../../../utils/date.js";
+import moment from "moment";
 
 export default function PostScreen({ navigation, route }) {
     const [gigTitle, setGigTitle] = useState("");
@@ -51,6 +54,12 @@ export default function PostScreen({ navigation, route }) {
     const [address, setAddress] = useState(route?.params?.address || "");
 
     const [changes, setChanges] = useState(0);
+
+    const [isShowStartDate, setShowStartDate] = useState(false);
+    const [isShowStartTime, setShowStartTime] = useState(false);
+    const [isShowEndDate, setShowEndDate] = useState(false);
+    const [isShowEndTime, setShowEndTime] = useState(false);
+
     const dispatch = useDispatch();
 
     const [open, setOpen] = useState(false);
@@ -65,6 +74,8 @@ export default function PostScreen({ navigation, route }) {
     const [location, setLocation] = useState(
         /** @type {Location.LocationObject} */ ({})
     );
+
+    const [duration, setDuration] = useState(0);
 
     const getCurrentLocation = async () => {
         let { status } = await Location.requestForegroundPermissionsAsync();
@@ -122,6 +133,17 @@ export default function PostScreen({ navigation, route }) {
         language: "en",
     }).current;
 
+    const checkDuration = () => {
+        if (value === "onetime" && !flexDate) {
+            return true;
+        } else {
+            if (duration) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    };
     return (
         <>
             <KeyboardAwareScrollView
@@ -222,19 +244,22 @@ export default function PostScreen({ navigation, route }) {
                             <Text
                                 style={{
                                     color: "#000000",
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                     fontSize: fontSize(12),
-                                    fontFamily: "MazzardH-Black",
+                                    fontFamily: "MazzardRegular",
                                 }}
                             >
                                 Flexible with Date and Time{" "}
                             </Text>
                             <Switch
                                 value={flexDate}
-                                onValueChange={() => setFlexDate(!flexDate)}
+                                onValueChange={() => {
+                                    setFlexDate(!flexDate);
+                                    if (flexDate) {
+                                        setDuration(0);
+                                    }
+                                }}
                             />
                         </View>
                     ) : null}
@@ -252,63 +277,93 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     fontSize: fontSize(12),
                                     fontFamily: "Poppins",
-                                    fontWeight: "300",
                                     alignSelf: "center",
                                     width: "24%",
                                 }}
                             >
                                 Start Time
                             </Text>
-
-                            <DateTimePicker
-                                minimumDate={new Date()}
-                                mode="date"
-                                value={date}
-                                style={{ width: "38%" }}
-                                onChange={(_, newDate) => {
-                                    setDate(newDate);
-                                    newDate &&
-                                        newDate > endDate &&
-                                        setEndDate(
-                                            new Date(
-                                                newDate.getTime() +
-                                                    60 * 60 * 1000
-                                            )
-                                        );
-                                }}
-                            />
-                            <DateTimePicker
-                                minimumDate={new Date()}
-                                mode="time"
-                                value={date}
-                                style={{ width: "28%" }}
-                                // Can be simplified a bit, but this works and is a clean
-                                // onChange={(event, time) =>
-                                //     setDate(
-                                //         new Date(
-                                //             new Date(date.getTime()).setHours(
-                                //                 time.getHours(),
-                                //                 time.getMinutes(),
-                                //                 time.getSeconds(),
-                                //                 time.getMilliseconds()
-                                //             )
-                                //         )
-                                //     )
-                                // }
-                                minuteInterval={15}
-                                onChange={(_, newDate) => {
-                                    setStartTimeChanged(true);
-                                    setDate(newDate);
-                                    newDate &&
-                                        newDate > endDate &&
-                                        setEndDate(
-                                            new Date(
-                                                newDate.getTime() +
-                                                    60 * 60 * 1000
-                                            )
-                                        );
-                                }}
-                            />
+                            {Platform?.OS === "ios" || isShowStartDate ? (
+                                <DateTimePicker
+                                    minimumDate={new Date()}
+                                    mode="date"
+                                    value={date}
+                                    style={{ width: "38%" }}
+                                    onChange={(_, newDate) => {
+                                        setShowStartDate(false);
+                                        setDate(newDate);
+                                        newDate &&
+                                            newDate > endDate &&
+                                            setEndDate(
+                                                new Date(
+                                                    newDate.getTime() +
+                                                        60 * 60 * 1000
+                                                )
+                                            );
+                                    }}
+                                />
+                            ) : null}
+                            {Platform?.OS === "ios" || isShowStartTime ? (
+                                <DateTimePicker
+                                    minimumDate={new Date()}
+                                    mode="time"
+                                    value={date}
+                                    style={{ width: "28%" }}
+                                    // Can be simplified a bit, but this works and is a clean
+                                    // onChange={(event, time) =>
+                                    //     setDate(
+                                    //         new Date(
+                                    //             new Date(date.getTime()).setHours(
+                                    //                 time.getHours(),
+                                    //                 time.getMinutes(),
+                                    //                 time.getSeconds(),
+                                    //                 time.getMilliseconds()
+                                    //             )
+                                    //         )
+                                    //     )
+                                    // }
+                                    minuteInterval={15}
+                                    onChange={(_, newDate) => {
+                                        setShowStartTime(false);
+                                        setStartTimeChanged(true);
+                                        setDate(newDate);
+                                        newDate &&
+                                            newDate > endDate &&
+                                            setEndDate(
+                                                new Date(
+                                                    newDate.getTime() +
+                                                        60 * 60 * 1000
+                                                )
+                                            );
+                                    }}
+                                />
+                            ) : null}
+                            {Platform?.OS === "ios" ? null : (
+                                <>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() => {
+                                            setShowStartDate(!isShowStartDate);
+                                        }}
+                                    >
+                                        <Text>
+                                            {moment(date)?.format(
+                                                "DD MMM YYYY"
+                                            )}
+                                        </Text>
+                                    </Pressable>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() =>
+                                            setShowStartTime(!isShowStartTime)
+                                        }
+                                    >
+                                        <Text>
+                                            {moment(date)?.format("hh:mm A")}
+                                        </Text>
+                                    </Pressable>
+                                </>
+                            )}
                         </View>
                     )}
                     {/* <Text>{date.toLocaleString()}</Text> */}
@@ -325,35 +380,82 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     fontSize: fontSize(12),
                                     fontFamily: "Poppins",
-                                    fontWeight: "300",
                                     alignSelf: "center",
                                     width: "24%",
                                 }}
                             >
                                 End Time
                             </Text>
-                            <DateTimePicker
-                                minimumDate={date}
-                                mode="date"
-                                value={endDate}
-                                style={{ width: "38%" }}
-                                onChange={(_, newDate) => setEndDate(newDate)}
-                            />
-                            <DateTimePicker
-                                minimumDate={date}
-                                mode="time"
-                                minuteInterval={15}
-                                value={endDate}
-                                style={{ width: "28%" }}
-                                onChange={(_, newDate) => {
-                                    setEndTimeChanged(true);
-                                    setEndDate(newDate);
-                                }}
-                                // Can be simplified a bit, but this works and is a clean
-                                // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
-                            />
+                            {Platform?.OS === "ios" || isShowEndDate ? (
+                                <DateTimePicker
+                                    minimumDate={date}
+                                    mode="date"
+                                    value={endDate}
+                                    style={{ width: "38%" }}
+                                    onChange={(_, newDate) => {
+                                        {
+                                            setShowEndDate(false);
+                                            setEndDate(newDate);
+                                        }
+                                    }}
+                                />
+                            ) : null}
+
+                            {Platform?.OS === "ios" || isShowEndTime ? (
+                                <DateTimePicker
+                                    minimumDate={date}
+                                    mode="time"
+                                    minuteInterval={15}
+                                    value={endDate}
+                                    style={{ width: "28%" }}
+                                    onChange={(_, newDate) => {
+                                        setShowEndTime(false);
+                                        setEndTimeChanged(true);
+                                        setEndDate(newDate);
+                                    }}
+                                    // Can be simplified a bit, but this works and is a clean
+                                    // onChange={(event, time) => setEndDate(new Date(new Date(endDate.getTime()).setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())))}
+                                />
+                            ) : null}
+                            {Platform?.OS === "ios" ? null : (
+                                <>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() =>
+                                            setShowEndDate(!isShowEndDate)
+                                        }
+                                    >
+                                        <Text>
+                                            {moment(endDate)?.format(
+                                                "DD MMM YYYY"
+                                            )}
+                                        </Text>
+                                    </Pressable>
+                                    <Pressable
+                                        style={styles.dateTime}
+                                        onPress={() =>
+                                            setShowEndTime(!isShowEndTime)
+                                        }
+                                    >
+                                        <Text>
+                                            {moment(endDate)?.format("hh:mm A")}
+                                        </Text>
+                                    </Pressable>
+                                </>
+                            )}
                         </View>
                     )}
+
+                    {value === "onetime" && !flexDate ? null : (
+                        <TextInput
+                            style={styles.input}
+                            placeholder="Duration in hours"
+                            placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                            onChangeText={setDuration}
+                            inputMode="decimal"
+                        />
+                    )}
+
                     <TextInput
                         style={{
                             width: "100%",
@@ -386,9 +488,7 @@ export default function PostScreen({ navigation, route }) {
                             style={{
                                 color: "#000",
                                 fontSize: fontSize(12),
-                                fontFamily: "MazzardH-Black",
-                                fontStyle: "normal",
-                                fontWeight: "500",
+                                fontFamily: "MazzardRegular",
                                 lineHeight: 34,
                                 letterSpacing: 0.13,
                             }}
@@ -423,9 +523,7 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontFamily: "MazzardH-Black",
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
+                                    fontFamily: "MazzardRegular",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -451,9 +549,7 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontFamily: "MazzardH-Black",
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
+                                    fontFamily: "MazzardRegular",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -478,8 +574,6 @@ export default function PostScreen({ navigation, route }) {
                                 style={{
                                     color: "#000",
                                     fontSize: fontSize(12),
-                                    fontStyle: "normal",
-                                    fontWeight: "500",
                                     lineHeight: 34,
                                     letterSpacing: 0.13,
                                 }}
@@ -564,7 +658,8 @@ export default function PostScreen({ navigation, route }) {
                                     gigPrice &&
                                     gigDescription &&
                                     value &&
-                                    (!showAddress || address)
+                                    (!showAddress || address) &&
+                                    checkDuration()
                                 )
                             ) {
                                 Alert.alert(
@@ -584,37 +679,57 @@ export default function PostScreen({ navigation, route }) {
                                     "Please select at least one option, Virtual or In Person"
                                 );
                                 return;
+                            } else if (
+                                (value !== "onetime" || flexDate) &&
+                                !Number(duration)
+                            ) {
+                                Alert.alert("Duration must be numeric");
+                                return;
                             }
-                            dispatch(
-                                updateGigInfo({
-                                    title: gigTitle,
-                                    description: gigDescription,
-                                    dateTimeFlexible: flexDate,
-                                    startDate: startTimeChanged
-                                        ? JSON.stringify(date)
-                                        : roundToLast15Minutes(date),
-                                    endDate: endTimeChanged
-                                        ? JSON.stringify(endDate)
-                                        : roundToLast15Minutes(endDate),
-                                    recurringType: value,
-                                    price: gigPrice,
-                                    priceNegotiable: isPriceNegotiable,
-                                    showNumber: false,
-                                    showAddress: showAddress,
-                                    isVirtual,
-                                    isInPerson: inPerson,
-                                    address,
-                                })
-                            );
+
+                            let param = {
+                                title: gigTitle,
+                                description: gigDescription,
+                                dateTimeFlexible: flexDate,
+                                startDate: startTimeChanged
+                                    ? JSON.stringify(date)
+                                    : roundToLast15Minutes(date),
+                                endDate: endTimeChanged
+                                    ? JSON.stringify(endDate)
+                                    : roundToLast15Minutes(endDate),
+                                recurringType: value,
+                                price: gigPrice,
+                                priceNegotiable: isPriceNegotiable,
+                                showNumber: false,
+                                showAddress: showAddress,
+                                isVirtual,
+                                isInPerson: inPerson,
+                                address,
+                                duration: `${duration} hour(s)`,
+                            };
+                            if (value === "onetime" && !flexDate) {
+                                const startDt = startTimeChanged
+                                    ? JSON.stringify(date)
+                                    : roundToLast15Minutes(date);
+
+                                const endDt = endTimeChanged
+                                    ? JSON.stringify(endDate)
+                                    : roundToLast15Minutes(endDate);
+
+                                param.duration = subtractDateAndFormat(
+                                    new Date(JSON.parse(endDt)),
+                                    new Date(JSON.parse(startDt))
+                                );
+                            }
+                            dispatch(updateGigInfo(param));
                             navigation.navigate("Review Post");
                         }}
                     >
                         <Text
                             style={{
                                 fontSize: fontSize(20),
-                                fontFamily: "MazzardH-Black",
+                                fontFamily: "MazzardBold1",
                                 color: "#FFF",
-                                fontWeight: "bold",
                             }}
                         >
                             Next
@@ -633,5 +748,23 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         width: "100%",
+    },
+    input: {
+        width: "100%",
+        height: 53,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: "rgba(0, 0, 0, 0.22)",
+        marginTop: 15,
+        paddingLeft: 15,
+        paddingVertical: 5,
+        fontSize: fontSize(11),
+        fontFamily: "Poppins",
+    },
+    dateTime: {
+        backgroundColor: colors.BACKGROUND_LIGHT,
+        padding: 10,
+        borderRadius: 10,
     },
 });

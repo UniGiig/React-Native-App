@@ -105,44 +105,14 @@ export default function HomeScreen({ navigation }) {
 
     function selectTask(index) {
         setSelected(index);
+        Footer(index);
     }
 
-    const Footer = () => (
-        <Pressable
-            style={{
-                width: "90%",
-                alignSelf: "center",
-                borderRadius: 50,
-                overflow: "hidden",
-                margin: 5,
-            }}
-            onPress={() => {
-                const selectedCategory = data[selected]?.title;
-                if (!selectedCategory) {
-                    Alert.alert("Please select a category");
-                    return;
-                }
-                dispatch(setCategory(selectedCategory));
-                navigation.navigate("Post Screen", { address });
-            }}
-        >
-            <LinearGradient
-                {...colors.LINEAR_GRADIENT}
-                style={SharedStyles.linearGradientButton}
-            >
-                <Text
-                    style={{
-                        fontSize: 25,
-                        alignItems: "center",
-                        color: "#FFF",
-                        fontFamily: "PoppinsBold",
-                    }}
-                >
-                    Next
-                </Text>
-            </LinearGradient>
-        </Pressable>
-    );
+    const Footer = index => {
+        const selectedCategory = data[index]?.title;
+        dispatch(setCategory(selectedCategory));
+        navigation.navigate("Post Screen", { address });
+    };
 
     const renderItem = useCallback(
         ({ item, index }) => {
@@ -288,7 +258,7 @@ export default function HomeScreen({ navigation }) {
                     checkForGigs(() => setRefreshing(false));
                 }}
             />
-            <Footer />
+            {/* <Footer /> */}
         </View>
     );
 }

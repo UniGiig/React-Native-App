@@ -39,10 +39,10 @@
               "client_type": 3
             },
             {
-              "client_id": "901463129344-4rcfc6dl1g1fqljccv9k1f5ene7n4ml9.apps.googleusercontent.com",
+              "client_id": "901463129344-lj2ni6dn8ijmcv9vdtvpvcdul6btr1sb.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.unigiig"
+                "bundle_id": "com.unigiig.main"
               }
             }
           ]
