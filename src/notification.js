@@ -301,7 +301,7 @@ const PushNotification = ({ navigationRef }) => {
                 dispatch(replaceScheduledGigs(res.data.data.data));
                 if (gig?._id) {
                     navigationRef.navigate("Gigs Stack", {
-                        screen: "ViewGigStudent",
+                        screen: "MyGigs",
                         params: JSON.stringify(gig),
                         initial: false,
                     });
