@@ -92,15 +92,17 @@ const PushNotification = ({ navigationRef }) => {
     // Handle user clicking on a notification and open the screen
     const handleNotificationClick = async response => {
         let isGig = false;
+        console.log(JSON.stringify(response));
         if (response?.notification?.request?.content?.data) {
             let gigData = response?.notification?.request?.content?.data;
             isGig = gigData?.hasOwnProperty("notificationType") ? true : false;
         } else {
-            if (response?.notification?.request?.trigger?.payload?.data) {
-                let gigData = JSON.parse(
-                    response?.notification?.request?.trigger?.payload?.data
-                );
-                isGig = gigData?.hasOwnProperty("otherData") ? true : false;
+            if (response?.notification?.request?.trigger?.payload) {
+                let gigData = response?.notification?.request?.trigger?.payload;
+
+                isGig = gigData?.hasOwnProperty("notificationType")
+                    ? true
+                    : false;
             } else {
                 isGig = false;
             }
@@ -116,9 +118,7 @@ const PushNotification = ({ navigationRef }) => {
         const isAppOpen = response?.notification?.request?.content?.data;
         const data_ = isAppOpen
             ? response?.notification?.request?.content?.data
-            : JSON.parse(
-                  response?.notification?.request?.trigger?.payload?.data
-              )?.otherData;
+            : response?.notification?.request?.trigger?.payload;
         switch (data_?.notificationType) {
             case "gigCreated":
                 onNewGig(data_);
@@ -194,17 +194,12 @@ const PushNotification = ({ navigationRef }) => {
     };
 
     const handlePushNotification = async remoteMessage => {
-        if (remoteMessage.hasOwnProperty("notification")) {
-            if (remoteMessage?.data?.data) {
-                // client gig notification
-                handleForegroundGig(remoteMessage);
-            } else {
-                // common chat notification
-                handleForegroundChat(remoteMessage);
-            }
-        } else {
-            // student gig notification
+        if (remoteMessage?.data?.hasOwnProperty("notificationType")) {
+            // gig notification
             handleForegroundGig(remoteMessage);
+        } else {
+            // chat notification
+            handleForegroundChat(remoteMessage);
         }
     };
 
@@ -231,16 +226,10 @@ const PushNotification = ({ navigationRef }) => {
 
     const handleForegroundGig = async remoteMessage => {
         const notification = {};
-        if (remoteMessage.hasOwnProperty("notification")) {
-            let gigData = JSON.parse(remoteMessage?.data?.data);
-            notification.title = remoteMessage?.notification?.title;
-            notification.body = remoteMessage?.notification?.body;
-            notification.data = gigData?.otherData;
-        } else {
-            notification.title = remoteMessage?.data?.title;
-            notification.body = remoteMessage?.data?.message;
-            notification.data = remoteMessage?.data;
-        }
+        let gigData = remoteMessage?.data;
+        notification.title = remoteMessage?.notification?.title;
+        notification.body = remoteMessage?.notification?.body;
+        notification.data = gigData;
 
         await Notifications.scheduleNotificationAsync({
             content: notification,
@@ -253,7 +242,7 @@ const PushNotification = ({ navigationRef }) => {
         apis.getApiCall("/gig/", "", token, res => {
             if (res.data.data.activeGigs?.data?.length) {
                 const gig = res?.data?.data?.activeGigs?.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 dispatch(replaceOtherGigs(res.data.data));
                 if (gig?._id) {
@@ -272,7 +261,7 @@ const PushNotification = ({ navigationRef }) => {
         apis.getApiCall("/gig/past", "", token, res => {
             if (res.data.data.data.length) {
                 const gig = res?.data.data.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 dispatch(replacePastGigs(res?.data.data.data));
                 if (gig?._id) {
@@ -296,7 +285,7 @@ const PushNotification = ({ navigationRef }) => {
         apis.getApiCall("/gig/scheduled", "", token, res => {
             if (res.data.data.data?.length) {
                 const gig = res?.data.data.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 dispatch(replaceScheduledGigs(res.data.data.data));
                 if (gig?._id) {
@@ -329,7 +318,7 @@ const PushNotification = ({ navigationRef }) => {
             apis.getApiCall("/gig/client/home", "", token, res => {
                 dispatch(replaceHomeGigs(res?.data?.data));
                 const gig = res?.data?.data?.activeGigs?.data?.find(item => {
-                    return item?._id === gigData?.body?.gigId;
+                    return item?._id === gigData?.gigId;
                 });
                 if (gig?._id) {
                     navigationRef.navigate("Home Stack", {
@@ -359,7 +348,7 @@ const PushNotification = ({ navigationRef }) => {
             apis.getApiCall("/gig/past", "", token, res => {
                 if (res.data.data.data.length) {
                     const gig = res?.data.data.data?.find(item => {
-                        return item?._id === gigData?.body?.gigId;
+                        return item?._id === gigData?.gigId;
                     });
                     dispatch(replacePastGigsClient(res?.data.data.data));
                     if (gig?._id) {
