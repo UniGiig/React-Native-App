@@ -1,6 +1,12 @@
 // /@ts-check
 import { Text, View, StyleSheet, Pressable, FlatList } from "react-native";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
     updatePastGigs,
@@ -15,19 +21,41 @@ import { colors } from "../../constants/colors";
 import RequestGig from "../../components/RequestGig";
 import ScheduledGig from "../../components/ScheduledGig";
 import PastGig from "../../components/PastGig";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function MyGigs({ navigation, route }) {
+    const gigListRef = useRef();
+
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const [refreshing, setRefreshing] = useState(false);
     const pastGigs = useSelector(state => state.clientData.pastGigs);
     const scheduleGigs = useSelector(state => state.clientData.scheduledGigs);
     const requestsGigs = useSelector(state => state.clientData.requestsGigs);
     const dispatch = useDispatch();
+    const isFocused = useIsFocused();
 
     useEffect(() => {
-        //callApi()
-        onSchedulePress();
-    }, []);
+        if (route?.params?.isFromNotificationforPast === true) {
+            onPastPress();
+        } else {
+            onSchedulePress();
+        }
+    }, [isFocused, route]);
+
+    useEffect(() => {
+        scrollToIndex();
+    }, [selectedFilter, scheduleGigs, pastGigs, requestsGigs, route?.params]);
+
+    const scrollToIndex = () => {
+        const id = route?.params?.gigId;
+        const index = returnList.findIndex(gig => gig._id === id);
+        if (index >= 0) {
+            gigListRef.current?.scrollToIndex({
+                index: index,
+                animated: true,
+            });
+        }
+    };
 
     const renderCount = useMemo(() => {
         if (selectedFilter === "Scheduled") {
@@ -219,10 +247,20 @@ export default function MyGigs({ navigation, route }) {
             </Text>
 
             <FlatList
+                ref={gigListRef}
                 data={returnList}
                 renderItem={renderList}
                 refreshing={refreshing}
                 onRefresh={onRefresh}
+                initialScrollIndex={0}
+                onScrollToIndexFailed={info => {
+                    const wait = new Promise(resolve =>
+                        setTimeout(resolve, 500)
+                    );
+                    wait.then(() => {
+                        scrollToIndex();
+                    });
+                }}
             />
             <Loader />
         </>

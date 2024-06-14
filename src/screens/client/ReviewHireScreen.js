@@ -200,12 +200,12 @@ export default function ReviewHireScreen({ navigation, route }) {
                     <Pressable
                         style={{
                             width: "100%",
-                            height: 50,
                             backgroundColor: "#F26647",
                             alignItems: "center",
                             justifyContent: "center",
                             borderRadius: 10,
                             marginTop: 15,
+                            // paddingVertical:10
                         }}
                         disabled={isLoading}
                         onPress={() => {
