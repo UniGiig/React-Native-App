@@ -113,6 +113,7 @@ export default function SetupScreen({ navigation, route }) {
     async function handleNext(e) {
         Keyboard.dismiss();
         setLoading(true);
+        console.log("LinkedIn",linkedIn)
         boringApiPostRequest({
             endPoint: endpoints.auth.student.studentSetup,
             token,
@@ -122,7 +123,7 @@ export default function SetupScreen({ navigation, route }) {
                 countryCode: "1",
                 mobileNo: String(phone),
                 zipcode: String(zipcode),
-                linkedIn: String(linkedIn),
+                linkedInURL: String(linkedIn),
             },
             success: () => {
                 setLoading(false);
