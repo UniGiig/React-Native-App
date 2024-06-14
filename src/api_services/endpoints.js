@@ -71,8 +71,20 @@ export const endpoints = {
         readNotification: "notification/read-notification",
         pushNotification: "/user/push/add",
         notificationEnabled: "/user/push/enable",
+        sendChatNotification: "/notification/chat-push"
     },
 };
+
+/* 
+Request body  {
+		senderId: Joi.string().required(),
+		receiverId: Joi.string().required(),
+		title: Joi.string().required(),
+		message: Joi.string().required(),
+		notificationType: Joi.string().required(),
+		otherData: Joi.object().required()
+	}
+UniGiig: POST /notification/chat-push*/
 
 export const basicEndpoints = [
     endpoints.clientAuth,

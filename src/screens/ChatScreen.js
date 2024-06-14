@@ -20,9 +20,9 @@ import React from "react";
 import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
 import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
-import axios from "axios";
-import { useFocusEffect, useIsFocused } from "@react-navigation/native";
-import { setIsClick } from "../redux/reducers/notificationReducer";
+import { useIsFocused } from "@react-navigation/native";
+import apis from "../api_services/apis";
+import { endpoints } from "../api_services/endpoints";
 
 /**
  * @function ChatScreen
@@ -202,27 +202,17 @@ export default function ChatScreen({ navigation, route }) {
     const sendPushNotification = async message => {
         try {
             const toValue = route.params?.fcmToken;
-            const response = await axios.post(
-                "https://fcm.googleapis.com/fcm/send",
-                {
-                    to: toValue,
-                    notification: {
-                        title: `${loginUser?.profileInfo?.firstName} ${loginUser?.profileInfo?.lastName}`,
-                        body:
-                            message || "You have received a new chat message.",
-                    },
-                    data: {
-                        isClient: userType,
-                        theadId: theadID,
-                    },
-                },
-                {
-                    headers: {
-                        Authorization:
-                            "key=AAAA0eNjvQA:APA91bGuWqqolZglC8sPpsitCPtCcKbUrbtyuRbLtsoguIgvwcJAmE2NfeKpeqKVrOE5ZEPjpH0up5hEOelNS_MqLVRQL18kjnoOka_u4GDD_ccvsx_temQ_2G9A_EeTrT4yLLFZFmvg",
-                    },
+            apis.postApiCall(endpoints.shared.sendChatNotification, {
+                senderId: currentUserId,
+                recieverId: userName,
+                title: loginUser?.profileInfo?.firstName + " " + loginUser?.profileInfo?.lastName,
+                message: "You have received a new chat message",
+                notificationType: "CHAT_NOTIFICATION",
+                otherData: {
+                    isClient: userType,
+                    theadId: theadID
                 }
-            );
+            })
             console.log("Push notification response:", response.data);
         } catch (error) {
             console.log("Error sending push notification: ", error);

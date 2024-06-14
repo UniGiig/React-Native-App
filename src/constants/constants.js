@@ -18,7 +18,7 @@ export default {
         otpData: "otpData",
         auth: "auth",
     },
-    googleAPIKey: "AIzaSyDwCe8TUHIRFBFqUmF0xIPCoTSsRIK4cr0",
+    googleAPIKey: "AIzaSyDPC3yZ-QAlPGlAz1TGeFieJ0B67pKKowg",
     aws_s3_options,
     // @ts-expect-error
     defaultProfilePic: require("../../assets/bxs_user.png"),
