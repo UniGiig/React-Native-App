@@ -340,7 +340,7 @@ export default function SetupScreen({ navigation, route }) {
                 <TextInput
                 style={styles.textInput}
                 placeholder="LinkedIn Profile Link"
-                placeholderTextColor={"rgba(0,0,00,45)"}
+                placeholderTextColor={"rgba(0,0,0,0.45)"}
                 value={linkedIn}
                 onChangeText={setLinkedIn}
                 />
