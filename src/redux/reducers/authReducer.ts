@@ -1,4 +1,3 @@
-// @ts-check
 import { createSlice } from "@reduxjs/toolkit";
 import jwt_decode from "jwt-decode";
 import { endpoints } from "../../api_services/endpoints";

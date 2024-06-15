@@ -45,6 +45,16 @@ export default otpDataSlice.reducer;
  * @param {String} formattedMessage
  */
 
+interface IPostAPIParams {
+    endPoint: string
+    data: any;
+    failure: (e: string) => void;
+    success: (msg: any) => void;
+    action: Object | Function;
+    overrideFunc: boolean,
+    noToast: boolean
+}
+
 /**
  * Send an API Post request and then dispatch the action
  *
@@ -67,7 +77,7 @@ export const apiPostRequest =
         success = () => {},
         overrideFunc,
         noToast,
-    }) =>
+    }: IPostAPIParams) =>
     (dispatch, getState) => {
         apis.postApiCall(
             endPoint,
@@ -88,7 +98,7 @@ export const apiPostRequest =
                     dispatch(setToken(res.data.data.token));
                 success(res.data);
             },
-            (/** @type {string} */ e) => {
+            (e: string) => {
                 noToast ||
                     Toast.show(e, {
                         duration: 5000,
@@ -98,6 +108,9 @@ export const apiPostRequest =
         );
     };
 
+interface IResetPasswordParams extends IPostAPIParams {
+    token: string
+}
 export const resetPasswordPostRequest =
     ({
         endPoint,
@@ -108,7 +121,7 @@ export const resetPasswordPostRequest =
         success = () => {},
         overrideFunc,
         noToast,
-    }) =>
+    }: IResetPasswordParams) =>
     (dispatch, getState) => {
         apis.postApiCall(
             endPoint,

@@ -1,4 +1,3 @@
-// @ts-check
 export const endpoints = {
     clientAuth: "/user/client/signup",
     closeAccount: "/user/account/close",

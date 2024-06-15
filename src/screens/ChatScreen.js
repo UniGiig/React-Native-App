@@ -23,6 +23,7 @@ import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 import { useIsFocused } from "@react-navigation/native";
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
+import { apiPostRequest } from "../redux/reducers/otpDataReducer";
 
 /**
  * @function ChatScreen
@@ -199,21 +200,30 @@ export default function ChatScreen({ navigation, route }) {
     //     }
     // }, [isClick]);
 
-    const sendPushNotification = async message => {
+    const sendPushNotification = message => {
         try {
             const toValue = route.params?.fcmToken;
-            apis.postApiCall(endpoints.shared.sendChatNotification, {
-                senderId: currentUserId,
-                recieverId: userName,
-                title: loginUser?.profileInfo?.firstName + " " + loginUser?.profileInfo?.lastName,
-                message: "You have received a new chat message",
-                notificationType: "CHAT_NOTIFICATION",
-                otherData: {
-                    isClient: userType,
-                    theadId: theadID
+            console.log(opposingId)
+            dispatch(apiPostRequest({
+                endPoint: endpoints.shared.sendChatNotification,
+                data: {
+                    senderId: currentUserId,
+                    receiverId: opposingId,
+                    title: loginUser?.profileInfo?.firstName + " " + loginUser?.profileInfo?.lastName,
+                    message: "You have received a new chat message",
+                    notificationType: "CHAT_NOTIFICATION",
+                    otherData: {
+                        isClient: userType,
+                        theadId: theadID
+                    }
+                },
+                success: msg => {
+                    console.log(msg)
+                },
+                failure: e => {
+                    console.log(e)
                 }
-            })
-            console.log("Push notification response:", response.data);
+            }))
         } catch (error) {
             console.log("Error sending push notification: ", error);
         }
