@@ -222,8 +222,8 @@ const Notification = ({ navigation }) => {
                         }
                     );
                     if (gig?._id) {
-                        navigation.navigate("Home Stack", {
-                            screen: "Applicants Screen",
+                        navigation.navigate("My Gigs Stack", {
+                            screen: "Applicants",
                             params: {
                                 gigId: gig._id,
                                 gigTitle: gig.title,
@@ -245,9 +245,14 @@ const Notification = ({ navigation }) => {
                 res => {
                     dispatch(appLoader(false));
                     dispatch(replacePendingGigs(res?.data?.data?.data));
+
+                    const gig = res?.data.data.data?.find(item => {
+                        return item?._id === gigData?.gigId;
+                    });
+
                     navigation.navigate("Gigs Stack", {
                         screen: "My Gigs",
-                        params: { isFromNotification: true },
+                        params: { isFromNotification: true, gigId: gig._id },
                         initial: false,
                     });
                 },
@@ -274,7 +279,7 @@ const Notification = ({ navigation }) => {
                         dispatch(replaceScheduledGigs(res.data.data.data));
                         navigation.navigate("Gigs Stack", {
                             screen: "My Gigs",
-                            params: {},
+                            params: { gigId: gig._id },
                             initial: false,
                         });
                     }
@@ -302,8 +307,11 @@ const Notification = ({ navigation }) => {
                         dispatch(replacePastGigs(res?.data.data.data));
                         if (gig?._id) {
                             navigation.navigate("Gigs Stack", {
-                                screen: "ViewGigStudent",
-                                params: JSON.stringify(gig),
+                                screen: "My Gigs",
+                                params: {
+                                    isFromNotificationforPast: true,
+                                    gigId: gig._id,
+                                },
                                 initial: false,
                             });
                         } else {
@@ -329,13 +337,16 @@ const Notification = ({ navigation }) => {
                     dispatch(appLoader(false));
                     if (res.data.data.data.length) {
                         const gig = res?.data.data.data?.find(item => {
-                            return item?._id === gigData?.body?.gigId;
+                            return item?._id === gigData?.gigId;
                         });
                         dispatch(replacePastGigsClient(res?.data.data.data));
                         if (gig?._id) {
                             navigation.navigate("My Gigs Stack", {
-                                screen: "ViewGigClient",
-                                params: { gigId: gig?._id, gigData: gig },
+                                screen: "MyGigs",
+                                params: {
+                                    isFromNotificationforPast: true,
+                                    gigId: gig?._id,
+                                },
                                 initial: false,
                             });
                         }

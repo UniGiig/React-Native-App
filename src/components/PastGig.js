@@ -238,7 +238,7 @@ export default GigsPast = ({ data, navigation }) => {
                     </Svg>
 
                     <Text style={styles.mainTxt}>
-                        {moment(data.endDateTime).format("h:mm: a")}
+                        {moment(data.endDateTime).format("h:mm a")}
                     </Text>
                 </View>
 

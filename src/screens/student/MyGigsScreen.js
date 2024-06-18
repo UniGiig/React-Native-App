@@ -1,6 +1,12 @@
 // /@ts-check
 import { Text, View, StyleSheet, Pressable, FlatList } from "react-native";
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import constants from "../../constants/constants";
 import firestore from "@react-native-firebase/firestore";
@@ -17,6 +23,7 @@ import { fontSize } from "../../constants/responsive";
 import StudentGig from "../../components/StudentGig";
 import { useIsFocused } from "@react-navigation/native";
 export default function MyGigs({ navigation, route }) {
+    const gigListRef = useRef();
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
     const pendingGigs = useSelector(state => state.studentData.pendingGigs);
@@ -27,17 +34,32 @@ export default function MyGigs({ navigation, route }) {
 
     useEffect(() => {
         if (route?.params?.isFromNotification === true) {
-            setSelectedFilter("Pending");
+            onPendingPress();
         } else if (route?.params?.isFromNotificationforPast === true) {
-            setSelectedFilter("Past");
+            onPastPress();
         } else {
             onSchedulePress();
         }
-    }, [isFocused]);
+    }, [isFocused, route]);
 
     useEffect(() => {
         dispatch(updateGigsIfNecessary);
     }, []);
+
+    useEffect(() => {
+        scrollToIndex();
+    }, [selectedFilter, scheduledGigs, pendingGigs, pastGigs, route?.params]);
+
+    const scrollToIndex = () => {
+        const id = route?.params?.gigId;
+        const index = data.findIndex(gig => gig._id === id);
+        if (index >= 0) {
+            gigListRef.current?.scrollToIndex({
+                index: index,
+                animated: true,
+            });
+        }
+    };
 
     const data = useMemo(() => {
         if (selectedFilter === "Scheduled") {
@@ -73,7 +95,6 @@ export default function MyGigs({ navigation, route }) {
             dispatch(updatePastGigs);
         }
     };
-
     return (
         <>
             <View
@@ -180,6 +201,7 @@ export default function MyGigs({ navigation, route }) {
             <Text style={styles.totalGigsTxt}>Total Gigs ({data.length})</Text>
 
             <FlatList
+                ref={gigListRef}
                 data={data}
                 renderItem={({ item }) => (
                     <StudentGig
@@ -194,6 +216,15 @@ export default function MyGigs({ navigation, route }) {
                     setRefreshing(true);
                     onRefresh();
                     setRefreshing(false);
+                }}
+                initialScrollIndex={0}
+                onScrollToIndexFailed={info => {
+                    const wait = new Promise(resolve =>
+                        setTimeout(resolve, 500)
+                    );
+                    wait.then(() => {
+                        scrollToIndex();
+                    });
                 }}
             />
         </>

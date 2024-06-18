@@ -266,8 +266,11 @@ const PushNotification = ({ navigationRef }) => {
                 dispatch(replacePastGigs(res?.data.data.data));
                 if (gig?._id) {
                     navigationRef.navigate("Gigs Stack", {
-                        screen: "ViewGigStudent",
-                        params: JSON.stringify(gig),
+                        screen: "My Gigs",
+                        params: {
+                            isFromNotificationforPast: true,
+                            gigId: gig._id,
+                        },
                         initial: false,
                     });
                 } else {
@@ -290,14 +293,14 @@ const PushNotification = ({ navigationRef }) => {
                 dispatch(replaceScheduledGigs(res.data.data.data));
                 if (gig?._id) {
                     navigationRef.navigate("Gigs Stack", {
-                        screen: "ViewGigStudent",
-                        params: JSON.stringify(gig),
+                        screen: "My Gigs",
+                        params: { gigId: gig._id },
                         initial: false,
                     });
                 } else {
                     navigationRef.navigate("Gigs Stack", {
                         screen: "My Gigs",
-                        params: {},
+                        params: { isFromNotification: true },
                         initial: false,
                     });
                 }
@@ -321,8 +324,8 @@ const PushNotification = ({ navigationRef }) => {
                     return item?._id === gigData?.gigId;
                 });
                 if (gig?._id) {
-                    navigationRef.navigate("Home Stack", {
-                        screen: "Applicants Screen",
+                    navigationRef.navigate("My Gigs Stack", {
+                        screen: "Applicants",
                         params: {
                             gigId: gig._id,
                             gigTitle: gig.title,
@@ -334,9 +337,14 @@ const PushNotification = ({ navigationRef }) => {
         } else {
             apis.getApiCall("/gig/requests", "", token, res => {
                 dispatch(replacePendingGigs(res?.data?.data?.data));
+
+                const gig = res?.data.data.data?.find(item => {
+                    return item?._id === gigData?.gigId;
+                });
+
                 navigationRef.navigate("Gigs Stack", {
                     screen: "My Gigs",
-                    params: { isFromNotification: true },
+                    params: { isFromNotification: true, gigId: gig._id },
                     initial: false,
                 });
             });
@@ -353,8 +361,11 @@ const PushNotification = ({ navigationRef }) => {
                     dispatch(replacePastGigsClient(res?.data.data.data));
                     if (gig?._id) {
                         navigationRef.navigate("My Gigs Stack", {
-                            screen: "ViewGigClient",
-                            params: { gigId: gig?._id, gigData: gig },
+                            screen: "MyGigs",
+                            params: {
+                                isFromNotificationforPast: true,
+                                gigId: gig?._id,
+                            },
                             initial: false,
                         });
                     }

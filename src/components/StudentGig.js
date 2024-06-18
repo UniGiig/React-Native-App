@@ -60,10 +60,10 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                         />
                         <View style={{ marginTop: 2 }}>
                             <Text style={styles.firstName}>
-                                {data.client.firstName}
+                                {data.client?.firstName}
                             </Text>
                             <Text style={styles.firstName}>
-                                {data.client.lastName}
+                                {data.client?.lastName}
                             </Text>
                         </View>
                     </Pressable>
