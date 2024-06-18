@@ -39,7 +39,7 @@ export const makeCompleteGigRequest =
                 dispatch(appLoader(false));
                 successCallback(data);
             },
-            error => {
+            () => {
                 dispatch(appLoader(false));
                 Toast.show("Sorry: some error occured. ", {
                     duration: Toast.durations.LONG,
