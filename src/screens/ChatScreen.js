@@ -210,7 +210,7 @@ export default function ChatScreen({ navigation, route }) {
                     senderId: currentUserId,
                     receiverId: opposingId,
                     title: loginUser?.profileInfo?.firstName + " " + loginUser?.profileInfo?.lastName,
-                    message: "You have received a new chat message",
+                    message: message || "You have received a new chat message",
                     notificationType: "CHAT_NOTIFICATION",
                     otherData: {
                         isClient: userType,
