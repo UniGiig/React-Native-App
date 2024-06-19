@@ -157,8 +157,8 @@ const PushNotification = ({ navigationRef }) => {
                 ? response?.notification?.request?.content?.data?.isClient
                 : response?.notification?.request?.trigger?.payload?.isClient,
             theadId: isAppOpen
-                ? response?.notification?.request?.content?.data?.theadId
-                : response?.notification?.request?.trigger?.payload?.theadId,
+                ? response?.notification?.request?.content?.data?.threadId
+                : response?.notification?.request?.trigger?.payload?.threadId,
         };
         const docRef = await firestore()
             .collection("chatSession")

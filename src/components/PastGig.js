@@ -186,7 +186,8 @@ export default GigsPast = ({ data, navigation }) => {
                         <Text
                             style={[
                                 { fontFamily: "PoppinsSemiBold", fontSize: 13 },
-                                data?.status === "unlist"
+                                data?.status === "unlist" ||
+                                data?.status === "canceled"
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
                                     ? { color: colors.GREEN }
@@ -199,6 +200,8 @@ export default GigsPast = ({ data, navigation }) => {
                                 ? "Completed"
                                 : data?.status === "expired"
                                 ? "Expired"
+                                : data?.status === "canceled"
+                                ? "Canceled"
                                 : ""}
                         </Text>
                     </View>

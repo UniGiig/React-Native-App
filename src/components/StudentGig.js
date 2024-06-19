@@ -67,6 +67,22 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                                 {data.client?.lastName}
                             </Text>
                         </View>
+                        <Text
+                            style={[
+                                { fontFamily: "PoppinsSemiBold", fontSize: 13 },
+                                data?.status === "canceled"
+                                    ? { color: colors.PRIMARY_COLOR }
+                                    : data?.status === "completed"
+                                    ? { color: colors.GREEN }
+                                    : { color: colors.SECONDORY_COLOR },
+                            ]}
+                        >
+                            {data?.status === "canceled"
+                                ? "Canceled"
+                                : data?.status === "completed"
+                                ? "Completed"
+                                : ""}
+                        </Text>
                     </Pressable>
                 </View>
 
