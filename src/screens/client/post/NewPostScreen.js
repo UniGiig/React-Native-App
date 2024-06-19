@@ -22,7 +22,7 @@ import {
     moderateScale,
 } from "../../../constants/responsive.js";
 import DropDownPicker from "react-native-dropdown-picker";
-import { updateGigInfo } from "../../../redux/reducers/postScreenReducer.js";
+import { updateGigInfo } from "../../../redux/reducers/postScreenReducer";
 import { useDispatch } from "react-redux";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import constants from "../../../constants/constants.js";

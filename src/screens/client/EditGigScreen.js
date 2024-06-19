@@ -31,7 +31,7 @@ import Toast from "react-native-root-toast";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { endpoints } from "../../api_services/endpoints";
 import { foundGig } from "../../redux/reducers/authReducer";
-import apis from "../../api_services/apis.js";
+import apis from "../../api_services/apis";
 import moment from "moment";
 import { subtractDateAndFormat } from "../../utils/date.js";
 

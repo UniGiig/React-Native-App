@@ -141,6 +141,9 @@ const PushNotification = ({ navigationRef }) => {
             case "gigRated":
                 gigRated();
                 break;
+            case "CHAT_NOTIFICATION":
+                navigateToChat(response);
+                break;
 
             default:
                 break;
