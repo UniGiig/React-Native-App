@@ -148,7 +148,9 @@ export default ScheduledGig = ({ data, navigation }) => {
                         </Svg>
 
                         <Text style={styles.endTimeTxt}>
-                            {moment(data.endDateTime).format("L")}
+                            {moment(data.endDateTime)
+                                .utc()
+                                .format("DD/MM/YYYY")}
                         </Text>
                     </View>
                 ) : undefined}
@@ -169,7 +171,7 @@ export default ScheduledGig = ({ data, navigation }) => {
                         </Svg>
 
                         <Text style={styles.endTimeTxt}>
-                            {moment(data.dateTime).format("h:mm: a")}
+                            {moment(data.dateTime).utc().format("hh:mm A")}
                         </Text>
                     </View>
                 ) : undefined}

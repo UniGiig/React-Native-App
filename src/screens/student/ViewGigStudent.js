@@ -23,6 +23,7 @@ import useGlobalState from "../../../StateContext";
 import { Entypo } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { colors } from "../../constants/colors";
+import moment from "moment";
 
 export default function ViewGigStudent({ route, navigation }) {
     const data = JSON.parse(route.params);
@@ -179,12 +180,7 @@ export default function ViewGigStudent({ route, navigation }) {
                             marginLeft: "5%",
                         }}
                     >
-                        {new Date(data.dateTime).toLocaleDateString({
-                            weekday: "long",
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                        })}
+                        {moment(data.dateTime).utc().format("DD/MM/YYYY")}
                     </Text>
                 </View>
             )}
@@ -208,11 +204,7 @@ export default function ViewGigStudent({ route, navigation }) {
                             marginLeft: "5%",
                         }}
                     >
-                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
-                            hour: "numeric",
-                            minute: "numeric",
-                            dayPeriod: "short",
-                        })}
+                        {moment(data.dateTime).utc().format("hh:mm A")}
                     </Text>
                 </View>
             )}

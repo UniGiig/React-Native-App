@@ -11,6 +11,7 @@ import constants from "../constants/constants";
 import { Entypo } from "@expo/vector-icons";
 import StdScheduledBottom from "./StdScheduledBottom";
 import StdAppliedBottom from "./StdAppliedBottom";
+import moment from "moment";
 
 export default function StudentGig({ data, navigation, isScheduled }) {
     const showAddress = data?.isShowLocation && data?.address?.length > 0;
@@ -95,7 +96,9 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                             </Svg>
 
                             <Text style={styles.middle_item_text}>
-                                {new Date(data.dateTime).toLocaleDateString()}
+                                {moment(data.dateTime)
+                                    .utc()
+                                    .format("DD/MM/YYYY")}
                             </Text>
                         </View>
                         <View style={styles.middle_item_group}>
@@ -112,14 +115,7 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                             </Svg>
 
                             <Text style={styles.middle_item_text}>
-                                {new Date(data.dateTime).toLocaleTimeString(
-                                    undefined,
-                                    {
-                                        hour: "numeric",
-                                        minute: "numeric",
-                                        dayPeriod: "short",
-                                    }
-                                )}
+                                {moment(data.dateTime).utc().format("hh:mm A")}
                             </Text>
                         </View>
                     </>
