@@ -92,7 +92,7 @@ const PushNotification = ({ navigationRef }) => {
     // Handle user clicking on a notification and open the screen
     const handleNotificationClick = async response => {
         let isGig = false;
-        console.log(JSON.stringify(response));
+        console.log("Response",JSON.stringify(response));
         if (response?.notification?.request?.content?.data) {
             let gigData = response?.notification?.request?.content?.data;
             isGig = gigData?.hasOwnProperty("notificationType") ? true : false;
@@ -167,13 +167,13 @@ const PushNotification = ({ navigationRef }) => {
         const temp = docRef.docs.map(doc => doc.data());
         let finalObj = temp[0];
         let params;
-        if (data_?.isClient == "false") {
-            //this means loggedin user is studnet
+        if (data_?.isClient == "true") {
+            //this means loggedin user is client
             params = {
                 gigId: finalObj.gigId,
-                userId: finalObj.userId,
-                profilePicture: finalObj[finalObj.userId].profilePicture,
-                name: finalObj[finalObj.userId].name,
+                userId: finalObj.client_id,
+                profilePicture: finalObj[finalObj.client_id].profilePicture,
+                name: finalObj[finalObj.client_id].name,
                 theadID: finalObj.theadId,
                 title: finalObj?.title,
                 fcmToken: finalObj[finalObj.userId]?.pushNotificationKey,
@@ -181,9 +181,9 @@ const PushNotification = ({ navigationRef }) => {
         } else {
             params = {
                 gigId: finalObj.gigId,
-                userId: finalObj.client_id,
-                profilePicture: finalObj[finalObj.client_id].profilePicture,
-                name: finalObj[finalObj.client_id].name,
+                userId: finalObj.userId,
+                profilePicture: finalObj[finalObj.userId].profilePicture,
+                name: finalObj[finalObj.userId].name,
                 theadID: finalObj.theadId,
                 title: finalObj?.title,
                 fcmToken: finalObj[finalObj.client_id]?.pushNotificationKey,
