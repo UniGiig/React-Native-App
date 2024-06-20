@@ -14,7 +14,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 export default function ApplicantsScreen({ navigation, route }) {
     const token = useSelector(state => state.auth.token);
-    const gigId = route.params.gigId;
+    const gigId = route?.params?.gigId;
     const list = useSelector(state => state.clientData.applicants);
     const dispatch = useDispatch();
     const data =
@@ -31,7 +31,7 @@ export default function ApplicantsScreen({ navigation, route }) {
             dispatch(updateApplicantsForGigIfNecessary(gigId));
         });
         return unsubscribe;
-    }, [navigation]);
+    }, [navigation, gigId]);
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.BACKGROUND }}>
