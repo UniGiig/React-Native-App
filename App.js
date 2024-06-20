@@ -8,23 +8,27 @@ import Routes from "./src/navigator/Routes";
 // import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { RootSiblingParent } from "react-native-root-siblings";
 import { StateContextProvider } from "./StateContext";
-
+import { persistStore } from "redux-persist";
+import { PersistGate } from "redux-persist/integration/react";
 function App() {
+    const persistor = persistStore(store, {}, () => {});
     return (
         // <React.StrictMode>
-            <GestureHandlerRootView style={{ flex: 1 }}>
-                <StateContextProvider>
-                    {/* <BottomSheetModalProvider> */}
-                    <RootSiblingParent>
-                        <Provider store={store}>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+            <StateContextProvider>
+                {/* <BottomSheetModalProvider> */}
+                <RootSiblingParent>
+                    <Provider store={store}>
+                        <PersistGate loading={null} persistor={persistor}>
                             <SafeAreaProvider>
                                 <Routes />
                             </SafeAreaProvider>
-                        </Provider>
-                    </RootSiblingParent>
-                    {/* </BottomSheetModalProvider> */}
-                </StateContextProvider>
-            </GestureHandlerRootView>
+                        </PersistGate>
+                    </Provider>
+                </RootSiblingParent>
+                {/* </BottomSheetModalProvider> */}
+            </StateContextProvider>
+        </GestureHandlerRootView>
         // </React.StrictMode>
     );
 }
