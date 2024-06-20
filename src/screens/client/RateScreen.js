@@ -13,12 +13,16 @@ import {
 import { AntDesign } from "@expo/vector-icons";
 import { boringApiPostRequest } from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import constants from "../../constants/constants";
 import { colors } from "../../constants/colors";
 import { fontSize } from "../../constants/responsive";
+import {
+    updatePastGigs,
+    updateScheduledGigs,
+} from "../../redux/reducers/clientDataReducer";
 
 export default function RateScreen({
     route: {
@@ -26,6 +30,7 @@ export default function RateScreen({
     },
     navigation,
 }) {
+    const dispatch = useDispatch();
     const list = [1, 2, 3, 4, 5];
     const [stars, setStars] = useState(0);
     const token = useSelector(state => state.auth.token);
@@ -47,6 +52,8 @@ export default function RateScreen({
             success: () => {
                 // Alert.alert('Success', 'You have successfully rated the student')
                 // navigation.navigate('MyGigs')
+                dispatch(updateScheduledGigs);
+                dispatch(updatePastGigs);
                 setModalVisible(true);
                 setLoader(false);
             },
@@ -127,7 +134,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 17,
-                            fontWeight: "400",
+                            fontFamily: "Poppins",
                             lineHeight: 34,
                             color: "#263238",
                             marginTop: "10%",
@@ -143,7 +150,7 @@ export default function RateScreen({
                     <Text
                         style={{
                             fontSize: 15,
-                            fontWeight: "400",
+                            fontFamily: "Poppins",
                             marginTop: "20%",
                             lineHeight: 19.5,
                         }}
@@ -238,7 +245,7 @@ export default function RateScreen({
                         <Text
                             style={{
                                 marginTop: "3%",
-                                fontFamily: "PoppinsBold",
+                                fontFamily: "Poppins",
                                 fontSize: fontSize(15),
                             }}
                         >
@@ -313,7 +320,7 @@ const styles = StyleSheet.create({
     },
     textStyle: {
         color: "white",
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
         textAlign: "center",
     },
     modalText: {
@@ -322,7 +329,7 @@ const styles = StyleSheet.create({
     },
     modalTitleText: {
         fontSize: 20,
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
     },
     baseSelector: {
         borderRadius: 12,
@@ -335,6 +342,6 @@ const styles = StyleSheet.create({
         color: "#FFF",
         lineHeight: 28,
         fontSize: 18,
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
     },
 });

@@ -16,7 +16,6 @@ import { AntDesign, Entypo } from "@expo/vector-icons";
 import { endpoints } from "../../../api_services/endpoints";
 import { apiPostRequest } from "../../../redux/reducers/otpDataReducer";
 import { foundGig } from "../../../redux/reducers/authReducer";
-import { subtractDateAndFormat } from "../../../utils/date";
 import constants from "../../../constants/constants";
 import {
     fontSize,
@@ -65,6 +64,7 @@ export default function ReviewPostScreen({ navigation, route }) {
                     isDateTimeFlexible: postData.dateTimeFlexible,
                     isVirtual: postData.isVirtual,
                     isInPerson: postData.isInPerson,
+                    duration: postData.duration,
                 },
                 token: token,
                 action: foundGig(),
@@ -114,16 +114,10 @@ export default function ReviewPostScreen({ navigation, route }) {
                     </Text>
                 </View>
 
-                {postData?.recurringType === "onetime" &&
-                !postData?.dateTimeFlexible ? (
-                    <Text style={styles.durationText}>
-                        Duration:{" "}
-                        {subtractDateAndFormat(
-                            new Date(postData.endDate),
-                            new Date(postData.startDate)
-                        )}
-                    </Text>
-                ) : null}
+                <Text style={styles.durationText}>
+                    Duration: {postData.duration}
+                </Text>
+
                 {!postData.dateTimeFlexible ? (
                     <Text style={styles.calendarIcon}>
                         <AntDesign
@@ -217,14 +211,14 @@ const styles = StyleSheet.create({
         height: moderateScale(138),
     },
     nameText: {
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
         alignSelf: "center",
         marginTop: verticalScale(10),
         fontSize: fontSize(14),
     },
     titleText: {
         fontSize: fontSize(15),
-        fontFamily: "PoppinsBold",
+        fontFamily: "PoppinsSemiBold",
         marginTop: verticalScale(20),
     },
     descriptionText: {
@@ -239,13 +233,13 @@ const styles = StyleSheet.create({
     priceText: {
         marginTop: verticalScale(10),
         fontSize: fontSize(16),
-        fontWeight: "700",
+        fontFamily: "PoppinsBold",
         letterSpacing: 0.16,
         color: "rgba(242,101,72,1)",
     },
     negotiableText: {
         fontSize: fontSize(16),
-        fontWeight: "semibold",
+        fontFamily: "PoppinsSemiBold",
         color: "black",
     },
     durationText: {
@@ -279,6 +273,6 @@ const styles = StyleSheet.create({
         fontSize: 22,
         alignSelf: "center",
         color: "white",
-        fontWeight: "bold",
+        fontFamily: "MazzardBold1",
     },
 });

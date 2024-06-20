@@ -5,6 +5,7 @@ import {
     ScrollView,
     Pressable,
     TouchableOpacity,
+    Alert,
 } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,6 +22,7 @@ import { fontSize, moderateScale } from "../../constants/responsive";
 import useGlobalState from "../../../StateContext";
 import { Entypo } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { colors } from "../../constants/colors";
 
 export default function ViewGigStudent({ route, navigation }) {
     const data = JSON.parse(route.params);
@@ -56,8 +58,6 @@ export default function ViewGigStudent({ route, navigation }) {
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "400",
                         lineHeight: 34,
                         letterSpacing: 0.13,
                         marginLeft: "13%",
@@ -79,10 +79,8 @@ export default function ViewGigStudent({ route, navigation }) {
                 style={{
                     width: moderateScale(289),
                     color: "#000",
-                    fontFamily: "Poppins",
+                    fontFamily: "PoppinsSemiBold",
                     fontSize: fontSize(18),
-                    fontStyle: "normal",
-                    fontWeight: "700",
                     letterSpacing: -0.102,
                     marginTop: "6%",
                 }}
@@ -95,8 +93,6 @@ export default function ViewGigStudent({ route, navigation }) {
                     color: "#000",
                     fontFamily: "Poppins",
                     fontSize: 18,
-                    fontStyle: "normal",
-                    fontWeight: "500",
                     lineHeight: 34,
                     letterSpacing: 0.13,
                 }}
@@ -113,10 +109,8 @@ export default function ViewGigStudent({ route, navigation }) {
             <View style={{ flexDirection: "row" }}>
                 <Text
                     style={{
-                        fontFamily: "Poppins",
+                        fontFamily: "PoppinsBold",
                         fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "700",
                         lineHeight: 34,
                         letterSpacing: 0.16,
                         color: "rgba(237.5, 64.5, 49, 1)",
@@ -125,21 +119,14 @@ export default function ViewGigStudent({ route, navigation }) {
                     ${data.price}/hr
                 </Text>
 
-                {data?.recurringType === "onetime" &&
-                !data?.isDateTimeFlexible ? (
-                    <Text
-                        style={{
-                            color: "#000",
-                            fontFamily: "Poppins",
-                            fontSize: 15,
-                            fontStyle: "normal",
-                            fontWeight: "500",
-                            lineHeight: 34,
-                            letterSpacing: 0.13,
-                        }}
-                    >
-                        {" "}
-                        |{" "}
+                {data?.duration ? (
+                    <Text style={styles.duration}>
+                        {"  "}| {data?.duration}
+                    </Text>
+                ) : data?.recurringType === "onetime" &&
+                  !data?.isDateTimeFlexible ? (
+                    <Text style={styles.duration}>
+                        {"  "}|{"  "}
                         {subtractDateAndFormat(
                             new Date(data.endDateTime),
                             new Date(data.dateTime)
@@ -162,8 +149,6 @@ export default function ViewGigStudent({ route, navigation }) {
                             color: "#263238",
                             fontFamily: "Poppins",
                             fontSize: 15,
-                            fontStyle: "normal",
-                            fontWeight: "400",
                             lineHeight: 34,
                             letterSpacing: 0.13,
                             marginLeft: "13%",
@@ -189,8 +174,6 @@ export default function ViewGigStudent({ route, navigation }) {
                             color: "#263238",
                             fontFamily: "Poppins",
                             fontSize: 15,
-                            fontStyle: "normal",
-                            fontWeight: "400",
                             lineHeight: 34,
                             letterSpacing: 0.13,
                             marginLeft: "5%",
@@ -220,8 +203,6 @@ export default function ViewGigStudent({ route, navigation }) {
                             color: "#263238",
                             fontFamily: "Poppins",
                             fontSize: 15,
-                            fontStyle: "normal",
-                            fontWeight: "400",
                             lineHeight: 34,
                             letterSpacing: 0.13,
                             marginLeft: "5%",
@@ -251,8 +232,6 @@ export default function ViewGigStudent({ route, navigation }) {
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "400",
                         lineHeight: 34,
                         letterSpacing: 0.13,
                         marginLeft: "13%",
@@ -269,8 +248,6 @@ export default function ViewGigStudent({ route, navigation }) {
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "400",
                         letterSpacing: 0.13,
                         marginTop: "5%",
                     }}
@@ -287,8 +264,6 @@ export default function ViewGigStudent({ route, navigation }) {
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 15,
-                        fontStyle: "normal",
-                        fontWeight: "400",
                         letterSpacing: 0.13,
                         marginTop: "5%",
                     }}
@@ -317,8 +292,6 @@ export default function ViewGigStudent({ route, navigation }) {
                     color: "rgba(0,0,0,0.91)",
                     fontFamily: "Poppins",
                     fontSize: 15,
-                    fontStyle: "normal",
-                    fontWeight: "400",
                     lineHeight: 24,
                     letterSpacing: -0.084,
                     marginTop: "2%",
@@ -334,14 +307,24 @@ export default function ViewGigStudent({ route, navigation }) {
                 }}
             >
                 <TouchableOpacity
-                    onPress={() =>
-                        validateUserSetup(
-                            apply(data),
-                            navigation,
-                            authData,
-                            dispatch
-                        )
-                    }
+                    onPress={() => {
+                        if (data.applyStatus === "completed") {
+                            Alert.alert("Sorry, you can't apply to a past gig");
+                        } else if (data?.applyStatus === "scheduled") {
+                            Alert.alert("This gig is already scheduled");
+                        } else if (data?.isUserApplied) {
+                            Alert.alert(
+                                "You have already applied for this gig"
+                            );
+                        } else {
+                            validateUserSetup(
+                                apply(data),
+                                navigation,
+                                authData,
+                                dispatch
+                            );
+                        }
+                    }}
                     style={{ marginTop: "5%", width: "45%" }}
                 >
                     <LinearGradient
@@ -400,7 +383,7 @@ export default function ViewGigStudent({ route, navigation }) {
                         style={[
                             styles.baseSelector,
                             {
-                                backgroundColor: "grey",
+                                backgroundColor: colors.SECONDORY_COLOR,
                             },
                         ]}
                     >
@@ -432,5 +415,12 @@ const styles = {
         width: "100%",
         justifyContent: "center",
         alignItems: "center",
+    },
+    duration: {
+        color: "#000",
+        fontFamily: "Poppins",
+        fontSize: 15,
+        lineHeight: 34,
+        letterSpacing: 0.13,
     },
 };
