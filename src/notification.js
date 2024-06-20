@@ -92,7 +92,7 @@ const PushNotification = ({ navigationRef }) => {
     // Handle user clicking on a notification and open the screen
     const handleNotificationClick = async response => {
         let isGig = false;
-        console.log("Response",JSON.stringify(response));
+        console.log("Response", JSON.stringify(response));
         if (response?.notification?.request?.content?.data) {
             let gigData = response?.notification?.request?.content?.data;
             isGig = gigData?.hasOwnProperty("notificationType") ? true : false;
@@ -157,8 +157,8 @@ const PushNotification = ({ navigationRef }) => {
                 ? response?.notification?.request?.content?.data?.isClient
                 : response?.notification?.request?.trigger?.payload?.isClient,
             theadId: isAppOpen
-                ? response?.notification?.request?.content?.data?.threadId
-                : response?.notification?.request?.trigger?.payload?.threadId,
+                ? response?.notification?.request?.content?.data?.theadId
+                : response?.notification?.request?.trigger?.payload?.theadId,
         };
         const docRef = await firestore()
             .collection("chatSession")
