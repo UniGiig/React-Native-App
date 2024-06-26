@@ -51,12 +51,10 @@ export default function ClientSignUp2({ navigation, route }) {
         );
     }
 
-
     const queryfinal = useRef({
         key: constants.googleAPIKey,
         language: "en",
     }).current;
-
 
     const openTnc = () => {
         Linking.openURL("https://www.unigiig.com/terms_conditions");
@@ -94,9 +92,7 @@ export default function ClientSignUp2({ navigation, route }) {
                     color: "#263238",
                     textAlign: "center",
                     fontSize: 23,
-                    fontFamily: "PoppinsRegular",
-                    fontStyle: "normal",
-                    fontWeight: "600",
+                    fontFamily: "PoppinsSemiBold",
                     lineHeight: 34,
                     letterSpacing: 0.23,
                     marginBottom: 10,

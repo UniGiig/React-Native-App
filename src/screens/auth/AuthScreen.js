@@ -119,14 +119,12 @@ export default function AuthScreen({ navigation }) {
 const styles = StyleSheet.create({
     welcomeText: {
         fontSize: 24,
-        fontFamily: "Mazzard",
-        fontWeight: "600",
+        fontFamily: "MazzardBold1",
         textAlign: "center",
     },
     descriptionText: {
         fontSize: 16,
-        fontFamily: "Mazzard",
-        fontWeight: "400",
+        fontFamily: "MazzardRegular",
         textAlign: "center",
         marginTop: 10,
     },

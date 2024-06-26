@@ -33,7 +33,7 @@ export default ScheduledGig = ({ data, navigation }) => {
     const [isShowMenu, setShowMenu] = useState(false);
 
     const onMarkComplete = () => {
-        Alert.alert("Do you want to mark this gig as completed", "", [
+        Alert.alert("Do you want to mark this gig as completed?", "", [
             { text: "Yes, Completed", onPress: onComplete, style: "default" },
             { text: "Cancel", onPress: () => {}, style: "cancel" },
         ]);
@@ -115,7 +115,7 @@ export default ScheduledGig = ({ data, navigation }) => {
                                 style={{
                                     marginTop: 10,
                                     color: colors.PRIMARY_COLOR,
-                                    fontWeight: "bold",
+                                    fontFamily: "PoppinsSemiBold",
                                 }}
                             >
                                 Unlisted
@@ -403,18 +403,14 @@ const styles = StyleSheet.create({
     },
     titleTxt: {
         color: "rgba(0,0,0,0.81)",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 24,
         letterSpacing: -0.09,
     },
     durationTxt: {
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 34,
         letterSpacing: 0.16,
         color: "rgba(238, 65, 49, 1)",
@@ -429,8 +425,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: 10,
@@ -439,8 +433,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.15,
         paddingLeft: "2%",
@@ -473,10 +465,8 @@ const styles = StyleSheet.create({
     },
     firstNameTxt: {
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 20,
         letterSpacing: -0.078,
         textAlign: "center",
@@ -491,8 +481,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: 10,
@@ -502,7 +490,7 @@ const styles = StyleSheet.create({
         fontFamily: "Poppins",
         fontSize: 13,
         fontStyle: "normal",
-        fontWeight: "400",
+
         letterSpacing: 0.15,
         marginLeft: 7,
     },

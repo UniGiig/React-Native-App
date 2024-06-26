@@ -129,7 +129,6 @@ function OTPSheet({ number, navigation }) {
                                 textAlign: "center",
                                 fontSize: 14,
                                 fontFamily: "PoppinsBold",
-                                fontWeight: "500",
                                 lineHeight: 27,
                                 textDecorationLine: "underline",
                                 paddingTop: 30,

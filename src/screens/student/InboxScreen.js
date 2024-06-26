@@ -89,7 +89,7 @@ export default function InboxScreen({ navigation }) {
                     />
                 )}
                 style={{ marginTop: "10%" }}
-                keyExtractor={item => item._id}
+                keyExtractor={item => item.theadId}
                 contentContainerStyle={{
                     alignItems: "center",
                     marginHorizontal: moderateScale(40),
