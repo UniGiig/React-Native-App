@@ -346,6 +346,7 @@ export default function SetupScreen({ navigation, route }) {
                     value={linkedIn}
                     onChangeText={setLinkedIn}
                     inputMode="url"
+                    autoFocus={true}
                 />
 
                 {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
