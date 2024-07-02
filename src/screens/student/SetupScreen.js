@@ -345,8 +345,7 @@ export default function SetupScreen({ navigation, route }) {
                     placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                     value={linkedIn}
                     onChangeText={setLinkedIn}
-                    autoComplete="postal-code"
-                    inputMode="numeric"
+                    inputMode="url"
                 />
 
                 {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
