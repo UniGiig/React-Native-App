@@ -2,7 +2,7 @@ import Axios from "axios";
 
 const $http = Axios.create({
     //  baseURL: "http://3.87.5.245:4300/api/v1",
-    baseURL: (process.env.EXPO_PUBLIC_CHANNEL_NAME == "public") ? 
+    baseURL: (process.env.EXPO_PUBLIC_CHANNEL_NAME == "public" || true) ? 
         "http://api.unigiig.com:4300/api/v1" : 
         "http://3.87.5.245:4300/api/v1",
     timeout: 30000,
