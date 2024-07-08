@@ -21,7 +21,7 @@ export default function SignUp1Screen() {
 
     return (
         <KeyboardAvoidingView behavior="padding" enabled style={styles.content}>
-            <Text style={styles.title}>Welcome to Unigiig</Text>
+            <Text style={styles.title}>Welcome to Unigig</Text>
             <Text style={styles.heading}>Setup your profile</Text>
             <Text>This information needs to be accurate.</Text>
             <TextInput
