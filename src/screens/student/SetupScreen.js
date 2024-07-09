@@ -341,11 +341,10 @@ export default function SetupScreen({ navigation, route }) {
 
                 <TextInput
                     style={styles.textInput}
-                    placeholder="LinkedIn Link (optional)"
+                    placeholder="LinkedIn Link"
                     placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
                     value={linkedIn}
                     onChangeText={setLinkedIn}
-                    inputMode="url"
                     autoFocus={true}
                 />
 

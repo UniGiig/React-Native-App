@@ -105,6 +105,8 @@ const Header = ({ data, ratings }) => (
         </View>
         <Text style={styles.aboutMe}>About Me</Text>
 
+        
+
         <Text style={styles.aboutMeTxt}>{data.description || ""}</Text>
 
         <Text style={styles.noOfReview}>Reviews({ratings.length})</Text>
