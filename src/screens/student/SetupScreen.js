@@ -44,10 +44,6 @@ export default function SetupScreen({ navigation, route }) {
     const [lastName, setLastName] = useState(profileInfo.lastName);
     const [zipcode, setZipcode] = useState(profileInfo.zipcode);
     const [phone, setPhone] = useState(profileInfo.mobileNo);
-
-    // need to created linkedIn string in backend
-    const [linkedIn, setLinkedIn] = useState(profileInfo.linkedIn);
-
     const token = useSelector(state => state.auth.token);
     const [error, setError] = useState(false);
     const [otpError, setOtpError] = useState(false);
@@ -125,7 +121,6 @@ export default function SetupScreen({ navigation, route }) {
                 countryCode: "1",
                 mobileNo: String(phone),
                 zipcode: String(zipcode),
-                linkedIn: String(linkedIn),
             },
             success: () => {
                 setLoading(false);
@@ -337,16 +332,6 @@ export default function SetupScreen({ navigation, route }) {
                     }}
                     onValidation={value => (isValidNumber.current = value)}
                     pattern="[0-9]{6,16}"
-                />
-
-                <TextInput
-                    style={styles.textInput}
-                    placeholder="LinkedIn Link (optional)"
-                    placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
-                    value={linkedIn}
-                    onChangeText={setLinkedIn}
-                    inputMode="url"
-                    autoFocus={true}
                 />
 
                 {error && <Text style={{ color: "#E91B1B" }}>{error}</Text>}
