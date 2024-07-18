@@ -9,6 +9,7 @@ import { Entypo } from "@expo/vector-icons";
 import { capitalizeFirstLetter } from "../../utils/handleSetup";
 import { LinearGradient } from "expo-linear-gradient";
 import { colors } from "../../constants/colors";
+import moment from "moment";
 
 export default function ViewGigClient({ route, navigation }) {
     const { gigId, reduxPath, gigData = {} } = route.params;
@@ -142,7 +143,7 @@ export default function ViewGigClient({ route, navigation }) {
                             marginLeft: "5%",
                         }}
                     >
-                        {new Date(data.dateTime).toLocaleDateString()}
+                        {moment(data.dateTime).utc().format("DD/MM/YYYY")}
                     </Text>
                 </View>
             )}
@@ -177,11 +178,7 @@ export default function ViewGigClient({ route, navigation }) {
                             marginLeft: "5%",
                         }}
                     >
-                        {new Date(data.dateTime).toLocaleTimeString(undefined, {
-                            hour: "numeric",
-                            minute: "numeric",
-                            dayPeriod: "short",
-                        })}
+                        {moment(data.dateTime).utc().format("hh:mm A")}
                     </Text>
                 </View>
             )}
