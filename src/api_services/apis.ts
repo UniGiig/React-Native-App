@@ -80,6 +80,7 @@ const getApiCall = (
     crashlytics().log(networkBuilder.axiosInstance.defaults.baseURL + endPoint);
     crashlytics().log(paramsData);
     crashlytics().log(token);
+    
     networkBuilder.axiosInstance
         .get(endPoint + paramsData, {
             headers: {

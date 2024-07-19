@@ -278,7 +278,7 @@ export default function Routes() {
                             name="Client Sign Up 1"
                             component={ClientSignUp1Screen}
                             options={{
-                                title: "Welcome to Unigiig",
+                                title: "Welcome to Unigig",
                             }}
                         />
                         <Stack.Screen
@@ -315,7 +315,7 @@ export default function Routes() {
                             name="Student Sign Up 1"
                             component={StudentSignUp1Screen}
                             options={{
-                                title: "Welcome to Unigiig",
+                                title: "Welcome to Unigig",
                             }}
                         />
                     </Stack.Navigator>

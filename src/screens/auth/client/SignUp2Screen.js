@@ -161,7 +161,7 @@ export default function ClientSignUp2({ navigation, route }) {
                 }}
             >
                 <Text style={styles.tandc}>
-                    By signing-up, I agree to UniGiig’s
+                    By signing-up, I agree to UniGig’s
                 </Text>
                 <View
                     style={{
