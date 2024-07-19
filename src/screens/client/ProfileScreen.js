@@ -76,7 +76,15 @@ export default function ProfileScreen({
 
 const Header = ({ data, ratings }) => {
 
-    const openLinkedInURL = () => Linking.openURL(data.linkedInURL)
+    const openLinkedInProfile = () => {
+        Linking.canOpenURL(data.linkedInURL)
+        .then(() => {
+            Linking.openURL(data.linkedInURL)
+        })
+        .catch(err => {
+            console.log(err);
+        });
+    }
 
     return (
         <>
@@ -116,7 +124,7 @@ const Header = ({ data, ratings }) => {
 
             <Text style={styles.linkedIn}>LinkedIn</Text>
 
-            <Pressable style={styles.linkedInURL} onPress={openLinkedInURL}>
+            <Pressable style={styles.linkedInURL} onPress={openLinkedInProfile}>
                 <Text >{data.linkedInURL || ""}</Text>
             </Pressable>
          

@@ -116,7 +116,15 @@ function Job({ item, navigation, token, title }) {
         );
     };
 
-    const openLinkedInProfile = () => Linking.openURL(item.linkedInURL)
+    const openLinkedInProfile = () => {
+        Linking.canOpenURL(item.linkedInURL)
+        .then(() => {
+            Linking.openURL(item.linkedInURL)
+        })
+        .catch(err => {
+            console.log(err);
+        });
+    }
 
     return (
         <View
