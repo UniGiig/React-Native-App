@@ -35,6 +35,7 @@ export default function AccountInfoScreen({ navigation }) {
         email: "",
         phoneNumber: "",
         address: "",
+        linkedInURL: ""
     });
     const [imageLoader, setImageLoader] = useState(false);
     const [profileImageUri, setProfileImageUri] = useState(null);
@@ -65,6 +66,7 @@ export default function AccountInfoScreen({ navigation }) {
                     email: item.email,
                     phoneNumber: item.mobileNo,
                     address: item.address,
+                    linkedInURL: item.linkedInURL
                 });
             },
             err => {}
@@ -294,6 +296,17 @@ export default function AccountInfoScreen({ navigation }) {
                 value={userData.phoneNumber}
                 inputMode="tel"
                 autoComplete="tel"
+                editable={false}
+            />
+
+            <Text style={styles.textStyle}>LinkedIn</Text>
+            <TextInput
+                style={[styles.textInput, styles.disabledTextInput]}
+                // placeholder="+1 4343 0054"
+                placeholderTextColor={"rgba(0, 0, 0, 0.45)"}
+                value={userData.linkedInURL}
+                inputMode="url"
+                autoComplete="url"
                 editable={false}
             />
 
