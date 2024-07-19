@@ -54,7 +54,7 @@ export default function CancelScreen({
                         style={{
                             fontSize: fontSize(17),
                             color: "#263238",
-                            fontWeight: 400,
+
                             lineHeight: 29,
                             letterSpacing: 0.17,
                             textAlign: "center",
@@ -68,7 +68,7 @@ export default function CancelScreen({
                         <Text
                             style={{
                                 fontSize: 15,
-                                fontWeight: 400,
+
                                 lineHeight: 19.5,
                                 marginTop: "4%",
                                 marginLeft: "2%",

@@ -127,7 +127,6 @@ export const NewPassword = ({ navigation, route }) => {
                             fontSize: 12,
                             fontFamily: "Poppins",
                             fontStyle: "normal",
-                            fontWeight: "400",
                             paddingLeft: 10,
                             maxWidth: "95%",
                             marginTop: 2,

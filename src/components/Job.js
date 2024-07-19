@@ -98,8 +98,6 @@ export default function Job({ data, userData, navigation }) {
                         color: "#263238",
                         fontFamily: "Poppins",
                         fontSize: 13,
-                        fontStyle: "normal",
-                        fontWeight: "400",
                         lineHeight: 24,
                         letterSpacing: 0.13,
                         paddingLeft: "3%",
@@ -215,10 +213,7 @@ export default function Job({ data, userData, navigation }) {
                 <View style={{ flexDirection: "row", alignSelf: "flex-start" }}>
                     <Text style={styles.price}>${data.price}/hr</Text>
 
-                    {data?.recurringType === "onetime" &&
-                    !data?.isDateTimeFlexible ? (
-                        <Text style={styles.duration}> | {data.duration}</Text>
-                    ) : null}
+                    <Text style={styles.duration}> | {data.duration}</Text>
                 </View>
                 {data?.isUserApplied ? (
                     <Text
@@ -323,10 +318,8 @@ const styles = StyleSheet.create({
     title: {
         width: "100%",
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 24,
         letterSpacing: -0.09,
         alignSelf: "flex-start",
@@ -361,10 +354,8 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     price: {
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsBold",
         fontSize: 16,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 34,
         letterSpacing: 0.16,
         alignSelf: "flex-start",
@@ -374,8 +365,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.15,
     },
@@ -383,8 +372,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: "3%",
@@ -393,8 +380,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: "3%",
@@ -403,8 +388,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.13,
         alignSelf: "flex-start",
@@ -414,8 +397,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 10,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.1,
         alignSelf: "flex-end",

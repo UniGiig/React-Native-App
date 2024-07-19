@@ -43,7 +43,7 @@ export default GigsPast = ({ item, navigation }) => {
                             fill="#000"
                         />
                     </Svg>
-                    <Text style={styles.expiry}>
+                    <Text style={styles.mainTxt}>
                         {subtractDateAndFormatNoNegative(
                             item.expiry,
                             new Date()
@@ -60,7 +60,7 @@ export default GigsPast = ({ item, navigation }) => {
                 {item?.recurringType ? (
                     <View style={styles.iconLabelGroup}>
                         <Entypo name="cycle" size={17} color="black" />
-                        <Text style={styles.recurringType}>
+                        <Text style={styles.mainTxt}>
                             {capitalizeFirstLetter(item?.recurringType)}
                         </Text>
                     </View>
@@ -130,10 +130,8 @@ const styles = StyleSheet.create({
     title: {
         width: "100%",
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: 700,
         lineHeight: 24,
         letterSpacing: -0.09,
         marginBottom: 6,
@@ -143,22 +141,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
         alignSelf: "flex-start",
     },
-    expiry: {
+    mainTxt: {
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: 34,
-        letterSpacing: 0.13,
-        paddingLeft: "5%",
-    },
-    recurringType: {
-        color: "#263238",
-        fontFamily: "Poppins",
-        fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: 400,
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: "5%",
@@ -167,8 +153,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 11,
-        fontStyle: "normal",
-        fontWeight: 400,
         lineHeight: 34,
         letterSpacing: 0.11,
         alignSelf: "flex-end",
@@ -188,8 +172,6 @@ const styles = StyleSheet.create({
         color: "#FFF",
         fontFamily: "Poppins",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: 400,
         lineHeight: 34,
         letterSpacing: 0.15,
     },

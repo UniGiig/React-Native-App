@@ -1,12 +1,7 @@
 import { StyleSheet } from "react-native";
 
 import colors from "./colors";
-import {
-    fontSize,
-    moderateScale,
-    scale,
-    verticalScale,
-} from "./responsive"
+import { fontSize, moderateScale, scale, verticalScale } from "./responsive";
 
 const commonStyles = StyleSheet.create({
     cardShadow: {
@@ -28,7 +23,6 @@ const commonStyles = StyleSheet.create({
         width: "100%",
         alignItems: "center",
         justifyContent: "center",
-
     },
     parentSafeAreaStyle: {
         flex: 0,
@@ -71,7 +65,6 @@ const commonStyles = StyleSheet.create({
     },
     noDataText: {
         fontSize: scale(16),
-        fontWeight: "normal",
 
         lineHeight: verticalScale(22),
         marginTop: verticalScale(6),

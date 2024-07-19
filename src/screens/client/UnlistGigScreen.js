@@ -22,9 +22,9 @@ import {
 } from "../../constants/responsive.js";
 import { LinearGradient } from "expo-linear-gradient";
 import { colors } from "../../constants/colors.js";
-import apis from "../../api_services/apis.js";
+import apis from "../../api_services/apis";
 import { endpoints } from "../../api_services/endpoints";
-import { updateHomeGigs } from "../../redux/reducers/clientDataReducer.js";
+import { updateHomeGigs } from "../../redux/reducers/clientDataReducer";
 export default function UnlistGigScreen({ navigation, route }) {
     const dispatch = useDispatch();
     const { gigId, gigData = {} } = route.params;
@@ -91,7 +91,7 @@ export default function UnlistGigScreen({ navigation, route }) {
                                 fontStyle: "normal",
                             }}
                         >
-                            Are you sure you wasnt to unlist this Gig?
+                            Are you sure you want to unlist this Gig?
                         </Text>
                     </View>
                     {/* <View

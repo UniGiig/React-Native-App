@@ -36,8 +36,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: 400,
         letterSpacing: 0.13,
         lineHeight: 34,
         width: "90%",

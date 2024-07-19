@@ -1,4 +1,11 @@
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+    Alert,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { subtractDateAndFormat } from "../utils/date";
 import useGlobalState from "../../StateContext";
@@ -22,10 +29,14 @@ export default GigsPast = ({ data, navigation }) => {
     const onRelist = () => {};
 
     const onRate = () => {
-        navigation.navigate("Rate Screen", {
-            gigId: data._id,
-            student: data.hiredStudent,
-        });
+        if (data?.hiredStudent?._id && !data?.review?._id) {
+            navigation.navigate("Rate Screen", {
+                gigId: data._id,
+                student: data.hiredStudent,
+            });
+        } else {
+            Alert.alert("You have already rated this gig work");
+        }
     };
 
     const onChat = e => {
@@ -50,11 +61,11 @@ export default GigsPast = ({ data, navigation }) => {
             chat(
                 data._id,
                 data,
-                data.students?._id,
+                data.hiredStudent?._id,
                 data.title,
-                data.students?.firstName,
+                data.hiredStudent?.firstName,
                 false,
-                data?.students?.pushNotificationKey
+                data?.hiredStudent?.pushNotificationKey
             )
         );
     };
@@ -82,10 +93,8 @@ export default GigsPast = ({ data, navigation }) => {
                                 numberOfLines={2}
                                 style={{
                                     color: "rgba(0,0,0,0.81)",
-                                    fontFamily: "Poppins",
+                                    fontFamily: "PoppinsSemiBold",
                                     fontSize: 15,
-                                    fontStyle: "normal",
-                                    fontWeight: 700,
                                     lineHeight: 24,
                                     letterSpacing: -0.09,
                                 }}
@@ -97,10 +106,8 @@ export default GigsPast = ({ data, navigation }) => {
                         <View style={{ flexDirection: "row" }}>
                             <Text
                                 style={{
-                                    fontFamily: "Poppins",
+                                    fontFamily: "PoppinsBold",
                                     fontSize: 15,
-                                    fontStyle: "normal",
-                                    fontWeight: 700,
                                     lineHeight: 34,
                                     letterSpacing: 0.16,
                                     color: "rgba(238, 65, 49, 1)",
@@ -115,7 +122,6 @@ export default GigsPast = ({ data, navigation }) => {
                                     fontFamily: "Poppins",
                                     fontSize: 15,
                                     fontStyle: "normal",
-                                    fontWeight: 400,
                                     lineHeight: 34,
                                     letterSpacing: 0.15,
                                 }}
@@ -134,7 +140,7 @@ export default GigsPast = ({ data, navigation }) => {
                             alignItems: "center",
                         }}
                     >
-                        {data?.students?._id ? (
+                        {data?.hiredStudent?._id ? (
                             <Pressable
                                 style={{
                                     width: "100%",
@@ -143,15 +149,15 @@ export default GigsPast = ({ data, navigation }) => {
                                 }}
                                 onPress={e => {
                                     navigation.navigate("Profile Screen", {
-                                        userId: data?.students?._id,
+                                        userId: data?.hiredStudent?._id,
                                     });
                                 }}
                             >
                                 <Image
                                     source={
-                                        data.students?.profilePicture
+                                        data.hiredStudent?.profilePicture
                                             ? {
-                                                  uri: data.students
+                                                  uri: data.hiredStudent
                                                       ?.profilePicture,
                                               }
                                             : constants.defaultProfilePic
@@ -165,23 +171,21 @@ export default GigsPast = ({ data, navigation }) => {
                                 <Text
                                     style={{
                                         color: "#000",
-                                        fontFamily: "Poppins",
+                                        fontFamily: "PoppinsSemiBold",
                                         fontSize: 13,
-                                        fontStyle: "normal",
-                                        fontWeight: 700,
                                         lineHeight: 20,
                                         letterSpacing: -0.078,
                                         textAlign: "center",
                                     }}
                                 >
-                                    {data.students?.firstName}
+                                    {data.hiredStudent?.firstName}
                                 </Text>
                             </Pressable>
                         ) : null}
 
                         <Text
                             style={[
-                                { fontWeight: "bold" },
+                                { fontFamily: "PoppinsSemiBold", fontSize: 13 },
                                 data?.status === "unlist"
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
@@ -234,7 +238,7 @@ export default GigsPast = ({ data, navigation }) => {
                     </Svg>
 
                     <Text style={styles.mainTxt}>
-                        {moment(data.endDateTime).format("h:mm: a")}
+                        {moment(data.endDateTime).format("h:mm a")}
                     </Text>
                 </View>
 
@@ -285,7 +289,7 @@ export default GigsPast = ({ data, navigation }) => {
                     </Text>
                 </Pressable> */}
 
-                {data?.hiredStudent?._id && !data?.review?._id ? (
+                {data?.hiredStudent?._id ? (
                     <Pressable
                         style={styles.bottom_item_group}
                         onPress={onRate}
@@ -361,8 +365,6 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: 400,
         lineHeight: 34,
         letterSpacing: 0.13,
         paddingLeft: 10,
@@ -377,8 +379,6 @@ const styles = StyleSheet.create({
         color: "#FFF",
         fontFamily: "Poppins",
         fontSize: 16,
-        fontStyle: "normal",
-        fontWeight: "400",
         lineHeight: 34,
         letterSpacing: 0.15,
     },

@@ -45,7 +45,6 @@ const styles = StyleSheet.create({
     textStyle: {
         fontSize: fontSize(16),
         color: colors.BLACK,
-        fontWeight: "500",
     },
     backButtonContainer2: {
         height: verticalScale(34),
@@ -81,7 +80,6 @@ const styles = StyleSheet.create({
     },
     otherContainer: { flex: 1 },
     messageTextStyle: {
-        fontWeight: "400",
         fontFamily: "Poppins",
         lineHeight: fontSize(15),
         flexShrink: 1,
@@ -90,7 +88,6 @@ const styles = StyleSheet.create({
     },
     timeTextStyle: {
         marginTop: verticalScale(6),
-        fontWeight: "300",
         fontFamily: "Poppins",
         lineHeight: fontSize(12),
         flexShrink: 1,

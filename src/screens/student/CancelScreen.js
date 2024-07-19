@@ -61,7 +61,7 @@ export default function CancelScreen({
                         style={{
                             fontSize: fontSize(17),
                             color: "#263238",
-                            fontWeight: 400,
+                            fontFamily: "Poppins",
                             lineHeight: 29,
                             letterSpacing: 0.17,
                             textAlign: "center",
@@ -75,7 +75,7 @@ export default function CancelScreen({
                         <Text
                             style={{
                                 fontSize: 15,
-                                fontWeight: 400,
+                                fontFamily: "Poppins",
                                 lineHeight: 19.5,
                                 marginTop: "4%",
                                 marginLeft: "2%",
@@ -122,7 +122,7 @@ export default function CancelScreen({
                             <Text
                                 style={{
                                     fontSize: fontSize(17),
-                                    fontFamily: "PoppinsBold",
+                                    fontFamily: "PoppinsSemiBold",
                                     alignItems: "center",
                                     color: "#FFF",
                                 }}
@@ -149,7 +149,7 @@ export default function CancelScreen({
                         <Text
                             style={{
                                 fontSize: fontSize(17),
-                                fontFamily: "PoppinsBold",
+                                fontFamily: "PoppinsSemiBold",
                                 alignItems: "center",
                                 color: "rgba(38, 50, 56, 0.58)",
                             }}

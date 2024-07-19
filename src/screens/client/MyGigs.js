@@ -1,6 +1,12 @@
 // /@ts-check
 import { Text, View, StyleSheet, Pressable, FlatList } from "react-native";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
     updatePastGigs,
@@ -15,19 +21,41 @@ import { colors } from "../../constants/colors";
 import RequestGig from "../../components/RequestGig";
 import ScheduledGig from "../../components/ScheduledGig";
 import PastGig from "../../components/PastGig";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function MyGigs({ navigation, route }) {
+    const gigListRef = useRef();
+
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const [refreshing, setRefreshing] = useState(false);
     const pastGigs = useSelector(state => state.clientData.pastGigs);
     const scheduleGigs = useSelector(state => state.clientData.scheduledGigs);
     const requestsGigs = useSelector(state => state.clientData.requestsGigs);
     const dispatch = useDispatch();
+    const isFocused = useIsFocused();
 
     useEffect(() => {
-        //callApi()
-        onSchedulePress();
-    }, []);
+        if (route?.params?.isFromNotificationforPast === true) {
+            onPastPress();
+        } else {
+            onSchedulePress();
+        }
+    }, [isFocused, route]);
+
+    useEffect(() => {
+        scrollToIndex();
+    }, [selectedFilter, scheduleGigs, pastGigs, requestsGigs, route?.params]);
+
+    const scrollToIndex = () => {
+        const id = route?.params?.gigId;
+        const index = returnList.findIndex(gig => gig._id === id);
+        if (index >= 0) {
+            gigListRef.current?.scrollToIndex({
+                index: index,
+                animated: true,
+            });
+        }
+    };
 
     const renderCount = useMemo(() => {
         if (selectedFilter === "Scheduled") {
@@ -60,7 +88,7 @@ export default function MyGigs({ navigation, route }) {
                             ...item,
                             expiry: new Date(
                                 new Date(item.createdAt).getTime() +
-                                    1000 * 60 * 60 * 24 * 30
+                                    1000 * 60 * 60 * 24 * 90
                             ),
                         }}
                         navigation={navigation}
@@ -69,7 +97,6 @@ export default function MyGigs({ navigation, route }) {
             } else {
                 return <PastGig data={item} navigation={navigation} />;
             }
-            return <></>;
         },
         [selectedFilter, scheduleGigs, pastGigs, requestsGigs]
     );
@@ -206,10 +233,8 @@ export default function MyGigs({ navigation, route }) {
             <Text
                 style={{
                     color: "#000",
-                    fontFamily: "Poppins",
+                    fontFamily: "PoppinsBold",
                     fontSize: 15,
-                    fontStyle: "normal",
-                    fontWeight: "700",
                     lineHeight: 24,
                     letterSpacing: -0.09,
                     textDecorationLine: "underline",
@@ -222,10 +247,20 @@ export default function MyGigs({ navigation, route }) {
             </Text>
 
             <FlatList
+                ref={gigListRef}
                 data={returnList}
                 renderItem={renderList}
                 refreshing={refreshing}
                 onRefresh={onRefresh}
+                initialScrollIndex={0}
+                onScrollToIndexFailed={info => {
+                    const wait = new Promise(resolve =>
+                        setTimeout(resolve, 500)
+                    );
+                    wait.then(() => {
+                        scrollToIndex();
+                    });
+                }}
             />
             <Loader />
         </>
@@ -235,19 +270,16 @@ export default function MyGigs({ navigation, route }) {
 const styles = StyleSheet.create({
     activefilterText: {
         color: "#FFF",
-        fontWeight: "700",
+        fontFamily: "PoppinSemiBold",
     },
     inactiveFilterText: {
         color: "#263238",
-        fontWeight: "700",
+        fontFamily: "Poppins",
     },
     baseFilterText: {
         lineHeight: 34,
         letterSpacing: 0.13,
         alignSelf: "center",
-        fontStyle: "normal",
-        // width: "33%",
-        fontFamily: "Poppins",
         fontSize: 13,
     },
     activeFilterView: {
@@ -278,10 +310,8 @@ const styles = StyleSheet.create({
     },
     firstNameTxt: {
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 20,
         letterSpacing: -0.078,
         textAlign: "center",
@@ -302,8 +332,6 @@ const styles = StyleSheet.create({
         color: colors.BACKGROUND,
         fontFamily: "Poppins",
         fontSize: 13,
-        fontStyle: "normal",
-        fontWeight: "400",
         letterSpacing: 0.15,
         marginLeft: 7,
     },

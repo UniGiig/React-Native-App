@@ -1,6 +1,12 @@
 // /@ts-check
 import { Text, View, StyleSheet, Pressable, FlatList } from "react-native";
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import constants from "../../constants/constants";
 import firestore from "@react-native-firebase/firestore";
@@ -15,19 +21,45 @@ import {
 } from "../../redux/reducers/studentDataReducer";
 import { fontSize } from "../../constants/responsive";
 import StudentGig from "../../components/StudentGig";
-export default function MyGigs({ navigation }) {
+import { useIsFocused } from "@react-navigation/native";
+export default function MyGigs({ navigation, route }) {
+    const gigListRef = useRef();
     const [selectedFilter, setSelectedFilter] = useState("Scheduled");
     const scheduledGigs = useSelector(state => state.studentData.scheduledGigs);
     const pendingGigs = useSelector(state => state.studentData.pendingGigs);
     const pastGigs = useSelector(state => state.studentData.pastGigs);
-
+    const isFocused = useIsFocused();
     const [refreshing, setRefreshing] = useState(false);
     const dispatch = useDispatch();
 
     useEffect(() => {
-        onSchedulePress();
+        if (route?.params?.isFromNotification === true) {
+            onPendingPress();
+        } else if (route?.params?.isFromNotificationforPast === true) {
+            onPastPress();
+        } else {
+            onSchedulePress();
+        }
+    }, [isFocused, route]);
+
+    useEffect(() => {
         dispatch(updateGigsIfNecessary);
     }, []);
+
+    useEffect(() => {
+        scrollToIndex();
+    }, [selectedFilter, scheduledGigs, pendingGigs, pastGigs, route?.params]);
+
+    const scrollToIndex = () => {
+        const id = route?.params?.gigId;
+        const index = data.findIndex(gig => gig._id === id);
+        if (index >= 0) {
+            gigListRef.current?.scrollToIndex({
+                index: index,
+                animated: true,
+            });
+        }
+    };
 
     const data = useMemo(() => {
         if (selectedFilter === "Scheduled") {
@@ -63,7 +95,6 @@ export default function MyGigs({ navigation }) {
             dispatch(updatePastGigs);
         }
     };
-
     return (
         <>
             <View
@@ -170,6 +201,7 @@ export default function MyGigs({ navigation }) {
             <Text style={styles.totalGigsTxt}>Total Gigs ({data.length})</Text>
 
             <FlatList
+                ref={gigListRef}
                 data={data}
                 renderItem={({ item }) => (
                     <StudentGig
@@ -184,6 +216,15 @@ export default function MyGigs({ navigation }) {
                     setRefreshing(true);
                     onRefresh();
                     setRefreshing(false);
+                }}
+                initialScrollIndex={0}
+                onScrollToIndexFailed={info => {
+                    const wait = new Promise(resolve =>
+                        setTimeout(resolve, 500)
+                    );
+                    wait.then(() => {
+                        scrollToIndex();
+                    });
                 }}
             />
         </>
@@ -238,11 +279,11 @@ async function createChatThread(data, user_id_info, navigation) {
 const styles = StyleSheet.create({
     activefilterText: {
         color: "#FFF",
-        fontWeight: "700",
+        fontFamily: "PoppinsBold",
     },
     inactiveFilterText: {
         color: "#263238",
-        fontWeight: "400",
+        fontFamily: "Poppins",
     },
     baseFilterText: {
         lineHeight: 34,
@@ -312,18 +353,14 @@ const styles = StyleSheet.create({
         color: "#263238",
         fontFamily: "Poppins",
         fontSize: fontSize(14),
-        fontStyle: "normal",
-        fontWeight: "400",
         letterSpacing: 0.13,
         width: "85%",
         marginLeft: 15,
     },
     totalGigsTxt: {
         color: "#000",
-        fontFamily: "Poppins",
+        fontFamily: "PoppinsSemiBold",
         fontSize: 15,
-        fontStyle: "normal",
-        fontWeight: "700",
         lineHeight: 24,
         letterSpacing: -0.09,
         textDecorationLine: "underline",

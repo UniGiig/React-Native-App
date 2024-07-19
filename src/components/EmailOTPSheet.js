@@ -204,7 +204,6 @@ export default function EmailOTPSheet({ navigation, sendOtp }) {
                                 textAlign: "center",
                                 fontSize: 14,
                                 fontFamily: "PoppinsBold",
-                                fontWeight: "500",
                                 lineHeight: 20,
                                 textDecorationLine: "underline",
                                 marginTop: 10,
