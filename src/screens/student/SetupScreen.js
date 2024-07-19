@@ -125,7 +125,7 @@ export default function SetupScreen({ navigation, route }) {
                 countryCode: "1",
                 mobileNo: String(phone),
                 zipcode: String(zipcode),
-                linkedIn: String(linkedIn),
+                linkedInURL: String(linkedIn),
             },
             success: () => {
                 setLoading(false);

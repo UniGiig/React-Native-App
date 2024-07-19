@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import {
     Text,
     View,
@@ -104,11 +105,14 @@ const Header = ({ data, ratings }) => (
             </Text>
         </View>
         <Text style={styles.aboutMe}>About Me</Text>
-
         
 
         <Text style={styles.aboutMeTxt}>{data.description || ""}</Text>
 
+        <Text style={styles.aboutMe}>LinkedIn</Text>
+
+        <Text style={styles.linkedInURL}>{data.linkedInURL || ""}</Text>
+    
         <Text style={styles.noOfReview}>Reviews({ratings.length})</Text>
     </>
 );
