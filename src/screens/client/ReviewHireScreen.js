@@ -79,6 +79,17 @@ export default function ReviewHireScreen({ navigation, route }) {
                     >
                         {applicantInfo.firstName} {applicantInfo.lastName}
                     </Text>
+
+                    <Text
+                        style={{
+                            fontSize: 17,
+                            fontFamily: "Poppins",
+                            marginTop: 50,
+                        }}
+                    >
+                        {applicantInfo.linkedIn}
+                    </Text>
+
                 </View>
                 <View
                     style={{

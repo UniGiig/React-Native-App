@@ -1,4 +1,4 @@
-import { Text, View, FlatList, Pressable, StyleSheet } from "react-native";
+import { Text, View, FlatList, Pressable, StyleSheet, Linking } from "react-native";
 import { useEffect } from "react";
 import Svg, { Path } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -37,7 +37,7 @@ export default function ApplicantsScreen({ navigation, route }) {
         <View style={{ flex: 1, backgroundColor: colors.BACKGROUND }}>
             <View style={{ width: "85%", alignSelf: "center" }}>
                 <Text
-                    style={{
+                    style={{  
                         color: "#263238",
                         fontFamily: "PoppinsSemiBold",
                         fontSize: 18,
@@ -115,6 +115,17 @@ function Job({ item, navigation, token, title }) {
             )
         );
     };
+
+    const openLinkedInProfile = () => {
+        Linking.canOpenURL(item.linkedInURL)
+        .then(() => {
+            Linking.openURL(item.linkedInURL)
+        })
+        .catch(err => {
+            console.log(err);
+        });
+    }
+
     return (
         <View
             style={{
@@ -204,6 +215,47 @@ function Job({ item, navigation, token, title }) {
                     {item.aboutYourSelf}
                 </Text>
             </View>
+            
+            <Text
+                style={{
+                    color: "#000",
+                    fontFamily: "PoppinsSemiBold",
+                    fontSize: 14,
+                    lineHeight: 24,
+                    marginLeft: "5%",
+                    letterSpacing: -0.084,
+                    marginTop: "2%",
+                }}
+            >
+                LinkedIn
+            </Text>
+
+            <View
+                style={{
+                    marginTop: "1.5%",
+                    marginBottom: "4%",
+                    marginLeft: "5%",
+                    paddingRight: "5%",
+                }}
+            >
+                <Pressable onPress={openLinkedInProfile} >
+                    <Text
+                        style={{
+                            color: "#000",
+                            fontFamily: "Poppins",
+                            fontSize: 12,
+                            fontStyle: "normal",
+                            fontWeight: 400,
+                            lineHeight: 24,
+                            letterSpacing: -0.072,
+                            textOverflow: "ellipsis",
+                        }}
+                    >
+                        {item.linkedInURL}
+                    </Text>
+                </Pressable>
+            </View>
+            
 
             <Text
                 style={{

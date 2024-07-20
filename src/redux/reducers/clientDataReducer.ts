@@ -168,6 +168,7 @@ export const updateApplicantsForGig = gigId => (dispatch, getState) => {
                         ...item.userId,
                         whyHireMe: item?.whyHireMe,
                         status: item?.status,
+                        linkedInURL: item?.userId?.linkedInURL
                     };
                 }),
             })

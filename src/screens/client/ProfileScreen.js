@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import {
     Text,
     View,
@@ -7,6 +8,8 @@ import {
     Alert,
     StyleSheet,
     Platform,
+    Pressable,
+    Linking,
 } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useSelector } from "react-redux";
@@ -71,45 +74,64 @@ export default function ProfileScreen({
     );
 }
 
-const Header = ({ data, ratings }) => (
-    <>
-        <Image
-            source={
-                data.profilePicture
-                    ? { uri: data.profilePicture }
-                    : constants.defaultProfilePic
-            }
-            style={styles.profilePicture}
-        />
+const Header = ({ data, ratings }) => {
 
-        <Text style={styles.studentName}>{data.name}</Text>
+    const openLinkedInProfile = () => {
+        Linking.canOpenURL(data.linkedInURL)
+        .then(() => {
+            Linking.openURL(data.linkedInURL)
+        })
+        .catch(err => {
+            console.log(err);
+        });
+    }
 
-        <View style={{ flexDirection: "row", alignSelf: "center" }}>
-            <Svg
-                width={24}
-                height={24}
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-                <Path
-                    d="M21.984 10.723l-4.228 3.69 1.267 5.494a1.5 1.5 0 01-2.235 1.626l-4.792-2.907-4.781 2.907a1.5 1.5 0 01-2.235-1.626l1.265-5.488-4.23-3.696a1.5 1.5 0 01.855-2.63l5.574-.483 2.176-5.19a1.496 1.496 0 012.76 0l2.182 5.19 5.573.483a1.5 1.5 0 01.854 2.63h-.005z"
-                    fill="#E91B1B"
-                />
-            </Svg>
+    return (
+        <>
+            <Image
+                source={
+                    data.profilePicture
+                        ? { uri: data.profilePicture }
+                        : constants.defaultProfilePic
+                }
+                style={styles.profilePicture}
+            />
 
-            <Text style={styles.averageRating}>
-                {" "}
-                {Math.round(data.stars * 10) / 10 || "0"}
-            </Text>
-        </View>
-        <Text style={styles.aboutMe}>About Me</Text>
+            <Text style={styles.studentName}>{data.name}</Text>
 
-        <Text style={styles.aboutMeTxt}>{data.description || ""}</Text>
+            <View style={{ flexDirection: "row", alignSelf: "center" }}>
+                <Svg
+                    width={24}
+                    height={24}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <Path
+                        d="M21.984 10.723l-4.228 3.69 1.267 5.494a1.5 1.5 0 01-2.235 1.626l-4.792-2.907-4.781 2.907a1.5 1.5 0 01-2.235-1.626l1.265-5.488-4.23-3.696a1.5 1.5 0 01.855-2.63l5.574-.483 2.176-5.19a1.496 1.496 0 012.76 0l2.182 5.19 5.573.483a1.5 1.5 0 01.854 2.63h-.005z"
+                        fill="#E91B1B"
+                    />
+                </Svg>
 
-        <Text style={styles.noOfReview}>Reviews({ratings.length})</Text>
-    </>
-);
+                <Text style={styles.averageRating}>
+                    {" "}
+                    {Math.round(data.stars * 10) / 10 || "0"}
+                </Text>
+            </View>
+            <Text style={styles.aboutMe}>About Me</Text>
+
+            <Text style={styles.aboutMeTxt}>{data.description || ""}</Text>
+
+            <Text style={styles.linkedIn}>LinkedIn</Text>
+
+            <Pressable style={styles.linkedInURL} onPress={openLinkedInProfile}>
+                <Text >{data.linkedInURL || ""}</Text>
+            </Pressable>
+         
+            <Text style={styles.noOfReview}>Reviews({ratings.length})</Text>
+        </>
+    )
+};
 
 function Profile({ data: contents }) {
     return (
@@ -200,6 +222,23 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
     aboutMeTxt: {
+        width: "100%",
+        color: "rgba(0,0,0,0.91)",
+        fontFamily: "Poppins",
+        fontSize: 14,
+        lineHeight: 24,
+        letterSpacing: -0.084,
+    },
+    linkedIn: {
+        color: "#000",
+        fontFamily: "PoppinsSemiBold",
+        fontSize: 15,
+        lineHeight: 24,
+        letterSpacing: -0.09,
+        marginTop: 30,
+        marginBottom: 8,
+    },
+    linkedInURL: {
         width: "100%",
         color: "rgba(0,0,0,0.91)",
         fontFamily: "Poppins",

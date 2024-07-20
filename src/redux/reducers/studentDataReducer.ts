@@ -111,8 +111,9 @@ const updateGigsNew =
     (dispatch, getState) => {
         const token = getState().auth.token;
         apis.getApiCall(endpoint, "", token, data => {
-            if (data.data.data.data.length > 0) {
-                // @ts-expect-error
+            if (data.data.data.data.length > 0) // @ts-ignore
+                {
+                // ts-expect-error
                 dispatch(foundGig());
             }
             dispatch(thunk(data.data.data.data));
