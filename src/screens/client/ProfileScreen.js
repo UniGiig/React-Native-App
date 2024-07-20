@@ -49,6 +49,8 @@ export default function ProfileScreen({
             },
             err => {}
         );
+
+        console.log(data);
     }, [userId]);
 
     return (

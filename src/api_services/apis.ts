@@ -230,9 +230,12 @@ export const errorHandler = (error: AxiosError, cb: {(error: string): void; }, e
         // The request was made and the server responded with a status code
         // that falls out of the range of 2xx
         crashlytics().log(JSON.stringify(error.response));
+
         newError += (error.response.data as any).message
             ? (error.response.data as any).message
             : error.response.data;
+
+
     } else if (error.request) {
         // The request was made but no response was received
         // `error.request` is an instance of http.ClientRequest in node.js

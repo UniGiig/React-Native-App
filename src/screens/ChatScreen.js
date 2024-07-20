@@ -19,7 +19,7 @@ import { moderateScale } from "../constants/responsive";
 import React from "react";
 import constants from "../constants/constants";
 import { updateApplicantsForGigIfNecessary } from "../redux/reducers/clientDataReducer";
-import { updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
+import { login, updateProfileInfoIfNessacary } from "../redux/reducers/authReducer";
 import { useIsFocused } from "@react-navigation/native";
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
@@ -67,6 +67,7 @@ export default function ChatScreen({ navigation, route }) {
         opposingId; // The id of the other person
     if (authData.isClient) {
         opposingId = studentId = route?.params?.userId;
+        console.log(studentId);
         client_id = currentUserId;
         const student = chatSession[opposingId];
         userName = student?.name;
@@ -109,6 +110,8 @@ export default function ChatScreen({ navigation, route }) {
             .onSnapshot(onResult, onError);
         return () => unsubscribe();
     }, []);
+
+    
 
     // async function getChat() {
     //     firestore()

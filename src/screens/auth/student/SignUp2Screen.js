@@ -126,7 +126,7 @@ export default function StudentSignUp2({ navigation, route }) {
                         paddingTop: 15,
                     }}
                 >
-                    By signing up, I agree to UniGiig’s privacy policy and terms
+                    By signing up, I agree to UniGig’s privacy policy and terms
                     & conditions.
                 </Text>
             </View>
