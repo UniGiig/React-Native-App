@@ -67,7 +67,7 @@ export default function ChatScreen({ navigation, route }) {
         opposingId; // The id of the other person
     if (authData.isClient) {
         opposingId = studentId = route?.params?.userId;
-        console.log(studentId);
+        
         client_id = currentUserId;
         const student = chatSession[opposingId];
         userName = student?.name;

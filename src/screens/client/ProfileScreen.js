@@ -50,7 +50,7 @@ export default function ProfileScreen({
             err => {}
         );
 
-        console.log(data);
+        // console.log(data);
     }, [userId]);
 
     return (
