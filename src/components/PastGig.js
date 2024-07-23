@@ -25,6 +25,7 @@ export default GigsPast = ({ data, navigation }) => {
     const dispatch = useDispatch();
     const [_, setChatFunction] = useGlobalState();
     const authData = useSelector(state => state.auth);
+    const applyStatus = data.hiredStudent.hiringStatus
 
     const onRelist = () => {};
 
@@ -186,20 +187,24 @@ export default GigsPast = ({ data, navigation }) => {
                         <Text
                             style={[
                                 { fontFamily: "PoppinsSemiBold", fontSize: 13 },
-                                data?.status === "unlist"
+                                data?.status === "unlist" || data?.status === "expired"
                                     ? { color: colors.PRIMARY_COLOR }
                                     : data?.status === "completed"
-                                    ? { color: colors.GREEN }
+                                        ? applyStatus === "completed"
+                                        ? { color: colors.GREEN }
+                                        : { color: colors.RED }
                                     : { color: colors.SECONDORY_COLOR },
                             ]}
                         >
-                            {data?.status === "unlist"
-                                ? "Unlisted"
-                                : data?.status === "completed"
-                                ? "Completed"
-                                : data?.status === "expired"
-                                ? "Expired"
-                                : ""}
+                            {
+                                data?.status === "unlist" ? "Unlisted" :
+                                data?.status === "expired" ? "Expired" :
+                                data?.status === "completed" ? 
+                                    (applyStatus === "completed" ? "Completed" : 
+                                    applyStatus === "canceled" ? "Cancelled" : "") :
+                                data?.status === "active" && applyStatus === "canceled" ? "Cancelled" : 
+                                ""
+                            }
                         </Text>
                     </View>
                 </View>

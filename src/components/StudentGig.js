@@ -49,24 +49,53 @@ export default function StudentGig({ data, navigation, isScheduled }) {
                         </View>
                     </View>
 
-                    <Pressable>
-                        <Image
-                            source={
-                                data.client?.profilePicture
-                                    ? { uri: data.client.profilePicture }
-                                    : constants.defaultProfilePic
-                            }
-                            style={styles.profileContainer}
-                        />
-                        <View style={{ marginTop: 2 }}>
-                            <Text style={styles.firstName}>
-                                {data.client?.firstName}
-                            </Text>
-                            <Text style={styles.firstName}>
-                                {data.client?.lastName}
-                            </Text>
-                        </View>
-                    </Pressable>
+                    <View
+                        style={{
+                            width: "30%",
+                            justifyContent: "center",
+                            alignItems: "center",
+                        }}
+                    >
+                        <Pressable>
+                            <Image
+                                source={
+                                    data.client?.profilePicture
+                                        ? { uri: data.client.profilePicture }
+                                        : constants.defaultProfilePic
+                                }
+                                style={styles.profileContainer}
+                            />
+                            <View style={{ marginTop: 2 }}>
+                                <Text style={styles.firstName}>
+                                    {data.client?.firstName}
+                                </Text>
+                                <Text style={styles.firstName}>
+                                    {data.client?.lastName}
+                                </Text>
+                            </View>
+                        </Pressable>
+
+                        <Text
+                                style={[
+                                    { fontFamily: "PoppinsSemiBold", fontSize: 13 },
+                                        data?.applyStatus === "active"
+                                        ? { color: colors.PRIMARY_COLOR }
+                                        : data?.applyStatus === "completed"
+                                        ? { color: colors.GREEN }
+                                        : data?.applyStatus === "canceled"
+                                        ? { color: colors.RED }
+                                        : { color: colors.SECONDORY_COLOR },
+                                ]}
+                            >
+                            {
+                                data?.applyStatus === "completed"
+                                ? "Completed"
+                                : data?.applyStatus === "canceled"
+                                ? "Cancelled"
+                                : ""}
+                        </Text>
+                    </View>
+
                 </View>
 
                 {data?.recurringType ? (
