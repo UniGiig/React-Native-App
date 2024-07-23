@@ -24,6 +24,8 @@ import { useIsFocused } from "@react-navigation/native";
 import apis from "../api_services/apis";
 import { endpoints } from "../api_services/endpoints";
 import { apiPostRequest } from "../redux/reducers/otpDataReducer";
+import { boringApiPostRequest } from "../api_services/apis";
+
 
 /**
  * @function ChatScreen
@@ -88,6 +90,9 @@ export default function ChatScreen({ navigation, route }) {
 
     const dispatch = useDispatch();
 
+    const token = useSelector(state => state.auth.token);
+
+
     useEffect(() => {
         // dispatch
         if (authData.isClient) {
@@ -110,6 +115,25 @@ export default function ChatScreen({ navigation, route }) {
             .onSnapshot(onResult, onError);
         return () => unsubscribe();
     }, []);
+
+
+    // Piyush - TO FIND OUT THE USER IS PRESENT OR NOT
+    useEffect(() => {
+        boringApiPostRequest({
+            endPoint: endpoints.shared.profileInfo + "?userId=" + studentId,
+            data: {},
+            token
+            // success: data => {
+            //     setData({
+            //         ...data,
+            //         name: data.firstName + " " + data.lastName,
+            //         stars: data.averageRating,
+            //         description: data.aboutYourSelf,
+            //     });
+            // },
+        }); 
+    }, [])
+
 
     
 
